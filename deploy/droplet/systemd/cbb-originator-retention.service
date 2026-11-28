@@ -5,7 +5,7 @@
 # CBB writer lock only; NEVER the shared heavy lock (no heavy group, no heavy lock path, nothing under /run/lock).
 # Code: immutable release via /opt/sports-models/cbb-originator/current. State: /var/lib/sports-models/cbb-originator only. No secrets here; never publishes or wagers.
 [Unit]
-Description=CBB Originator 05:45 ET run-scratch retention
+Description=CBB Originator hourly (:45) run-scratch retention
 After=network-online.target
 Wants=network-online.target
 ConditionPathExists=/etc/sports-models/cbb-originator.env

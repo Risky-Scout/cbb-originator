@@ -76,7 +76,7 @@ import pandas as pd
 from cbb_platform.prod import config as PC, ops_store as OS, pmf_evidence as PE, run_receipts as RR
 
 ET = ZoneInfo("America/New_York")
-INCOMPLETE_HOURS = 18           # 18 h window + 6-hourly cadence: failed-run scratch gone within 24 h (receipt first)
+INCOMPLETE_HOURS = 8            # > run_receipts.ORPHAN_HOURS (7): orphan receipt first; + hourly cadence -> gone within 9 h
 VALIDATION_HOURS = 42           # 42 h window + 6-hourly cadence: validation scratch gone within 48 h
 RUN_JSON_GZIP_DAYS = 2
 RUN_JSON_FILES = ("bundle/predictions.json", "game_diagnostics.json")

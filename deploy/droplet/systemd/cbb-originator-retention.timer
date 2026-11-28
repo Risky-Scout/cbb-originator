@@ -2,10 +2,10 @@
 # (11:45, 17:45, 23:45 ET), so each retention age window holds within +6 h (run scratch <= 24 h). Writer lock only (waits
 # <= 600 s for a tick). systemd evaluates the zone itself (DST-correct).
 [Unit]
-Description=CBB Originator 6-hourly storage retention timer (05:45 ET first)
+Description=CBB Originator hourly storage retention timer (:45)
 
 [Timer]
-OnCalendar=*-*-* 05,11,17,23:45:00 America/New_York
+OnCalendar=*-*-* *:45:00 America/New_York
 AccuracySec=1s
 RandomizedDelaySec=0
 Persistent=false

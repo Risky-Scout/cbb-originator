@@ -36,7 +36,8 @@ import pandas as pd
 from cbb_platform.prod import config as PC, pmf_evidence as PE, run_receipts as RR
 
 KEEP_RECENT = 0                 # no count floor: completed-run scratch is never kept past the age bound
-KEEP_HOURS = 18                 # + the 6-hourly retention cadence -> deleted no later than 24 h after completion
+KEEP_HOURS = 2                  # + the hourly retention cadence -> verified scratch deleted no later than 3 h after completion
+                                # (2026-11-28 owner P0 storage directive; was 18 h + 6-hourly = 24 h: ~11 GB intraday swing)
 SCRATCH_GLOB = "features/*.duckdb"
 
 

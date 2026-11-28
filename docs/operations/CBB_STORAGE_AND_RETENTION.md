@@ -84,7 +84,7 @@ Scratch rules:
 
 | File | Rule |
 |---|---|
-| `features/canonical_asof.duckdb`, `features/features_asof.duckdb` (about 530 MB per run, rebuilt from state + history as of the run) | completed and PMF-verified: deleted 18 h after completion (`RUN_SCRATCH`, no count floor). Never completed (no valid `run_summary.json`), untouched for 18 h: deleted after its terminal receipt (`INCOMPLETE_RUN_SCRATCH`). With the 6-hourly timer: gone within 24 h |
+| `features/canonical_asof.duckdb`, `features/features_asof.duckdb` (about 530 MB per run, rebuilt from state + history as of the run) | completed and PMF-verified: deleted 2 h after completion (`RUN_SCRATCH`, no count floor; 2026-11-28, was 18 h). Never completed (no valid `run_summary.json`), untouched for 8 h: deleted after its terminal receipt (`INCOMPLETE_RUN_SCRATCH`). With the hourly timer: verified scratch gone within 3 h, incomplete within 9 h |
 | `market_pmfs.parquet` | replaced by `market_pmfs.ref.json` at write time; the backlog by `RUN_PMF_DUPLICATE` (bit-exact check) |
 
 ## 4. Automatic retention (`cbb-originator-retention.timer`, every 6 h from 05:45 ET: 05:45 / 11:45 / 17:45 / 23:45)
@@ -97,9 +97,9 @@ inside a protected tree, is refused before the first change.
 
 | Rule | Target | Window |
 |---|---|---|
-| RUN_SCRATCH | completed, verified run feature DuckDBs | 18 h (gone within 24 h) |
+| RUN_SCRATCH | completed, verified run feature DuckDBs | 2 h (gone within 3 h) |
 | ORPHAN_RUN_RECEIPT | `run_failure.json` ORPHANED for a run with no terminal record, untouched 7 h | writes only |
-| INCOMPLETE_RUN_SCRATCH | feature DuckDBs of runs that never completed (after the receipt) | 18 h after the last write (gone within 24 h) |
+| INCOMPLETE_RUN_SCRATCH | feature DuckDBs of runs that never completed (after the receipt) | 8 h after the last write (gone within 9 h) |
 | VALIDATION_RUN_SCRATCH | `prod/odds/validation_runs/*/*/features/*.duckdb` | 42 h (gone within 48 h) |
 | DUCKDB_SPILL | `staging/tmp/duckdb/pid-<N>/` of an exited process | 1 h |
 | STAGING | `staging/<entry>` (not `tmp/`, not `cleanup-quarantine-*`) / `staging/tmp/<entry>` | 14 d / 2 d |
