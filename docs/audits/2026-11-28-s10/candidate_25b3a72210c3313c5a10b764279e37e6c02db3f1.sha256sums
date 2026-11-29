@@ -43,14 +43,14 @@ ec32c77137fd30493c152ba79be55e5a2e0db0bed4012b7e40a0ddf343888f12  ./cbb_platform
 f12d864d9c3a8645e67a32c92b0bfd3313d56289b0ae0e9a40741652dc4494bf  ./cbb_platform/event_equivalence.py
 0cf81045124d562df46aa6da8cbc41fda82a29d98231df8ace7141d82403019f  ./cbb_platform/event_metrics.py
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./cbb_platform/game/__init__.py
-2792411a5b25f2fae06939ebb3fc3817cb11cb32f268eb3666ec334e0749468d  ./cbb_platform/game/forecast.py
+757564125741e1c1ff80bfb3ef5eb5cffd6639bb357d3e94fbac1d77ea027ccc  ./cbb_platform/game/forecast.py
 50ae99d3b899c4c43d101730ebb169806d23d96d289c3ffce3b62bd004d21637  ./cbb_platform/game/joint.py
 d00e9536d6f072559eaa728a3819684b44654e3b983f598cdc657b8278475ea6  ./cbb_platform/game/markets.py
-a15ee6283b4bc65f3320a9c3154b553617983a52d16c424a0fbb48eb359b4630  ./cbb_platform/game/model.py
+7343e3268e3e948a311424d394fee57d5b75d1ce0218098128f89a76632c3272  ./cbb_platform/game/model.py
 98a21f0921a63069db998f11b3dae6bf675a7f0dce44095a7c06c92b2def67b3  ./cbb_platform/game/params.py
 6ddccd4ece63060bf146c36da6470399538133de8ee26023c052cc583a1d034b  ./cbb_platform/game/params/endgame_ot.json
 93369a1ac4d6510a4685e9fa3352233fc2167ffb53ff8f1a8d626d2f0812ea57  ./cbb_platform/game/params/endgame_ot.npz
-9a41fa9acb8c5cd4caabba30186fc716e39575ad4509161ba63867082bf2fafe  ./cbb_platform/game/params/game_model.json
+eb3ef04aeb3093fb410f8ccd3365c29f0a1728f27528ea2bff53226bb542f2cc  ./cbb_platform/game/params/game_model.json
 b4c5fcd183abc71ebe5804cd283562e942416f0223a83a34a5ca37dbc374962c  ./cbb_platform/game/params/ratings_prior_2027.parquet
 05f4e80a0149da42debec60aec59155222cb98c0016da29cceec5f8e6267557a  ./cbb_platform/game/params/ratings_prior_2027_gc3.parquet
 e2c7494ad87941ffef344c9cae2c2ca2545bd245f9400746908c83bbe523d9b2  ./cbb_platform/game/params/ratings_prior_2027_tp1p.parquet
@@ -124,7 +124,7 @@ ad0825a06c1f7bfe668395a9ae145208611f73c98aade533f607b5764b4004fb  ./cbb_platform
 061d2e51402fcb03b1c9b9138d0e535c773de2c53312ef22f303b4111ef91adf  ./cbb_platform/prod/preseason_prior.py
 4132a5ec71ca28664d9e1727cf9d3b44555d47a75c69126160373a49a24818dd  ./cbb_platform/prod/preseason_prior_2027.json
 0c0983af45a9c5c1e99077c492be1c6e7135ef104ab9f26aebd63fd80a4b7c1e  ./cbb_platform/prod/pricing.py
-9cd760c4447df1a7f06640234d192f40bb0e92010b7070289a5139152bd095eb  ./cbb_platform/prod/production_board.py
+ac237a51d4dcf592e0035f47451761ef9654531df0c0655010d4a72b45937983  ./cbb_platform/prod/production_board.py
 95f37851d7b6b632a2a2de137e2b38b0806ff3d944be1b8b1f7265cd2a3cc795  ./cbb_platform/prod/prospective_monitor.py
 c7a453f6bd3c2168e2f901816eb3c482a26e007a93a0fd6e4e2b6af75448adda  ./cbb_platform/prod/pts_compound.py
 f3837ab1efde960fbdfa6bfeefde34fba37d5038f4136469d787012c7bb99666  ./cbb_platform/prod/public_contract.py
@@ -160,8 +160,8 @@ de1fd7a227cf85cee2063093a2c20b7377aadc248515b9f8eae6c5144798b62f  ./cbb_platform
 ca4766964eda553f9098cf42be1c82c7cb0c51a5e6dcaa2c869d92adc3910d91  ./cbb_platform/prod/simulate.py
 fe073436e9f761780cd47c503e47924662c738cb549872ef049cbf7850ebbe8b  ./cbb_platform/prod/slate.py
 ae9dce3eb632ce9c418a8d10f32e31b033c5befd565c717dd72ade660be271dc  ./cbb_platform/prod/smoke.py
-9664b7dd35bfe37d509e24c1b44637ddb17c8792adc0b5d2a597334f9cf34da0  ./cbb_platform/prod/state.py
-170a1d603b65a72c6f5db544e19c480e299af1b39d778b5d025b12ba0d4fc1e2  ./cbb_platform/prod/storage_retention.py
+1bdc4015d52b8b1b0e5b05d148fdfbbd43d09752227c0c354c359f87a2fd956e  ./cbb_platform/prod/state.py
+9627231f1492323999180fa7b91bd22980c07ee0ace5763b230239ebece7e5b9  ./cbb_platform/prod/storage_retention.py
 304c4f8d07759646100e10b9a0e6279c82da7f6009ddce56c5adccb32ea89925  ./cbb_platform/prod/sync.py
 7aedffe13087e1b32bf6880811308e197d984d3198a394392d7460aad2a8e94f  ./cbb_platform/prod/tov_trend.py
 a30508ce01fa05c69fad843789b335de66e33132a5d3b7f18a1d40c2b5b2d45e  ./cbb_platform/prod/universe.py
@@ -211,7 +211,7 @@ b2837ac781f09503a8508f6c3ac593c0347528579a080fb755f78585a071f17c  ./cbb_platform
 d19a6fd669d0a5ec0033f54d6dc6448f52bca127ebcbb36ff2feeaf67784ec95  ./cbb_platform/walkforward/config.py
 6bb6b92e73a72cf765f39e14b39ca338f085bffca4d126366da29331ef16cb51  ./cbb_platform/walkforward/corrections.py
 091d0328f7436241e78759e6a28f34005eaaf750ebe0ff3f39737b6ce8c03494  ./cbb_platform/walkforward/daily.py
-e95f4724b43e7a039211de8d2eb0d6feff95bc7402fdf75cb77d41177cd8f382  ./cbb_platform/walkforward/eligibility.py
+e1c47a0827b3341630263fabf0d4d45b37c38160038fbe565b074a40aeb7dd1c  ./cbb_platform/walkforward/eligibility.py
 04b34e14f8be94cacaf2939cc282725f3cd3499b057c8eabad62df853eb1841a  ./cbb_platform/walkforward/fit.py
 bd12a2de8dcff66656bd63872cf85443467a24e3cec449b8649b0fcfd4dff134  ./cbb_platform/walkforward/freshness.py
 66ab870da96e3ce7410ba25997c86fa5337df6183ed59f80cb67bba172fa9de0  ./cbb_platform/walkforward/gates.py
@@ -698,11 +698,12 @@ a082ae00e2bfb57ffe3a6200ae0e458c9aa72907e3d12d67f26096ee5a429c17  ./docs/audits/
 7829effd4782cb29b6007b0307e9d983a703807de09e334cb9b2f0ec8b2d4a47  ./docs/audits/2026-11-27-stage7/scripts/s7_run.sh
 58c89918f364ed623950502995608c216f909bf97f08c77d6b77e0f4357215d5  ./docs/audits/2026-11-27-stage7/scripts/s7_universe.py
 793e776bb64900f2842fd6d711c1467d4cab0f6c599fabc59c18e889bba36e2c  ./docs/audits/2026-11-27-storage/STORAGE_ROOT_CAUSE.md
-a0fd789b15a6578e8c8b5255c966fe994d51cef4de5c0e20c2bd37310dfcbf93  ./docs/audits/2026-11-28-s10/CHECKPOINT_B_RELEASE_HANDOFF.md
+e952d73f8f857c37d148b19b24698a86beb7f94aeca5ec16b10d9cb0c2994331  ./docs/audits/2026-11-28-s10/CHECKPOINT_B_RELEASE_HANDOFF.md
 c376e38992a8ca13d1f551ccc4cee4efa6e64012841ac3dd50abe45ca93902c5  ./docs/audits/2026-11-28-s10/PROTOCOL.json
-83c4c95cf865b5de4b770a3ff5af1ac294f83bcc7870a0e9d07195f139eee2e2  ./docs/audits/2026-11-28-s10/PROTOCOL_CHECKPOINT_B.json
+13444dde0853cdd4ea03e00eb74389ebc8d0bc2d6bfcbdf2cd6bc2bad8d1d0fe  ./docs/audits/2026-11-28-s10/PROTOCOL_CHECKPOINT_B.json
 19ef27d504cb5b3ec0c1c7460d5c8be72f2aaed472a6303eab1dc285d3ee40ab  ./docs/audits/2026-11-28-s10/README.md
-00a51634340b172ea42cf9d01f61da391ed0d6f950309543ad66cedce8c4eaf0  ./docs/audits/2026-11-28-s10/checkpoint_b_progress.json
+ab141ed5fa9f240853a425d86386e0a7fe509fa393e9c3dad54a704495939eaa  ./docs/audits/2026-11-28-s10/candidate_3821e34cbacb446853d621cd4cf78049f5e50418.sha256sums
+d1281c2c16df278783a2c9a602f101ff08404324f272bc7deee50d4b10589a39  ./docs/audits/2026-11-28-s10/checkpoint_b_progress.json
 897f718bdecf64d906db55ea9b85370a531959e6550021ca08d1f024b0cb11a2  ./docs/audits/2026-11-28-s10/results/ckb_cmp_F2026_M1RP_vs_M1R.json
 a3d4be78f1d726ca986374b9d6d4370c5e97e819bc8b0a12c5d3f564b71cd313  ./docs/audits/2026-11-28-s10/results/ckb_cmp_F2026_M1R_vs_M1_RAW.json
 f37a127071652d13d0b47abfd9608f9fbd2da4cde6fb14b31e6a13984e88dabf  ./docs/audits/2026-11-28-s10/results/ckb_gate4_fit.json
@@ -710,7 +711,10 @@ f37a127071652d13d0b47abfd9608f9fbd2da4cde6fb14b31e6a13984e88dabf  ./docs/audits/
 4d2d4711170a39878744eebe5ad56fd0e2c9e3100fade48216f05966a48087c7  ./docs/audits/2026-11-28-s10/results/ckb_gate5_prodvec.json
 711fb5835cd1e9409f72e5f5f9b8dce23f476a9baefba32013db53ba868d4c93  ./docs/audits/2026-11-28-s10/results/ckb_gate5_report_prodvec.json
 d6e84eb10a603b668904201f2df4477fa8ed12bde13f42e59fa3d3c93a4bcd56  ./docs/audits/2026-11-28-s10/results/ckb_gate5_select.json
+e8157b53fe06c2b81dd0ad1db4ccb2eea4fa183a6b492d3d6a164f23040a0734  ./docs/audits/2026-11-28-s10/results/ckb_gate6_gamma_est.json
 aa4a0611cb56013a71eafaa4154bb8335930a7c1f6ea5b58cb30a04fc69123d2  ./docs/audits/2026-11-28-s10/results/ckb_gate6_loc.json
+7093dba255b587421672a826bd1901609c17033f7957a0287200cdbf7c3760f0  ./docs/audits/2026-11-28-s10/results/ckb_gate6_rat_eval.json
+4a904f597cc4f0424d62824225c48f787b1b1681d70ea149bf33a9623f76f92e  ./docs/audits/2026-11-28-s10/results/ckb_gate6_rat_grid.json
 1ba7bbcc785189bff55cab97f852bdee0bf7ecbadd9e52c88bf6cc01293955b0  ./docs/audits/2026-11-28-s10/results/ckb_gate6_var.json
 20d2c7fed6d13b1b94dd95d05ce564e78de9440a9cc9b835b91288470cdeb208  ./docs/audits/2026-11-28-s10/results/cmp_F2025_M1_RAW_vs_A0.json
 3e89700499f9fa1a15251398643969668117f4eb3ba7d1b5b041272867b4a879  ./docs/audits/2026-11-28-s10/results/cmp_F2025_M1_vs_A0.json
@@ -731,6 +735,7 @@ ebe95b59e6622e36d292454827cc6c2c4152b8f93dcf4530da5bf1ee79f8e9cf  ./docs/audits/
 f3e094442ee2562bbfe2380fb7121c48a42038ae4626c36b5b1b0f8948814bef  ./docs/audits/2026-11-28-s10/scripts/ckb_gate4.py
 b8243f3e773a3e9dd469736731ad1466015c7233d6cec6c57e9bdedfb4850360  ./docs/audits/2026-11-28-s10/scripts/ckb_gate5.py
 e71968f3c209d9574204732f2e9aa90549f39f4700f801bd4f5d0c53efdb8291  ./docs/audits/2026-11-28-s10/scripts/ckb_gate6_loc.py
+c0ffe285263f8e21812bb51806333b9ea4b0ab1b55258d87e45aded77bcf3ca4  ./docs/audits/2026-11-28-s10/scripts/ckb_gate6_rat.py
 2cde8fc3849c10701e5924a875bcc045ddcd505bc22759f069d06797fcf877b1  ./docs/audits/2026-11-28-s10/scripts/ckb_gate6_var.py
 e143567f2c41acbb80ac93e00cf4801468d46f30db0649bc64d3e1a7b9d2a109  ./docs/audits/2026-11-28-s10/scripts/s10_harness.py
 e099d41e99002de1d71b64b33e06c2fdf3c9264c7a36d352ddfb984568cafef9  ./docs/audits/2026-11-28-s10/scripts/s10_native_refit.py
@@ -833,7 +838,7 @@ a0f96793d8a587c38e7a0b0c0c0956ef4f470fd628b013bf686934e3ef9c704f  ./docs/operati
 5273d8028e687683eae29e22b4a7ea266ef095296fae69d01e9aeb05174450fa  ./docs/operations/CBB_DROPLET_PRODUCTION_RUNBOOK.md
 517b343860a004e057eb23b24562c264abfd30624ec3cf7593d23ed30ca05e79  ./docs/operations/CBB_LIVE_DAILY_LIFECYCLE_2026-11-04.md
 4399ac86e73085a59c0e51a3179b985bf053398385306da148233e3f74ec12d1  ./docs/operations/CBB_PRODUCTION_FOOTPRINT_MINIMIZATION_AUDIT_2026-11-04.md
-599e4050a03b4e56ad3f5a82fc50e9c05cc92fb2d33a6e345b56e753eaf06a4d  ./docs/operations/CBB_STORAGE_AND_RETENTION.md
+03ffd15c3c439497385cbf5e601e6f4e08839d7d3cdcf7c1e19099b497eb209f  ./docs/operations/CBB_STORAGE_AND_RETENTION.md
 11156d61d6914462c2c686d6b60f82e089fe2c877b450f0861235217ad064ec0  ./docs/operations/DROPLET_BEFORE_STATE_INVENTORY_2026-11-07.md
 81e8e60fbf0a7d77459c92f5332cf7df7c972a44ca326a24013a928a65dc0aa1  ./docs/operations/SHARED_DROPLET_HEAVY_JOB_POLICY.md
 b1d3d77bf8214f2dcb08eb66d5855f0f01a8b91338270bf59de2c6a4e0e01851  ./docs/rehearsal/HISTORICAL_PAYLOAD_REHEARSAL_2026-10-23.md
@@ -981,7 +986,7 @@ e016c8730d67515059cfb164df389eb89e435f06ffd6dbf39c78241403bb8dc3  ./tests/test_e
 3d0b6f386158deb9aa1c3f78af1884d7c9967eb98a275053030c580fca6c37cd  ./tests/test_feature_closure_equivalence.py
 d9027d80f9931ac05f12f93d1dc9e260607d45a5d6b62ea0c41f3e31f782c1e9  ./tests/test_game_markets_prod.py
 550ac81448864b2b6852f40fabc9f6ce8eb09612def51eda51a3e7b9977d9b96  ./tests/test_game_model.py
-d2b1b2709d7314ac74bd76cd958fc1d39c88dd6a4c45f7c112d9bcc287979d99  ./tests/test_game_prior_gc3.py
+22474d5e1f5df667a532eab15a0841a510c7f8cefcbc87bc47595ca1a01cd823  ./tests/test_game_prior_gc3.py
 1b122194c409e1d986b610c0e80ab578338409b57c371e2786b64b5ce85ef54e  ./tests/test_guard_v2_review.py
 ed7a13e3e87b394ac7bb9fd2a112dc8fa70ad36d952fc2eb2671b328c9cabcc8  ./tests/test_lifecycle_availability_changes.py
 e36fe4441413ee345832eee1bcf136b3d2772b6b0e098812e55abd86a37c56b7  ./tests/test_lifecycle_release_a.py
@@ -995,7 +1000,7 @@ ba0035f76f72a6f95ac62d0d9b4aeb855745710245bfa8ddc9b8a748e3cf9de7  ./tests/test_m
 b31e8fdc894f0833d74891d43013708da797bb7c75785ad24e467ff7815f783f  ./tests/test_model_registry.py
 46ba2236a462649c2cce717435e63d37d2f8ad753152eec10899560e49d49f4f  ./tests/test_participation.py
 1c12cbdb0fce2a29255f1458eacbbf2b2cb540c4ba61de00eb60d71947607a57  ./tests/test_pit_audit_season_rule.py
-637981790d27f4447c340523ab309f2deceb5cf2fc1afb4923995b77472e087f  ./tests/test_player_game_coherence.py
+1abe83a8121c8524b9b30c83c4ed14c2752566c84e4d3fb0047153aa1341acc7  ./tests/test_player_game_coherence.py
 1fb77258878da38a1323df6791267e00e924ee5b5cc5a2e43d587b24132b7eff  ./tests/test_pre_model_closure.py
 18d652aa426f3ec07028da13771608e542bb23ed2b7f19b368c86a56c3511f6e  ./tests/test_preseason_prior.py
 5b75f3f7c903dd89282f5c0d8b9a01ef0d877adb888d66a0ed0c68665b54bba9  ./tests/test_prod_best_offer.py
@@ -1063,6 +1068,7 @@ b0a4ac46d200f7c7b8ecfcf1a5f64ac766c17f601f70736fd853fada98805f7b  ./tests/test_s
 285a1aeeb8f148c9b3342e225d6fd1474e109e5a5308c6798cbd3a6d58e9d874  ./tests/test_stage3_1.py
 a93421f257f75efcec0b843133505a454d28d741bdde84e841aa4dae6187fe6b  ./tests/test_stage4_roster_identity.py
 3d3098ca09a8bc2f0bf338c1a863c075db4e0454b9bed7d1d77b28712360b4c8  ./tests/test_stage7_bitemporal.py
+cc195c70939cff65ed767d62c430864742a36e1ca873796696fbc86c8e8fcb3f  ./tests/test_state_pack.py
 f3d325c0d91ef73dae1dc8cff5655435b965d91391144c7bb4fed4f5687a9745  ./tests/test_tick_model_source.py
 22088a8fdb4e2a3005ecf4a2417f84ab86ccd496a396b13cfc6b4a74482918d1  ./tests/test_tov_trend.py
 88fefa582b3e720bc2ede8d26b00308d3373ea89d4144d2a7976b532c1893052  ./tests/test_training_freshness.py

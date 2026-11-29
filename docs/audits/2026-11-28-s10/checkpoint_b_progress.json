@@ -134,16 +134,30 @@
   "timestamp_correction": "B1 completed_utc 05:10Z, PROTOCOL frozen_utc 05:20Z and clarification 05:40Z were written ahead of the clock; file mtimes are 04:48-05:06Z UTC (PROTOCOL_CHECKPOINT_B.json last written 05:05Z, ckb_gate4_fit.json 05:06Z). No Gate 4 arm score existed at 05:06Z (only the M1_RAW baselines)."
  },
  "release_candidate": {
-  "sha": "3821e34cbacb446853d621cd4cf78049f5e50418",
-  "production_ci": "46302515075 success",
-  "earlier_ci": [
-   "46298739551 fail -> b345aa7",
-   "46299199477 success (b345aa7)",
-   "46301586389 fail (gate_memory D5) -> 3821e34"
+  "sha": "25b3a72210c3313c5a10b764279e37e6c02db3f1",
+  "supersedes": "3821e34",
+  "production_ci": "46313267880 success",
+  "shadow_ci": "46313294965 success",
+  "sha256sums": "candidate_25b3a72210c3313c5a10b764279e37e6c02db3f1.sha256sums (1,094 files, 520214df4d87b203)",
+  "adds": [
+   "game model 1.3.0: gamma 0 official (estimated -0.24 [-1.96,0.95]); 0.3 shadow columns",
+   "STATE_VERSION_PACK / STATE_MATERIALIZED lossless",
+   "G6_RAT grid: sealed validated"
   ],
-  "local_full_suite": "1868 passed, 9 skipped, 1 failed = test_stage2::test_no_unrelated_project_was_modified (owner file outside the project, environmental)",
-  "sha256sums": "docs/audits/2026-11-28-s10/candidate_3821e34cbacb446853d621cd4cf78049f5e50418.sha256sums (1,088 files; file sha256 ab141ed5fa9f240853a425d86386e0a7fe509fa393e9c3dad54a704495939eaa); deploy 3821e34 itself (this docs commit changes the tree)",
-  "handoff": "docs/audits/2026-11-28-s10/CHECKPOINT_B_RELEASE_HANDOFF.md",
-  "droplet": "UNTOUCHED; not deployed (owner releases activation)"
+  "droplet": "UNTOUCHED (live 7d160b1, rollback 9f65e7f); owner approval required"
+ },
+ "storage_20261129": {
+  "mac_allocated_reclaimed_bytes": 13884555526,
+  "mac_detail": "scratchpad/mac_cleanup_20261129.tsv (du -sk allocated)",
+  "droplet_reclaimed_free_delta_bytes": 8751017984,
+  "droplet_detail": "run scratch prune 8,095,055,872 (report 20261129T205807Z-operator-keep2h); audit/causal abandoned .labels-*/tmp 655,962,112",
+  "droplet_state_pack_verification": {
+   "eligible": 291,
+   "exact_roundtrip": 291,
+   "failures": 0,
+   "allocated_original_bytes": 4858482688,
+   "packed_bytes": 828962396,
+   "reclaimable_after_activation_bytes": 4029520292
+  }
  }
 }
