@@ -1,6 +1,6 @@
 # S10 Checkpoint B — release handoff
 
-Candidate: `release/s10-checkpoint-b-20261129` (head recorded in `checkpoint_b_progress.json` with its production CI run).
+Candidate: **`3821e34cbacb446853d621cd4cf78049f5e50418`** on `release/s10-checkpoint-b-20261129`, production CI 46302515075 green; local full suite 1,868 passed / 1 environmental failure (owner file outside the project). Tree sums: `candidate_3821e34cbacb446853d621cd4cf78049f5e50418.sha256sums` (1,088 files). Deploy 3821e34 itself (later docs-only commits change the tree).
 Base: `5732b2a` (2 h / hourly run-scratch retention), which contains live `7d160b1`. Droplet untouched during Checkpoint B
 (live `7d160b1`, rollback `9f65e7f`).
 

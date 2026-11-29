@@ -69,7 +69,7 @@
    "champion_after_gate4": "M1_RAW (unchanged)"
   },
   "B3_gate5": {
-   "status": "ACCEPTED_INTEGRATING",
+   "status": "DONE_INTEGRATED",
    "protocol": "gate5.D5_PHI declared 19:09Z",
    "F2025_selected": {
     "PTS": 1.2,
@@ -116,7 +116,7 @@
    "G6_GAMMA": "gamma 0.3 UNSUPPORTED (no historical availability exposure): SHADOW-only, registered; beta 0.0 unchanged"
   },
   "B5_gate7": {
-   "status": "IN_PROGRESS",
+   "status": "DONE_RELEASE_CANDIDATE_READY",
    "woo_readiness": "existing frozen CBB_PUBLIC_DATA_CONTRACT_V1 (prod/public_contract.py: validate + qa_rows row-for-row) + tests/test_public_contract.py; publication stays disabled (preflight refuses WIZARDOFODDS_PUBLICATION != disabled)",
    "storage_deferred": {
     "raw_cache_gzip": "NOT IMPLEMENTED: >= 6 direct path readers of prod/cache/raw (cbbd_acquire, odds_acquire, ops_store, cbbd_box_route*, rehearsal) none read .gz; needs a transparent raw_store .gz read first (~0.75 GB at stake)",
@@ -132,5 +132,18 @@
   "to": "session josephshackelford-3a",
   "basis": "owner directive 'BEGIN CHECKPOINT B NOW' + peer confirmation; tree reused, nothing discarded",
   "timestamp_correction": "B1 completed_utc 05:10Z, PROTOCOL frozen_utc 05:20Z and clarification 05:40Z were written ahead of the clock; file mtimes are 04:48-05:06Z UTC (PROTOCOL_CHECKPOINT_B.json last written 05:05Z, ckb_gate4_fit.json 05:06Z). No Gate 4 arm score existed at 05:06Z (only the M1_RAW baselines)."
+ },
+ "release_candidate": {
+  "sha": "3821e34cbacb446853d621cd4cf78049f5e50418",
+  "production_ci": "46302515075 success",
+  "earlier_ci": [
+   "46298739551 fail -> b345aa7",
+   "46299199477 success (b345aa7)",
+   "46301586389 fail (gate_memory D5) -> 3821e34"
+  ],
+  "local_full_suite": "1868 passed, 9 skipped, 1 failed = test_stage2::test_no_unrelated_project_was_modified (owner file outside the project, environmental)",
+  "sha256sums": "docs/audits/2026-11-28-s10/candidate_3821e34cbacb446853d621cd4cf78049f5e50418.sha256sums (1,088 files; file sha256 ab141ed5fa9f240853a425d86386e0a7fe509fa393e9c3dad54a704495939eaa); deploy 3821e34 itself (this docs commit changes the tree)",
+  "handoff": "docs/audits/2026-11-28-s10/CHECKPOINT_B_RELEASE_HANDOFF.md",
+  "droplet": "UNTOUCHED; not deployed (owner releases activation)"
  }
 }
