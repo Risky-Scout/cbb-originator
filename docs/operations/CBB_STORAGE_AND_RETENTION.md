@@ -111,6 +111,8 @@ inside a protected tree, is refused before the first change.
 | RUN_PMF_DUPLICATE | `runs/<R>/market_pmfs.parquet` bit-identical to one durable file → `market_pmfs.ref.json` | 1 h (backlog; writers do it at once) |
 | RUN_JSON_GZIP | `runs/<R>/bundle/predictions.json`, `game_diagnostics.json` of completed runs → gzip (byte-exact) | 2 d |
 | LEDGER_MIRROR_LINK | `ops/ledgers/*.jsonl` → hard link to the canonical working ledger | when it is a byte prefix |
+| STATE_VERSION_PACK | `prod/state/versions/<V>/increment.duckdb` → `increment.duckdb.xz` (lzma) | not CURRENT, created > 3 d; kept only if it decompresses to the manifest `increment_sha256`; ≤ 400 / pass |
+| STATE_MATERIALIZED | `prod/state/.materialized/<V>/` (verified on-demand copies of packed versions) | older than 2 h |
 
 Report only, in every `<ts>-storage*.json`: `model_audit` (each model dir ACTIVE / ROLLBACK /
 REFERENCED_BY_RETAINED_FORECAST / UNREFERENCED / INCOMPLETE, duplicate payload files) and `footprint_before` /
@@ -152,3 +154,7 @@ every unit logs to journald, which is managed by its own retention.
   exploded one-row-per-outcome workbook, 21–56 MB / day before 2026-11-15, is produced only by
   `python -m cbb_platform.prod.exports expand-distributions --date D`). Pre-2026-11-15 daily folders keep their
   exploded workbooks until they are replaced or the season ends (they are final exports of record).
+
+## Packed state versions (S10, 2026-11-29)
+
+Every promoted state version stays exactly reconstructible. `prod.state.increment_path` returns the original file, or decompresses the packed one into `prod/state/.materialized/<V>/` and refuses it unless its sha256 equals the manifest. `walkforward.eligibility.state_versions` resolves `increment_db` lazily, so listing versions never decompresses; `state_asof` / `outcome_available_at` / `production_board` read through it. CURRENT is never packed.

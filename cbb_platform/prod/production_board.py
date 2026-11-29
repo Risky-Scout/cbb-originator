@@ -190,7 +190,8 @@ def load_run(summary: dict, ledger_path: Path, state_root: Path = PC.STATE_ROOT)
             recs.append(r["body"])
     vdir = Path(state_root) / "versions" / summary["state_version"]
     man = json.loads((vdir / "state_manifest.json").read_text())
-    inc = vdir / "increment.duckdb"
+    from cbb_platform.prod import state as ST
+    inc = ST.increment_path(vdir, man)                          # packed old versions materialize byte-exact
     if hashlib.sha256(inc.read_bytes()).hexdigest() != man["increment_sha256"]:
         raise RuntimeError(f"state {summary['state_version']} changed after promotion")
     slate = SL.build(inc, summary["prediction_as_of"], man.get("schedule_as_of") or man["source_cutoff"])

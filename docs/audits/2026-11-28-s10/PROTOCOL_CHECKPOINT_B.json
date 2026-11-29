@@ -65,6 +65,24 @@
   "G6_GAMMA": {
    "decision": "gamma 0.3 (availability bridge) UNSUPPORTED: no historical availability exposure in the walk-forward (RotoWire live only since 2026-11-26); stays SHADOW-only, recorded in the parameter registry; no estimate attempted",
    "beta": "0.0 (walk-forward selected 2024-25; documented); unchanged"
+  },
+  "G6_RAT": {
+   "declared_utc": "2026-11-29T20:57Z",
+   "frozen_before": "any G6_RAT scoring",
+   "what": "native rating hyperparameters of the in-season updater (game/ratings.RatingParams): tau_days in {60,100,150,250,400}, lam_off = lam_def in {2,3.5,5,8,12}, lam_pace in {1,2,4}; lam_league 10, rho_carry 1.0, carry 0.6/0.6 fixed (carry / preseason strength = the sealed TP1P ridge prior, a separate fitted model)",
+   "select": "argmin over the 75-grid of mean(margin Gaussian CRPS + total Gaussian CRPS) on the 2024 + 2025 point-in-time walk-forward (GC3 chain prior), sealed variance law; refit cutoff = walkforward.config.refit_cutoff (production rule)",
+   "eval": "2026-27 live development (saved increment, 986 games, sealed TP1P prior file): selected vs sealed hyperparameters, paired game-cluster bootstrap B=1000; market lines only for scoring",
+   "accept": "2027 margin CRPS AND total CRPS CI upper <= 0 with at least one < 0, AND spread / O/U side Brier at the close CI lower <= 0; then re-estimate the variance law on the selected means (G6 step order: means before dispersion)",
+   "bounded": "single 75-config grid, no second-stage search"
+  },
+  "G6_RATgrid_result": "see results/ckb_gate6_rat_eval.json",
+  "G6_GAMMA_EST": {
+   "declared_utc": "2026-11-29T21:02Z",
+   "frozen_before": "joining the logged production game forecasts to results",
+   "data": "every production game_pmfs.parquet on the Droplet (2026-11-19..), latest snapshot per game before tip; realized flagship.games of the current state",
+   "estimand": "gamma in mu_team = top_down_team + gamma * availability_delta_team (availability_delta = model's own expected points of the scored set minus every candidate at its own p_play: fresh news only; chronic absences are already in the PIT ratings and the base p_play)",
+   "estimator": "no-intercept OLS of (team points - top_down) on availability_delta over team-games, game-cluster bootstrap B=2000; also the pooled point-residual mean of team-games with delta=0 reported",
+   "decision": "if the 95% CI excludes 0 and the point estimate lies in [0, 1.5]: gamma := estimate (rounded 0.05) for SHADOW and production evidence; if the CI includes 0: gamma ELIMINATED from official means (stays 0 = current official behaviour) and the 0.3 prior is retired; beta stays 0 (walk-forward selected, already validated 2024-25 / 2025-26)"
   }
  }
 }

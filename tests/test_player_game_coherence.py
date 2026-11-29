@@ -14,9 +14,10 @@ def _inputs():
     return pd.DataFrame(rows, columns=["game_id", "team_id", "player_id", "p_play", "PTS_mu"])
 
 
-def _pmf(dh: float, da: float = 0.0):
+def _pmf(dh: float, da: float = 0.0, shadow: bool = False):
     gm = GP.game_model()
-    t = GMod.targets(74.0, 70.0, 6, GMod.VarianceParams(**gm["variance"]), GMod.AdjustParams(**gm["adjust"]), dh, da)
+    adj = GMod.AdjustParams(beta=0.0, **gm["adjust_shadow"]) if shadow else GMod.AdjustParams(**gm["adjust"])
+    t = GMod.targets(74.0, 70.0, 6, GMod.VarianceParams(**gm["variance"]), adj, dh, da)
     return t, GF.canonical(GMod.build(t, GP.endgame_ot()))
 
 
@@ -48,8 +49,10 @@ def test_starter_out_moves_player_and_game_layers_coherently():
     s0, s1 = GF.team_strength(before), GF.team_strength(after)
     assert s1[("G1", "H")] < s0[("G1", "H")] and s1[("G1", "A")] == s0[("G1", "A")]
     dh = s1[("G1", "H")] - s0[("G1", "H")]
-    t0, g0 = _pmf(0.0)
-    t1, g1 = _pmf(dh)
+    t_off, _ = _pmf(dh)                                         # 1.3.0: gamma 0 official (not identifiable)
+    assert t_off.exp_home == _pmf(0.0)[0].exp_home
+    t0, g0 = _pmf(0.0, shadow=True)                             # the SHADOW gamma (adjust_shadow) moves coherently
+    t1, g1 = _pmf(dh, shadow=True)
     assert t1.exp_home < t0.exp_home and t1.exp_away == t0.exp_away
     a, b = GM.summary(g0), GM.summary(g1)
     assert b["P_HOME_WIN"] < a["P_HOME_WIN"]                 # moneyline

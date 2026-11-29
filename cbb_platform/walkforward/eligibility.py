@@ -46,15 +46,26 @@ def _utc(x) -> pd.Timestamp:
 
 
 # ============================================================================ state versions (point in time)
+class _Version(dict):
+    """A state version; v["increment_db"] resolves on first use (prod.state.increment_path: the original file or a
+    verified materialization of a packed version), so listing versions never decompresses anything."""
+    def __missing__(self, k):
+        if k != "increment_db":
+            raise KeyError(k)
+        from cbb_platform.prod import state as ST
+        p = ST.increment_path(self["dir"], self["manifest"])
+        self[k] = p
+        return p
+
+
 def state_versions(state_root: Path) -> list[dict]:
     out = []
     for m in sorted(Path(state_root, "versions").glob("*/state_manifest.json")):
         if m.parent.name.startswith("."):
             continue
         man = json.loads(m.read_text())
-        out.append({"state_version": man["state_version"], "created_at": _utc(man["created_at"]),
-                    "source_cutoff": _utc(man["source_cutoff"]), "increment_db": m.parent / "increment.duckdb",
-                    "manifest": man})
+        out.append(_Version(state_version=man["state_version"], created_at=_utc(man["created_at"]),
+                            source_cutoff=_utc(man["source_cutoff"]), manifest=man, dir=m.parent))
     return sorted(out, key=lambda v: (v["created_at"], v["state_version"]))
 
 

@@ -17,7 +17,7 @@ def test_sealed_prior_is_tp1p_on_the_gc3_construction():
     import pandas as pd
     gm = GP.game_model()
     e = gm["ratings_prior"]["2027"]
-    assert gm["model_version"] == "cbb-game-model-1.2.0" and gm["ratings"]["carry_level"] == 0.6 and gm["ratings"]["carry_pace"] == 0.6
+    assert gm["model_version"] == "cbb-game-model-1.3.0" and gm["ratings"]["carry_level"] == 0.6 and gm["ratings"]["carry_pace"] == 0.6
     assert e["file"] == "ratings_prior_2027_tp1p.parquet" and e["replaces"].startswith("ratings_prior_2027_gc3.parquet 05f4e80a0149")
     assert hashlib.sha256((GP.ROOT / e["file"]).read_bytes()).hexdigest() == e["sha256"]
     assert GF.prior(2027).meta["state_id"] == e["state_id"]
@@ -57,4 +57,4 @@ def test_game_pmf_rows_carry_the_sealed_params_model_version():
     mv = [kv for d in ast.walk(tree) if isinstance(d, ast.Dict) for kv in zip(d.keys, d.values)
           if isinstance(kv[0], ast.Constant) and kv[0].value == "model_version"]
     assert len(mv) == 1 and ast.unparse(mv[0][1]) == "gm['model_version']"
-    assert GP.game_model()["model_version"] == "cbb-game-model-1.2.0"
+    assert GP.game_model()["model_version"] == "cbb-game-model-1.3.0"

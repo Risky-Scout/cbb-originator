@@ -1,11 +1,14 @@
 {
  "adjust": {
   "beta": 0.0,
+  "gamma": 0.0
+ },
+ "adjust_note": "beta selected walk-forward on 2024-25 (2023-24 fold has no p_play); OLS -0.077 (2024-25), -0.008 (2025-26); every beta>0 raised RMSE. gamma ESTIMATED 2026-11-29 (S10 G6_GAMMA_EST, 432 live games, 84 team-games with news): -0.24 [-1.96, 0.95] -> not identifiable, ELIMINATED from official means (0.0); the 0.3 prior is logged as SHADOW (adjust_shadow) only. 1.2.0 applied 0.3 to official means although documented as SHADOW.",
+ "adjust_shadow": {
   "gamma": 0.3
  },
- "adjust_note": "beta selected walk-forward on 2024-25 (2023-24 fold has no p_play); OLS -0.077 (2024-25), -0.008 (2025-26); every beta>0 raised RMSE. gamma is a conservative prior (not fitted), SHADOW only.",
- "model_version": "cbb-game-model-1.2.0",
- "params_sha256": "abe0533360f9dd1c385080e2130a9a4768b5e8570ad68aad9124284c57391be4",
+ "model_version": "cbb-game-model-1.3.0",
+ "params_sha256": "ba8cc783eb33402f044130589f920d4f8100a7de13230a74fe92d7d209833d43",
  "prior_exposure": "2026-11-18 design prototype computed 2025-26 margin RMSE (12.69 / 12.52) as a diagnostic; no parameter was chosen on 2025-26",
  "ratings": {
   "carry_level": 0.6,

@@ -3,7 +3,7 @@
 Called by prod.lifecycle.forecast after the player PMFs are written, for exactly the snapshot's games, with the SAME
 `now`, state version and training cutoff. Never refits the player model; never sums player PMFs; the player layer
 enters only through the availability term (model.AdjustParams.gamma x availability_delta; beta = 0 by walk-forward
-selection). availability_delta (Stage 05, 2026-11-27) = S over the player layer's SCORED set minus S over EVERY candidate
+selection; gamma = 0 since 1.3.0, the 0.3 prior is logged as shadow_exp_home / shadow_exp_away only). availability_delta (Stage 05, 2026-11-27) = S over the player layer's SCORED set minus S over EVERY candidate
 at the model's own p_play in the SAME snapshot (the news-free expectation): the delta is caused by availability only.
 Before, the baseline was the day's INITIAL snapshot. INITIAL never carries RotoWire availability (it runs before the
 first refresh), so since the 2026-11-26 S fix the two agree on availability; the INITIAL baseline additionally
@@ -184,6 +184,7 @@ def forecast(sdir: Path, snapshot: dict, games: pd.DataFrame, increment_db, trai
     eot = GP.endgame_ot(params_root)
     v = GMod.VarianceParams(**gm["variance"])
     adj = GMod.AdjustParams(**gm["adjust"])
+    shg = float(gm.get("adjust_shadow", {}).get("gamma", 0.0))
     rp = GR.RatingParams(**{k: gm["ratings"][k] for k in ("tau_days", "lam_off", "lam_def", "lam_pace", "rho_carry",
                                                           "lam_league") + tuple(k for k in ("carry_level", "carry_pace")
                                                                                 if k in gm["ratings"])})
@@ -245,6 +246,8 @@ def forecast(sdir: Path, snapshot: dict, games: pd.DataFrame, increment_db, trai
             "top_down_away": float(pr["exp_away"].iloc[i]), "expected_possessions": float(pr["poss"].iloc[i]),
             "S_home": s_h, "S_away": s_a, "availability_delta_home": dh, "availability_delta_away": da,
             "availability_base_snapshot": base_sid,
+            "shadow_gamma": shg, "shadow_exp_home": float(pr["exp_home"].iloc[i]) + shg * dh,     # SHADOW only (adjust_shadow):
+            "shadow_exp_away": float(pr["exp_away"].iloc[i]) + shg * da,                       # never priced, never official
             "target_exp_home": t.exp_home, "target_exp_away": t.exp_away, "target_sd_margin": t.sd_margin,
             "target_sd_total": t.sd_total, "target_rho_mt": t.rho_mt,
             **{k.lower(): float(vv) for k, vv in sm.items()},

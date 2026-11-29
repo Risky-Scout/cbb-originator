@@ -42,6 +42,12 @@ Rules (BASE = the CBB state root, the parent of CBB_PROD_ROOT):
     PMF_LONG_TO_COMPACT     prod/ops/forecasts/<D>/<F>/pmfs.parquet still in the legacy LONG schema -> the compact canonical
                             form, replaced only when it reads back as the identical long frame; old / new sha256 in
                             the receipt. Tick PMF files are never rewritten (sha256 sealed in CHAIN.jsonl)
+    STATE_VERSION_PACK      prod/state/versions/<V>/increment.duckdb of a promoted version that is NOT CURRENT and was
+                            created more than 3 d ago -> increment.duckdb.xz (lzma; kept only when it decompresses to the
+                            manifest increment_sha256 exactly, then the original goes; at most 400 per pass). Readers go
+                            through prod.state.increment_path, which materializes and re-verifies it on demand: every
+                            point-in-time version stays exactly reconstructible
+    STATE_MATERIALIZED      prod/state/.materialized/<V>/ (verified on-demand copies of packed versions) older than 2 h
     LEDGER_MIRROR_LINK      prod/ops/ledgers/<x>.jsonl (the evidence-tree mirror written by ops_store.mirror_out) is
                             replaced by a hard link to the canonical working ledger when it is a byte prefix of it:
                             one physical copy; mirror_in / mirror_out become no-ops (both writers only append)
@@ -53,7 +59,7 @@ Report only (no change): MODEL_AUDIT classifies every walk-forward model directo
 retained forecast / UNREFERENCED / INCOMPLETE, duplicate payload files by sha256) and FOOTPRINT records the size of
 every CBB area, the file count, free disk and every directory > 500 MiB with its retention reason (NO_REASON is flagged).
 
-Never touched by any rule: the current state and every state version, the walk-forward store (models, ACTIVE,
+Never touched by any rule: the current state and every state version (except the lossless STATE_VERSION_PACK above), the walk-forward store (models, ACTIVE,
 rollback, manifests, training cache), ops ticks / CHAIN / registry / markers / reports / morning receipts, durable PMF
 evidence, forecast snapshots (except the ledger compression above), final export workbooks and receipts, secrets,
 history, evidence, locks. A path outside its rule's allowed pattern is refused (RuntimeError) before anything is changed.
@@ -73,7 +79,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 
-from cbb_platform.prod import config as PC, ops_store as OS, pmf_evidence as PE, run_receipts as RR
+from cbb_platform.prod import config as PC, ops_store as OS, pmf_evidence as PE, run_receipts as RR, state as ST
 
 ET = ZoneInfo("America/New_York")
 INCOMPLETE_HOURS = 8            # > run_receipts.ORPHAN_HOURS (7): orphan receipt first; + hourly cadence -> gone within 9 h
@@ -89,6 +95,9 @@ EXPORT_TEMP_DAYS = 1
 FORECAST_LEDGER_MIN_AGE_DAYS = 2
 RAW_DAYS = 14
 ROTOWIRE_RAW_DAYS = 14
+STATE_PACK_DAYS = 3
+STATE_PACK_MAX = 400
+STATE_MATERIALIZED_HOURS = 2
 RUN_PMF_HOURS = 1                                  # the writer dereferences at once; this catches the backlog
 EXPORT_TEMP_PATTERNS = ("*.tmp", "*.partial", "~$*", ".~lock*", "*.bak")
 QA_RETAIN_MARKER = "RETAIN.json"
@@ -171,7 +180,12 @@ class Paths:
         self.spill = Path(spill_root) if spill_root else self.base / "staging" / "tmp" / "duckdb"
 
 
-def _guard(paths: Paths, target: Path, allowed: str) -> Path:
+# The only rules allowed inside a PROTECTED tree (prod/state): both are lossless by construction (pack verified
+# byte-exact against the manifest sha256; materializations are re-derivable copies).
+PROTECTED_EXEMPT = ("STATE_VERSION_PACK", "STATE_MATERIALIZED")
+
+
+def _guard(paths: Paths, target: Path, allowed: str, exempt: bool = False) -> Path:
     """target must resolve inside BASE, match the rule's glob (relative to BASE) and lie outside every PROTECTED tree."""
     base = paths.base.resolve()
     t = Path(target).resolve() if not Path(target).is_symlink() else Path(os.path.abspath(target))
@@ -179,7 +193,7 @@ def _guard(paths: Paths, target: Path, allowed: str) -> Path:
         rel = t.relative_to(base).as_posix()
     except ValueError:
         raise RuntimeError(f"refusing: {t} is outside the CBB state root {base}") from None
-    for p in PROTECTED:
+    for p in () if exempt else PROTECTED:
         if rel == p or rel.startswith(p + "/"):
             raise RuntimeError(f"refusing: {rel} is protected ({p})")
     if not fnmatch.fnmatchcase(rel, allowed):
@@ -435,8 +449,43 @@ def plan_ledger_links(P: Paths, now: datetime) -> list[dict]:
     return out
 
 
+def _state_root(P: Paths) -> Path:
+    return P.prod / "state"
+
+
+def plan_state_pack(P: Paths, now: datetime) -> list[dict]:
+    root = _state_root(P)
+    try:
+        cur = (ST.current_pointer(root) or {}).get("state_version")
+    except (OSError, ValueError):
+        return []                                  # unreadable pointer: pack nothing
+    out = []
+    for m in sorted((root / "versions").glob("*/state_manifest.json")):
+        v = m.parent
+        if v.name.startswith(".") or v.name == cur or not (v / "increment.duckdb").exists():
+            continue
+        try:
+            man = json.loads(m.read_text())
+            created = _utc(man["created_at"])
+        except (OSError, ValueError, KeyError):
+            continue
+        if created <= now - timedelta(days=STATE_PACK_DAYS):
+            out.append(_item("STATE_VERSION_PACK", v / "increment.duckdb", "PACK",
+                             f"state version {v.name} (not current, created {created:%Y-%m-%d}): lossless lzma",
+                             sha256=man["increment_sha256"]))
+    return out[:STATE_PACK_MAX]
+
+
+def plan_state_materialized(P: Paths, now: datetime) -> list[dict]:
+    root = _state_root(P) / ST.MATERIALIZED
+    return [_item("STATE_MATERIALIZED", d, "DELETE_TREE", "verified on-demand copy of a packed version")
+            for d in sorted(root.iterdir()) if root.exists() and d.is_dir()
+            and _newest(d) < now - timedelta(hours=STATE_MATERIALIZED_HOURS)] if root.exists() else []
+
+
 PLANNERS = (plan_incomplete_runs, plan_validation_runs, plan_spill, plan_staging, plan_qa, plan_export_temp,
-            plan_forecast_ledgers, plan_raw_cache, plan_rotowire_raw, plan_run_pmfs, plan_run_json, plan_pmf_compact, plan_ledger_links)
+            plan_forecast_ledgers, plan_raw_cache, plan_rotowire_raw, plan_run_pmfs, plan_run_json, plan_pmf_compact, plan_ledger_links,
+            plan_state_pack, plan_state_materialized)
 ALLOWED = {"ORPHAN_RUN_RECEIPT": "prod/runs/*/run_failure.json",
            "INCOMPLETE_RUN_SCRATCH": "prod/runs/*/features/*.duckdb",
            "VALIDATION_RUN_SCRATCH": "prod/odds/validation_runs/*/*/features/*.duckdb",
@@ -450,7 +499,9 @@ ALLOWED = {"ORPHAN_RUN_RECEIPT": "prod/runs/*/run_failure.json",
            "RUN_PMF_DUPLICATE": "prod/runs/*/market_pmfs.parquet",
            "RUN_JSON_GZIP": "prod/runs/*.json",
            "PMF_LONG_TO_COMPACT": "prod/ops/forecasts/*/*/pmfs.parquet",
-           "LEDGER_MIRROR_LINK": "prod/ops/ledgers/*.jsonl"}
+           "LEDGER_MIRROR_LINK": "prod/ops/ledgers/*.jsonl",
+           "STATE_VERSION_PACK": "prod/state/versions/*/increment.duckdb",
+           "STATE_MATERIALIZED": "prod/state/.materialized/*"}
 
 
 # ============================================================================ report-only audits
@@ -596,7 +647,8 @@ def run(paths: Paths, apply: bool = False, now=None) -> dict:
     if not apply:
         return out
     for i in p["items"]:                                      # validate EVERY target before the first change
-        _guard(paths, Path(i["path"]), ALLOWED[i["rule"]] if i["rule"] != "DUCKDB_SPILL" else "**")
+        _guard(paths, Path(i["path"]), ALLOWED[i["rule"]] if i["rule"] != "DUCKDB_SPILL" else "**",
+               exempt=i["rule"] in PROTECTED_EXEMPT)
         if i["rule"] == "DUCKDB_SPILL" and Path(i["path"]).resolve().parent != paths.spill.resolve():
             raise RuntimeError(f"refusing: {i['path']} is not a spill directory of {paths.spill}")
     log = paths.ops / "retention" / "storage_retention.jsonl"
@@ -632,6 +684,11 @@ def run(paths: Paths, apply: bool = False, now=None) -> dict:
                 if r["status"] != "REFERENCED":
                     continue
                 saved = r["replaced_bytes"] - (t.parent / PE.RUN_REF).stat().st_size
+            elif i["action"] == "PACK":
+                man = json.loads((t.parent / "state_manifest.json").read_text())
+                if man["increment_sha256"] != i["sha256"]:
+                    continue
+                saved = ST.pack_version(t.parent, man)
             elif i["action"] == "HARDLINK":
                 saved = t.stat().st_size
                 _hardlink(t, Path(i["canonical"]))

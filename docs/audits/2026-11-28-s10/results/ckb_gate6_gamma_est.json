@@ -1,0 +1,14 @@
+{
+ "games": 432,
+ "team_games": 864,
+ "nonzero_delta_team_games": 84,
+ "abs_delta_ge1": 24,
+ "gamma_hat": -0.2405258339977402,
+ "ci95": [
+  -1.9555915018542849,
+  0.9508558456669167
+ ],
+ "resid_mean_delta0": 0.14519465209751883,
+ "resid_mean_all": 0.14761031784538556,
+ "DECISION": "ELIMINATED_FROM_OFFICIAL (CI includes 0)"
+}

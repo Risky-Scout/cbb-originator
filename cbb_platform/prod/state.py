@@ -4,6 +4,10 @@
     STATE_ROOT/versions/<state_version>/increment.duckdb   immutable once promoted
     STATE_ROOT/versions/<state_version>/state_manifest.json
     STATE_ROOT/CURRENT.json                                 last-known-good pointer, replaced atomically (os.replace)
+    STATE_ROOT/versions/<state_version>/increment.duckdb.xz  PACKED form of an old version (storage_retention
+                                                            STATE_VERSION_PACK): byte-exact lzma of the promoted file;
+                                                            increment_path() materializes it under STATE_ROOT/.materialized
+                                                            and verifies the manifest increment_sha256 before any read
 
 update() copies the current increment, upserts the new rows, validates the WHOLE increment and only then swaps the
 pointer. Any failure leaves CURRENT.json untouched (STATE_UPDATE_FAILED); nothing is refit, nothing historical is
@@ -14,6 +18,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import lzma
 import os
 import shutil
 import uuid
@@ -118,6 +123,72 @@ def _sha_df(df: pd.DataFrame) -> str:
     return hashlib.sha256(pd.util.hash_pandas_object(d, index=False).values.tobytes()).hexdigest()
 
 
+PACKED = "increment.duckdb.xz"
+MATERIALIZED = ".materialized"
+
+
+def _sha_file(p: Path) -> str:
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def increment_path(vdir: Path, manifest: dict) -> Path:
+    """The readable increment.duckdb of a promoted version: the original file, or (packed version) a byte-exact
+    materialization under STATE_ROOT/.materialized/<version>/ verified against manifest increment_sha256."""
+    vdir = Path(vdir)
+    db = vdir / "increment.duckdb"
+    if db.exists():
+        return db
+    xz = vdir / PACKED
+    if not xz.exists():
+        raise StateUpdateFailed(f"state {vdir.name}: neither increment.duckdb nor {PACKED}")
+    want = manifest["increment_sha256"]
+    out = vdir.parent.parent / MATERIALIZED / vdir.name / "increment.duckdb"
+    if out.exists() and _sha_file(out) == want:
+        return out
+    out.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out.with_name(f".tmp-{uuid.uuid4().hex}")
+    with lzma.open(xz, "rb") as src, open(tmp, "wb") as dst:
+        shutil.copyfileobj(src, dst, 1 << 20)
+    if _sha_file(tmp) != want:
+        tmp.unlink()
+        raise StateUpdateFailed(f"state {vdir.name}: packed increment does not reconstruct increment_sha256")
+    os.replace(tmp, out)
+    return out
+
+
+def pack_version(vdir: Path, manifest: dict) -> int:
+    """increment.duckdb -> increment.duckdb.xz, kept only when it decompresses to the manifest sha256 exactly; then the
+    original is removed. Returns bytes saved (0 when already packed)."""
+    vdir = Path(vdir)
+    db, xz = vdir / "increment.duckdb", vdir / PACKED
+    if not db.exists():
+        return 0
+    want = manifest["increment_sha256"]
+    if _sha_file(db) != want:
+        raise StateUpdateFailed(f"state {vdir.name}: increment.duckdb changed after promotion: not packed")
+    tmp = xz.with_name(f".{PACKED}.tmp")
+    with open(db, "rb") as src, lzma.open(tmp, "wb", preset=6) as dst:
+        shutil.copyfileobj(src, dst, 1 << 20)
+    h = hashlib.sha256()
+    with lzma.open(tmp, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    if h.hexdigest() != want:
+        tmp.unlink()
+        raise StateUpdateFailed(f"state {vdir.name}: lzma round trip mismatch: not packed")
+    with open(tmp, "rb") as f:
+        os.fsync(f.fileno())
+    shutil.copystat(db, tmp)
+    os.replace(tmp, xz)
+    saved = db.stat().st_size - xz.stat().st_size
+    db.unlink()
+    return saved
+
+
 def current_pointer(root: Path = PC.STATE_ROOT) -> dict | None:
     p = Path(root) / "CURRENT.json"
     return json.loads(p.read_text()) if p.exists() else None
@@ -130,8 +201,8 @@ def current(root: Path = PC.STATE_ROOT) -> dict | None:
         return None
     d = Path(root) / "versions" / ptr["state_version"]
     man = json.loads((d / "state_manifest.json").read_text())
-    db = d / "increment.duckdb"
-    if hashlib.sha256(db.read_bytes()).hexdigest() != man["increment_sha256"]:
+    db = increment_path(d, man)
+    if _sha_file(db) != man["increment_sha256"]:
         raise StateUpdateFailed(f"state {ptr['state_version']}: increment.duckdb changed after promotion")
     return {"manifest": man, "increment_db": db, "dir": d, "pointer": ptr}
 
