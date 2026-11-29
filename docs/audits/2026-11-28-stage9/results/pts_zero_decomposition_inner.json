@@ -1,0 +1,60 @@
+{
+ "ALL": {
+  "n": 112504,
+  "forecast_P0_given_play": 0.08691154175183305,
+  "P0_at_realized_minutes": 0.09739667226138703,
+  "realized": 0.19470418829552727,
+  "B_minutes_component": 0.010485130509553978,
+  "C_conditional_scoring_component": 0.09730751603414024,
+  "share_B": 0.09727129675124717,
+  "share_C": 0.9027287032487529,
+  "P_min_lt5_forecast": 0.09484242782478844,
+  "P_min_lt5_realized": 0.10812948872928962
+ },
+ "TOP5_MINUTES": {
+  "n": 48771,
+  "forecast_P0_given_play": 0.008242806038058811,
+  "P0_at_realized_minutes": 0.009976249882625582,
+  "realized": 0.03967521682967337,
+  "B_minutes_component": 0.0017334438445667701,
+  "C_conditional_scoring_component": 0.029698966947047788,
+  "share_B": 0.0551482944168321,
+  "share_C": 0.9448517055831679,
+  "P_min_lt5_forecast": 0.002393225482356318,
+  "P_min_lt5_realized": 0.004203317545262554
+ },
+ "ROTATION_6_8": {
+  "n": 26786,
+  "forecast_P0_given_play": 0.054472373295293156,
+  "P0_at_realized_minutes": 0.05599753568872636,
+  "realized": 0.16015829164488912,
+  "B_minutes_component": 0.0015251623934332062,
+  "C_conditional_scoring_component": 0.10416075595616275,
+  "share_B": 0.014431084266005593,
+  "share_C": 0.9855689157339943,
+  "P_min_lt5_forecast": 0.034870454715149705,
+  "P_min_lt5_realized": 0.0344956320465915
+ },
+ "BENCH_9PLUS": {
+  "n": 36947,
+  "forecast_P0_given_play": 0.21427420924238333,
+  "P0_at_realized_minutes": 0.2428076309879376,
+  "realized": 0.424391696213495,
+  "B_minutes_component": 0.02853342174555426,
+  "C_conditional_scoring_component": 0.1815840652255574,
+  "share_B": 0.13579746339473983,
+  "share_C": 0.8642025366052601,
+  "P_min_lt5_forecast": 0.2603565242103554,
+  "P_min_lt5_realized": 0.29869813516659
+ },
+ "A_unconditional_INC": {
+  "forecast_unconditional_P0": 0.5883281583715197,
+  "realized": 0.6379588003756319,
+  "participation_gap_mean_p_minus_played": 0.0012810566949804647
+ },
+ "A_unconditional_B": {
+  "forecast_unconditional_P0": 0.590593558307375,
+  "realized": 0.6379588003756319,
+  "participation_gap_mean_p_minus_played": -0.0011999733907592236
+ }
+}

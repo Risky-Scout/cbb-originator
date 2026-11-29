@@ -1,0 +1,131 @@
+{
+ "training_target": {
+  "finding": "conditional expectation E[M | A = 1, X]: weighted ridge (MSE, intercept free, alpha 1e-4 * sum w) on y_min of PLAYED rows with a box row and minutes label (cbb_platform/v2/marginal.py:123-127, 204-210; props_v0.fit), then clipped to minutes_clip [1, 45]; sigma = weighted RMS residual by min_mu band [0,10,20,30,inf) (props_v0._sigma_bands). Not a latent / censored (Tobit) location.",
+  "implication": "the production draw clip(mu + sigma e, 0, 60) has mean > mu wherever the lower bound binds (Jensen)"
+ },
+ "lower_tail_F2024": {
+  "floor_rows_played": 1090,
+  "floor_rows_share_of_played": 0.009736663450887912,
+  "floor_estimates": {
+   "TOP5_MINUTES": {
+    "n": 0,
+    "raw_mean": null,
+    "pooled_mean": 1.8541284403669724,
+    "estimate": 1.8541284403669724
+   },
+   "ROTATION_6_8": {
+    "n": 0,
+    "raw_mean": null,
+    "pooled_mean": 1.8541284403669724,
+    "estimate": 1.8541284403669724
+   },
+   "BENCH_9PLUS": {
+    "n": 1090,
+    "raw_mean": 1.8541284403669724,
+    "pooled_mean": 1.8541284403669724,
+    "estimate": 1.8541284403669722
+   }
+  },
+  "bench_played_minutes_quantiles": {
+   "0.01": 0.0,
+   "0.05": 1.0,
+   "0.1": 1.0,
+   "0.25": 3.0,
+   "0.5": 8.0
+  },
+  "bench_played_P_le_2": 0.20556432287100357,
+  "bench_played_P_le_5": 0.38628791863931267,
+  "floor_rows_played_minutes_quantiles": {
+   "0.1": 0.0,
+   "0.25": 1.0,
+   "0.5": 1.0,
+   "0.75": 2.0,
+   "0.9": 3.0
+  }
+ },
+ "cold_no_history": {
+  "role_assignment_path": "cbb_platform/stage3/player_state.py:199-200 rank() OVER (PARTITION BY game, team ORDER BY coalesce(pr_l5_min_per_app * pr_l5_appearances, 0) DESC, canonical_player_id): every player with no L5 minutes is ordered by canonical_player_id (a hash) -> on teams with < 5 (< 8) players with L5 minutes, cold players receive TOP5 / ROTATION labels arbitrarily; marginal.role_of maps rank -> tier; the rank is a linear input of the minutes ridge (minutes_features) and of the participation logistic",
+  "all_folds_high_role_rows": 646,
+  "F2024_rows": 5820,
+  "F2024_high_role_rows": 215,
+  "F2024_by_role": {
+   "TOP5_MINUTES": {
+    "n": 134,
+    "realized_play_rate": 0.5074626865671642,
+    "mean_min_mu": 14.230076624491817,
+    "played_mean_minutes": 13.088235294117647,
+    "played_minutes_q": {
+     "0.1": 2.0,
+     "0.5": 11.5,
+     "0.9": 26.0
+    },
+    "realized_starter_rate": 0.08208955223880597,
+    "opener_share": 1.0
+   },
+   "ROTATION_6_8": {
+    "n": 81,
+    "realized_play_rate": 0.49382716049382713,
+    "mean_min_mu": 13.763952705144684,
+    "played_mean_minutes": 11.125,
+    "played_minutes_q": {
+     "0.1": 1.9000000000000004,
+     "0.5": 9.0,
+     "0.9": 23.0
+    },
+    "realized_starter_rate": 0.04938271604938271,
+    "opener_share": 1.0
+   },
+   "BENCH_9PLUS": {
+    "n": 5605,
+    "realized_play_rate": 0.04299732381801963,
+    "mean_min_mu": 6.219584787335162,
+    "played_mean_minutes": 10.489626556016598,
+    "played_minutes_q": {
+     "0.1": 1.0,
+     "0.5": 9.0,
+     "0.9": 23.0
+    },
+    "realized_starter_rate": 0.0044603033006244425,
+    "opener_share": 0.04495985727029438
+   }
+  },
+  "prior_fit": {
+   "population": "F2024 COLD_NO_HISTORY played rows",
+   "n": 349,
+   "lambda_cv": {
+    "1.0": 67.58386549421127,
+    "10.0": 67.53556039434098,
+    "100.0": 68.37519550658007,
+    "1000.0": 68.97284245216197
+   },
+   "lambda": 10.0,
+   "coef[c0, c1 mu', c2 high_role_label, c3 opener]": [
+    -0.6878045066038923,
+    0.9154870453558138,
+    -2.142594218466491,
+    2.5252606680636807
+   ],
+   "se_bootstrap": [
+    0.6185375002226248,
+    0.09313771248329578,
+    0.9193154908758695,
+    0.8217119969734494
+   ],
+   "authorized_features_absent": "returning team-minute share, recruiting / transfer tier, curated starter signals are not in the incumbent OOS rows -> deferred to Stage 10"
+  }
+ },
+ "inversion": {
+  "rows": 42314,
+  "max_abs_moment_error_2000_rows": 3.080202759520034e-11,
+  "INFEASIBLE_UNDER_REGULATION_CAP_A1": 1,
+  "INFEASIBLE_UNDER_REGULATION_CAP_A2": 1,
+  "infeasible_rows_min_mu_range": [
+   40.42331584224961,
+   40.42331584224961
+  ],
+  "infeasible_disposition": "row keeps the unmodified A0 draw (counted; no epsilon clamp)",
+  "mean_shift_a_minus_mu_reg": -0.09261331754223516,
+  "gaussian_identity_vs_ps2_law_mean_abs_location_diff": 0.26721011274698986,
+  "rows_with_downshift_gt_1min": 2616
+ }
+}

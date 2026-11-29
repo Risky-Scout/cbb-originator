@@ -1,0 +1,521 @@
+{
+ "newton_vs_scipy": {
+  "fits": 223,
+  "interior_fits": 168,
+  "max_abs_diff_interior": 1.4731128900047352e-08,
+  "max_se_abs_diff_interior": 1.6058641083560588e-09,
+  "boundary_fits(separation)": [
+   {
+    "H": "H_RUN",
+    "fold": "2026-11-11",
+    "status": "DOUBTFUL",
+    "n": 1,
+    "plays": 1,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_RUN",
+    "fold": "2026-11-11",
+    "status": "QUESTIONABLE",
+    "n": 1,
+    "plays": 1,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_RUN",
+    "fold": "2026-11-12",
+    "status": "DOUBTFUL",
+    "n": 2,
+    "plays": 2,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_RUN",
+    "fold": "2026-11-12",
+    "status": "QUESTIONABLE",
+    "n": 1,
+    "plays": 1,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_RUN",
+    "fold": "2026-11-13",
+    "status": "DOUBTFUL",
+    "n": 2,
+    "plays": 2,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_RUN",
+    "fold": "2026-11-13",
+    "status": "QUESTIONABLE",
+    "n": 1,
+    "plays": 1,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_RUN",
+    "fold": "2026-11-14",
+    "status": "QUESTIONABLE",
+    "n": 1,
+    "plays": 1,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_RUN",
+    "fold": "2026-11-14",
+    "status": "RETURN_DESIGNATION",
+    "n": 1,
+    "plays": 1,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_RUN",
+    "fold": "2026-11-15",
+    "status": "QUESTIONABLE",
+    "n": 1,
+    "plays": 1,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_RUN",
+    "fold": "2026-11-15",
+    "status": "RETURN_DESIGNATION",
+    "n": 1,
+    "plays": 1,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_RUN",
+    "fold": "2026-11-15",
+    "status": "ACTIVE",
+    "n": 1,
+    "plays": 0,
+    "newton": -12.0,
+    "scipy": -12.0
+   },
+   {
+    "H": "H_RUN",
+    "fold": "2026-11-16",
+    "status": "QUESTIONABLE",
+    "n": 1,
+    "plays": 1,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_RUN",
+    "fold": "2026-11-16",
+    "status": "RETURN_DESIGNATION",
+    "n": 1,
+    "plays": 1,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_RUN",
+    "fold": "2026-11-16",
+    "status": "ACTIVE",
+    "n": 1,
+    "plays": 0,
+    "newton": -12.0,
+    "scipy": -12.0
+   },
+   {
+    "H": "H_RUN",
+    "fold": "2026-11-17",
+    "status": "QUESTIONABLE",
+    "n": 1,
+    "plays": 1,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_RUN",
+    "fold": "2026-11-17",
+    "status": "RETURN_DESIGNATION",
+    "n": 1,
+    "plays": 1,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_RUN",
+    "fold": "2026-11-17",
+    "status": "ACTIVE",
+    "n": 1,
+    "plays": 0,
+    "newton": -12.0,
+    "scipy": -12.0
+   },
+   {
+    "H": "H_RUN",
+    "fold": "2026-11-18",
+    "status": "QUESTIONABLE",
+    "n": 2,
+    "plays": 2,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_RUN",
+    "fold": "2026-11-18",
+    "status": "RETURN_DESIGNATION",
+    "n": 1,
+    "plays": 1,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_RUN",
+    "fold": "2026-11-18",
+    "status": "ACTIVE",
+    "n": 1,
+    "plays": 0,
+    "newton": -12.0,
+    "scipy": -12.0
+   },
+   {
+    "H": "H_RUN",
+    "fold": "2026-11-19",
+    "status": "QUESTIONABLE",
+    "n": 2,
+    "plays": 2,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_RUN",
+    "fold": "2026-11-19",
+    "status": "RETURN_DESIGNATION",
+    "n": 1,
+    "plays": 1,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_RUN",
+    "fold": "2026-11-19",
+    "status": "ACTIVE",
+    "n": 2,
+    "plays": 0,
+    "newton": -12.0,
+    "scipy": -12.0
+   },
+   {
+    "H": "H_RUN",
+    "fold": "2026-11-20",
+    "status": "QUESTIONABLE",
+    "n": 3,
+    "plays": 3,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_RUN",
+    "fold": "2026-11-20",
+    "status": "RETURN_DESIGNATION",
+    "n": 1,
+    "plays": 1,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_RUN",
+    "fold": "2026-11-20",
+    "status": "ACTIVE",
+    "n": 2,
+    "plays": 0,
+    "newton": -12.0,
+    "scipy": -12.0
+   },
+   {
+    "H": "H_RUN",
+    "fold": "2026-11-21",
+    "status": "QUESTIONABLE",
+    "n": 3,
+    "plays": 3,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_TIP",
+    "fold": "2026-11-10",
+    "status": "UNKNOWN",
+    "n": 2,
+    "plays": 2,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_TIP",
+    "fold": "2026-11-11",
+    "status": "DOUBTFUL",
+    "n": 1,
+    "plays": 1,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_TIP",
+    "fold": "2026-11-11",
+    "status": "QUESTIONABLE",
+    "n": 1,
+    "plays": 1,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_TIP",
+    "fold": "2026-11-12",
+    "status": "DOUBTFUL",
+    "n": 2,
+    "plays": 2,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_TIP",
+    "fold": "2026-11-12",
+    "status": "QUESTIONABLE",
+    "n": 1,
+    "plays": 1,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_TIP",
+    "fold": "2026-11-13",
+    "status": "DOUBTFUL",
+    "n": 2,
+    "plays": 2,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_TIP",
+    "fold": "2026-11-13",
+    "status": "QUESTIONABLE",
+    "n": 1,
+    "plays": 1,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_TIP",
+    "fold": "2026-11-14",
+    "status": "QUESTIONABLE",
+    "n": 1,
+    "plays": 1,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_TIP",
+    "fold": "2026-11-14",
+    "status": "RETURN_DESIGNATION",
+    "n": 1,
+    "plays": 1,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_TIP",
+    "fold": "2026-11-15",
+    "status": "QUESTIONABLE",
+    "n": 1,
+    "plays": 1,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_TIP",
+    "fold": "2026-11-15",
+    "status": "RETURN_DESIGNATION",
+    "n": 1,
+    "plays": 1,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_TIP",
+    "fold": "2026-11-15",
+    "status": "ACTIVE",
+    "n": 1,
+    "plays": 0,
+    "newton": -12.0,
+    "scipy": -12.0
+   },
+   {
+    "H": "H_TIP",
+    "fold": "2026-11-16",
+    "status": "QUESTIONABLE",
+    "n": 1,
+    "plays": 1,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_TIP",
+    "fold": "2026-11-16",
+    "status": "RETURN_DESIGNATION",
+    "n": 1,
+    "plays": 1,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_TIP",
+    "fold": "2026-11-16",
+    "status": "ACTIVE",
+    "n": 1,
+    "plays": 0,
+    "newton": -12.0,
+    "scipy": -12.0
+   },
+   {
+    "H": "H_TIP",
+    "fold": "2026-11-17",
+    "status": "QUESTIONABLE",
+    "n": 1,
+    "plays": 1,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_TIP",
+    "fold": "2026-11-17",
+    "status": "RETURN_DESIGNATION",
+    "n": 1,
+    "plays": 1,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_TIP",
+    "fold": "2026-11-17",
+    "status": "ACTIVE",
+    "n": 1,
+    "plays": 0,
+    "newton": -12.0,
+    "scipy": -12.0
+   },
+   {
+    "H": "H_TIP",
+    "fold": "2026-11-18",
+    "status": "QUESTIONABLE",
+    "n": 3,
+    "plays": 3,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_TIP",
+    "fold": "2026-11-18",
+    "status": "RETURN_DESIGNATION",
+    "n": 1,
+    "plays": 1,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_TIP",
+    "fold": "2026-11-18",
+    "status": "ACTIVE",
+    "n": 1,
+    "plays": 0,
+    "newton": -12.0,
+    "scipy": -12.0
+   },
+   {
+    "H": "H_TIP",
+    "fold": "2026-11-19",
+    "status": "QUESTIONABLE",
+    "n": 3,
+    "plays": 3,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_TIP",
+    "fold": "2026-11-19",
+    "status": "RETURN_DESIGNATION",
+    "n": 1,
+    "plays": 1,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_TIP",
+    "fold": "2026-11-19",
+    "status": "ACTIVE",
+    "n": 2,
+    "plays": 0,
+    "newton": -12.0,
+    "scipy": -12.0
+   },
+   {
+    "H": "H_TIP",
+    "fold": "2026-11-20",
+    "status": "QUESTIONABLE",
+    "n": 4,
+    "plays": 4,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_TIP",
+    "fold": "2026-11-20",
+    "status": "RETURN_DESIGNATION",
+    "n": 1,
+    "plays": 1,
+    "newton": 12.0,
+    "scipy": 12.0
+   },
+   {
+    "H": "H_TIP",
+    "fold": "2026-11-20",
+    "status": "ACTIVE",
+    "n": 2,
+    "plays": 0,
+    "newton": -12.0,
+    "scipy": -12.0
+   },
+   {
+    "H": "H_TIP",
+    "fold": "2026-11-21",
+    "status": "QUESTIONABLE",
+    "n": 4,
+    "plays": 4,
+    "newton": 12.0,
+    "scipy": 12.0
+   }
+  ],
+  "max_loglik_gap(newton-scipy, <=0 means newton at least as good)": 2.842170943040401e-14
+ },
+ "indexed_lookup_H_RUN": {
+  "queries": 38572,
+  "distinct_query_instants": 279,
+  "buckets_evaluated": 66,
+  "rows_equal": 38572,
+  "rows_different": 0
+ },
+ "indexed_lookup_H_TIP": {
+  "queries": 38572,
+  "distinct_query_instants": 290,
+  "buckets_evaluated": 63,
+  "rows_equal": 38572,
+  "rows_different": 0
+ },
+ "indexed_lookup_seconds_total": 21.780022144317627
+}

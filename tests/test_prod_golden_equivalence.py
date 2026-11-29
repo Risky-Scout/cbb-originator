@@ -129,11 +129,17 @@ def compare(got: dict, gold: dict) -> list[str]:
 def capture_incumbent(work: Path) -> dict:
     """The frozen-champion path: the 2026-11-22 rate_a2 and 2026-11-24 PTS compound promotions disabled (its stats keep the incumbent rate). The
     golden file pins this path exactly; the promotion's own effect is pinned by test_rate_a2_changes_only_its_stats."""
-    from cbb_platform.prod import (context_adj as CX, dev_trend as DV, minutes_state as MS2, preseason_prior as PI,
+    from cbb_platform.prod import (context_adj as CX, dev_trend as DV, minutes_b1 as MB1, minutes_state as MS2, preseason_prior as PI,
                                    pts_compound as PTC, rate_a2 as RA2, tov_trend as TT)
     with pytest.MonkeyPatch.context() as mp:
         mp.setattr(PI, "ENABLED", False)                   # 2026-11-26 PI2 preseason information state off
         mp.setattr(MS2, "ENABLED", False)                  # 2026-11-26 PS2 state-calibrated minutes draw off
+        mp.setattr(MB1, "ENABLED", False)                  # S10 B1 minutes law off
+        from cbb_platform.prod import inputs as IN, roster_coverage as RCV
+        from cbb_platform.walkforward import role_rank as RRK
+        mp.setattr(RRK, "ENABLED", False)                  # S10 B1 hash-free role rank off (frozen id-tiebreak rank)
+        mp.setattr(RCV, "ENABLED", False)                  # S10 B1 ROSTER_COVERAGE_RISK disposition off
+        mp.setattr(IN, "STATUS_LOGIT_DELTA", {})           # S10 B1 GTD logit shift off
         mp.setattr(CX, "ENABLED", False)                   # 2026-11-25 OT1 + OC2 context off
         mp.setattr(DV, "ENABLED", False)                   # 2026-11-25 DV1 returning development off
         mp.setattr(RA2, "PARAMS", {})

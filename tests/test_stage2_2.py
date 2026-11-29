@@ -169,7 +169,8 @@ def test_starter_pack_unchanged():
 
 
 def test_no_predictive_model_trained():
-    bad = [p for p in C.PROJECT_ROOT.rglob("*") if ".venv" not in p.parts
+    venvs = [v.parent for v in C.PROJECT_ROOT.rglob("pyvenv.cfg")]          # any virtual environment (third-party package fixtures)
+    bad = [p for p in C.PROJECT_ROOT.rglob("*") if ".venv" not in p.parts and not any(v in p.parents for v in venvs)
            and p.suffix in (".pkl", ".joblib", ".onnx", ".pt", ".cbm", ".lgb", ".h5", ".ckpt")]
     assert bad == []
 

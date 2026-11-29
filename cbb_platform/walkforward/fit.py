@@ -40,7 +40,7 @@ import pandas as pd
 from cbb_platform import props_v0 as P, props_v1_refit as R
 from cbb_platform.v2 import jm1_final as F, jm1_final_production as JP, joint_minutes_v2 as JM, marginal as M
 from cbb_platform.v2 import phase1b as B, phase3 as P3, structural as S
-from cbb_platform.walkforward import config as WC, history_source as HS
+from cbb_platform.walkforward import config as WC, history_source as HS, role_rank as RR
 
 _HIST: dict = {}
 
@@ -201,10 +201,13 @@ def _load(cfg: dict, group: str) -> dict:
             if group == "frames":
                 frame, finals = M.load_frames(cfg, range(WC.MARGINAL_FIRST_SEASON, WC.OPENING_THROUGH + 1),
                                               features_db=fdb, labels_db=ldb)
-                out = {"frame": frame, "finals": finals}
+                rk = RR.ranks(fdb, range(WC.MARGINAL_FIRST_SEASON, WC.OPENING_THROUGH + 1))
+                out = {"frame": RR.apply(frame, rk), "finals": finals}      # S10 B1: hash-free role rank (train = serve)
+                del rk
             elif group == "part":
-                out = {"part": M.load_participation(range(WC.PARTICIPATION_FIRST_SEASON, WC.OPENING_THROUGH + 1),
-                                                    features_db=fdb, labels_db=ldb)}
+                part = M.load_participation(range(WC.PARTICIPATION_FIRST_SEASON, WC.OPENING_THROUGH + 1),
+                                            features_db=fdb, labels_db=ldb)
+                out = {"part": RR.apply(part, RR.ranks(fdb, range(WC.PARTICIPATION_FIRST_SEASON, WC.OPENING_THROUGH + 1)))}
             else:
                 out = {"team": _sort_team(S.load_team_frame(range(WC.TEAM_FIRST_SEASON, WC.OPENING_THROUGH + 1),
                                                             labels=True))}

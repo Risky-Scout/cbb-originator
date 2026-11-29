@@ -1,0 +1,14 @@
+{
+ "rank_reproduced_exactly": true,
+ "rows": 259616,
+ "rows_in_tied_blocks": 110457,
+ "tied_rows_with_positive_key": 16715,
+ "F2026": {
+  "rows": 259616,
+  "max_abs_mu_repro_vs_oos": 0.0,
+  "max_abs_p_repro_vs_oos": 0.0,
+  "rows_mu_changed_gt_0.01": 102136,
+  "mean_abs_mu_change": 0.11106481014993515,
+  "max_abs_stat_mu_repro_vs_oos": 0.0
+ }
+}

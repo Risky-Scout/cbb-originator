@@ -32,6 +32,7 @@ import pandas as pd
 from cbb_platform import props_v0 as P, props_v0_participation as Q
 from cbb_platform.prod import config as PC
 from cbb_platform.stage3 import build as S3B, player_state, sources, spec, team_state, universe
+from cbb_platform.walkforward import role_rank as RR
 
 KNOWABLE = ("CASE WHEN {t}.tip_time_quality = 'EXACT' THEN {t}.scheduled_tip_utc + INTERVAL 4 HOUR "
             "ELSE timezone('America/New_York', CAST({t}.game_date_et + INTERVAL 1 DAY AS TIMESTAMP) + INTERVAL 6 HOUR) END")
@@ -215,6 +216,8 @@ def information_state(increment_db, as_of) -> dict:
 CLOSURE_VERSION = "TARGET_TEAM_PLAYER_CLOSURE_V1"
 # The closure is exact only for the Stage 3 SQL it was audited against (2026-11-27). Any change to cbb_platform/stage3
 # changes this digest: the closure then falls back to the full build (CLOSURE_NOT_AUDITED) until it is re-audited.
+# Stage 3 stays frozen (lockbox governance: cbb_platform/stage3 is never edited). The S10 hash-free role rank is applied
+# AFTER the frozen build by walkforward.role_rank.rerank_table (same key / partition), so this digest is unchanged.
 CLOSURE_AUDITED_STAGE3_SHA256 = "257d8968bc692cc3e99de721ce75aad06ebef4e97929bbbc498b236b79d18908"
 
 
@@ -342,6 +345,7 @@ def build_features(canonical_db: Path, features_db: Path, target_game_ids, targe
         team_state.build(con)
         player_state.build(con)
         sources.unbind(con)
+    RR.rerank_table(con)                    # S10 B1: hash-free role rank (train = serve; no-op when RR.ENABLED is False)
     out = {t: con.execute(f"SELECT count(*) FROM {t}").fetchone()[0]
            for t in ("ex.game_examples", "ex.player_game_examples", "feat.player_features", "feat.team_features")}
     con.close()

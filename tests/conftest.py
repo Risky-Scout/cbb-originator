@@ -11,6 +11,8 @@ from __future__ import annotations
 from pathlib import Path
 
 import duckdb
+import contextlib
+
 import pytest
 
 from cbb_platform import config as C
@@ -89,3 +91,18 @@ def guards_allowing_removed_user_qa(guard_fn):
         assert not bad, bad
         assert out["USER_QA_FILE_sha256"] is None and not JM.USER_QA_FILE.exists(), "user QA file MODIFIED"
         return out, False
+
+
+@contextlib.contextmanager
+def s10_incumbent():
+    """The frozen pre-S10 path: hash-free role rank, B1 minutes law, GTD logit shift and ROSTER_COVERAGE_RISK off. Tests that
+    pin bit-exact reproduction of the frozen lockbox store / opening fit / golden slate run under it; the S10 components
+    are pinned by their own tests (test_role_rank_hash_free_sql, test_minutes_b1, test_availability_s10)."""
+    from cbb_platform.prod import inputs as IN, minutes_b1 as MB1, roster_coverage as RCV
+    from cbb_platform.walkforward import role_rank as RRK
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(RRK, "ENABLED", False)
+        mp.setattr(MB1, "ENABLED", False)
+        mp.setattr(RCV, "ENABLED", False)
+        mp.setattr(IN, "STATUS_LOGIT_DELTA", {})
+        yield

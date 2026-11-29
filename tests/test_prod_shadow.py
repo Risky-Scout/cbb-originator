@@ -314,7 +314,9 @@ def test_unsupported_rotation_shock(smoke_run):
     up = s["fixture_meta"]["upcoming"]
     gr = s["run_A"]["game_reasons"]
     assert "UNSUPPORTED_ROTATION_SHOCK" in gr[up["U2"]]
-    assert gr[up["U1"]] == []                                                  # bench OUT: player suppressed only
+    # bench OUT: player suppressed only (no rotation shock). S10 B1: the synthetic fixture's short rosters may carry the
+    # ROSTER_COVERAGE_RISK disposition (priced, never actionable); nothing else is allowed.
+    assert set(gr[up["U1"]]) <= {"ROSTER_COVERAGE_RISK"}
     assert "AMBIGUOUS_GAME" in gr[up["U3"]] and "AMBIGUOUS_GAME" in gr[up["U3b"]]
     assert "NON_DI_GAME" in gr[up["NONDI"]]
     mi = pd.read_parquet(Path(s["run_A"]["run_dir"]) / "model_inputs.parquet")

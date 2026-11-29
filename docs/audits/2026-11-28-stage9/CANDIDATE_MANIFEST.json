@@ -1,0 +1,346 @@
+{
+ "candidate_id": "CBB_STAGE09_S9_CORE_V1",
+ "generated_at_utc": "2026-11-28T05:59Z",
+ "base_commit": "aaf09a276431d6592752dd8adbdcc20aca38cd52",
+ "files": [
+  {
+   "path": "docs/audits/2026-11-26-rootcause/results/ROOT_CAUSE_LEDGER.json",
+   "git_status": "modified",
+   "role": "evidence_result",
+   "sha256": "096a270e8809b76a83e539cb9cf9b655288260d879e669ff38c20afa8445b583"
+  },
+  {
+   "path": "tests/test_stage2.py",
+   "git_status": "modified",
+   "role": "test",
+   "sha256": "19a48b494d8cb1c3445540d4f3c1dddc61d832bee2953368ef9a2dd2c2b68d59"
+  },
+  {
+   "path": "tests/test_stage2_2.py",
+   "git_status": "modified",
+   "role": "test",
+   "sha256": "406992817b33132b33373a35206f7a3c6b7949dbfc9e413549e46e6e07a27b83"
+  },
+  {
+   "path": "cbb_platform/prod/rotation_s9.py",
+   "git_status": "untracked",
+   "role": "candidate_source",
+   "sha256": "276e77c695dae03e590e210be5bb49ec7c731903f0fc8967b7d8f5093b00fa31"
+  },
+  {
+   "path": "cbb_platform/prod/rotation_s9_params.json",
+   "git_status": "untracked",
+   "role": "candidate_source",
+   "sha256": "98825f2d1bb2bc62c901f7d468e537fb146d791c22c4d6fc15b8f966eef75945"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/PROTOCOL.json",
+   "git_status": "untracked",
+   "role": "governance",
+   "sha256": "e204222cd70ebd857dcc346428939db83570868e583674aaab1f9f83d79f545b"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/README.md",
+   "git_status": "untracked",
+   "role": "governance",
+   "sha256": "7f83775e4cae92ec1bd0e0106c4ff17f1fababcc44c933db841b90286c07067c"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/S9_CORE_SPEC.json",
+   "git_status": "untracked",
+   "role": "governance",
+   "sha256": "e4bfab66f172f58307d523a07ab7f6e9da4f724d76699f4f5f67171d681665b4"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/results/b2_repredict_2026_check.json",
+   "git_status": "untracked",
+   "role": "evidence_result",
+   "sha256": "1f89df0eb27ffd77409b7471965e10d8f1080f8326679fab89c2981fb7b9cad8"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/results/b2_repredict_check.json",
+   "git_status": "untracked",
+   "role": "evidence_result",
+   "sha256": "5f59386bf096d576452ded42b90fa3069814f72a9aebc179a335b65e9d5f9791"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/results/chrono_audit.json",
+   "git_status": "untracked",
+   "role": "evidence_result",
+   "sha256": "0f29538545f16177dc30252390eb9c0ecb4d987ce3ce0e1f9e2f366ae87a1358"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/results/chrono_run.log",
+   "git_status": "untracked",
+   "role": "evidence_result",
+   "sha256": "ef92effeaf1547bb82439c015d25c59a06c3fca1f667ea3a303af40bdeb5744f"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/results/corrected_v2/SHA256SUMS",
+   "git_status": "untracked",
+   "role": "evidence_result",
+   "sha256": "69fe028625618280f882998fa84319f67415739a09157bdead6e16ec07ad63c1"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/results/corrected_v2/inner_metrics.json",
+   "git_status": "untracked",
+   "role": "evidence_result",
+   "sha256": "59d778b3731288135b09439b09b0b38eae5d91e2ec4ebf002e0767c512f7e62b"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/results/corrected_v2/protected_metrics.json",
+   "git_status": "untracked",
+   "role": "evidence_result",
+   "sha256": "4657f4b8f1341a1424164487b83e2dc01e743e51fb28c0f4ccb675e078649fdb"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/results/corrected_v2/pts_zero_decomposition_inner.json",
+   "git_status": "untracked",
+   "role": "evidence_result",
+   "sha256": "d2efb8d0ee182106f0968c3a99c0d4195aed3bdce6c1c0630f136dd2b4c83462"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/results/final_audit.json",
+   "git_status": "untracked",
+   "role": "evidence_result",
+   "sha256": "54beb42c495f50a34a90bf3157ccb96073f1d286ad821b81bc95c451f229a96c"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/results/final_run.log",
+   "git_status": "untracked",
+   "role": "evidence_result",
+   "sha256": "dd176bd1d243d7d43046e466d326b8499bb62cf43298cf89d9e15b76470f2d3c"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/results/inner_metrics.json",
+   "git_status": "untracked",
+   "role": "evidence_result",
+   "sha256": "59d778b3731288135b09439b09b0b38eae5d91e2ec4ebf002e0767c512f7e62b"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/results/ladder_table.csv",
+   "git_status": "untracked",
+   "role": "evidence_result",
+   "sha256": "19087d909858eb5ba586d4c5813466c11c4a09f7306d41b6477a5b6fbeb2e65b"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/results/original_v1/SHA256SUMS",
+   "git_status": "untracked",
+   "role": "evidence_result",
+   "sha256": "1d901e0f62ce1b07bab48af10492066b9f484d72d599a50a59875ec20ef7ee5c"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/results/original_v1/inner_metrics.json",
+   "git_status": "untracked",
+   "role": "evidence_result",
+   "sha256": "8402b6f08b6110171cfdbfd07e6be758fe29df0714e7c733cc68a935df9fb205"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/results/original_v1/protected_metrics.json",
+   "git_status": "untracked",
+   "role": "evidence_result",
+   "sha256": "4fdb7ed884adf48b50112b75e2a7cfb2b2404a5e5c308962a0818b514254403b"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/results/original_v1/pts_zero_decomposition_inner.json",
+   "git_status": "untracked",
+   "role": "evidence_result",
+   "sha256": "d2efb8d0ee182106f0968c3a99c0d4195aed3bdce6c1c0630f136dd2b4c83462"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/results/phase1_audit.json",
+   "git_status": "untracked",
+   "role": "evidence_result",
+   "sha256": "bbdcb588c420d6b911248ba146cb2f75635c47f3cbf952b6a3ef888568a9b1e9"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/results/phase1_summary.json",
+   "git_status": "untracked",
+   "role": "evidence_result",
+   "sha256": "aeccafdf71f240541be6145772a663a75aab1a91c9c2f48c614687f7356e24c9"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/results/phase2a_audit.json",
+   "git_status": "untracked",
+   "role": "evidence_result",
+   "sha256": "0ad9da9bfccf6812e969168d88a5e66e8441b8a88f1c2fb707ab4f71b655e7e9"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/results/protected_metrics.json",
+   "git_status": "untracked",
+   "role": "evidence_result",
+   "sha256": "4657f4b8f1341a1424164487b83e2dc01e743e51fb28c0f4ccb675e078649fdb"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/results/pts_zero_decomposition_inner.json",
+   "git_status": "untracked",
+   "role": "evidence_result",
+   "sha256": "d2efb8d0ee182106f0968c3a99c0d4195aed3bdce6c1c0630f136dd2b4c83462"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/results/research_env_freeze.txt",
+   "git_status": "untracked",
+   "role": "evidence_result",
+   "sha256": "6235138f384d82c513ea52ae1d80a0088e6c9b23ecdcabeffd478b1592a05845"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/results/s9_hookA.json",
+   "git_status": "untracked",
+   "role": "evidence_result",
+   "sha256": "eac19d5da9745520f3da495a7ff942b1e348cc861397dadb6f1f46043b3411e4"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/results/s9_hookB.json",
+   "git_status": "untracked",
+   "role": "evidence_result",
+   "sha256": "c7430a007164f874236069eb4d62b2cf9045f4cea76facf9f8fb5ec3e1d287a5"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/results/s9_hookC.json",
+   "git_status": "untracked",
+   "role": "evidence_result",
+   "sha256": "8bb585134f694feb63d308a79ac5b722c0940844e7892567333199275392434b"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/results/selection_grid_train.csv",
+   "git_status": "untracked",
+   "role": "evidence_result",
+   "sha256": "2ada920a5eedfa536a96f0afe09c480b61ff4e0f65c256b5bdc3f2c63369c2fc"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/scripts/_defective_linear_esp.py",
+   "git_status": "untracked",
+   "role": "evidence_script",
+   "sha256": "a4e1e7a7a15d27c4b572a5f8c7ade6a6a091ca99fc43f3d225491f5c38bc8f2c"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/scripts/s9_analyze.py",
+   "git_status": "untracked",
+   "role": "evidence_script",
+   "sha256": "26be1aae4f478fb108e257b222d081f2b762fdda78cdd7e00647c07e3e50ac73"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/scripts/s9_b2_repredict.py",
+   "git_status": "untracked",
+   "role": "evidence_script",
+   "sha256": "e71f93cd9a81e6315b80f05d41afa3ff35a0d29fca9241a5ff1b68bd3909ff8b"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/scripts/s9_build.py",
+   "git_status": "untracked",
+   "role": "evidence_script",
+   "sha256": "8f4e5ec8492abef8296e8eb47a7c36d0c2f9178d7700334a24ab5f5ef37fb70c"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/scripts/s9_build_live.py",
+   "git_status": "untracked",
+   "role": "evidence_script",
+   "sha256": "f9ce2d89a5bcb75ed989728c9c1ba61dce3d17887ac809b8d3f0588d3c7941d1"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/scripts/s9_chrono.py",
+   "git_status": "untracked",
+   "role": "evidence_script",
+   "sha256": "c9c5b6a23ad65da8af3cb45ce52666edcc09968b8f00724fc13cc1375a322e17"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/scripts/s9_common.py",
+   "git_status": "untracked",
+   "role": "evidence_script",
+   "sha256": "aadfeedc8946a68a56f92dc559c3e22e5f5ea816d3e5c37ff748337e357ff2d7"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/scripts/s9_eval.py",
+   "git_status": "untracked",
+   "role": "evidence_script",
+   "sha256": "d57bba64c8e0c67667834ba815c521efc115a35fc8359221d8c633c3bded4499"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/scripts/s9_final.py",
+   "git_status": "untracked",
+   "role": "evidence_script",
+   "sha256": "d0e9cae1a95d7c18a84a02aad24b16c2a509a09eb9a0cd117813ea49ef3f6e38"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/scripts/s9_hookA.py",
+   "git_status": "untracked",
+   "role": "evidence_script",
+   "sha256": "7a186652a0f3c2465d4efc8bb6c4eb0cba652835c3a4aa794197b07661db8ca0"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/scripts/s9_hookB.py",
+   "git_status": "untracked",
+   "role": "evidence_script",
+   "sha256": "376b81b331bbc5d1e771f843eb68746437028e152d0649f5194a29fff20b809d"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/scripts/s9_hookC.py",
+   "git_status": "untracked",
+   "role": "evidence_script",
+   "sha256": "90bb7354e861b7f3293207e8ba0987ddb20e8de24a716e99f86bd9011aa4a8fe"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/scripts/s9_phase1.py",
+   "git_status": "untracked",
+   "role": "evidence_script",
+   "sha256": "2a46e11c8d4afaf3cd7592ce2986d79ae406bd64ab5aaad66c5ea8467867b09a"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/scripts/s9_phase1_summary.py",
+   "git_status": "untracked",
+   "role": "evidence_script",
+   "sha256": "202490d8ca9906eb193bcd26245d01c689820a6804e4d4d7d760fbdabfde6fd3"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/scripts/s9_phase2a.py",
+   "git_status": "untracked",
+   "role": "evidence_script",
+   "sha256": "9cd9268746f350140cb4d77673b6f06ea850e7e5699242eee9e3d69996e8ef27"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/scripts/s9_predict_live.py",
+   "git_status": "untracked",
+   "role": "evidence_script",
+   "sha256": "09ae8121c9c11acbc17933abf82b59181f4d83fe6707d199d7aea23491d6a5a4"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/scripts/s9_pts_zero.py",
+   "git_status": "untracked",
+   "role": "evidence_script",
+   "sha256": "d4ad968d5cf6159b5bcc710ac82f7bf4d84e6f3eb9235daaf2573d950b54a3b5"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/scripts/s9_run_eval.sh",
+   "git_status": "untracked",
+   "role": "evidence_script",
+   "sha256": "ef5ff4b2b33cd77f447cb21c1d046b6ba79b88302e82586a3609b2f31d3abf30"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/scripts/s9_select.sh",
+   "git_status": "untracked",
+   "role": "evidence_script",
+   "sha256": "4a8633dc8bfc7398ab9dda646c36756f84a55a3eec0555917f5ebaa9c1db1436"
+  },
+  {
+   "path": "docs/audits/2026-11-28-stage9/scripts/s9_select_summary.py",
+   "git_status": "untracked",
+   "role": "evidence_script",
+   "sha256": "b5d2ca52cab99660d5ff1efb96e83f9eb0b83abfdd50b82208c0f1201f40ff53"
+  },
+  {
+   "path": "tests/test_rotation_s9.py",
+   "git_status": "untracked",
+   "role": "test",
+   "sha256": "de880b744c3a3c58d4c0521d4d0d8be40208ceddaa76cee51a917f16ef75a6f5"
+  }
+ ],
+ "excluded_not_for_commit": [
+  "data/qa/large/stage09_work/** (large intermediates, gitignored)",
+  "data/qa/large/stage09_research_venv (gitignored research env; freeze in results/research_env_freeze.txt)"
+ ],
+ "outstanding": {
+  "local_commit": "NOT DONE",
+  "remote_push": "NOT DONE (git remotes restricted)",
+  "github_ci": "NOT RUN"
+ }
+}

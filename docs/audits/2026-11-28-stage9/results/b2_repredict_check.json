@@ -1,0 +1,20 @@
+{
+ "rank_reproduced_exactly": true,
+ "rows": 514895,
+ "rows_in_tied_blocks": 221885,
+ "tied_rows_with_positive_key": 35402,
+ "F2024": {
+  "rows": 253767,
+  "max_abs_mu_repro_vs_oos": 0.0,
+  "max_abs_p_repro_vs_oos": null,
+  "rows_mu_changed_gt_0.01": 99529,
+  "mean_abs_mu_change": 0.10718205251974229
+ },
+ "F2025": {
+  "rows": 261128,
+  "max_abs_mu_repro_vs_oos": 0.0,
+  "max_abs_p_repro_vs_oos": 0.0,
+  "rows_mu_changed_gt_0.01": 103106,
+  "mean_abs_mu_change": 0.11044936031881444
+ }
+}

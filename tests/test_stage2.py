@@ -523,5 +523,7 @@ def test_dataset_manifest_matches_database(db):
 
 
 def test_no_predictive_model_artifacts():
-    bad = [p for p in C.PROJECT_ROOT.rglob("*") if ".venv" not in p.parts and p.suffix in (".pkl", ".joblib", ".onnx", ".pt", ".cbm", ".lgb")]
+    venvs = [v.parent for v in C.PROJECT_ROOT.rglob("pyvenv.cfg")]          # any virtual environment (third-party package fixtures)
+    bad = [p for p in C.PROJECT_ROOT.rglob("*") if ".venv" not in p.parts and not any(v in p.parents for v in venvs)
+           and p.suffix in (".pkl", ".joblib", ".onnx", ".pt", ".cbm", ".lgb")]
     assert bad == []

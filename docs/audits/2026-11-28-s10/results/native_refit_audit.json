@@ -1,0 +1,93 @@
+{
+ "forecast_seasons": [
+  2024,
+  2025,
+  2026
+ ],
+ "policy": "V1REF",
+ "arm": "ANNUAL_REFIT",
+ "rank": {
+  "rows": 3229691,
+  "incumbent_rank_reproduced_exactly": true,
+  "rows_rank_changed": 1385758
+ },
+ "F2024_repro": {
+  "max_abs_minutes_coef_diff": 0.0,
+  "max_abs_participation_coef_diff": null
+ },
+ "F2024_native": {
+  "train_through": 2023,
+  "n_train_rows": 1047434,
+  "train_max_cutoff": "2023-04-03 20:20:00-04:00",
+  "participation_n_train": null,
+  "rank_coef_native_vs_incumbent_minutes": {
+   "role_l5_minutes_rank": [
+    -0.7101224935478491,
+    -0.4740619245581236
+   ]
+  },
+  "rank_coef_native_vs_incumbent_participation": null,
+  "state_hash": "14f13ecd6cd625fb4cfd3e35740ea3e0c77122fcf985adbee2006fe908768868",
+  "participation_state_hash": null,
+  "forecast_rows": 253767,
+  "mean_abs_mu_change": 0.15488886013890824,
+  "mean_abs_p_change": null
+ },
+ "F2025_repro": {
+  "max_abs_minutes_coef_diff": 0.0,
+  "max_abs_participation_coef_diff": 0.0
+ },
+ "F2025_native": {
+  "train_through": 2024,
+  "n_train_rows": 1159382,
+  "train_max_cutoff": "2024-04-08 20:20:00-04:00",
+  "participation_n_train": 235323,
+  "rank_coef_native_vs_incumbent_minutes": {
+   "role_l5_minutes_rank": [
+    -0.6823898558576471,
+    -0.4587719392151554
+   ]
+  },
+  "rank_coef_native_vs_incumbent_participation": {
+   "role_l5_minutes_rank": [
+    -0.45086384021501336,
+    -0.2672149504975472
+   ]
+  },
+  "state_hash": "9b8ac1525c37833906223a0aee02ea647550489503256a05b46feba5cecbcb76",
+  "participation_state_hash": "b955ee6e1abe29b13f8fe7970c4c2898d281b86db50b20025f438ce8ecf8cefd",
+  "forecast_rows": 261128,
+  "mean_abs_mu_change": 0.16180274102632597,
+  "mean_abs_p_change": 0.0030259477173698044
+ },
+ "F2026_repro": {
+  "max_abs_minutes_coef_diff": 0.0,
+  "max_abs_participation_coef_diff": 0.0
+ },
+ "F2026_native": {
+  "train_through": 2025,
+  "n_train_rows": 1272278,
+  "train_max_cutoff": "2025-04-07 19:50:00-04:00",
+  "participation_n_train": 493151,
+  "rank_coef_native_vs_incumbent_minutes": {
+   "role_l5_minutes_rank": [
+    -0.6750211026543966,
+    -0.4835587947657115
+   ]
+  },
+  "rank_coef_native_vs_incumbent_participation": {
+   "role_l5_minutes_rank": [
+    -0.45867373346949114,
+    -0.27871258819987554
+   ]
+  },
+  "state_hash": "45d5832c04abdd447b3d097e3924393555d0aa116bcd0d935bbb2c4b50b8de66",
+  "participation_state_hash": "234d1354adc04c087f3dc0d804207f6864b2b764c7235aabf8701750cc361c6f",
+  "forecast_rows": 259616,
+  "mean_abs_mu_change": 0.15342062997343917,
+  "mean_abs_p_change": 0.0031611566237707365
+ },
+ "states_file": "data/qa/large/s10_work/native_oos_states.json",
+ "states_sha256": "ec9bee193dfd62e9c03319a03e5da5817df0d4a39ec78f289e1639529d1d552b",
+ "output_sha256": "c535c89bbf1b7d297d92131a4bdcea295fa31d3599877ce8ec34c77c0b6a6767"
+}

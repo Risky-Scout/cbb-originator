@@ -1,0 +1,157 @@
+{
+ "protocol": "CBB-S09-ROTATION-PROTOCOL-1",
+ "frozen_before_estimation": true,
+ "declared_at_utc": "2026-11-28T02:30Z",
+ "benchmark": "CBB-S08-BENCHMARK-20261128 (checkpoint aaf09a2)",
+ "incumbent": "7d160b1c7c5a02db834793954924c4ff240a0690: p_play from the walk-forward participation logistic; per-player conditional minutes clip(min_mu + min_sigma * PS2(eps), 0, 60) * D / E[D]; no team budget; no starters; P(play) never enters the conditional draws",
+ "data": {
+  "historical": "modeling/v2_oos/oos_forecasts_phase1b_v1ref.parquet sha256 d0859e48763ed0ce68a0be72c82ec7f7f5d0989c88e90a4b0c214c6d7fa8e425 (annual-refit OOS forecasts of the incumbent marginal architecture, every pregame candidate; trained on seasons < forecast season)",
+  "box_and_starters": "data/lockbox_2025_26/canonical/cbb.duckdb sha256 c4a0e3a145782ec044fdab2e69af6211da98e2edf5ee3e373115b354eed580c1 (fact.player_games.starter, source-provided; flagship.games.overtime_count)",
+  "live": "2026-27 daily-model runs' model_inputs.parquet (exact incumbent scoring rows) + outcomes from evaluation state S20261127T201352Z-8eeab0c20aef (Stage 08 mirror)"
+ },
+ "partitions": {
+  "TRAIN": "F2024 (2023-24) + F2025 (2024-25). Participation recalibration uses F2025 only (F2024 has no OOS p_play)",
+  "INNER_VALIDATION": "F2026 (2025-26). Previously used once for the JM1_FINAL retrospective confirmation: selection-exposed, used here for Stage 09 selection only",
+  "PROTECTED_EVALUATION": "2026-27 games tipped <= 2026-11-27T20:40:23Z with a daily-model pregame run. Aggregates were examined in Stage 08 (diagnostic exposure); never used for any Stage 09 fit or selection",
+  "PROSPECTIVE": "games after this declaration, scored in SHADOW only"
+ },
+ "eligibility": "historical: rows with finite p_play, min_mu, min_sigma and participation_status in {PLAYED, DNP_CONFIRMED} (UNKNOWN_PARTICIPATION, NOT_ON_ROSTER counted and excluded); live: every candidate row of a complete game in the latest daily-model run before tip - 1 h; CONFIRMED_UNAVAILABLE rows are deterministic zeros in every arm",
+ "causal_features": "player/team history from box lines of games with scheduled tip < the row's prediction cutoff (historical: timing rule only, label DIAGNOSTIC; live: historical_knowable_at < prediction_as_of)",
+ "arms": {
+  "INCUMBENT": "as above",
+  "A": "Hook A: logit p = logit p0 + x'beta (ridge; offset = incumbent logit; slope on logit p0 allowed)",
+  "B": "A + joint starters (conditional logit, exactly 5 of the team's candidates, starters participate) + participation of non-starters with marginals preserved",
+  "C": "B + start-conditioned raw minutes and bounded weighted projection: sum_i m_i + R = 5 D, 0 <= m_i <= D * active_i, R >= 0 (joint_minutes_v2.reconcile KKT solver)",
+  "D": "C + empirically estimated replacement weights (role multipliers on the projection weights from games with pregame-known absences)"
+ },
+ "hyperparameters": {
+  "hookA_ridge_lambda": "grid {0.3, 3, 30, 300}, selected by an inner time split of F2025 (Nov-Jan train / Feb-Apr validate)",
+  "projection_weight_exponent_gamma": "w_i = sigma_i^(2 gamma), gamma in {0, 1}, selected on INNER",
+  "no_other_tuned_constants": true
+ },
+ "primary_losses": {
+  "participation": "Bernoulli log loss (Brier secondary)",
+  "starters": "Bernoulli log loss per candidate; starting-set exact accuracy and expected overlap",
+  "minutes": "CRPS of the unconditional minutes distribution (0 if not playing); CRPS conditional on playing",
+  "downstream": "per-stat CRPS of the participation-conditional PMF on played rows, all 12 stats"
+ },
+ "adoption_rule": "a mechanism is adopted only if, on INNER, its primary loss improves with the paired game-cluster 95% CI entirely < 0 AND every protected stratum passes; otherwise it stays SHADOW/research",
+ "protected_strata": {
+  "minutes_crps_by_role_tier": "delta upper bound <= +0.02",
+  "participation_logloss_by_role_tier": "delta upper bound <= +0.002",
+  "team_openers_tg_le_2": "conditional minutes bias change |delta| <= 0.25 (JM2 failure mode)",
+  "p_play_gt_0.97": "conditional minutes bias change |delta| <= 0.25 (JM2 failure mode)",
+  "downstream_per_stat": "delta CRPS upper bound <= +0.5% of incumbent CRPS on PROTECTED"
+ },
+ "inference": "paired game-cluster bootstrap B = 1000, seed 20261129; common random numbers across arms",
+ "known_prior_evidence": "JM2 (modeling/player_props_v2/JM2_POSTMORTEM.md): hard budget x independent Phase 1B participation squeezed known players in team openers (G3 fail, +0.062 CRPS); random minutes (JM1) carried nearly all stat gains",
+ "addendum_1": {
+  "declared_at_utc": "2026-11-28T03:05Z",
+  "before": "any selection run (only 100-game F2025/F2026 feasibility pilots executed)",
+  "changes": [
+   "gamma and kappa are selected on TRAIN (F2025, 1000-game seeded sample) instead of INNER (stricter: INNER stays unselected-on)",
+   "reservoir projection weight wR selected on TRAIN from {empirical variance 133.6, 1x, 0.1x team mean player weight}: the empirical variance of a heavy-tailed, mostly-zero quantity made R absorb ~5.7 minutes of slack in the pilot",
+   "diagnostic arm C0 = B + start-conditioned raw minutes without projection (separates start conditioning from the constraint)",
+   "selection loss: conditional-on-play minutes CRPS (protocol primary minutes loss), with unconditional CRPS reported"
+  ],
+  "pilot_exposure": "100 F2026 games (first 100 by game_id) seen in the pilot; these remain in INNER and are flagged"
+ },
+ "addendum_2": {
+  "declared_at_utc": "2026-11-28T03:05Z+ (after the corrected INNER / PROTECTED analyses, before any Phase 1 run)",
+  "population_exposure": {
+   "INNER_F2026": "DIAGNOSTIC: full per-arm and per-stratum results examined (original_v1 and corrected_v2); not eligible as confirmatory evidence for any later candidate",
+   "PROTECTED_2026_27": "EXPOSED for subsequent candidate development: full per-arm, per-stratum and per-stat results were examined (original_v1 and corrected_v2). It may not be used to design, tune or select any Phase 2 candidate and cannot serve as that candidate's confirmatory population; confirmation requires a new prospective population (games tipped after 2026-11-28T03:05Z, SHADOW only)",
+   "TRAIN_F2025_random1000": "used for the 18-configuration selection grid (exposed)",
+   "PHASE1_PILOT": "F2025 games tipped 2024-12-01..2024-12-31 (TRAIN; overlaps the F2025 Hook A/B fit and possibly the selection sample; diagnostic only)"
+  },
+  "undefined_conditional_laws": {
+   "count": {
+    "INNER": 14,
+    "PROTECTED": 5
+   },
+   "cause": "played candidates who had never appeared in 3-30 prior team games (BENCH_9PLUS; 18/19 COLD_EARLY_SEASON) with joint p_B 0.002-0.008: expected 0.8-3 active draws of 400, realized 0, so the C-family conditional law (represented only through active draws) had no representation",
+   "original_defect": "original_v1 stat metrics scored those rows with an all-zero PMF (CRPS 73-81 each), inflating every C/C0/D stat delta by ~+0.009 (INNER) / ~+0.023 (PROTECTED); original per-arm conditional-minutes levels used unequal row sets (paired deltas were already common-row)",
+   "correction": "disposition CONDITIONAL_LAW_NOT_REPRESENTED_IN_DRAWS; identical common eligibility for every arm's conditional minutes and stat metrics; unconditional minutes CRPS on all rows; both result sets preserved (results/original_v1, results/corrected_v2)"
+  }
+ },
+ "addendum_3_phase2_step2A": {
+  "declared_at_utc": "2026-11-28T03:22Z",
+  "before": "any Step 2A estimation or pilot run",
+  "status_of_prior_work": "Phase 1 accepted/closed; the 18 JM2 grid configurations and the Gaussian A1 are REJECTED and not carried forward",
+  "pilot_2A": "F2025 (TRAIN) games with 2024-11-01 <= tip < 2025-01-01 (season openers included), eligible rows with OOS p0",
+  "parameter_data": "F2024 only (strictly before the pilot); B2 unknown-role prior: F2024 games tipped Nov-Dec 2023",
+  "label_fact": "box minutes are integers (quantum L_play = 1 min); the PLAYED label includes recorded-0 appearances (0.80% F2024, 0.66% F2025): B1 targets the EMPIRICAL zero rate, not 0%",
+  "rungs": {
+   "A0": "unmodified incumbent (p0; clip(mu + sigma PS2(z), 0, 60) D / E[D])",
+   "B1": "empirical positive-support PS2 law: standardized residual quantile tables of F2024 played rows in fine min_mu bins (no Gaussian formula), location m_i solved by brentq so the EXACT numerical expectation E[clip(m + sigma Q_bin(U), 0, 40)] D/E[D] equals the target; target = mu except min_mu-floor rows whose target is the F2024 empirical mean of the floor bin (an estimated parameter with SE, not a floor)",
+   "B2": "hash-free role rank (rank ties shared, no canonical_player_id tiebreak) re-predicted through the frozen F2025 states (p0 and mu), plus the regularized unknown-role prior refit on F2024 Nov-Dec",
+   "B3": "regulation reconciliation of b_i = p_i mu_i 40 / E[D]: min sum (b* - b)^2 / tau^2 s.t. sum b* = 200 - r, L p <= b* <= 40 p; p held fixed; tau_i^2 = p(1-p) mu_reg^2 + p sigma_reg^2 (DEVIATION: derived from the incumbent law because no out-of-sample p exists before the pilot; empirical calibration of tau^2 reported as a diagnostic); r = F2024 mean regulation minutes outside the eligible candidate set; INCOMPLETE_ROSTER_COVERAGE when sum 40 p < 200 - r; includes B1 / B2 only if each passed"
+  },
+  "non_inferiority_vs_A0": {
+   "inference": "paired game-cluster bootstrap B = 1000 seed 20261129, 95% CI upper bound",
+   "conditional_minutes_crps_ALL": "<= +0.005",
+   "unconditional_minutes_crps_ALL": "<= +0.003",
+   "conditional_minutes_crps_by_role(TOP5, ROTATION, BENCH, COLD_NO_HISTORY)": "<= +0.02 (COLD only if >= 30 played rows)",
+   "participation_logloss_ALL": "<= +0.001",
+   "openers_tg_le_2 and p0_gt_0.97 conditional bias": "|bias| may not worsen by more than 0.10 min",
+   "pass": "all conditions hold"
+  },
+  "gate": "Step 2B only if B1, B2 and B3 all pass; otherwise stop at Step 2A and report",
+  "pre_pilot_refinements": {
+   "declared_at_utc": "2026-11-28T03:26Z",
+   "basis": "F2024 TRAIN measurements only (no pilot outcome seen): regulation minutes outside the candidate set are a mixture: 95.3% of team-games 0; 2.8% have gaps >= 10 min (mean 52 min = missing rotation players = INCOMPLETE_ROSTER_COVERAGE, concentrated in November: 7.33 min/team-game Nov 2023 vs 0.36 Dec, 0.04 Jan+); genuine walk-on remainder 0.064 min",
+   "r": "r_month = F2024 mean regulation out-of-set minutes by calendar month of tip (pregame-knowable); decomposition reported; no single 0.4 or 3.5 constant",
+   "B1_bins": "floor bin (min_mu <= 1) + 30 equal-count min_mu_reg bins of F2024 non-floor played rows; 400 midpoint quantiles per bin (discrete law, exact expectation)",
+   "B2_prior_population": "F2024 Nov-Dec 2023 played rows with rank key 0 (no L5 minutes: rank uninformative); design [1, mu_hf, opener (tgi == 0), COLD_NO_HISTORY]; ridge toward (0, 1, 0, 0); lambda by 5-fold game CV over {1, 10, 100, 1000}",
+   "strata": "role strata use the incumbent role_diagnostic label (diagnostic only, never treated as confirmed starters) so every arm is scored on identical rows"
+  },
+  "outcome": {
+   "recorded_at_utc": "2026-11-28T03:31Z",
+   "B1": "PASS",
+   "B2": "FAIL (COLD_NO_HISTORY stratum UB +0.063 > +0.02, n = 354 played; every other check passes)",
+   "B3": "FAIL (conditional CRPS +0.065 [+0.046, +0.087]; driven by November coverage-gap mixture in r_month)",
+   "STEP_2B": "NOT AUTHORIZED BY GATE - stopped at Step 2A",
+   "evidence": "results/phase2a_audit.json, results/ladder_table.csv"
+  }
+ },
+ "addendum_4_final_closure": {
+  "declared_at_utc": "2026-11-28T04:49Z",
+  "before": "any S9_CORE / S9_FINAL fit or scoring",
+  "decisions_by_owner": {
+   "B1": "ACCEPTED",
+   "B2": "APPROVED with widened lambda grid",
+   "B3": "PERMANENTLY REJECTED",
+   "H_AB": "refit on hash-free inputs (H_AB_clean)"
+  },
+  "B2_prior": "same population/design as addendum_3 refinements; lambda by 5-fold game CV over {1, 3, 10, 30, 100, 300}; COLD_NO_HISTORY stratum reported on the pooled pre-cutoff opener pool = F2024 Nov-Dec (prior predictions out-of-fold, 5 game folds) + F2025 pilot; conditional minutes law A0 vs B2 (+B1 law)",
+  "H_AB_clean": "Hook A design = Stage 09 Hook A with logit(p_hf) and the hash-free role tier; Hook B design with pA_clean and mu_B2; penalties fixed at the Stage 09 selections (Hook A lambda 0.3, Hook B l2 10), no new grid; sealed parameters fit on all F2025; PILOT predictions are TIME-BLOCKED CROSS-FIT (fit on F2025 tips >= 2025-01-01, predict the Nov-Dec pilot) - out-of-sample but not chronological (disclosed)",
+  "S9_CORE": "participation = H_AB_clean (exact-5 starters + q fill); minutes = B1 empirical law with target mu_B2 (sigma_hf); stats = hash-free stat means anchored at mu_hf; conditional laws are activity-independent so P(M | A_i = 1) = law of the 400 draws exactly (the 64-draw twin pass is implemented for draw-dependent laws and is identical in law here)",
+  "status_adapter": "empirical-Bayes log-odds shifts by status, method-of-moments tau^2, weighted PAVA projection onto DOUBTFUL <= GTD <= QUESTIONABLE <= 0 <= ACTIVE; data = pre-cutoff non-PROTECTED availability observations; OUT / SUSPENDED / INELIGIBLE deterministic p = 0; 'will start' clamps starter = 1, 'confirmed reserve' clamps starter = 0 (exact clamped conditional logit)",
+  "B4_shock": {
+   "regular": "h_min_l3 >= 20 and h_app_n >= 3",
+   "shock_set_S": "regulars with h_miss_streak >= 1 (1 = fresh absence, >= 2 = return candidate)",
+   "delta": "Delta = sum_{j in S} (h_app_l5_j * h_min_l3_j - p*_j * mu_ret_j); S empty -> Delta = 0 and S9_FINAL == S9_CORE exactly",
+   "return_ramp": "mu_ret = mu + ramp_b, ramp_b = F2024 mean residual (y - mu0) of played regulars in miss-streak bucket b in {1, 2-3, 4+} minus bucket 0",
+   "allocation": "non-S teammate i: mu_i += kappa_tier * Delta * (40 - mu_i) / sum_k p_k (40 - mu_k); kappa by hash-free tier (TOP5, ROTATION, BENCH) fitted on F2024 by no-intercept least squares of played teammate residuals on Delta (40 - mu_i) / sum_{played k} (40 - mu_k); F2024 Delta uses the F2024 empirical play rate of the bucket for p* (no F2024 participation model; disclosed); regulation target soft cap 38.5, law hard cap 40, OT via the shared game D",
+   "no_projection": "no team-sum simplex projection of residuals"
+  },
+  "selection_rule": "subset = pilot team-games with S non-empty; teammates = rows not in S. Seal S9_FINAL iff (teammate conditional minutes CRPS FINAL - CORE point <= 0) and (overall conditional AND unconditional minutes CRPS FINAL - CORE point <= +0.001); else seal S9_CORE + status adapter. No third run.",
+  "reported_not_gating": "participation log loss / Brier, starter top-5 exact and overlap (A0 = incumbent rank top 5), 12 stat CRPS, variance ratio, undefined conditional laws, teammate bias, PTS/REB/AST teammate CRPS; paired game-cluster bootstrap B = 1000"
+ },
+ "addendum_5_acceptance_correction": {
+  "declared_at_utc": "2026-11-28T05:51Z",
+  "before": "the chronological check below",
+  "reclassification": {
+   "addendum_4_pilot_validation": "REVERSE_TEMPORAL_DIAGNOSTIC (Hook A/B fitted on Jan-Apr 2025, scored on Nov-Dec 2024); results preserved; CIs are not independent confirmation"
+  },
+  "chronological_check": {
+   "population": "F2026 (2025-26 season) eligible rows with OOS p0: every input strictly from states / tables fitted on seasons <= 2025",
+   "candidate": "sealed S9_CORE exactly as cbb_platform/prod/rotation_s9_params.json sha256 98825f2d1bb2bc62c901f7d468e537fb146d791c22c4d6fc15b8f966eef75945, scored through rotation_s9.shadow_score; NO refit, NO retuning",
+   "classification": "CHRONOLOGICAL_OUT_OF_SAMPLE_DIAGNOSTIC on a PREVIOUSLY VIEWED population (F2026 = INNER, diagnostically used for Hook A/B arms and to reject C/D): chronologically valid, not independent certification",
+   "caveat_hyperparameters": "Hook A lambda 0.3 / Hook B l2 10 were selected on an F2025 inner time split (Feb-Apr 2025) - earlier than F2026",
+   "reported": "A0 vs S9_CORE: participation log loss / Brier, starters, minutes CRPS conditional / unconditional, bias, variance ratio, 12 stat CRPS, by tier / cold; structural invariants on the evaluation draws",
+   "supports_if": "CORE - A0 paired 95% upper bound < 0 for conditional minutes CRPS, unconditional minutes CRPS and participation log loss"
+  },
+  "confirmation": "independent confirmation deferred to genuine prospective SHADOW forecasts produced by the frozen candidate before each cutoff"
+ }
+}

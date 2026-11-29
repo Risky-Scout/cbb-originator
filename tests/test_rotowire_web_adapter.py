@@ -447,7 +447,11 @@ def test_20_no_invented_p_play(env):
         rows[f"{s}_mu"] = 1.0
     out, flags = IN.apply_availability(rows, fr)
     o = out.set_index("player_id")
-    assert np.allclose(o["p_play"].to_numpy(), [0.91, 0.8, 0.77, 0.6])          # every P(play) exactly unchanged
+    # S10 B1 (owner-ratified Gate 3): the provider supplies no P(play); GTD applies the fitted logit shift -0.86 to the
+    # model's own P(play); every other row is exactly unchanged and the pre-availability value is kept in p_play_base.
+    gtd = 1 / (1 + np.exp(-(np.log(0.77 / 0.23) + IN.STATUS_LOGIT_DELTA["GTD"])))
+    assert IN.STATUS_LOGIT_DELTA == {"GTD": -0.86}
+    assert np.allclose(o["p_play"].to_numpy(), [0.91, 0.8, gtd, 0.6]) and np.allclose(o["p_play_base"].to_numpy(), [0.91, 0.8, 0.77, 0.6])
     assert o.loc["P1", "player_suppression"] == "CONFIRMED_UNAVAILABLE"
     assert o.loc["P5", "player_suppression"] == "" and o.loc["P5", "availability_gate"] == RW.GATE_UNCERTAIN
     assert "UNSUPPORTED_ROTATION_SHOCK" in flags["G1"]["reasons"]
@@ -811,12 +815,13 @@ def paliases(*rows):
                         columns=W.PLAYER_ALIAS_COLS)
 
 
-def test_committed_player_alias_file_is_exactly_the_three_reviewed_rows_and_valid(tmp_path):
+def test_committed_player_alias_file_is_exactly_the_reviewed_rows_and_valid(tmp_path):
     m = W.player_aliases()
     assert m[["rotowire_player_id", "rotowire_player_name", "canonical_player_name", "alias_type"]].values.tolist() == [
         ["23638", "Matthew Hodge", "Matt Hodge", "SHORT_FORM_FIRST_NAME"],
         ["25862", "Jason Drake", "Deuce Drake", "DOCUMENTED_NICKNAME"],
-        ["28030", "Mathias Vazquez", "Mathias Alessanco", "DOCUMENTED_FULL_NAME_FORM"]]
+        ["28030", "Mathias Vazquez", "Mathias Alessanco", "DOCUMENTED_FULL_NAME_FORM"],
+        ["20446", "Will Berg", "William Berg", "SHORT_FORM_FIRST_NAME"]]                # S10 Checkpoint B (reviewed 2026-11-29)
     assert m["canonical_player_id"].str.fullmatch(r"P-[0-9a-f]{16}").all()
     assert m["evidence"].str.len().min() > 100                      # every nontrivial alias carries its audit note
     bad = tmp_path / "p.csv"
@@ -990,7 +995,9 @@ def test_active_current_players_and_p_play_are_untouched_by_operational_states(e
     for s_ in IN.L.STATS:
         rows[f"{s_}_mu"] = 1.0
     out, _ = IN.apply_availability(rows, fr)
-    assert np.allclose(out.set_index("player_id").loc[["P1", "P2", "P5", "P6"], "p_play"].to_numpy(), [0.91, 0.8, 0.77, 0.6])
+    o = out.set_index("player_id").loc[["P1", "P2", "P5", "P6"]]
+    gtd = 1 / (1 + np.exp(-(np.log(0.77 / 0.23) + IN.STATUS_LOGIT_DELTA["GTD"])))    # S10 B1: only the GTD status shift
+    assert np.allclose(o["p_play"].to_numpy(), [0.91, 0.8, gtd, 0.6]) and np.allclose(o["p_play_base"].to_numpy(), [0.91, 0.8, 0.77, 0.6])
 
 
 def test_operational_states_never_touch_roster_maps_or_model_code(env, tmp_path):
@@ -1004,7 +1011,7 @@ def test_operational_states_never_touch_roster_maps_or_model_code(env, tmp_path)
             assert "rotowire_player_states" not in p.read_text() and "operational_class" not in p.read_text(), m
     env["run"](Site(news=GHOST, rows=GHOST_ROWS))                          # a classified player never gets a map row
     assert "999" not in set(pd.read_csv(env["maps"] / W.PLAYER_MAP_FILE, dtype=str)["rotowire_player_id"])
-    assert W.player_aliases()["rotowire_player_id"].tolist() == ["23638", "25862", "28030"]   # alias protections intact
+    assert W.player_aliases()["rotowire_player_id"].tolist() == ["23638", "25862", "28030", "20446"]   # alias protections intact
 
 
 def test_player_states_table_validation(tmp_path):

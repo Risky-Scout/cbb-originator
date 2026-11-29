@@ -1,0 +1,8 @@
+[1s] B2 prior 1.0 [-33.664   3.231 -10.954  15.024]
+[12s] Hook A clean fitted
+[102s] Hook B clean fitted True 56 7.7e-04
+[102s] B4 fit {'TOP5_MINUTES': 1.1158374181330302, 'ROTATION_6_8': 0.05101050634343138, 'BENCH_9PLUS': 0.0010062888972141204} {'1': -1.1708277843980708, '2_3': -2.337867748410962, '4p': -4.19941550416331}
+[109s] pilot prepared {'games': 2155, 'rows': 94172, 'played': 43344, 'shock_team_games': 665, 'team_games': 4308, 'B1_infeasible_core': 0, 'B1_infeasible_final': 0, 'rare_rows_0_lt_p_lt_0.025_core': 36903, 'mean_abs_mu_shift_shock_teams': 0.20316804049531093, 'invariant_S_empty_teams_identical': True}
+[287s] pilot simulated 94172
+[290s] SELECTION {'teammate_crps_c_FINAL_minus_CORE': 0.00920777724322002, 'overall_crps_c_FINAL_minus_CORE': 0.001755660185903552, 'overall_crps_u_FINAL_minus_CORE': -0.0003428819843981365, 'SEAL': 'S9_CORE'}
+[290s] written

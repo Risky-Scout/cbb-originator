@@ -1,0 +1,62 @@
+{
+ "coef": {
+  "gap_sum_mu": 0.15932165850628724,
+  "gap_sum_pmu": -0.07542818247294188,
+  "intercept": -5.53279954805421,
+  "log1p_tgi": -1.4233516453890356,
+  "n_cand": -0.5548592621809791,
+  "n_cold_nohist": -0.10248359062837616,
+  "n_cold_transfer": -0.1844707038247294,
+  "n_hist_share": -1.1695476730655554,
+  "n_mu_ge15": 0.20789244752610547,
+  "nov": -0.5027543413288583,
+  "tgi0": -0.34453904064520097,
+  "tgi1_4": 0.01687713660329873
+ },
+ "definition": "y = 1 if regulation team-game box minutes outside the pregame candidate set >= 10",
+ "id": "CBB_ROSTER_COVERAGE_RISK_V1",
+ "production_proxy": "tgi = team max of current-season appearances among candidates (== research tgi on 99.53% of team-games)",
+ "scaler": {
+  "mu": {
+   "gap_sum_mu": -9.397303174215951,
+   "gap_sum_pmu": 3.4600631870879144,
+   "log1p_tgi": 2.6211095745391995,
+   "n_cand": 22.177028157234457,
+   "n_cold_nohist": 0.6034755134281201,
+   "n_cold_transfer": 0.44428956416689896,
+   "n_hist_share": 0.6044084084629917,
+   "n_mu_ge15": 8.092649382027693,
+   "nov": 0.1961713595390763,
+   "tgi0": 0.02444010779667317,
+   "tgi1_4": 0.1155097109934021
+  },
+  "sd": {
+   "gap_sum_mu": 1.3092188057854075,
+   "gap_sum_pmu": 2.3449769179990345,
+   "log1p_tgi": 0.8189016220488323,
+   "n_cand": 3.9101640663872193,
+   "n_cold_nohist": 0.9028574020613905,
+   "n_cold_transfer": 0.9616653960649031,
+   "n_hist_share": 0.14524276739197337,
+   "n_mu_ge15": 1.9375622922260736,
+   "nov": 0.39711813389578055,
+   "tgi0": 0.1544182787112234,
+   "tgi1_4": 0.3196509232806951
+  }
+ },
+ "threshold": 0.025707354247546162,
+ "threshold_basis": "5% false-positive rate on F2025 (development); F2026 sensitivity 0.65 at its own 5% FPR",
+ "train": "F2024 (Stage 09 eligible rows; ridge logistic lam 1.0)",
+ "validation": {
+  "F2025": {
+   "auc": 0.9325204860333985,
+   "brier": 0.013287647248982142,
+   "brier_climatology": 0.0293926246036434
+  },
+  "F2026": {
+   "auc": 0.8386958211746679,
+   "brier": 0.019629194526723737,
+   "brier_climatology": 0.03618964938733037
+  }
+ }
+}

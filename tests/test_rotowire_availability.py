@@ -169,8 +169,16 @@ def test_uncertain_states_preserved_with_base_p_play(status):
     r = rows.set_index("player_id")
     assert r.loc["P2", "availability_status"] == status and r.loc["P2", "availability_gate"] == RW.GATE_UNCERTAIN
     assert r.loc["P2", "_scored"] and r.loc["P2", "player_suppression"] == ""        # still forecast (shadow)
-    np.testing.assert_array_equal(rows["p_play"].to_numpy(), base["p_play"].to_numpy())   # no invented probability
-    assert not [c for c in rows.columns if "prob" in c.lower() and c != "p_play"]
+    # S10 Checkpoint B: GTD carries the estimated logit shift (-0.86, Gate 3); every other uncertain state keeps the
+    # model's own P(play) (insufficient identification / NO_REPORT semantics). The base is preserved beside it.
+    np.testing.assert_array_equal(rows["p_play_base"].to_numpy(), base["p_play"].to_numpy())
+    dl = IN.STATUS_LOGIT_DELTA.get(status, 0.0)
+    for pid in ("P2", "P5"):
+        pb = base.set_index("player_id").loc[pid, "p_play"]
+        assert np.isclose(r.loc[pid, "p_play"], 1 / (1 + np.exp(-(np.log(pb / (1 - pb)) + dl))), atol=1e-15)
+    oth = ~rows["player_id"].isin(["P2", "P5"])
+    np.testing.assert_array_equal(rows.loc[oth, "p_play"].to_numpy(), base.loc[oth, "p_play"].to_numpy())
+    assert not [c for c in rows.columns if "prob" in c.lower() and c not in ("p_play", "p_play_base")]
     assert flags["G1"]["reasons"] == ["AVAILABILITY_UNCERTAIN_ROTATION"]               # P5 is a rotation player
     ev = RD.evaluate((), flags["G1"]["reasons"], [RW.GATE_UNCERTAIN])
     assert ev["readiness_state"] == "BLOCKED" and ev["wager_eligible"] is False and not ev["unknown_reasons"]
@@ -501,7 +509,10 @@ def test_run_daily_conditions_on_rotowire_point_in_time(tmp_path, smoke_state):
                   rotowire_ledger=tmp_path / "rw.jsonl", **kw)
     mi = lambda o: pd.read_parquet(Path(o["run_dir"]) / "model_inputs.parquet").set_index(["game_id", "player_id"])
     a, b = mi(base), mi(rw)
-    np.testing.assert_array_equal(a["p_play"].to_numpy(), b.loc[a.index, "p_play"].to_numpy())   # model untouched
+    np.testing.assert_array_equal(a["p_play"].to_numpy(), b.loc[a.index, "p_play_base"].to_numpy())   # model untouched
+    # S10 Checkpoint B: only the GTD player's P(play) moves (estimated logit shift); every other row is the model's own
+    moved = ~np.isclose(b.loc[a.index, "p_play"].to_numpy(), a["p_play"].to_numpy(), rtol=0, atol=0)
+    assert set(b.loc[a.index][moved].index.get_level_values("player_id")) <= {star}
     assert (b.xs(bench, level="player_id")["player_suppression"] == "CONFIRMED_UNAVAILABLE").all()
     sg = b.xs(star, level="player_id")
     assert (sg["availability_status"] == "GTD").all() and (sg["availability_gate"] == RW.GATE_UNCERTAIN).all()
@@ -607,3 +618,24 @@ def test_uncertain_to_active_requires_fresh_quote_and_reprice():
             "WAGERING_DISABLED"} <= set(g)
     assert chk(fresh, set(), T3, T3, T3, g) == sorted(g)                                      # production: never actionable
     assert PC.AVAILABILITY_G4B_STATUS == "ACCUMULATING" and PC.REAL_MONEY_ACTIONABILITY == "DISABLED_BY_AVAILABILITY_VALIDATION"
+
+
+def test_state_cache_equals_uncached_player_state_at_every_instant(tmp_path, ctx):
+    """S10 Checkpoint B / B1: the memoized point-in-time state is exactly player_state at every query instant."""
+    base = T0 - pd.Timedelta(hours=6)
+    rows = []
+    for i, (st, dh) in enumerate([("OUT", 0), ("GTD", 1), ("ACTIVE", 2), ("OUT", 3), ("QUESTIONABLE", 4)]):
+        t = base + pd.Timedelta(hours=dh)
+        rows.append({"rotowire_player_id": f"R{i % 3}", "event_kind": "NEWS_UPDATE" if "NEWS_UPDATE" in RW.NEWS_KINDS else sorted(RW.NEWS_KINDS)[0],
+                     "normalized_status": st, "knowable_at": t.isoformat(), "collected_at_utc": (t + pd.Timedelta(minutes=i)).isoformat(),
+                     "source_datetime": t.isoformat(), "source_last_edited": None, "seq": i, "canonical_player_id": f"P{i % 3}",
+                     "canonical_team_id": "T1", "identity_resolution_status": "RESOLVED", "rotowire_update_id": f"U{i}",
+                     "raw_status": st, "priority": 3, "return_date": None})
+    ev = pd.DataFrame(rows)
+    cache = RW.StateCache(ev)
+    qs = [base + pd.Timedelta(minutes=m) for m in range(-30, 6 * 60, 17)]
+    for q in qs:
+        a = cache.at(q).reset_index(drop=True)
+        b = RW.player_state(ev, q).reset_index(drop=True)
+        pd.testing.assert_frame_equal(a, b)
+    assert cache.hits > 0 and cache.misses <= len(ev) + 1

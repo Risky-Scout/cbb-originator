@@ -35,7 +35,7 @@ ENGINE_HISTORY = (
 
 def _corrections() -> list[tuple[str, dict]]:
     """(tag, frozen constants) of every promoted scoring-time correction, in application order."""
-    from cbb_platform.prod import (context_adj as CX, dev_trend as DV, minutes_state as MS2, preseason_prior as PI, pts_compound as PTC,
+    from cbb_platform.prod import (context_adj as CX, dev_trend as DV, minutes_b1 as MB1, minutes_state as MS2, preseason_prior as PI, pts_compound as PTC,
                                    rate_a2 as RA2, tov_trend as TT)
     out = []
     if RA2.PARAMS:
@@ -55,7 +55,9 @@ def _corrections() -> list[tuple[str, dict]]:
     if PI.enabled():
         out.append(("PI2", {"id": PI.ID, "coef": {k: list(v) for k, v in PI.COEF.items()}, "clip": list(PI.CLIP),
                             "k": PI.K_NO_PRIOR, "table_sha256": PI.TABLE_SHA256}))
-    if MS2.enabled():
+    if MB1.enabled():                                  # S10: B1 minutes law supersedes PS2 inside simulate_game
+        out.append(("B1", {"id": MB1.ID, "law_sha256": MB1.LAW_SHA256}))
+    elif MS2.enabled():
         out.append(("PS2", {"id": MS2.ID, "qmap_sha256": MS2.QMAP_SHA256, "z_knot": MS2.Z_KNOT}))
     return out
 

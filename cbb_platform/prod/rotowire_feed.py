@@ -39,6 +39,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from cbb_platform.prod import config as PC, matching as MT, ops_store as OS, roster_omissions as RO, rotowire_acquire as RA
@@ -486,6 +487,40 @@ def player_state(events: pd.DataFrame, as_of) -> pd.DataFrame:
     return pd.DataFrame(out, columns=cols)
 
 
+class StateCache:
+    """player_state(events, T) memoized by the usable-event set (S10 Checkpoint B / B1; Checkpoint A s10_rw_verify:
+    exact on 38,572 / 38,572 point-in-time rows, 22 s vs ~15 min). usable(events, T) = {e : knowable_at < T and
+    collected_at < T} minus POSTGAME (T-independent), i.e. {e : max(knowable_at, collected_at) < T}: two instants with
+    the same count searchsorted(sorted max-times, T, 'left') see exactly the same events, hence the same state."""
+
+    def __init__(self, events: pd.DataFrame):
+        self.events = events
+        if events.empty:
+            self._a = np.array([], dtype="datetime64[ns]")
+        else:
+            k = pd.to_datetime(events["knowable_at"].map(_ts), utc=True)
+            c = pd.to_datetime(events["collected_at_utc"].map(_ts), utc=True)
+            a = np.maximum(k.dt.tz_convert(None).to_numpy("datetime64[ns]"), c.dt.tz_convert(None).to_numpy("datetime64[ns]"))
+            a[np.isnat(k.dt.tz_convert(None).to_numpy()) | np.isnat(c.dt.tz_convert(None).to_numpy())] = np.datetime64("NaT", "ns")
+            self._a = np.sort(a)                          # NaT sorts last: never usable
+        self._memo: dict = {}
+        self.hits = self.misses = 0
+
+    def bucket(self, as_of) -> int:
+        T = pd.Timestamp(as_of)
+        T = T.tz_localize("UTC") if T.tzinfo is None else T.tz_convert("UTC")
+        return int(np.searchsorted(self._a, T.tz_convert(None).to_datetime64(), side="left"))
+
+    def at(self, as_of) -> pd.DataFrame:
+        b = self.bucket(as_of)
+        if b not in self._memo:
+            self.misses += 1
+            self._memo[b] = player_state(self.events, as_of)
+        else:
+            self.hits += 1
+        return self._memo[b]
+
+
 def availability_frame(events: pd.DataFrame, games: pd.DataFrame, as_of, states: pd.DataFrame | None = None,
                        omissions: pd.DataFrame | None = None, participation: set | None = None
                        ) -> tuple[pd.DataFrame, dict]:
@@ -507,9 +542,11 @@ def availability_frame(events: pd.DataFrame, games: pd.DataFrame, as_of, states:
     rows, reasons = [], {}
     aso = pd.Timestamp(as_of)
     aso = aso.tz_localize("UTC") if aso.tzinfo is None else aso.tz_convert("UTC")
+    cache = events if isinstance(events, StateCache) else StateCache(events)
+    events = cache.events
     for g in games.itertuples(index=False):
         T = min(aso, pd.Timestamp(g.feature_cutoff))
-        stt = player_state(events, T)
+        stt = cache.at(T)
         teams = {g.home_team_id, g.away_team_id}
         reasons[g.canonical_game_id] = []
         bad = stt[(stt["identity_resolution_status"] != "RESOLVED")

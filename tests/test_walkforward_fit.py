@@ -29,6 +29,14 @@ NEEDED = (PV.LB_FEATURES, PV.LB_LABELS, B.OOS_PATH)
 pytestmark = pytest.mark.skipif(not all(p.exists() for p in NEEDED), reason="frozen local stores not present")
 REPRO = "cbb-jm1-2026-27-19000101"
 
+@pytest.fixture(scope="module", autouse=True)
+def _s10_incumbent_path():
+    """Bit-exact reproduction of the frozen store / fit is pinned on the pre-S10 path (tests/conftest.s10_incumbent)."""
+    from tests.conftest import s10_incumbent
+    with s10_incumbent():
+        yield
+
+
 
 @pytest.fixture(scope="module")
 def refit():

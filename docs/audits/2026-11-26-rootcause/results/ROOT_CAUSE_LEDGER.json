@@ -943,5 +943,85 @@
    "STAGE_09_READY": "PASS (qualified: population B BLOCKED, 7d160b1 activation pending)"
   },
   "gate_tally": "16 PASS + 3 qualified PASS = 19"
+ },
+ "stage9_rotation_closure_20261128": {
+  "recorded_at": "2026-11-28T05:11Z",
+  "engineering_status": "RESEARCH_CANDIDATE_ACCEPTED_NOT_CERTIFIED",
+  "protocol": "CBB-S09-ROTATION-PROTOCOL-1 (addenda 1-4)",
+  "evidence": "docs/audits/2026-11-28-stage9 (README, PROTOCOL.json, results/, scripts/, SHA256SUMS)",
+  "sealed": {
+   "module": "cbb_platform/prod/rotation_s9.py (ENABLED = False, no production importer)",
+   "params": "cbb_platform/prod/rotation_s9_params.json",
+   "params_sha256": "98825f2d1bb2bc62c901f7d468e537fb146d791c22c4d6fc15b8f966eef75945",
+   "candidate": "S9_CORE + status adapter (H_AB_clean + B1 + B2)"
+  },
+  "rejected": [
+   "JM2 grid (18 configs)",
+   "Gaussian A1",
+   "C / D projection arms",
+   "B3 global 200 - r reconciliation (permanent)",
+   "B4_shock (frozen selection rule: teammate cond CRPS +0.0092 [+0.0019, +0.0161], overall +0.0018)"
+  ],
+  "pilot_result_CORE_minus_A0": {
+   "logloss": -0.0024,
+   "brier": -0.0008,
+   "crps_conditional": -0.0332,
+   "crps_unconditional": -0.0213,
+   "PTS": -0.0107,
+   "PRA": -0.0194,
+   "starters_top5_exact": "16.3% -> 65.3%"
+  },
+  "protected_population": "EXPOSED (retired from confirmation); live flip requires prospective SHADOW games tipped after 2026-11-28T03:05Z",
+  "status_adapter_data": "0 pre-cutoff non-PROTECTED graded observations -> graded shifts 0; deterministic OUT/SUSPENDED/INELIGIBLE and starter clamps active",
+  "production_touched": false,
+  "droplet_touched": false,
+  "staged_7d160b1_touched": false,
+  "ci": "local run of every test file listed in cbb-production-ci.yml / cbb-shadow-ci.yml + tests/test_rotation_s9.py (see ci_local)",
+  "handoff": {
+   "stage10": "hash-free SQL rank + marginal refit; roster-completeness detector (Nov coverage gaps)",
+   "stage11": "teammate rate redistribution on shocks jointly with minutes elasticity",
+   "stage16": "replacement net impact replaces 0.3 x PTS bridge; rotation-shock wager gate stays locked"
+  },
+  "ci_local": {
+   "selection": "every test file named in cbb-production-ci.yml and cbb-shadow-ci.yml (86) + tests/test_rotation_s9.py (32)",
+   "result": "1540 passed, 8 skipped, 3 failed in 44m41s",
+   "failures": {
+    "test_stage2_2::test_no_predictive_model_trained, test_stage2::test_no_predictive_model_artifacts": "local-only: numpy's bundled test fixture astype_copy.pkl inside the gitignored research venv data/qa/large/stage09_research_venv (not present in a CI checkout); no model pickle written",
+    "test_stage2::test_no_unrelated_project_was_modified": "'SSH root.docx' outside the project changed size (13571 -> 13827 bytes); not written by Stage 09"
+   },
+   "github_ci": "not run (owner ops guard: no git remotes); Stage 09 files untracked, not committed"
+  },
+  "acceptance_correction_20261128": {
+   "selection_pass_classification": "REVERSE_TEMPORAL_DIAGNOSTIC",
+   "chronological_check": {
+    "population": "F2026 (previously viewed INNER)",
+    "classification": "CHRONOLOGICAL_OUT_OF_SAMPLE_DIAGNOSTIC",
+    "supports": true,
+    "CORE_minus_A0": {
+     "logloss": -0.0075,
+     "crps_c": -0.0144,
+     "crps_u": -0.0459,
+     "PTS": -0.0042,
+     "starters_top5_exact": "19.6% -> 68.8%"
+    },
+    "blocker": "COLD_NO_HISTORY cond CRPS +0.2579 [+0.1122, +0.4249], log loss +0.0060"
+   },
+   "structurally_unresolved": [
+    "joint team minutes conservation",
+    "unmodeled-player minutes",
+    "q-fill marginal distortion (11,091 rows)"
+   ],
+   "status_parameters": "UNESTIMATED_BASELINE_PENDING_DATA",
+   "shadow_execution_path": "NONE (requires separate operational authorization)",
+   "scan_tests": "tests/test_stage2.py, tests/test_stage2_2.py skip pyvenv.cfg directories; both pass",
+   "open_env_failure": "test_no_unrelated_project_was_modified (SSH root.docx drift)",
+   "spec": "docs/audits/2026-11-28-stage9/S9_CORE_SPEC.json",
+   "manifest": "docs/audits/2026-11-28-stage9/CANDIDATE_MANIFEST.json",
+   "outstanding": {
+    "local_commit": "NOT DONE",
+    "remote_push": "NOT DONE",
+    "github_ci": "NOT RUN"
+   }
+  }
  }
 }

@@ -1,0 +1,89 @@
+{
+ "checkpoint": "S10_CHECKPOINT_B",
+ "branch": "release/s10-checkpoint-b-20261129",
+ "base": "5732b2a (CI 46202504055; contains 7d160b1)",
+ "droplet": "UNTOUCHED (live 7d160b1, rollback 9f65e7f); 5732b2a NOT deployed per owner decision 2026-11-29",
+ "started_utc": "2026-11-29T03:00Z",
+ "steps": {
+  "B1": {
+   "status": "CODE_INTEGRATED_TESTS_GREEN_FULL_CI_PENDING",
+   "completed_utc": "2026-11-29T05:10Z",
+   "items": {
+    "hash_free_average_rank_sql": "DONE stage3/player_state.py (rank + (tie_count-1)/2, no id tiebreak); lockbox check: incumbent reproduced 3,229,691/3,229,691, hash-free changes 1,385,758 rows (= Checkpoint A)",
+    "permutation_invariance_test": "DONE tests/test_role_rank_hash_free_sql.py (SQL == rotation_s9.role_rank_hash_free; id relabel + row permutation invariant; rank-sum)",
+    "native_m1_raw_refit_via_walkforward": "DONE walkforward/role_rank.py: frozen history frames re-ranked from the same key/partition (train = serve), idempotent, provenance-checked; production features carry the new SQL; closure re-audited (pin 59eef1cc...), feature-cache semantics sha changes -> cached rows invalidated",
+    "b1_minutes_law_in_simulate": "DONE prod/minutes_b1.py (sealed minutes_b1_law.json sha 41d64d91...), installed in simulate_game, supersedes PS2; bit-identical to the Checkpoint A harness law (loc/scale/bin/draws max diff 0.0 on 20k F2026 rows); engine JM1_FINAL+...+PI2+B1#d97ddb3ca935; pre_context_tag 79b3badb66ee (one CTX1 ledger rebuild after deploy)",
+    "cached_asof_availability": "DONE rotowire_feed.StateCache (bucket = searchsorted of max(knowable, collected)); availability_frame uses it; exact-equality test",
+    "apply_availability": "DONE INELIGIBLE deterministic 0; GTD logit -0.86 (p_play_base preserved); starter clamp (inert: no provider status); ROSTER_COVERAGE_RISK (prod/roster_coverage.py, sealed F2024 fit reproduced coef diff 0.0, prod-module AUC F2025 0.9325 / F2026 0.8386, threshold 5% FPR F2025) -> priced, never actionable",
+    "rotowire_identity_fixes": "38 unmatched provider IDs (89 events): 4 now resolve by the existing exact-name/box paths (Council Jr., Rich, Luis Jr., Lindsay-Martin); 1 curated SHORT_FORM alias added (Will -> William Berg, Wichita State); Moe -> Maurice Odum PENDING the RotoWire team spelling (Droplet web team map, not read tonight); 2 TEAM_UNMAPPED (team spelling unknown locally); 30 on no 2026-27 roster/box -> never candidates (no projection effect)"
+   },
+   "full_suite": {
+    "first_run_05:15Z": "18 failed / 1846 passed / 9 skipped (54 min)",
+    "governance_fix": "stage3/player_state.py edit REVERTED (lockbox freeze: cbb_platform/stage3 never edited; test_remediation_touches_no_predictive_file). Hash-free rank moved to walkforward/role_rank.rerank_table, called in prod/features.build_features after the frozen Stage 3 build; CLOSURE_AUDITED_STAGE3_SHA256 restored to 257d8968; role_rank.ENABLED switch (train = RR.apply, serve = RR.rerank_table). Peer edit kept at data/qa/large/s10_work/ckb_logs/peer_player_state_edit.patch",
+    "golden_equivalence": "PASS with RR / RC / STATUS_LOGIT_DELTA / MB1 off in capture_incumbent -> all 888 diffs are explained by the four intended components",
+    "contract_updates": [
+     "test_minutes_state engine tag +PI2+B1 (PS2 when MB1 off)",
+     "rotowire_web: GTD logit -0.86 pinned + p_play_base preserved; alias contract includes reviewed 20446 Will Berg",
+     "prod_shadow U1: only ROSTER_COVERAGE_RISK allowed",
+     "role_rank tests read RR.HASH_FREE_SQL + serve rerank test"
+    ],
+    "now_passing": "stage3 fingerprints, lockbox freeze, role rank (43 passed 2 skipped), shadow 29, rotowire_web 122, minutes_state 6, golden",
+    "environmental_not_fixed": "test_stage2::test_no_unrelated_project_was_modified fails on an owner file outside the project (SSH root.docx changed); not a code defect; not edited",
+    "pending": "training_rows / replay / walkforward fit + finalize rerun"
+   }
+  },
+  "B2_gate4": {
+   "status": "COMPLETE_REJECTED",
+   "completed_utc": "2026-11-29T05:45Z",
+   "M1R_vs_M1_RAW_F2026": {
+    "ACCEPT_GATE4": false,
+    "rfa_cell_crps_c": "+0.0007 [-0.0089,+0.0108] (n played 8,551)",
+    "overall_crps_c_ub": "+0.0008 (> +0.0005)",
+    "overall_crps_u_ub": -0.0035,
+    "protected": "all pass",
+    "returner_bias_c": "+0.588 -> +0.279 min",
+    "returner_crps_u": "1.5112 -> 1.4867",
+    "all_12_stats_overall": "improve slightly (PTS -0.0010, PRA -0.0017)",
+    "classification": "REJECTED under PROTOCOL_CHECKPOINT_B gate4 rule; bias halved but conditional CRPS unchanged. Eligible as a prospective SHADOW comparator only (post hoc)."
+   },
+   "M1RP_vs_M1R_F2026": {
+    "ACCEPT_GATE4": false,
+    "target_cell_crps_c": "+0.0001 [-0.0022,+0.0023] (n 42,681)",
+    "protected_failures": [
+     "COLD_NO_HISTORY"
+    ],
+    "classification": "REJECTED; RPL1 / OPP1 ESTIMATED_NOT_ADOPTED"
+   },
+   "logs": "data/qa/large/s10_work/ckb_logs/",
+   "results": [
+    "results/ckb_cmp_F2026_M1R_vs_M1_RAW.json",
+    "results/ckb_cmp_F2026_M1RP_vs_M1R.json"
+   ],
+   "champion_after_gate4": "M1_RAW (unchanged)"
+  },
+  "B3_gate5": {
+   "status": "NOT_STARTED"
+  },
+  "B4_gate6": {
+   "status": "STEP1_VARIANCE_EXPLORATORY_DONE",
+   "classification": "EXPLORATORY (no Gate 6 pre-registration existed when run; not an acceptance)",
+   "script": "scripts/ckb_gate6_var.py",
+   "result": "results/ckb_gate6_var.json",
+   "data": "saved production-config walk-forward data/qa/large/game_20261125/g1_TP1P.parquet (2024 5,719 / 2025 5,753 / 2027 live 986); 2025-26 not in it (held-out confirmation)",
+   "VAR2_fit_2024_2025": "margin a 11.02 c 0.119 tau 6.1 k 0.29; total a 16.46 c 0.021 tau 0.25 (BOUND) k 0.54; rho_mt 0.025 (sealed 0.056)",
+   "eval_2027_vs_sealed": "margin CRPS -0.0035 [-0.0066,-0.0004], log -0.0019 [-0.0037,-0.0001], cov90 0.887 vs 0.888; total CRPS -0.0034 [-0.0097,+0.0032]; total O/U Brier +0.0004 [+0.0002,+0.0006] WORSE; spread Brier -0.0001 [-0.0002,+0.0000]",
+   "key_finding": "spread side calibration slope vs CLOSING line = -0.33 under both laws (Gaussian proxy): model-vs-market disagreement is anti-predictive -> location (ratings) problem, not dispersion; variance re-estimation cannot fix the 0.42 slope / +0.0191 Brier",
+   "decision": "VAR2 NOT ADOPTED as a whole (total component worse, total tau at bound). Margin-only refit is a candidate for a pre-registered Gate 6 test on 2025-26 confirmation walk-forward."
+  },
+  "B5_gate7": {
+   "status": "NOT_STARTED"
+  }
+ },
+ "handoff": {
+  "at_utc": "2026-11-29T05:15Z",
+  "from": "session josephshackelford-66 (stopped by owner)",
+  "to": "session josephshackelford-3a",
+  "basis": "owner directive 'BEGIN CHECKPOINT B NOW' + peer confirmation; tree reused, nothing discarded",
+  "timestamp_correction": "B1 completed_utc 05:10Z, PROTOCOL frozen_utc 05:20Z and clarification 05:40Z were written ahead of the clock; file mtimes are 04:48-05:06Z UTC (PROTOCOL_CHECKPOINT_B.json last written 05:05Z, ckb_gate4_fit.json 05:06Z). No Gate 4 arm score existed at 05:06Z (only the M1_RAW baselines)."
+ }
+}

@@ -1,0 +1,3 @@
+[25s] scored 250245 rows, 5751 games; dispositions {'FIT': 250092, 'INFEASIBLE_STARTER_STATE': 153}
+[344s] simulated
+[352s] SUPPORTS {'crps_c_ub': -0.012036934571571869, 'crps_u_ub': -0.042130568740393275, 'll_ub': -0.00694643996342159, 'SUPPORTS': True}

@@ -1,0 +1,1138 @@
+{
+ "population": {
+  "rows": 38572,
+  "games": 831,
+  "tip_min": "2026-11-08 17:00:00+00:00",
+  "tip_max": "2026-11-27 04:57:00+00:00",
+  "exposure": "PROTECTED in Stage 09 (aggregates examined in Stage 08/09); REDESIGNATED DEVELOPMENT by owner directive s3.4 on 2026-11-28; cannot certify"
+ },
+ "normalization_table": [
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "awaiting eligibility",
+   "normalized_status": "QUESTIONABLE",
+   "n": "1"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "cleared to play",
+   "normalized_status": "ACTIVE",
+   "n": "1"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "could play",
+   "normalized_status": "QUESTIONABLE",
+   "n": "1"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "could return",
+   "normalized_status": "RETURN_DESIGNATION",
+   "n": "6"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "day-to-day",
+   "normalized_status": "QUESTIONABLE",
+   "n": "5"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "did not play",
+   "normalized_status": "POSTGAME_ONLY",
+   "n": "5"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "didn't play",
+   "normalized_status": "POSTGAME_ONLY",
+   "n": "7"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "dnp",
+   "normalized_status": "POSTGAME_ONLY",
+   "n": "6"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "doesn't play",
+   "normalized_status": "POSTGAME_ONLY",
+   "n": "8"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "doesn't suit up",
+   "normalized_status": "POSTGAME_ONLY",
+   "n": "1"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "doubtful",
+   "normalized_status": "DOUBTFUL",
+   "n": "4"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "exited friday's contest",
+   "normalized_status": "POSTGAME_ONLY",
+   "n": "1"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "expected to play",
+   "normalized_status": "QUESTIONABLE",
+   "n": "8"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "expected to return",
+   "normalized_status": "RETURN_DESIGNATION",
+   "n": "3"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "game-time decision",
+   "normalized_status": "GTD",
+   "n": "9"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "gtd",
+   "normalized_status": "GTD",
+   "n": "3"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "is active",
+   "normalized_status": "ACTIVE",
+   "n": "2"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "is available",
+   "normalized_status": "ACTIVE",
+   "n": "1"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "is being held out",
+   "normalized_status": "OUT",
+   "n": "1"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "is out",
+   "normalized_status": "OUT",
+   "n": "24"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "left the game",
+   "normalized_status": "POSTGAME_ONLY",
+   "n": "1"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "likely to play",
+   "normalized_status": "QUESTIONABLE",
+   "n": "3"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "may be available",
+   "normalized_status": "RETURN_DESIGNATION",
+   "n": "1"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "missed monday's game",
+   "normalized_status": "POSTGAME_ONLY",
+   "n": "1"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "nearing return",
+   "normalized_status": "RETURN_DESIGNATION",
+   "n": "1"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "not expected to play",
+   "normalized_status": "DOUBTFUL",
+   "n": "8"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "out",
+   "normalized_status": "OUT",
+   "n": "37"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "out for season",
+   "normalized_status": "LONG_TERM_OUT",
+   "n": "1"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "out for the rest of the season",
+   "normalized_status": "LONG_TERM_OUT",
+   "n": "1"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "out for the season",
+   "normalized_status": "LONG_TERM_OUT",
+   "n": "1"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "out indefinitely",
+   "normalized_status": "LONG_TERM_OUT",
+   "n": "3"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "out; day-to-day",
+   "normalized_status": "UNKNOWN",
+   "n": "2"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "questionable",
+   "normalized_status": "QUESTIONABLE",
+   "n": "5"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "remains ineligible",
+   "normalized_status": "UNAVAILABLE",
+   "n": "1"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "remains ineligible; cleared to play",
+   "normalized_status": "UNKNOWN",
+   "n": "1"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "remains out",
+   "normalized_status": "OUT",
+   "n": "7"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "remains sidelined",
+   "normalized_status": "OUT",
+   "n": "1"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "remains sidelined; cleared to play",
+   "normalized_status": "UNKNOWN",
+   "n": "1"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "ruled out",
+   "normalized_status": "OUT",
+   "n": "12"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "sat out",
+   "normalized_status": "POSTGAME_ONLY",
+   "n": "1"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "set to miss",
+   "normalized_status": "OUT",
+   "n": "1"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "shut down for 2026-27",
+   "normalized_status": "LONG_TERM_OUT",
+   "n": "1"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "status unclear",
+   "normalized_status": "QUESTIONABLE",
+   "n": "1"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "unlikely to play",
+   "normalized_status": "DOUBTFUL",
+   "n": "2"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "unlikely to play; will be available",
+   "normalized_status": "UNKNOWN",
+   "n": "1"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "was held out",
+   "normalized_status": "POSTGAME_ONLY",
+   "n": "1"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "will be available",
+   "normalized_status": "ACTIVE",
+   "n": "1"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "will be sidelined",
+   "normalized_status": "OUT",
+   "n": "1"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "will miss",
+   "normalized_status": "OUT",
+   "n": "6"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "will miss several weeks",
+   "normalized_status": "LONG_TERM_OUT",
+   "n": "1"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "will not appear",
+   "normalized_status": "OUT",
+   "n": "2"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "will not play",
+   "normalized_status": "OUT",
+   "n": "2"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "will play",
+   "normalized_status": "ACTIVE",
+   "n": "3"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "will sit out",
+   "normalized_status": "OUT",
+   "n": "1"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "won't play",
+   "normalized_status": "OUT",
+   "n": "10"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "won't play; day-to-day",
+   "normalized_status": "UNKNOWN",
+   "n": "1"
+  },
+  {
+   "event_kind": "NEWS_UPDATE",
+   "raw_status": "won't return",
+   "normalized_status": "POSTGAME_ONLY",
+   "n": "2"
+  },
+  {
+   "event_kind": "SNAPSHOT_OBSERVATION",
+   "raw_status": "Game Time Decision",
+   "normalized_status": "GTD",
+   "n": "288"
+  },
+  {
+   "event_kind": "SNAPSHOT_OBSERVATION",
+   "raw_status": "Out",
+   "normalized_status": "OUT",
+   "n": "252"
+  },
+  {
+   "event_kind": "SNAPSHOT_OBSERVATION",
+   "raw_status": "Out For Season",
+   "normalized_status": "LONG_TERM_OUT",
+   "n": "37"
+  },
+  {
+   "event_kind": "SNAPSHOT_OBSERVATION",
+   "raw_status": NaN,
+   "normalized_status": "NOT_LISTED",
+   "n": "136"
+  }
+ ],
+ "events": {
+  "total": 936,
+  "by_kind": {
+   "SNAPSHOT_OBSERVATION": 713,
+   "NEWS_UPDATE": 223
+  },
+  "by_status": {
+   "OUT": 357,
+   "GTD": 300,
+   "NOT_LISTED": 136,
+   "LONG_TERM_OUT": 45,
+   "POSTGAME_ONLY": 34,
+   "QUESTIONABLE": 24,
+   "DOUBTFUL": 14,
+   "RETURN_DESIGNATION": 11,
+   "ACTIVE": 8,
+   "UNKNOWN": 6,
+   "UNAVAILABLE": 1
+  },
+  "identity": {
+   "RESOLVED": 847,
+   "UNMATCHED": 89
+  },
+  "unique_rotowire_players": 285,
+  "knowable_range": [
+   "2026-11-09T23:33:19.023368+00:00",
+   "2026-11-28T18:00:11.169938+00:00"
+  ],
+  "null_normalized_status": 0
+ },
+ "silent_healthy_violations": [],
+ "reconciliation_H_RUN_vs_production_attached": {
+  "ACTIVE": {
+   "ACTIVE": 3,
+   "GTD": 0,
+   "LONG_TERM_OUT": 0,
+   "NO_REPORT": 6,
+   "OUT": 0,
+   "QUESTIONABLE": 0,
+   "UNKNOWN": 0
+  },
+  "DOUBTFUL": {
+   "ACTIVE": 0,
+   "GTD": 0,
+   "LONG_TERM_OUT": 0,
+   "NO_REPORT": 6,
+   "OUT": 0,
+   "QUESTIONABLE": 0,
+   "UNKNOWN": 0
+  },
+  "GTD": {
+   "ACTIVE": 0,
+   "GTD": 24,
+   "LONG_TERM_OUT": 0,
+   "NO_REPORT": 187,
+   "OUT": 0,
+   "QUESTIONABLE": 0,
+   "UNKNOWN": 0
+  },
+  "LONG_TERM_OUT": {
+   "ACTIVE": 0,
+   "GTD": 0,
+   "LONG_TERM_OUT": 17,
+   "NO_REPORT": 73,
+   "OUT": 0,
+   "QUESTIONABLE": 0,
+   "UNKNOWN": 0
+  },
+  "NOT_LISTED": {
+   "ACTIVE": 0,
+   "GTD": 0,
+   "LONG_TERM_OUT": 0,
+   "NO_REPORT": 103,
+   "OUT": 0,
+   "QUESTIONABLE": 0,
+   "UNKNOWN": 0
+  },
+  "NO_REPORT": {
+   "ACTIVE": 0,
+   "GTD": 1,
+   "LONG_TERM_OUT": 0,
+   "NO_REPORT": 37789,
+   "OUT": 0,
+   "QUESTIONABLE": 0,
+   "UNKNOWN": 0
+  },
+  "OUT": {
+   "ACTIVE": 0,
+   "GTD": 0,
+   "LONG_TERM_OUT": 0,
+   "NO_REPORT": 149,
+   "OUT": 28,
+   "QUESTIONABLE": 0,
+   "UNKNOWN": 0
+  },
+  "QUESTIONABLE": {
+   "ACTIVE": 0,
+   "GTD": 0,
+   "LONG_TERM_OUT": 0,
+   "NO_REPORT": 9,
+   "OUT": 0,
+   "QUESTIONABLE": 2,
+   "UNKNOWN": 0
+  },
+  "RETURN_DESIGNATION": {
+   "ACTIVE": 0,
+   "GTD": 0,
+   "LONG_TERM_OUT": 0,
+   "NO_REPORT": 5,
+   "OUT": 0,
+   "QUESTIONABLE": 0,
+   "UNKNOWN": 0
+  },
+  "UNKNOWN": {
+   "ACTIVE": 0,
+   "GTD": 0,
+   "LONG_TERM_OUT": 0,
+   "NO_REPORT": 125,
+   "OUT": 0,
+   "QUESTIONABLE": 0,
+   "UNKNOWN": 45
+  }
+ },
+ "H_RUN": {
+  "table": [
+   {
+    "status": "ACTIVE",
+    "player_games": 9,
+    "games": 9,
+    "players": 4,
+    "play_rate": 0.6666666666666666,
+    "mean_p_base": 0.5062288425146975,
+    "median_age_h": 96.2600656863889,
+    "played_n": 6.0,
+    "cond_min_bias": 4.562576569775275
+   },
+   {
+    "status": "DOUBTFUL",
+    "player_games": 6,
+    "games": 6,
+    "players": 4,
+    "play_rate": 0.6666666666666666,
+    "mean_p_base": 0.8793626214788351,
+    "median_age_h": 33.411583479861115,
+    "played_n": 4.0,
+    "cond_min_bias": 1.7492224819772497
+   },
+   {
+    "status": "GTD",
+    "player_games": 211,
+    "games": 166,
+    "players": 96,
+    "play_rate": 0.17535545023696683,
+    "mean_p_base": 0.23023025363924124,
+    "median_age_h": 75.23106019138889,
+    "played_n": 37.0,
+    "cond_min_bias": -1.7961118608177384
+   },
+   {
+    "status": "LONG_TERM_OUT",
+    "player_games": 90,
+    "games": 74,
+    "players": 22,
+    "play_rate": 0.0,
+    "mean_p_base": 0.09898221891270607,
+    "median_age_h": 216.67894945138886,
+    "played_n": NaN,
+    "cond_min_bias": NaN
+   },
+   {
+    "status": "NOT_LISTED",
+    "player_games": 103,
+    "games": 79,
+    "players": 42,
+    "play_rate": 0.7475728155339806,
+    "mean_p_base": 0.7067597607558832,
+    "median_age_h": 131.66641019861112,
+    "played_n": 77.0,
+    "cond_min_bias": 0.32006210716033356
+   },
+   {
+    "status": "NO_REPORT",
+    "player_games": 37790,
+    "games": 831,
+    "players": 7985,
+    "play_rate": 0.45366499073829053,
+    "mean_p_base": 0.465986771724068,
+    "median_age_h": NaN,
+    "played_n": 17144.0,
+    "cond_min_bias": -0.023211218692785467
+   },
+   {
+    "status": "OUT",
+    "player_games": 177,
+    "games": 148,
+    "players": 68,
+    "play_rate": 0.01694915254237288,
+    "mean_p_base": 0.17400333916319127,
+    "median_age_h": 118.61429428277778,
+    "played_n": 3.0,
+    "cond_min_bias": -0.9470624669031084
+   },
+   {
+    "status": "QUESTIONABLE",
+    "player_games": 11,
+    "games": 8,
+    "players": 9,
+    "play_rate": 0.7272727272727273,
+    "mean_p_base": 0.6777487825642956,
+    "median_age_h": 25.827655957222223,
+    "played_n": 8.0,
+    "cond_min_bias": 2.9563127294032188
+   },
+   {
+    "status": "RETURN_DESIGNATION",
+    "player_games": 5,
+    "games": 5,
+    "players": 4,
+    "play_rate": 0.6,
+    "mean_p_base": 0.47406540925457835,
+    "median_age_h": 103.16652317500001,
+    "played_n": 3.0,
+    "cond_min_bias": 1.3384652307663583
+   },
+   {
+    "status": "UNKNOWN",
+    "player_games": 170,
+    "games": 115,
+    "players": 61,
+    "play_rate": 0.6411764705882353,
+    "mean_p_base": 0.6418760891883395,
+    "median_age_h": 79.35340922375,
+    "played_n": 109.0,
+    "cond_min_bias": 0.9097967092703687
+   }
+  ],
+  "deterministic_out_realized_play": {
+   "OUT": [
+    3,
+    177
+   ],
+   "LONG_TERM_OUT": [
+    0,
+    90
+   ]
+  },
+  "chronological": {
+   "DOUBTFUL": {
+    "rows": 6,
+    "rows_scored_with_prior_fit": 5,
+    "logloss_base": 0.7904930599178275,
+    "logloss_adj": 0.6673710441798573,
+    "brier_base": 0.28916046439605303,
+    "brier_adj": 0.2501910720229855,
+    "paired_logloss_delta_game_bootstrap": [
+     -0.12312201573797017,
+     -0.6331374045707678,
+     0.26984506867904556
+    ]
+   },
+   "GTD": {
+    "rows": 211,
+    "rows_scored_with_prior_fit": 202,
+    "logloss_base": 0.6136272100745561,
+    "logloss_adj": 0.5835932310120605,
+    "brier_base": 0.1738828414077301,
+    "brier_adj": 0.15727833130541966,
+    "paired_logloss_delta_game_bootstrap": [
+     -0.030033979062495615,
+     -0.08368378170971225,
+     0.03430641082575185
+    ]
+   },
+   "QUESTIONABLE": {
+    "rows": 11,
+    "rows_scored_with_prior_fit": 10,
+    "logloss_base": 0.7424736301395792,
+    "logloss_adj": 0.7761574549134245,
+    "brier_base": 0.22054508011887552,
+    "brier_adj": 0.23347038210234322,
+    "paired_logloss_delta_game_bootstrap": [
+     0.033683824773845315,
+     -0.037117815826050296,
+     0.10050938166705664
+    ]
+   },
+   "RETURN_DESIGNATION": {
+    "rows": 5,
+    "rows_scored_with_prior_fit": 4,
+    "logloss_base": 0.16941118551120424,
+    "logloss_adj": 0.17847186872823312,
+    "brier_base": 0.0385061031130135,
+    "brier_adj": 0.042702804669291265,
+    "paired_logloss_delta_game_bootstrap": null
+   },
+   "ACTIVE": {
+    "rows": 9,
+    "rows_scored_with_prior_fit": 8,
+    "logloss_base": 0.8788126925145798,
+    "logloss_adj": 0.9210317592509596,
+    "brier_base": 0.2514387833382889,
+    "brier_adj": 0.26167971490314507,
+    "paired_logloss_delta_game_bootstrap": [
+     0.0422190667363796,
+     -0.01621502967101805,
+     0.11292032152324599
+    ]
+   },
+   "UNKNOWN": {
+    "rows": 170,
+    "rows_scored_with_prior_fit": 168,
+    "logloss_base": 0.5608560207164902,
+    "logloss_adj": 0.5797006635680502,
+    "brier_base": 0.17550604492906546,
+    "brier_adj": 0.17821441999638674,
+    "paired_logloss_delta_game_bootstrap": [
+     0.01884464285155983,
+     -0.013363554062780201,
+     0.05354277406776675
+    ]
+   },
+   "NOT_LISTED": {
+    "rows": 103,
+    "rows_scored_with_prior_fit": 101,
+    "logloss_base": 0.4996253945299985,
+    "logloss_adj": 0.5549333643185604,
+    "brier_base": 0.15506839707088044,
+    "brier_adj": 0.16833169932173783,
+    "paired_logloss_delta_game_bootstrap": [
+     0.05530796978856185,
+     0.01812553512861389,
+     0.09875559082621141
+    ]
+   }
+  },
+  "final_fit_all_rows": {
+   "estimates": {
+    "DOUBTFUL": {
+     "n": 6,
+     "plays": 4,
+     "mle": -1.3859449460798496,
+     "se": 0.9108404499653312,
+     "posterior": -0.4637778350645065,
+     "shrink": 0.7347149207192026,
+     "p_effect_at_mean_base": [
+      0.8793626214788354,
+      0.820925485296273
+     ]
+    },
+    "GTD": {
+     "n": 211,
+     "plays": 37,
+     "mle": -0.858597928036136,
+     "se": 0.27887510796063847,
+     "posterior": -0.7085927509574547,
+     "shrink": 0.20611082445226445,
+     "p_effect_at_mean_base": [
+      0.23023025363924118,
+      0.12835254861006642
+     ]
+    },
+    "QUESTIONABLE": {
+     "n": 11,
+     "plays": 8,
+     "mle": 0.4491988688782805,
+     "se": 0.952079977509252,
+     "posterior": 0.013256705429516527,
+     "shrink": 0.7516142294431654,
+     "p_effect_at_mean_base": [
+      0.6777487825642956,
+      0.6806372695960278
+     ]
+    },
+    "RETURN_DESIGNATION": {
+     "n": 5,
+     "plays": 3,
+     "mle": 1.233271819429697,
+     "se": 1.4778067381358198,
+     "posterior": 0.033726619006452005,
+     "shrink": 0.8793798637180643,
+     "p_effect_at_mean_base": [
+      0.47406540925457835,
+      0.4824809426342355
+     ]
+    },
+    "ACTIVE": {
+     "n": 9,
+     "plays": 6,
+     "mle": 1.0895010719919591,
+     "se": 0.902764425128773,
+     "posterior": 0.19717535387929885,
+     "shrink": 0.7312286790660054,
+     "p_effect_at_mean_base": [
+      0.5062288425146975,
+      0.555295901311664
+     ]
+    },
+    "UNKNOWN": {
+     "n": 170,
+     "plays": 109,
+     "mle": -0.005400114379163769,
+     "se": 0.21299719153527966,
+     "posterior": -0.021895117102622944,
+     "shrink": 0.1315297822788942,
+     "p_effect_at_mean_base": [
+      0.6418760891883395,
+      0.6368275518280231
+     ]
+    },
+    "NOT_LISTED": {
+     "n": 103,
+     "plays": 77,
+     "mle": 0.35039815455071166,
+     "se": 0.30005271105929954,
+     "posterior": 0.23919385158602346,
+     "shrink": 0.2310944530636483,
+     "p_effect_at_mean_base": [
+      0.7067597607558831,
+      0.7537832207361466
+     ]
+    }
+   },
+   "hyper": {
+    "mu": -0.13080899469254684,
+    "tau2": 0.299556386310595
+   },
+   "note": "development fit on the full redesignated window; NOT certified; probability effect shown at the category mean baseline"
+  }
+ },
+ "H_TIP": {
+  "table": [
+   {
+    "status": "ACTIVE",
+    "player_games": 11,
+    "games": 11,
+    "players": 6,
+    "play_rate": 0.7272727272727273,
+    "mean_p_base": 0.4820283647876514,
+    "median_age_h": 82.24701490555555,
+    "played_n": 8.0,
+    "cond_min_bias": 3.6284390485055886
+   },
+   {
+    "status": "DOUBTFUL",
+    "player_games": 6,
+    "games": 6,
+    "players": 4,
+    "play_rate": 0.6666666666666666,
+    "mean_p_base": 0.8793626214788351,
+    "median_age_h": 34.97088903541667,
+    "played_n": 4.0,
+    "cond_min_bias": 1.7492224819772497
+   },
+   {
+    "status": "GTD",
+    "player_games": 212,
+    "games": 168,
+    "players": 97,
+    "play_rate": 0.17452830188679244,
+    "mean_p_base": 0.22953530989970022,
+    "median_age_h": 75.9704550148611,
+    "played_n": 37.0,
+    "cond_min_bias": -1.7961118608177384
+   },
+   {
+    "status": "LONG_TERM_OUT",
+    "player_games": 95,
+    "games": 78,
+    "players": 22,
+    "play_rate": 0.0,
+    "mean_p_base": 0.0962681093453423,
+    "median_age_h": 216.19429428277778,
+    "played_n": NaN,
+    "cond_min_bias": NaN
+   },
+   {
+    "status": "NOT_LISTED",
+    "player_games": 103,
+    "games": 79,
+    "players": 42,
+    "play_rate": 0.7475728155339806,
+    "mean_p_base": 0.7067597607558832,
+    "median_age_h": 133.24696575416667,
+    "played_n": 77.0,
+    "cond_min_bias": 0.32006210716033356
+   },
+   {
+    "status": "NO_REPORT",
+    "player_games": 37769,
+    "games": 831,
+    "players": 7970,
+    "play_rate": 0.4538642802298181,
+    "mean_p_base": 0.4660158649198634,
+    "median_age_h": NaN,
+    "played_n": 17142.0,
+    "cond_min_bias": -0.023375909263913877
+   },
+   {
+    "status": "OUT",
+    "player_games": 194,
+    "games": 163,
+    "players": 73,
+    "play_rate": 0.015463917525773196,
+    "mean_p_base": 0.20784293837675094,
+    "median_age_h": 96.19429428277778,
+    "played_n": 3.0,
+    "cond_min_bias": -0.9470624669031084
+   },
+   {
+    "status": "QUESTIONABLE",
+    "player_games": 13,
+    "games": 10,
+    "players": 11,
+    "play_rate": 0.7692307692307693,
+    "mean_p_base": 0.6295538906281952,
+    "median_age_h": 9.747504694722222,
+    "played_n": 10.0,
+    "cond_min_bias": 0.30213645781023607
+   },
+   {
+    "status": "RETURN_DESIGNATION",
+    "player_games": 5,
+    "games": 5,
+    "players": 4,
+    "play_rate": 0.6,
+    "mean_p_base": 0.47406540925457835,
+    "median_age_h": 104.8304120638889,
+    "played_n": 3.0,
+    "cond_min_bias": 1.3384652307663583
+   },
+   {
+    "status": "UNKNOWN",
+    "player_games": 164,
+    "games": 109,
+    "players": 60,
+    "play_rate": 0.6524390243902439,
+    "mean_p_base": 0.6493152937591989,
+    "median_age_h": 80.89396477930556,
+    "played_n": 107.0,
+    "cond_min_bias": 1.1301086815990489
+   }
+  ],
+  "deterministic_out_realized_play": {
+   "OUT": [
+    3,
+    194
+   ],
+   "LONG_TERM_OUT": [
+    0,
+    95
+   ]
+  },
+  "chronological": {
+   "DOUBTFUL": {
+    "rows": 6,
+    "rows_scored_with_prior_fit": 5,
+    "logloss_base": 0.7904930599178275,
+    "logloss_adj": 0.6752613063657209,
+    "brier_base": 0.28916046439605303,
+    "brier_adj": 0.2522515421252519,
+    "paired_logloss_delta_game_bootstrap": [
+     -0.11523175355210655,
+     -0.5394959972727916,
+     0.19428330157989376
+    ]
+   },
+   "GTD": {
+    "rows": 212,
+    "rows_scored_with_prior_fit": 201,
+    "logloss_base": 0.6153412570393284,
+    "logloss_adj": 0.581634514142923,
+    "brier_base": 0.1744991225183484,
+    "brier_adj": 0.1575797400287257,
+    "paired_logloss_delta_game_bootstrap": [
+     -0.03370674289640532,
+     -0.08858802098560598,
+     0.02680726586534739
+    ]
+   },
+   "QUESTIONABLE": {
+    "rows": 13,
+    "rows_scored_with_prior_fit": 12,
+    "logloss_base": 0.4508711082651762,
+    "logloss_adj": 0.44788697914755726,
+    "brier_base": 0.12051543220864534,
+    "brier_adj": 0.12305595536364193,
+    "paired_logloss_delta_game_bootstrap": [
+     -0.0029841291176189166,
+     -0.05166703931945578,
+     0.03774270757759233
+    ]
+   },
+   "RETURN_DESIGNATION": {
+    "rows": 5,
+    "rows_scored_with_prior_fit": 4,
+    "logloss_base": 0.16941118551120424,
+    "logloss_adj": 0.17407669358480904,
+    "brier_base": 0.0385061031130135,
+    "brier_adj": 0.040417419211387466,
+    "paired_logloss_delta_game_bootstrap": null
+   },
+   "ACTIVE": {
+    "rows": 11,
+    "rows_scored_with_prior_fit": 10,
+    "logloss_base": 1.2057556627340635,
+    "logloss_adj": 1.1572070013839777,
+    "brier_base": 0.3062781905612741,
+    "brier_adj": 0.30325272890015,
+    "paired_logloss_delta_game_bootstrap": [
+     -0.048548661350086,
+     -0.14203636732184088,
+     0.02967583063493193
+    ]
+   },
+   "UNKNOWN": {
+    "rows": 164,
+    "rows_scored_with_prior_fit": 162,
+    "logloss_base": 0.5578099458341063,
+    "logloss_adj": 0.5765129338903348,
+    "brier_base": 0.17551268835310174,
+    "brier_adj": 0.17894445189050168,
+    "paired_logloss_delta_game_bootstrap": [
+     0.01870298805622845,
+     -0.010809949393490212,
+     0.04860011513499792
+    ]
+   },
+   "NOT_LISTED": {
+    "rows": 103,
+    "rows_scored_with_prior_fit": 101,
+    "logloss_base": 0.4996253945299985,
+    "logloss_adj": 0.5510749044213186,
+    "brier_base": 0.15506839707088044,
+    "brier_adj": 0.16845194910784053,
+    "paired_logloss_delta_game_bootstrap": [
+     0.05144950989132009,
+     0.015772237588653502,
+     0.09090981198960653
+    ]
+   }
+  },
+  "final_fit_all_rows": {
+   "estimates": {
+    "DOUBTFUL": {
+     "n": 6,
+     "plays": 4,
+     "mle": -1.3859449460798496,
+     "se": 0.9108404499653312,
+     "posterior": -0.8263043601908362,
+     "shrink": 0.4311626273447363,
+     "p_effect_at_mean_base": [
+      0.8793626214788354,
+      0.7613515783886394
+     ]
+    },
+    "GTD": {
+     "n": 212,
+     "plays": 37,
+     "mle": -0.8590875499445906,
+     "se": 0.2781995300146476,
+     "posterior": -0.8081623359390167,
+     "shrink": 0.06604033592922216,
+     "p_effect_at_mean_base": [
+      0.2295353098997002,
+      0.11721215844272914
+     ]
+    },
+    "QUESTIONABLE": {
+     "n": 13,
+     "plays": 10,
+     "mle": 1.517185358193399,
+     "se": 1.0508265727621695,
+     "posterior": 0.7110710247613893,
+     "shrink": 0.5022049771392552,
+     "p_effect_at_mean_base": [
+      0.629553890628195,
+      0.7758031757588476
+     ]
+    },
+    "RETURN_DESIGNATION": {
+     "n": 5,
+     "plays": 3,
+     "mle": 1.233271819429697,
+     "se": 1.4778067381358198,
+     "posterior": 0.3531416318402225,
+     "shrink": 0.6661412959311493,
+     "p_effect_at_mean_base": [
+      0.47406540925457835,
+      0.5620066821137768
+     ]
+    },
+    "ACTIVE": {
+     "n": 11,
+     "plays": 8,
+     "mle": 1.9771997514430295,
+     "se": 0.960147169231274,
+     "posterior": 1.0330330136215724,
+     "shrink": 0.45718719914959655,
+     "p_effect_at_mean_base": [
+      0.4820283647876514,
+      0.7233450895233577
+     ]
+    },
+    "UNKNOWN": {
+     "n": 164,
+     "plays": 107,
+     "mle": 0.024274184579965084,
+     "se": 0.21806874466853501,
+     "posterior": 0.019600835308286872,
+     "shrink": 0.04163753515738786,
+     "p_effect_at_mean_base": [
+      0.6493152937591989,
+      0.6537653344209814
+     ]
+    },
+    "NOT_LISTED": {
+     "n": 103,
+     "plays": 77,
+     "mle": 0.35039815455071166,
+     "se": 0.30005271105929954,
+     "posterior": 0.3170810304387631,
+     "shrink": 0.07600353454491399,
+     "p_effect_at_mean_base": [
+      0.7067597607558831,
+      0.7679514032166236
+     ]
+    }
+   },
+   "hyper": {
+    "mu": -0.08796467043422294,
+    "tau2": 1.09453998232899
+   },
+   "note": "development fit on the full redesignated window; NOT certified; probability effect shown at the category mean baseline"
+  }
+ },
+ "no_report_by_miss_streak": [
+  {
+   "b": "0",
+   "n": 17877,
+   "play": 0.8801812384628294,
+   "p_base": 0.8887487447765263
+  },
+  {
+   "b": "1",
+   "n": 2326,
+   "play": 0.38005159071367156,
+   "p_base": 0.38769659190194894
+  },
+  {
+   "b": "2-3",
+   "n": 7322,
+   "play": 0.055449330783938815,
+   "p_base": 0.09042080794274426
+  },
+  {
+   "b": "4+",
+   "n": 10265,
+   "play": 0.011592791037506088,
+   "p_base": 0.01535658690325008
+  }
+ ]
+}

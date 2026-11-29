@@ -26,6 +26,14 @@ from tests.test_walkforward_units import _daily_copy
 
 LOCAL = pytest.mark.skipif(not (PV.LB_FEATURES.exists() and PC.HISTORY_CANONICAL.exists()), reason="frozen local stores not present")
 
+@pytest.fixture(scope="module", autouse=True)
+def _s10_incumbent_path():
+    """Bit-exact reproduction of the frozen store / fit is pinned on the pre-S10 path (tests/conftest.s10_incumbent)."""
+    from tests.conftest import s10_incumbent
+    with s10_incumbent():
+        yield
+
+
 
 # ============================================================================ B. season guard
 def test_guard_is_scoped_and_restored_after_success():

@@ -1,0 +1,135 @@
+{
+ "objective": "NLL of observed exact-5 starter sets + 0.5 l2 |beta|^2 (log-domain ESP normalizer)",
+ "train": "F2025 team-games with disposition FIT",
+ "team_state_dispositions": {
+  "FIT": 11303,
+  "SOURCE_STARTERS_NOT_5": 208,
+  "INFEASIBLE_LT5_ELIGIBLE": 3
+ },
+ "team_games_fit": 11303,
+ "candidates": 254173,
+ "scaling": "within-team demeaned, divided by the within-team sd of the F2025 fit period (tip < 2025-02-01)",
+ "within_team_sd": {
+  "logit_pA": 4.010147563063968,
+  "st_l5": 0.38671238060971663,
+  "st_last": 0.41107185837312177,
+  "st_season": 0.37241886452305323,
+  "min_mu10": 0.840076283952194,
+  "min_mu10_sq": 3.0448800924457777,
+  "log1p_miss": 1.0852761772119934,
+  "opener_x_min_mu10": 0.027045090768201253,
+  "never_appeared": 0.4728442566643053,
+  "min_l3_10": 0.8572063420061526
+ },
+ "dropped_unidentified": [],
+ "l2_grid_inner_split": {
+  "0.0": {
+   "val_negll_per_team_game": 1.5962840901863549,
+   "max_abs_coef": 1.3253989909311812,
+   "converged": true
+  },
+  "1.0": {
+   "val_negll_per_team_game": 1.596123128147115,
+   "max_abs_coef": 1.3000885687827948,
+   "converged": true
+  },
+  "10.0": {
+   "val_negll_per_team_game": 1.5952092874523662,
+   "max_abs_coef": 1.1188456215082376,
+   "converged": true
+  },
+  "100.0": {
+   "val_negll_per_team_game": 1.5955422593248811,
+   "max_abs_coef": 0.767925462099491,
+   "converged": true
+  }
+ },
+ "l2": 10.0,
+ "baseline_pA_minmu_val_negll_per_team_game": 2.4298116896730155,
+ "optimizer": {
+  "library": "scipy.optimize.minimize L-BFGS-B",
+  "initial_objective": 114906.45386925084,
+  "final_objective": 19697.789001654597,
+  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+  "success": true,
+  "nit": 63,
+  "nfev": 69,
+  "max_abs_gradient": 0.0006546837929908289,
+  "nonfinite_trial_evaluations": 0,
+  "hessian_eig_min": 85.54245639933511,
+  "hessian_eig_max": 39232.04121921908,
+  "condition_number": 458.62654488285204
+ },
+ "coef": {
+  "logit_pA": 0.2552462867134354,
+  "st_l5": 0.43358409525123476,
+  "st_last": 0.7424115468996119,
+  "st_season": 0.19342601284293884,
+  "min_mu10": 0.9130454499067592,
+  "min_mu10_sq": -0.2745575170886488,
+  "log1p_miss": -0.9630573091414061,
+  "opener_x_min_mu10": 0.0769966647231775,
+  "never_appeared": -0.9874061032224389,
+  "min_l3_10": 0.31023502221718624
+ },
+ "se_bootstrap_game_cluster_B50": {
+  "logit_pA": 0.06237706199042044,
+  "st_l5": 0.024501729455912908,
+  "st_last": 0.011889952532136865,
+  "st_season": 0.02650587969796054,
+  "min_mu10": 0.08078880293468656,
+  "min_mu10_sq": 0.054187794420442956,
+  "log1p_miss": 0.05380885228285937,
+  "opener_x_min_mu10": 0.015200827058336384,
+  "never_appeared": 0.09230860454343355,
+  "min_l3_10": 0.03856068216933047
+ },
+ "split_half": {
+  "fit_period": {
+   "logit_pA": 0.21791579867540095,
+   "st_l5": 0.33923827673698115,
+   "st_last": 0.7671475985756193,
+   "st_season": 0.19150829646591558,
+   "min_mu10": 1.1188456215082376,
+   "min_mu10_sq": -0.31307078681656064,
+   "log1p_miss": -0.9565330552952082,
+   "opener_x_min_mu10": 0.07254722596066013,
+   "never_appeared": -1.0208679962988514,
+   "min_l3_10": 0.28768386637880716
+  },
+  "validate_period": {
+   "logit_pA": 0.4459479064729856,
+   "st_l5": 0.5357343265858754,
+   "st_last": 0.7176706083964649,
+   "st_season": 0.32000261410515607,
+   "min_mu10": 0.2831832110488287,
+   "min_mu10_sq": -0.10223518647714626,
+   "log1p_miss": -0.9253785227869548,
+   "opener_x_min_mu10": 0.0,
+   "never_appeared": -0.6274899559003431,
+   "min_l3_10": 0.4244412694824684
+  }
+ },
+ "in_sample": {
+  "brier": 0.029490611098315377,
+  "pi_sum_max_dev": 1.0302869668521453e-13,
+  "pi_min": 9.402929851251883e-06,
+  "pi_max": 0.9959298242738261
+ },
+ "root_cause": {
+  "objective_at_zero": 114906.45386925084,
+  "finite_at_zero": true,
+  "max_abs_gradient_at_zero": 93121.30953695448,
+  "first_trial_step_norm": 227490.52327292244,
+  "first_trial_objective": -Infinity,
+  "first_trial_gradient_finite": false,
+  "team_games": 11303,
+  "team_games_e5_zero": 11303,
+  "team_games_nonfinite_pi": 11303,
+  "team_games_fewer_than_5_nonzero_weights": 11303,
+  "utility_spread_within_team_median": 1676416.2622267157,
+  "utility_spread_within_team_max": 1918305.3698122748,
+  "eligible_counts_min": 7,
+  "diagnosis": "UNDERFLOW in the linear-domain ESP under an EXCESSIVE first optimizer step: the custom L-BFGS took beta = -g (unit step, |g| summed over all team-games) -> within-team utility spreads of order 1676416; exp(u - max u) underflows to 0 for all but < 5 candidates in 11303 team-games, so e_5 = 0 -> log(0) = -inf and pi = 0/0 = NaN. Not cardinality (min eligible 7 >= 5), not missing features (0 nonfinite), not the recursion (exact vs enumeration) and not the gradient (finite-difference exact) at finite utilities."
+ }
+}

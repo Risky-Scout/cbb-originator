@@ -1,0 +1,227 @@
+{
+ "candidate_id": "CBB_STAGE09_S9_CORE_V1",
+ "module": {
+  "path": "cbb_platform/prod/rotation_s9.py",
+  "id": "CBB_STAGE09_ROTATION_V1",
+  "ENABLED": false
+ },
+ "params": {
+  "path": "cbb_platform/prod/rotation_s9_params.json",
+  "sha256": "98825f2d1bb2bc62c901f7d468e537fb146d791c22c4d6fc15b8f966eef75945",
+  "pinned_in_module": "PARAMS_SHA256; params() raises ParamsIntegrityError on mismatch"
+ },
+ "incumbent_A0": {
+  "identity": "v2 marginal V1REF annual-refit OOS forecasts (modeling/v2_oos/oos_forecasts_phase1b_v1ref.parquet, sha256 d0859e48763ed0ce68a0be72c82ec7f7f5d0989c88e90a4b0c214c6d7fa8e425) + production PS2 minutes draw + JM1 stat propagation",
+  "reproducibility": "re-prediction through the frozen states with the incumbent (id-tiebroken) rank reproduces stored p_play, min_mu and all 7 stat means with max abs diff 0.0 for F2024, F2025, F2026 (results/b2_repredict_check.json, chrono check)",
+  "state_files": "modeling/player_props_v2/states/F{2024,2025,2026}_ANNUAL_REFIT_V1REF.json (unchanged)"
+ },
+ "runtime_consumers": [],
+ "runtime_consumers_note": "no production or shadow code path imports rotation_s9 (grep 2026-11-28); research scripts and tests only",
+ "formulation": {
+  "role_rank": "key = coalesce(pr_l5_min_per_app * pr_l5_appearances, 0); rank_hf = average rank of key (descending) within (game, team) over the FULL candidate population; tier TOP5 <= 5 < ROTATION <= 8 < BENCH",
+  "marginal_inputs": "p_base, mu_hf, sigma_hf, stat means = frozen V1REF states evaluated with rank_hf in place of role_l5_minutes_rank (no refit)",
+  "B2_unknown_role": "rows with key == 0: mu_core = clip(c0 + c1 mu_hf + c2 [tgi == 0] + c3 [COLD_NO_HISTORY], 1, 45); else mu_core = mu_hf",
+  "hookA": "logit pA = a + b logit(p_base) + z' beta, z = (x - mean) / sd with the stored F2025 standardization (16 causal features incl. hash-free tier and tier x logit interactions); ridge on beta with lam_eff = 0.3 n / 1e4, a and b unpenalized; IRLS",
+  "status": "OUT / SUSPENDED / INELIGIBLE / LONG_TERM_OUT -> p = 0 and starter-excluded; graded statuses shift logit pA by the adapter (all 0: UNESTIMATED_BASELINE_PENDING_DATA)",
+  "hookB": "u_i = sum_c coef_c x_ic / sd_c over 10 features (logit pA, start history, mu_core / 10 and its square, log1p miss streak, opener x mu_core / 10, never appeared, recent minutes / 10); P(S) = prod_{i in S} e^{u_i} / e_5(e^u) over the team's eligible candidates (log-domain ESP), exact clamps WILL_START / CONFIRMED_RESERVE; l2 = 10, L-BFGS-B",
+  "participation": "starters play; non-starter i plays with q_i = clip((pA_i - pi_i) / (1 - pi_i), 0, 1) -> P(play) = pi + (1 - pi) q (equals pA unless pi > pA)",
+  "minutes_B1": "s = sigma_hf 40 / E[D]; bin = 0 if mu_core <= 1 else 1 + #edges <= mu_core 40 / E[D]; target = floor_target (bin 0) or mu_core 40 / E[D]; location m solves mean_k clip(m + s q_bin,k, 0, 40) = target (400-point discrete law); draw Y_reg = clip(m + s q_bin, floor(U 400), 0, 40), M = Y_reg D / 40 with D = 40 + 5 K, one K per game from P_OT",
+  "stats": "conditional NB(mu_s (max(M, 1) / mu_hf)^beta_s, phi_s) with the frozen JM1 beta / phi; combos by convolution",
+  "joint_allocation": "NONE: players' minutes are drawn independently given D; team totals are not conserved"
+ },
+ "fitted_values": {
+  "B2": {
+   "coef[c0, c1, c2 opener, c3 cold_no_history]": [
+    -33.66397432556439,
+    3.2306895969411813,
+    -10.954279778822363,
+    15.023515914707712
+   ],
+   "se_bootstrap": [
+    3.595774807131356,
+    0.25278705626526765,
+    1.5756667199077101,
+    1.8039577817959436
+   ],
+   "lambda": 1.0,
+   "lambda_grid": [
+    "1.0",
+    "3.0",
+    "10.0",
+    "30.0",
+    "100.0",
+    "300.0"
+   ],
+   "n": 2535,
+   "fit_range_mu_hf_q05_q95": [
+    12.092670189992575,
+    21.42251904840791
+   ],
+   "flag": "lambda at the lower grid boundary; slope 3.23 (definition: coefficient on mu_hf in minutes per minute, unstandardized)"
+  },
+  "hookA": {
+   "coef": {
+    "intercept": 0.15813715497379774,
+    "logit_p_base": 1.1718729172413034,
+    "abs_new": -0.0020956480951667953,
+    "abs_2_3": 0.013487579255861793,
+    "abs_4p": 0.039739637872137586,
+    "never_appeared": -0.5706066194805479,
+    "opener": 0.06776395862685518,
+    "early_1_4": 0.03304162885526981,
+    "st_l5": 0.162851342216171,
+    "app_l5": 0.38993451825044195,
+    "rotation": 0.26132437680542475,
+    "bench": 0.49426918035937173,
+    "lp0_x_rotation": -0.0529859289973356,
+    "lp0_x_bench": -1.3541040144549503,
+    "abs_new_x_st_l5": -0.09247786127691454,
+    "cold_early": -0.07407113782596843,
+    "cold_no_history": -0.020546162385801037,
+    "cold_transfer": 0.028426987800627954
+   },
+   "se_bootstrap_B200": {
+    "intercept": 0.03813824156812342,
+    "logit_p_base": 0.025816954907241695,
+    "abs_new": 0.008549522172921178,
+    "abs_2_3": 0.008327277615653978,
+    "abs_4p": 0.015361979482338755,
+    "never_appeared": 0.04772094142499437,
+    "opener": 0.009175747020140844,
+    "early_1_4": 0.013763342706306487,
+    "st_l5": 0.019168038927269128,
+    "app_l5": 0.03073825080400678,
+    "rotation": 0.02371001447541403,
+    "bench": 0.028434258699869944,
+    "lp0_x_rotation": 0.032116484901951535,
+    "lp0_x_bench": 0.06348477988265032,
+    "abs_new_x_st_l5": 0.005594034631885803,
+    "cold_early": 0.020820276530307522,
+    "cold_no_history": 0.02063843649958079,
+    "cold_transfer": 0.00943207640016076
+   },
+   "lambda": 0.3,
+   "lambda_effective": 7.734839999999999,
+   "n": 257828,
+   "condition_number": 523.0698742520786
+  },
+  "hookB": {
+   "coef": {
+    "logit_pA": 0.24389725903388504,
+    "st_l5": 0.4336798589323386,
+    "st_last": 0.7446400769299236,
+    "st_season": 0.18903015229797768,
+    "min_mu10": 1.1184321999465678,
+    "min_mu10_sq": -0.314273126351141,
+    "log1p_miss": -1.1135589185849257,
+    "opener_x_min_mu10": 0.07446551267728117,
+    "never_appeared": -0.8488442157318946,
+    "min_l3_10": 0.3828088089438418
+   },
+   "se_bootstrap_B30": {
+    "logit_pA": 0.07075802826225634,
+    "st_l5": 0.025029986421873502,
+    "st_last": 0.014614881459643894,
+    "st_season": 0.017707462535640324,
+    "min_mu10": 0.0932512011810591,
+    "min_mu10_sq": 0.05999905440823464,
+    "log1p_miss": 0.07844210361422842,
+    "opener_x_min_mu10": 0.006858853275035995,
+    "never_appeared": 0.06779537094128786,
+    "min_l3_10": 0.04292836633393368
+   },
+   "within_team_sd": {
+    "logit_pA": 4.199138095861705,
+    "st_l5": 0.3877781620625745,
+    "st_last": 0.41119524165150306,
+    "st_season": 0.3652571964677003,
+    "min_mu10": 1.0192528195687998,
+    "min_mu10_sq": 3.3850970978801747,
+    "log1p_miss": 1.2641046128098796,
+    "opener_x_min_mu10": 0.02843032897634096,
+    "never_appeared": 0.47322157513230867,
+    "min_l3_10": 1.0413112538571612
+   },
+   "l2": 10.0,
+   "converged": true,
+   "nit": 56,
+   "max_abs_gradient": 0.0007687539208733885,
+   "condition_number": 553.6600356471905,
+   "dispositions": {
+    "FIT": 11303,
+    "SOURCE_STARTERS_NOT_5": 208,
+    "INFEASIBLE_LT5_ELIGIBLE": 3
+   }
+  },
+  "B1": {
+   "tables": "31 x 400 standardized residual quantiles of F2024 played rows (floor bin n 1,089, 30 equal-count bins n 3,694)",
+   "floor_target_reg": 1.850709111315172,
+   "e_dur": 40.36796627149774,
+   "p_ot": [
+    0.9390688484443702,
+    0.05057883898257917,
+    0.008348639171814994,
+    0.0016975566316023822,
+    0.00030611676963321647
+   ]
+  },
+  "status_adapter": {
+   "DOUBTFUL": {
+    "n": 0,
+    "posterior_shift": 0.0,
+    "classification": "UNESTIMATED_BASELINE_PENDING_DATA"
+   },
+   "GTD": {
+    "n": 0,
+    "posterior_shift": 0.0,
+    "classification": "UNESTIMATED_BASELINE_PENDING_DATA"
+   },
+   "QUESTIONABLE": {
+    "n": 0,
+    "posterior_shift": 0.0,
+    "classification": "UNESTIMATED_BASELINE_PENDING_DATA"
+   },
+   "ACTIVE": {
+    "n": 0,
+    "posterior_shift": 0.0,
+    "classification": "UNESTIMATED_BASELINE_PENDING_DATA"
+   }
+  }
+ },
+ "training_data": {
+  "hookA_hookB": "F2025 all games (2024-25)",
+  "B1_B2": "F2024 (2023-24)",
+  "hyperparameter_selection": "Hook A lambda and Hook B l2 on an F2025 inner time split (fit < 2025-02-01 <= validate)"
+ },
+ "rejected_not_integrated": [
+  "B4_shock (shock_adjust stays in the module, unused unless candidate == S9_FINAL)",
+  "B3",
+  "JM2 grid",
+  "Gaussian A1",
+  "C / D projection"
+ ],
+ "scorer_input_contract": "shadow_score requires role_rank_hf computed on the full candidate population, or a roster_manifest; incomplete teams -> DEGRADED_INCOMPLETE_CANDIDATE_POPULATION with NaN outputs; nothing silently re-ranked",
+ "prospective_status_dataset": {
+  "unit": "one row per (pregame status observation, candidate, game) captured before the official cutoff",
+  "fields": [
+   "game_id",
+   "team_id",
+   "player_id",
+   "source (authorized feed id)",
+   "status (raw + normalized)",
+   "observed_at_utc",
+   "cutoff_utc",
+   "horizon_minutes = cutoff - observed_at",
+   "baseline_p_play (S9_CORE pA before status)",
+   "baseline_p_start",
+   "role_tier_hf",
+   "mu_core",
+   "forecast_receipt_id",
+   "realized_participation (label, post-game)",
+   "realized_minutes",
+   "realized_starter"
+  ],
+  "eligibility": "games tipped after 2026-11-28T03:05Z whose status observation and S9_CORE receipt both precede the cutoff; PROTECTED-window observations excluded",
+  "refit": "fit_status_adapter on (status, played, p_model = baseline_p_play); estimation_status flips to ESTIMATED per status only when n > 0"
+ }
+}

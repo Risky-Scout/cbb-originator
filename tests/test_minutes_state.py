@@ -45,5 +45,9 @@ def test_mapped_draw_shifts_state_mass_for_starters():
     assert (new >= 28).mean() > (base >= 28).mean()            # 28+ band median above min_mu (TRAIN)
 
 
-def test_engine_names_ps2_last():
+def test_engine_names_ps2_last(monkeypatch):
+    """With the S10 B1 minutes law on, B1 supersedes PS2 as the last minutes component; with it off, PS2 is last."""
+    from cbb_platform.prod import minutes_b1 as MB1
+    assert ENG.engine_id().split("#")[0].endswith("+PI2+B1")
+    monkeypatch.setattr(MB1, "ENABLED", False)
     assert ENG.engine_id().split("#")[0].endswith("+PI2+PS2")

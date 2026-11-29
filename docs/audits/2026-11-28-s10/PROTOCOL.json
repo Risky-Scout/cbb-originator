@@ -1,0 +1,51 @@
+{
+ "protocol": "CBB-S10-CHECKPOINT-A-PROTOCOL-1",
+ "declared_at_utc": "2026-11-28T18:55Z",
+ "frozen_before": "any Gate 2 evaluation scoring (the native refit s10_native_refit.py had run; its outputs are forecasts only, no outcome was examined)",
+ "benchmark": "CBB-S08-BENCHMARK-20261128 (unchanged)",
+ "incumbent_identity": {
+  "corrected_incumbent_for_comparison": "7d160b1c7c5a02db834793954924c4ff240a0690 player marginal law = V1REF annual-refit states (modeling/player_props_v2/states/F*_ANNUAL_REFIT_V1REF.json) + clip(min_mu + min_sigma*PS2(z),0,60)*D/E[D]",
+  "active_droplet_release": "9f65e7f9196c21a15811560d14c9974cb0bb2d7f (Stage 07 7d160b1 NOT deployed: /root/cbb-s7-deploy.state = NOT_DEPLOYED_WINDOWS_EXHAUSTED)"
+ },
+ "arms": {
+  "A0": "incumbent (M0)",
+  "S9C": "frozen sealed S9_CORE (rotation_s9_params.json sha256 98825f2d...), F2026 only (its Hook A/B were fitted on F2025)",
+  "M1_RAW": "native hash-free refit (s10_native_refit.py: average-rank role_l5_minutes_rank, annual refit V1REF, train <= F-1) p_nat / mu_nat / sigma_nat / stat means, + B1 sealed positive-support minutes law (accepted Stage 09). No Hook A/B, no starters, no B2 prior.",
+  "M1": "M1_RAW + Hook A (participation recalibration, lambda 0.3 fixed) and Hook B (exact-5 conditional-logit starters, l2 10 fixed) REFIT ON NATIVE INPUTS with EXPANDING MONTHLY CHRONOLOGICAL FOLDS (training rows tipped strictly before the first day of the evaluation month; F2025 November has no prior native OOS participation rows -> hooks are identity there and that month is reported separately). No B2 unknown-role prior (the prior that caused the COLD_NO_HISTORY blocker is dropped; native refit handles rank-key-0 rows)."
+ },
+ "M2_joint": "NOT RUN in Checkpoint A. JM2 (18 configs), B3 and C/D projections are rejected; no new joint allocator addresses a demonstrated failure mechanism yet (the dominant failure is unobserved roster omission, addressed by the roster-coverage detector first). Classified REJECTED_CHALLENGER / not attempted.",
+ "populations": {
+  "F2025_DEV": "2024-25 season eligible rows with native OOS p (states trained <= 2023-24). Exposure: TRAIN in Stage 09 (Hook fits, selection grid) -> development only.",
+  "F2026_CHRONO": "2025-26 season eligible rows (states trained <= 2024-25; hooks trained on F2025 + earlier F2026 months). Exposure: Stage 09 INNER (viewed) -> chronologically valid development evidence, NOT independent certification.",
+  "LIVE_2026_27": "Redesignated from PROTECTED (Stage 09) to DEVELOPMENT under owner authorization (directive section 3.4) for Gate 3 availability estimation only."
+ },
+ "eligibility": "Stage 09 s9_rows eligible rows (finite min_mu/min_sigma, participation_status in {PLAYED, DNP_CONFIRMED}); identical rows for every arm",
+ "simulation": "400 draws per row; common random numbers per game (seed 20261129 + game id); one OT duration draw per game shared by both teams",
+ "primary_losses": {
+  "participation": "Bernoulli log loss (Brier secondary)",
+  "starters": "per-candidate Bernoulli log loss of p_start; top-5 exact / overlap",
+  "minutes": "CRPS conditional on playing (primary) and unconditional",
+  "downstream": "CRPS of participation-conditional PMF on played rows, 12 stats"
+ },
+ "acceptance_M1_vs_A0_on_F2026_CHRONO": {
+  "improve": "paired game-cluster 95% CI upper bound < 0 for conditional minutes CRPS, unconditional minutes CRPS and participation log loss",
+  "protected": {
+   "cond_minutes_crps_by_tier(TOP5,ROTATION,BENCH)": "UB <= +0.02",
+   "cond_minutes_crps_COLD_NO_HISTORY": "UB <= +0.02",
+   "participation_logloss_by_tier_and_COLD": "UB <= +0.002",
+   "openers_tgi_le_2_and_p_gt_0.97_conditional_bias": "|bias| may not worsen by more than 0.10 min",
+   "downstream_per_stat_crps": "UB <= +0.5% of A0 level"
+  },
+  "F2025_DEV_must_not_contradict": "same improve rule reported; a failure is reported, not hidden"
+ },
+ "inference": "paired game-cluster bootstrap B = 1000 seed 20261129; sensitivity: date-cluster bootstrap B = 1000",
+ "search_budget": "no hyperparameter search in Gate 2; Hook penalties fixed at Stage 09 values; exactly the four arms above",
+ "roster_coverage_detector": "logistic risk model of team-game regulation out-of-candidate-set minutes >= 10, features pregame-knowable (team game index, month, candidate count, rotation depth L5, sum of L5 minutes shares, returning-minute share, cold-start counts); fit F2024 -> evaluated F2025 and F2026 (chronological); report AUC, calibration, sensitivity at fixed false-positive rates",
+ "gate3_rotowire": "logit p = logit p_base + delta_status; p_base = the production pregame p_play of the scored run (pre-availability); status = production rotowire_feed.player_state at the run's as-of; empirical-Bayes partial pooling of uncertain categories; expanding daily chronological folds (fit on games completed before each evaluation date)",
+ "addendum_1_post_hoc": {
+  "declared_at_utc": "2026-11-28T21:40Z",
+  "after": "viewing the F2026/F2025 M1 vs A0 reports",
+  "candidate": "M1H = M1 with Hook A/B NOT applied to COLD_NO_HISTORY rows (native p_nat kept for them); diagnostic computed on participation log loss only (row-level, ignoring team starter-fill coupling)",
+  "classification": "POST_HOC_DEVELOPMENT_CANDIDATE: selected after viewing both evaluation seasons; requires prospective SHADOW confirmation; not an acceptance under this protocol"
+ }
+}

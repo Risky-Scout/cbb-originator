@@ -1,0 +1,41 @@
+{
+ "id": "CBB-S10-CHECKPOINT-B-PROTOCOL-1",
+ "frozen_utc": "2026-11-29T05:20Z",
+ "frozen_before": "any Gate 4 / 5 / 6 scoring of a Checkpoint B candidate",
+ "baseline_champion": "M1_RAW (native hash-free refit + B1 minutes law; Checkpoint A accepted)",
+ "shadow_comparator": "M1H (M1 hooks, identity for COLD_NO_HISTORY) -- shadow only, never scored for promotion here",
+ "folds": {
+  "fit": "every Checkpoint B parameter is fitted on rows strictly before the evaluated fold: F2025 (2024-25) for F2026 (2025-26); 2026-27 live rows (DEVELOPMENT, Gate 3 population) scored with parameters fitted through F2026 only",
+  "certification": "none of F2025 / F2026 / 2026-27-to-date certifies (all previously viewed); results are development evidence; prospective confirmation required"
+ },
+ "harness": "docs/audits/2026-11-28-s10/scripts/s10_harness.py (common random numbers per game; game + date cluster bootstrap B=1000) extended by scripts/ckb_gate4.py with additional arms only (sim / report code unchanged)",
+ "excluded": [
+  "JM2",
+  "B3",
+  "B4_shock (pregame shock-delta teammate reallocation + return ramp)",
+  "Hook A cold start",
+  "broad audits"
+ ],
+ "gate4": {
+  "RFA1_return_from_absence": {
+   "population": "played-history candidates with h_miss_streak >= 1 and h_app_n >= 1 (the Checkpoint A return-from-absence cell)",
+   "cells": "miss streak {1, 2-3, 4+} x role tier {TOP5_MINUTES, ROTATION_6_8, BENCH_9PLUS} (9 cells)",
+   "estimator": "delta_c = sum(y_min - mu_nat) / (n_c + K), played rows of F2025, K = 100 (shrink to 0); additive on the conditional minutes mean, mu' = max(mu + delta_c, 0.5)",
+   "propagation": "min_mu -> mu'; the 7 stat means x (mu'/mu)^beta_s (beta = sealed JM1 log_minutes_ratio coefficients) -- the exact production implementation; P(play) unchanged",
+   "accept": "F2026 vs M1_RAW: return-from-absence cell conditional minutes CRPS 95% game-CI upper < 0; overall crps_c and crps_u game-CI upper <= +0.0005; every protected cell and all 12 stats as the Checkpoint A protected rules"
+  },
+  "RPL1_replacement_minutes": {
+   "definition": "E_out(team-game) = sum over that team's candidates with h_miss_streak >= 1 and h_min_l3 >= 15 of (1 - p_nat) * h_min_l3 (expected rotation minutes missing on pregame evidence)",
+   "estimator": "OLS of teammates' played-row minutes residual (y_min - mu_nat) on E_out * mu_nat / sum_team(mu_nat), by tier, F2025; reported with game-cluster SE",
+   "adopt_only_if": "coefficient significant (|t| > 2) in F2025 AND the arm passes the RFA1 accept rule on F2026; otherwise ESTIMATED_NOT_ADOPTED (no B4_shock-type reallocation is run)"
+  },
+  "OPP1_stat_opportunity": {
+   "definition": "per-minute rate residual of the 7 base stats for teammates vs E_out share (same regressor as RPL1)",
+   "estimator": "OLS on F2025 played rows with y_min >= 10, rate residual = y_s / y_min - mu_s / mu_nat",
+   "adopt_only_if": "|t| > 2 in F2025 and F2026 with the same sign; otherwise ESTIMATED_NOT_ADOPTED"
+  },
+  "hookB_starter_promotion": "NOT TESTED here (M1 hooks rejected in Checkpoint A; M1H remains shadow)",
+  "double_counting": "RFA1 acts on min_mu only; CTX1 / PI2 / DEV1 / RA2 / PTSC1 / TOVT1 act on stat means after the marginal and none conditions on the miss streak; RFA1 propagates to stats only through the sealed minutes elasticity",
+  "clarification_1_before_RPL1_scoring_2026-11-29T05:40Z": "RPL1 arm M1RP = RFA1 + RPL1 (mu' += coef_tier(F2025) * share_out for non-returner teammates) + OPP1 STL (the only stat meeting its rule: t -4.1 F2025 / -5.2 F2026); evaluated vs M1R with the gate4 accept rule, the targeted-cell clause applied to teammates with share_out > 0 instead of the return-from-absence cell. Fit diagnostics (results/ckb_gate4_fit.json) were viewed before this clarification; no F2026 arm score was."
+ }
+}

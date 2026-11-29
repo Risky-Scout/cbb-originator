@@ -25,6 +25,14 @@ from cbb_platform.walkforward import training_rows as TR
 NEEDED = (PV.LB_FEATURES, PV.LB_LABELS, PC.HISTORY_CANONICAL, B.OOS_PATH, M.STATE_DIR / "F2026_ANNUAL_REFIT_V1REF.json")
 pytestmark = pytest.mark.skipif(not all(p.exists() for p in NEEDED), reason="frozen local stores not present")
 
+@pytest.fixture(scope="module", autouse=True)
+def _s10_incumbent_path():
+    """Bit-exact reproduction of the frozen store / fit is pinned on the pre-S10 path (tests/conftest.s10_incumbent)."""
+    from tests.conftest import s10_incumbent
+    with s10_incumbent():
+        yield
+
+
 
 def _eq(a: pd.DataFrame, b: pd.DataFrame) -> list[str]:
     """Exact for integers / strings; floats at the replay tolerance of tests/test_prod_replay.py (rtol = atol = 1e-12:

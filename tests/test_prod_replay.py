@@ -25,6 +25,14 @@ from cbb_platform.v2 import marginal as M, phase1b as B, provenance as PV, struc
 NEEDED = (PV.LB_FEATURES, PC.HISTORY_CANONICAL, B.OOS_PATH, M.STATE_DIR / "F2026_ANNUAL_REFIT_V1REF.json")
 pytestmark = pytest.mark.skipif(not all(p.exists() for p in NEEDED), reason="frozen local stores not present")
 
+@pytest.fixture(scope="module", autouse=True)
+def _s10_incumbent_path():
+    """Bit-exact reproduction of the frozen store / fit is pinned on the pre-S10 path (tests/conftest.s10_incumbent)."""
+    from tests.conftest import s10_incumbent
+    with s10_incumbent():
+        yield
+
+
 
 def _eq(a: pd.DataFrame, b: pd.DataFrame) -> list[str]:
     bad = []
