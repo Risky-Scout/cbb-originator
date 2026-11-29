@@ -41,10 +41,13 @@ def test_no_gate_path_reader_uses_the_cdf_table(monkeypatch):
     rng = np.random.default_rng(7)
     lm = np.log(rng.uniform(0.1, 20.0, size=8 * S.NS))[None, :] + 0.4 * rng.standard_normal((2000, 8 * S.NS))
     phi = np.array([0.0, 0.12, 0.3, 0.05, 0.9, 0.0, 0.2])
-    full, scorer = SM._FROZEN_MIXTURE_TABLES(lm, phi), SM._scorer_tables(lm, phi)
+    from cbb_platform.prod import dispersion_d5 as D5          # S10 Gate 5: the scorer applies D5 to phi first
     z = rng.standard_normal(lm.shape)
-    assert S.counts(scorer, z).tobytes() == S.counts(full, z).tobytes()
-    assert S.mixture_pmf(scorer, len(lm)).tobytes() == S.mixture_pmf(full, len(lm)).tobytes()
+    for d5_on in (False, True):
+        monkeypatch.setattr(D5, "ENABLED", d5_on)
+        full, scorer = SM._FROZEN_MIXTURE_TABLES(lm, D5.apply(phi)), SM._scorer_tables(lm, phi)
+        assert S.counts(scorer, z).tobytes() == S.counts(full, z).tobytes()
+        assert S.mixture_pmf(scorer, len(lm)).tobytes() == S.mixture_pmf(full, len(lm)).tobytes()
 
 
 def test_gates_call_the_bounded_checks():

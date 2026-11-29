@@ -21,9 +21,11 @@ from tests.test_prod_shadow_tick import Clock, _ctx
 @pytest.fixture(autouse=True)
 def _p2_off(monkeypatch):
     """These tests pin the block-partition memory refactor against the frozen function; the P2 PTS family
-    (prod.pts_compound, applied inside the same blocks) is pinned by tests/test_pts_compound.py."""
-    from cbb_platform.prod import pts_compound as PTC
+    (prod.pts_compound, applied inside the same blocks) is pinned by tests/test_pts_compound.py; the S10 D5 dispersion
+    multiplier by tests/test_dispersion_d5.py."""
+    from cbb_platform.prod import dispersion_d5 as D5, pts_compound as PTC
     monkeypatch.setattr(PTC, "PHI_N", None)
+    monkeypatch.setattr(D5, "ENABLED", False)    # S10 Gate 5 phi multiplier: pinned by test_dispersion_d5 / gate_memory
 
 def _lm(rng, sims, players, spread):
     base = np.log(rng.uniform(0.05, 25.0, size=players * S.NS))
