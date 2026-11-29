@@ -73,9 +73,10 @@ def test_engine_names_the_correction_and_the_ledger_incumbent(monkeypatch):
     # Stage 06: the incumbent includes PS2 (simulate_game applies it inside the ledger counterfactual). a4b0cb644c60 was
     # the pre-PS2 incumbent the context kappas were selected against; the tag change forces one consistent rebuild.
     # S10 Checkpoint B: B1 supersedes PS2 inside simulate_game -> a new incumbent tag (one consistent ledger rebuild).
-    assert ENG.pre_context_tag() == "79b3badb66ee"
-    from cbb_platform.prod import minutes_b1 as MB1, minutes_state as MS2
+    assert ENG.pre_context_tag() == "f37981890ea0"
+    from cbb_platform.prod import dispersion_d5 as D5, minutes_b1 as MB1, minutes_state as MS2
     monkeypatch.setattr(MB1, "ENABLED", False)
+    monkeypatch.setattr(D5, "ENABLED", False)                  # S10 Gate 5 D5 also part of the new incumbent
     assert ENG.pre_context_tag() == "af49d60f2175"
     monkeypatch.setattr(MS2, "ENABLED", False)
     assert ENG.pre_context_tag() == "a4b0cb644c60"                 # without PS2: the pre-Stage-06 incumbent

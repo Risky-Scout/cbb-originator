@@ -47,9 +47,11 @@ def test_install_restores_and_supersedes_ps2(monkeypatch):
 
 
 def test_engine_identity_b1_supersedes_ps2(monkeypatch):
-    assert ENG.engine_id().endswith("+PI2+B1#d97ddb3ca935") and "PS2" not in ENG.engine_id()
-    assert ENG.pre_context_tag() == "79b3badb66ee"
+    assert ENG.engine_id().endswith("+PI2+B1#866789e4cfa9") and "PS2" not in ENG.engine_id()
+    assert ENG.pre_context_tag() == "f37981890ea0"
+    from cbb_platform.prod import dispersion_d5 as D5
     monkeypatch.setattr(B, "ENABLED", False)
+    monkeypatch.setattr(D5, "ENABLED", False)                  # the PS2-era engine had no D5 (S10 Gate 5)
     assert ENG.engine_id() == "JM1_FINAL+RA2V1[AST,FG3M,STL,REB]+PTSC1[0]+TOVT1+DEV1+CTX1+PI2+PS2#972018d0ebf9"
     assert ENG.pre_context_tag() == "af49d60f2175"
 

@@ -13,7 +13,7 @@ A2_SWITCH = "2026-11-22T21:45:31.499302+00:00"           # Droplet `current` -> 
 
 def test_engine_id_is_deterministic_in_the_mathematics():
     eid = ENG.engine_id()
-    assert eid == "JM1_FINAL+RA2V1[AST,FG3M,STL,REB]+PTSC1[0]+TOVT1+DEV1+CTX1+PI2+B1#d97ddb3ca935" == ENG.engine_id()   # S10: B1 supersedes PS2
+    assert eid == "JM1_FINAL+RA2V1[AST,FG3M,STL,REB]+D5+PTSC1[0]+TOVT1+DEV1+CTX1+PI2+B1#866789e4cfa9" == ENG.engine_id()   # S10: B1 supersedes PS2; Gate 5 D5 dispersion
     with pytest.MonkeyPatch.context() as mp:
         mp.setattr(RA2, "PARAMS", {})
         mp.setattr(PTC, "PHI_N", None)
@@ -23,6 +23,8 @@ def test_engine_id_is_deterministic_in_the_mathematics():
         mp.setattr(PI, "ENABLED", False)
         mp.setattr(MS2, "ENABLED", False)
         mp.setattr(MB1, "ENABLED", False)
+        from cbb_platform.prod import dispersion_d5 as D5
+        mp.setattr(D5, "ENABLED", False)
         assert ENG.engine_id() == "JM1_FINAL"
     with pytest.MonkeyPatch.context() as mp:                # one changed constant -> a different engine
         mp.setattr(RA2, "PARAMS", {**RA2.PARAMS, "STL": RA2.PARAMS["STL"][:4] + (1.0,)})

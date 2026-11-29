@@ -62,7 +62,8 @@ def bounded_mixture_tables(lm: np.ndarray, phi: np.ndarray, kmax: int = S.L.KMAX
 
 
 def _scorer_tables(lm: np.ndarray, phi: np.ndarray, kmax: int = S.L.KMAX) -> dict:
-    return bounded_mixture_tables(lm, phi, kmax, keep=("pmf", "thr"))
+    from cbb_platform.prod import dispersion_d5 as D5               # S10 Gate 5: per-stat NB dispersion multiplier
+    return bounded_mixture_tables(lm, D5.apply(phi), kmax, keep=("pmf", "thr"))
 
 
 @contextmanager

@@ -35,13 +35,15 @@ ENGINE_HISTORY = (
 
 def _corrections() -> list[tuple[str, dict]]:
     """(tag, frozen constants) of every promoted scoring-time correction, in application order."""
-    from cbb_platform.prod import (context_adj as CX, dev_trend as DV, minutes_b1 as MB1, minutes_state as MS2, preseason_prior as PI, pts_compound as PTC,
+    from cbb_platform.prod import (context_adj as CX, dev_trend as DV, dispersion_d5 as D5, minutes_b1 as MB1, minutes_state as MS2, preseason_prior as PI, pts_compound as PTC,
                                    rate_a2 as RA2, tov_trend as TT)
     out = []
     if RA2.PARAMS:
         out.append((f"RA2V1[{','.join(RA2.PARAMS)}]", {"id": RA2.ID, "params": RA2.PARAMS, "w": list(RA2.W),
                                                        "d_clip": RA2.D_CLIP, "d_min": RA2.D_MIN_APPEARANCES,
                                                        "z_ref": RA2.Z_REF_MINUTES}))
+    if D5.enabled():                                   # S10 Gate 5: NB dispersion multiplier (before PTSC1 overwrites PTS)
+        out.append(("D5", {"id": D5.ID, "mult": D5.MULT}))
     if PTC.enabled():
         out.append((f"PTSC1[{PTC.PHI_N:g}]", {"id": PTC.ID, "pv": list(PTC.PV), "phi_n": PTC.PHI_N, "nmax": PTC.NMAX}))
     if TT.enabled():

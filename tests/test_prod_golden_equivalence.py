@@ -140,6 +140,8 @@ def capture_incumbent(work: Path) -> dict:
         mp.setattr(RRK, "ENABLED", False)                  # S10 B1 hash-free role rank off (frozen id-tiebreak rank)
         mp.setattr(RCV, "ENABLED", False)                  # S10 B1 ROSTER_COVERAGE_RISK disposition off
         mp.setattr(IN, "STATUS_LOGIT_DELTA", {})           # S10 B1 GTD logit shift off
+        from cbb_platform.prod import dispersion_d5 as D5S
+        mp.setattr(D5S, "ENABLED", False)                  # S10 Gate 5 D5 dispersion multiplier off
         mp.setattr(CX, "ENABLED", False)                   # 2026-11-25 OT1 + OC2 context off
         mp.setattr(DV, "ENABLED", False)                   # 2026-11-25 DV1 returning development off
         mp.setattr(RA2, "PARAMS", {})

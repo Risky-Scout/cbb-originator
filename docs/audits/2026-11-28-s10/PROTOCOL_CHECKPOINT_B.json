@@ -37,5 +37,34 @@
   "hookB_starter_promotion": "NOT TESTED here (M1 hooks rejected in Checkpoint A; M1H remains shadow)",
   "double_counting": "RFA1 acts on min_mu only; CTX1 / PI2 / DEV1 / RA2 / PTSC1 / TOVT1 act on stat means after the marginal and none conditions on the miss streak; RFA1 propagates to stats only through the sealed minutes elasticity",
   "clarification_1_before_RPL1_scoring_2026-11-29T05:40Z": "RPL1 arm M1RP = RFA1 + RPL1 (mu' += coef_tier(F2025) * share_out for non-returner teammates) + OPP1 STL (the only stat meeting its rule: t -4.1 F2025 / -5.2 F2026); evaluated vs M1R with the gate4 accept rule, the targeted-cell clause applied to teammates with share_out > 0 instead of the return-from-absence cell. Fit diagnostics (results/ckb_gate4_fit.json) were viewed before this clarification; no F2026 arm score was."
+ },
+ "timestamp_note": "frozen_utc 05:20Z / clarification 05:40Z were written ahead of the clock by the original session; file mtime 05:05Z UTC (see checkpoint_b_progress.json handoff). Amendments below carry real UTC times.",
+ "owner_decision_2026-11-29": "GTD -0.86 shift SHADOW-only (p_play_shadow_s10); official P(play) carries no graded-status shift.",
+ "gate5": {
+  "declared_utc": "2026-11-29T19:09Z",
+  "frozen_before": "any Gate 5 scoring",
+  "D5_PHI": {
+   "what": "per-stat NB conditional dispersion phi_s = m_s * sealed JM1 phi_s (harness PHI), m in {0.5,0.7,0.85,1.0,1.2,1.5,2.0}",
+   "baseline": "M1_RAW (champion; B1 minutes law, native means)",
+   "select": "m_s = argmin F2025 mean played-row CRPS of stat s (separable per base stat)",
+   "accept_per_stat": "F2026 paired game-cluster 95% CI upper < 0 for stat s CRPS(m_s) - CRPS(1.0); otherwise m_s = 1.0",
+   "protect": "F2026 every combo (PRA PR PA RA STOCKS) CRPS with the adopted phi vector: UB <= +0.5% of baseline level; PTS P(X=0|play) calibration reported by projected-PTS band (base vs adopted)",
+   "propagation": "production conditional_dispersion phi (sealed JM1 structure) multiplied by adopted m_s"
+  },
+  "not_run": "JM2, B3, B4_shock, Gate 4 arms (rejected), Hook A cold start"
+ },
+ "gate6": {
+  "declared_utc": "2026-11-29T19:09Z",
+  "frozen_before": "any Gate 6 location scoring (Gate 6 step-1 variance exploration already viewed and NOT adopted)",
+  "G6_LOC": {
+   "what": "market-independent calibration of the game means: pm' = c_b + s_b * pm (margin), pt' = e_b + t_b * pt (total), by games-played band b in {0-2,3-5,6-10,11+} (ngp = min season games of the two teams)",
+   "fit": "OLS of realized on predicted on the saved production-configuration walk-forward 2024 + 2025 (data/qa/large/game_20261125/g1_TP1P.parquet); never market lines",
+   "eval": "2026-27 live development (986 games; viewed in Stage 08 -> development evidence, not certification): margin and total Gaussian CRPS with the sealed variance law; spread / total side Brier at closing lines (scoring only)",
+   "accept": "margin CRPS AND total CRPS game-cluster CI upper <= 0 with at least one < 0, and neither spread nor O/U Brier CI lower > 0; else NOT ADOPTED"
+  },
+  "G6_GAMMA": {
+   "decision": "gamma 0.3 (availability bridge) UNSUPPORTED: no historical availability exposure in the walk-forward (RotoWire live only since 2026-11-26); stays SHADOW-only, recorded in the parameter registry; no estimate attempted",
+   "beta": "0.0 (walk-forward selected 2024-25; documented); unchanged"
+  }
  }
 }

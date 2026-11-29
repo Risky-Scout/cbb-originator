@@ -6,7 +6,7 @@
  "started_utc": "2026-11-29T03:00Z",
  "steps": {
   "B1": {
-   "status": "CODE_INTEGRATED_TESTS_GREEN_FULL_CI_PENDING",
+   "status": "DONE_CI_GREEN",
    "completed_utc": "2026-11-29T05:10Z",
    "items": {
     "hash_free_average_rank_sql": "DONE stage3/player_state.py (rank + (tie_count-1)/2, no id tiebreak); lockbox check: incumbent reproduced 3,229,691/3,229,691, hash-free changes 1,385,758 rows (= Checkpoint A)",
@@ -29,7 +29,14 @@
     ],
     "now_passing": "stage3 fingerprints, lockbox freeze, role rank (43 passed 2 skipped), shadow 29, rotowire_web 122, minutes_state 6, golden",
     "environmental_not_fixed": "test_stage2::test_no_unrelated_project_was_modified fails on an owner file outside the project (SSH root.docx changed); not a code defect; not edited",
-    "pending": "training_rows / replay / walkforward fit + finalize rerun"
+    "pending": "resolved: training_rows / replay / walkforward fit + finalize 29 passed on the pre-S10 path (tests/conftest.s10_incumbent)"
+   },
+   "commit": "b345aa7 (GTD shadow-only)",
+   "ci": {
+    "production": "46298739551",
+    "shadow": "46298739830",
+    "production_rerun": "46299199477 success (b345aa7)",
+    "production_first": "46298739551 failure (test_rate_a2_changes_only_its_stats: full-production capture vs incumbent saw S10 p_play/minutes) -> fixed in b345aa7"
    }
   },
   "B2_gate4": {
@@ -62,10 +69,34 @@
    "champion_after_gate4": "M1_RAW (unchanged)"
   },
   "B3_gate5": {
-   "status": "NOT_STARTED"
+   "status": "ACCEPTED_INTEGRATING",
+   "protocol": "gate5.D5_PHI declared 19:09Z",
+   "F2025_selected": {
+    "PTS": 1.2,
+    "REB": 2.0,
+    "AST": 1.5,
+    "FG3M": 1.5,
+    "STL": 1.5,
+    "BLK": 1.5,
+    "TOV": 0.5
+   },
+   "F2026_per_stat_delta_ci": {
+    "PTS": "-0.00102 [-0.00129,-0.00075]",
+    "REB": "-0.00042 [-0.00054,-0.00031]",
+    "AST": "-0.00008 [-0.00013,-0.00003]",
+    "FG3M": "-0.00004 [-0.00007,-0.00001]",
+    "STL": "-0.00007 [-0.00008,-0.00005]",
+    "BLK": "-0.00005 [-0.00008,-0.00002]",
+    "TOV": "0 (phi 0: Poisson, multiplier inert)"
+   },
+   "F2026_combos": "PRA -0.00142, PR -0.00168, PA -0.00062, RA -0.00063, STOCKS -0.00010 (all CI upper < 0)",
+   "production_vector": "PTS 1.0 (production PTS = PTSC1 compound law with its own PHI_N; NB phi does not apply), REB 2.0, AST/FG3M/STL/BLK 1.5, TOV 1.0; combo protection re-scored on the production vector (results/ckb_gate5_prodvec.json)",
+   "PTS_zero_mass_finding": "harness unit-step NB under-forecasts P(PTS=0|play) ~2x at every projected band (e.g. 2-4 pts: 0.19 vs 0.42 realized); dispersion does not fix it; production already replaces the PTS table with PTSC1 (built for this defect), which the harness does not model",
+   "module": "cbb_platform/prod/dispersion_d5.py (ENABLED switch, engine tag +D5, applied in simulate._scorer_tables); tests/test_dispersion_d5.py",
+   "engine": "JM1_FINAL+RA2V1[AST,FG3M,STL,REB]+D5+PTSC1[0]+TOVT1+DEV1+CTX1+PI2+B1#866789e4cfa9; pre_context_tag f37981890ea0 (one CTX1 ledger rebuild after deploy)"
   },
   "B4_gate6": {
-   "status": "STEP1_VARIANCE_EXPLORATORY_DONE",
+   "status": "COMPLETE_NO_ADOPTION",
    "classification": "EXPLORATORY (no Gate 6 pre-registration existed when run; not an acceptance)",
    "script": "scripts/ckb_gate6_var.py",
    "result": "results/ckb_gate6_var.json",
@@ -73,10 +104,26 @@
    "VAR2_fit_2024_2025": "margin a 11.02 c 0.119 tau 6.1 k 0.29; total a 16.46 c 0.021 tau 0.25 (BOUND) k 0.54; rho_mt 0.025 (sealed 0.056)",
    "eval_2027_vs_sealed": "margin CRPS -0.0035 [-0.0066,-0.0004], log -0.0019 [-0.0037,-0.0001], cov90 0.887 vs 0.888; total CRPS -0.0034 [-0.0097,+0.0032]; total O/U Brier +0.0004 [+0.0002,+0.0006] WORSE; spread Brier -0.0001 [-0.0002,+0.0000]",
    "key_finding": "spread side calibration slope vs CLOSING line = -0.33 under both laws (Gaussian proxy): model-vs-market disagreement is anti-predictive -> location (ratings) problem, not dispersion; variance re-estimation cannot fix the 0.42 slope / +0.0191 Brier",
-   "decision": "VAR2 NOT ADOPTED as a whole (total component worse, total tau at bound). Margin-only refit is a candidate for a pre-registered Gate 6 test on 2025-26 confirmation walk-forward."
+   "decision": "VAR2 NOT ADOPTED as a whole (total component worse, total tau at bound). Margin-only refit is a candidate for a pre-registered Gate 6 test on 2025-26 confirmation walk-forward.",
+   "G6_LOC": {
+    "protocol": "gate6.G6_LOC declared 19:09Z",
+    "result": "results/ckb_gate6_loc.json",
+    "ACCEPT": false,
+    "eval_2027_986": "margin CRPS +0.0118 [-0.0166,+0.0377]; total CRPS -0.0266 [-0.0756,+0.0204]; spread Brier +0.0006 [-0.0010,+0.0020]; O/U Brier -0.0009 [-0.0028,+0.0010]",
+    "fit_2024_2025_slopes": "margin 0.91-1.00 (not over-separated); total 0.86-0.91 (mild over-separation)",
+    "conclusion": "no market-independent location or dispersion correction is supported; the game model's deficit vs the market (spread slope -0.33 vs close) is information the market has, not a calibration defect. Gate 6 leaves the sealed game model unchanged."
+   },
+   "G6_GAMMA": "gamma 0.3 UNSUPPORTED (no historical availability exposure): SHADOW-only, registered; beta 0.0 unchanged"
   },
   "B5_gate7": {
-   "status": "NOT_STARTED"
+   "status": "IN_PROGRESS",
+   "woo_readiness": "existing frozen CBB_PUBLIC_DATA_CONTRACT_V1 (prod/public_contract.py: validate + qa_rows row-for-row) + tests/test_public_contract.py; publication stays disabled (preflight refuses WIZARDOFODDS_PUBLICATION != disabled)",
+   "storage_deferred": {
+    "raw_cache_gzip": "NOT IMPLEMENTED: >= 6 direct path readers of prod/cache/raw (cbbd_acquire, odds_acquire, ops_store, cbbd_box_route*, rehearsal) none read .gz; needs a transparent raw_store .gz read first (~0.75 GB at stake)",
+    "skip_unchanged_pmf_export": "NOT IMPLEMENTED this release: touches the quote-tick write path; deferred to a dedicated change",
+    "shipped": "5732b2a 2 h / hourly run-scratch + 8 h incomplete (largest grower, ~11 GB swing)"
+   },
+   "state_versions_dedup": "NOT ATTEMPTED (5.85 GB historical states kept; lossless migration not proven)"
   }
  },
  "handoff": {
