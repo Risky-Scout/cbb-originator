@@ -26,7 +26,11 @@ UNAVAILABLE = ("OUT", "OUT_FOR_SEASON", "OUT_SEASON", "SUSPENDED", "UNAVAILABLE"
 # [-0.084, +0.034], inconclusive; the GTD gate keeps every GTD row non-actionable). UNKNOWN / NOT_LISTED: no shift
 # (NO_REPORT semantics; the NOT_LISTED shift was rejected). QUESTIONABLE / DOUBTFUL / ACTIVE / RETURN: insufficient
 # identification (SE >= 0.9) -> no shift. Deterministic: UNAVAILABLE -> not priced (P(play) 0).
-STATUS_LOGIT_DELTA = {"GTD": -0.86}
+# Owner decision 2026-11-29: the GTD shift is SHADOW-ONLY. Official P(play) carries no graded-status shift
+# (STATUS_LOGIT_DELTA empty); the fitted shift is applied to p_play_shadow_s10 only (persisted in model_inputs for
+# prospective evaluation, never priced).
+STATUS_LOGIT_DELTA: dict = {}
+SHADOW_STATUS_LOGIT_DELTA = {"GTD": -0.86}
 # A provider-confirmed starter plays (P(play) = 1); a confirmed reserve carries no P(play) information in M1_RAW (no
 # start model). No current provider emits either; the clamp is inert until one does.
 STARTER_STATUSES = ("WILL_START", "CONFIRMED_STARTER")
@@ -95,6 +99,12 @@ def apply_availability(rows: pd.DataFrame, availability: pd.DataFrame | None) ->
     rows["p_play"] = pa
     rows["availability_p_adjust"] = np.where(rows["availability_status"].isin(STARTER_STATUSES), "STARTER_CLAMP",
                                              np.where(adj != 0, "STATUS_LOGIT_SHIFT", ""))
+    sadj = np.zeros(len(rows))                                    # SHADOW only (owner 2026-11-29): never priced
+    for st, dl in SHADOW_STATUS_LOGIT_DELTA.items():
+        sadj[(rows["availability_status"] == st).to_numpy()] = dl
+    with np.errstate(divide="ignore", invalid="ignore"):
+        ps = np.where(sadj != 0, 1.0 / (1.0 + np.exp(-(np.log(pb / (1 - pb)) + sadj))), pb)
+    rows["p_play_shadow_s10"] = np.where(rows["availability_status"].isin(STARTER_STATUSES).to_numpy() & np.isfinite(pb), 1.0, ps)
     missing = ~np.isfinite(rows[["p_play", "min_mu", "min_sigma"] + [f"{s}_mu" for s in L.STATS]].to_numpy(dtype=float)).all(axis=1)
     rows.loc[missing, "player_suppression"] = "MISSING_PLAYER_STATE"
     rows["_scored"] = (rows["player_suppression"] == "") & (rows["p_play"] > 0)

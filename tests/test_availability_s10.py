@@ -49,13 +49,15 @@ def test_coverage_never_changes_the_forecast():
     assert RC.REASON not in f0["G1"]["reasons"]
 
 
-def test_ineligible_is_deterministic_zero_and_gtd_shift_exact():
+def test_ineligible_is_deterministic_zero_and_gtd_shift_is_shadow_only():
     d = pd.concat([_team("A", 12), _team("B", 12)], ignore_index=True)
     rows, _ = IN.apply_availability(d, _avail({"AP8": "INELIGIBLE", "AP9": "GTD", "AP10": "QUESTIONABLE"}))
     r = rows.set_index("player_id")
     assert r.loc["AP8", "player_suppression"] == "CONFIRMED_UNAVAILABLE" and not r.loc["AP8", "_scored"]
-    assert np.isclose(r.loc["AP9", "p_play"], 1 / (1 + np.exp(-(np.log(9) - 0.86))), atol=1e-15)
-    assert r.loc["AP9", "availability_p_adjust"] == "STATUS_LOGIT_SHIFT"
+    # owner 2026-11-29: GTD is SHADOW-only -> official P(play) unchanged, shadow column carries the exact -0.86 shift
+    assert r.loc["AP9", "p_play"] == 0.9 and r.loc["AP9", "availability_p_adjust"] == ""
+    assert np.isclose(r.loc["AP9", "p_play_shadow_s10"], 1 / (1 + np.exp(-(np.log(9) - 0.86))), atol=1e-15)
+    assert (r.drop(index="AP9")["p_play_shadow_s10"] == r.drop(index="AP9")["p_play"]).all()
     assert r.loc["AP10", "p_play"] == 0.9 and r.loc["AP10", "availability_p_adjust"] == ""
 
 

@@ -155,7 +155,11 @@ def captured(tmp_path_factory):
 
 @pytest.fixture(scope="module")
 def captured_a2(tmp_path_factory):
-    return capture(tmp_path_factory.mktemp("golden_a2"))
+    """Full production of the PRE-S10 promotions (RA2 / T1 / DV1 / PI2 / PTSC1 ...) with the S10 components off: these
+    tests isolate those promotions; the S10 components are pinned by their own tests."""
+    from tests.conftest import s10_incumbent
+    with s10_incumbent():
+        return capture(tmp_path_factory.mktemp("golden_a2"))
 
 
 def test_golden_file_present_and_pinned_to_the_frozen_champion():
@@ -198,7 +202,8 @@ def test_rate_a2_changes_only_its_stats(captured, captured_a2):
 @pytest.fixture(scope="module")
 def captured_a2_nop2(tmp_path_factory):
     from cbb_platform.prod import pts_compound as PTC
-    with pytest.MonkeyPatch.context() as mp:
+    from tests.conftest import s10_incumbent
+    with pytest.MonkeyPatch.context() as mp, s10_incumbent():
         mp.setattr(PTC, "PHI_N", None)
         return capture(tmp_path_factory.mktemp("golden_a2_nop2"))
 
