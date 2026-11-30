@@ -27,7 +27,7 @@
   "WU1_RW_INJURY_REPORT": {
    "input": "/cbasketball/tables/injury-report.php (existing acquisition, 4 ET windows + 08:30 poll)",
    "target": "cbb_platform/prod/rotowire_web_acquire.py + rotowire_feed.player_state",
-   "gate": "amendment \u00a71 + tests 1,8,9",
+   "gate": "amendment §1 + tests 1,8,9",
    "status": "IMPLEMENTED_AND_VALIDATED",
    "evidence": {
     "defects_fixed": [
@@ -86,7 +86,7 @@
   "WU2_RW_INJURY_NEWS": {
    "input": "/cbasketball/news.php?view=injuries",
    "target": "news classifier (+ANALYSIS, effective game, replacements)",
-   "gate": "amendment \u00a72 + tests 8,11",
+   "gate": "amendment §2 + tests 8,11",
    "status": "IMPLEMENTED_AND_VALIDATED",
    "evidence": {
     "defects_fixed": [
@@ -106,7 +106,7 @@
   "WU3_RW_STANDARD_LINEUPS": {
    "input": "/cbasketball/lineups.php?slateID=*",
    "target": "new parser in existing acquisition + event store",
-   "gate": "amendment \u00a73 + tests 2,3,4,5,10",
+   "gate": "amendment §3 + tests 2,3,4,5,10",
    "status": "ENGINEERING_FIXED_PREDICTIVE_VALIDATION_PENDING",
    "authenticated_structure": {
     "url": "https://www.rotowire.com/daily/ncaab/lineups.php (?slateID=, ?site=DraftKings|FanDuel)",
@@ -129,7 +129,7 @@
   "WU4_RW_ADVANCED_LINEUPS": {
    "input": "/cbasketball/advanced-lineups.php?slateID=*",
    "target": "parser + evidence fields",
-   "gate": "amendment \u00a74 + tests 6,7",
+   "gate": "amendment §4 + tests 6,7",
    "status": "BLOCKED_BY_AUTHENTICATED_EXTERNAL_DEPENDENCY",
    "authenticated_structure": {
     "url": "https://www.rotowire.com/daily/ncaab/advanced-lineups.php",
@@ -153,12 +153,17 @@
    "evidence": {
     "dependency": "RotoWire subscription permission for advanced-lineups rows beyond the single teaser game at https://www.rotowire.com/daily/ncaab/advanced-lineups.php ('full advanced lineup stats are reserved for RotoWire subscribers'); purchase not authorized",
     "implemented": "parser for visible rows (neutral adv_* fields, paywalled flag); evidence only, FPTS=0 never forces p=0 (tests 6, 7)"
+   },
+   "entitlement_authentication": {
+    "classification": "SUBSCRIPTION_TIER",
+    "evidence": "same cookie session, acquisition W20261130T230018Z-11d24e: every page rwUserLoggedIn=true and subscriptionHasDFS=No; news/injury pages account_status=paid isPaidSubscriber=Yes; DFS lineup pages account_status=basic isPaidSubscriber=No; advanced page renders paywall-full__box 'reserved for RotoWire subscribers'. Not a session defect.",
+    "external_dependency": "RotoWire account DFS entitlement (dataLayer subscriptionHasDFS=Yes) for /daily/ncaab/advanced-lineups.php; no purchase made"
    }
   },
   "WU5_RW_CONSUMPTION": {
    "input": "normalized events",
    "target": "rotowire_feed.availability_frame -> inputs.apply_availability (all windows)",
-   "gate": "amendment \u00a77 + test 12 + controlled before/after replay",
+   "gate": "amendment §7 + test 12 + controlled before/after replay",
    "status": "IMPLEMENTED_AND_VALIDATED",
    "evidence": {
     "change": "inputs.CONFIRMED_UNAVAILABLE_ZERO: confirmed unavailable -> p_play 0, min_mu 0 (p_play_base/min_mu_base kept)",
@@ -172,23 +177,46 @@
   "WU6_PLAYER_OPT": {
    "target": "existing participation/minutes/stat path",
    "gate": "preregistered",
-   "status": "REJECTED_BY_PREREGISTERED_STATISTICAL_GATE",
+   "status": "OPEN_INCOMPLETE",
    "evidence": {
     "prior_preregistered": "S10 Checkpoint B: Gate 4 rejected, Gate 6 no adoption (D5 accepted, live in 486dc34); Stage 09 B3/B4_shock rejected; S9_CORE not certified",
     "s11": "no materially new preregistered challenger; repeating rejected experiments is prohibited. The S11 participation gain is the availability correction (WU1/WU5)."
-   }
+   },
+   "tested_set_disposition": "REJECTED_BY_PREREGISTERED_STATISTICAL_GATE (only the specific challengers listed in evidence)",
+   "never_tested_not_rejected": [
+    "P1 starting-role conditioning",
+    "P2 on-court usage redistribution",
+    "P3 prospective RD2 SHADOW (declared, never implemented)",
+    "P4 game-script minutes",
+    "P5 shot-location FG3M/PTS rates"
+   ],
+   "reference": "docs/audits/2026-11-30-s11/OPTIMIZATION_GAP.md"
   },
   "WU7_TEAM_STRENGTH": {
    "target": "existing CBBD ratings",
    "gate": "preregistered",
-   "status": "REJECTED_BY_PREREGISTERED_STATISTICAL_GATE",
-   "evidence": "GSP a89e30c (protocol 23339c9 committed before metrics): DSS1/DSS1R/E/D/AV/ALL fail P1 vs incumbent 1.3.0; G rejected; market beats all models"
+   "status": "OPEN_INCOMPLETE",
+   "evidence": "GSP a89e30c (protocol 23339c9 committed before metrics): DSS1/DSS1R/E/D/AV/ALL fail P1 vs incumbent 1.3.0; G rejected; market beats all models",
+   "tested_set_disposition": "REJECTED_BY_PREREGISTERED_STATISTICAL_GATE (only the specific challengers listed in evidence)",
+   "never_tested_not_rejected": [
+    "T1 Student-t level update inside incumbent",
+    "T2 bottom-up on-court RAPM strength",
+    "T3 shot-location efficiency",
+    "T4 team-specific HCA",
+    "T5 live later-window AV (data accrual)"
+   ],
+   "reference": "docs/audits/2026-11-30-s11/OPTIMIZATION_GAP.md"
   },
   "WU8_GAME_CALIBRATION": {
    "target": "existing joint PMF",
    "gate": "preregistered",
-   "status": "REJECTED_BY_PREREGISTERED_STATISTICAL_GATE",
-   "evidence": "GSP a89e30c P1 gates (margin/total MSE, calibration) -- incumbent joint 1.3.0 retained; no challenger passes; DSS1R totals mechanism only (future preregistration candidate)"
+   "status": "OPEN_INCOMPLETE",
+   "evidence": "GSP a89e30c P1 gates (margin/total MSE, calibration) -- incumbent joint 1.3.0 retained; no challenger passes; DSS1R totals mechanism only (future preregistration candidate)",
+   "tested_set_disposition": "REJECTED_BY_PREREGISTERED_STATISTICAL_GATE (only the specific challengers listed in evidence)",
+   "never_tested_not_rejected": [
+    "DSS1R total-score t-likelihood mechanism inside incumbent (re-preregistration as distinct hypothesis, not a repeat)"
+   ],
+   "reference": "docs/audits/2026-11-30-s11/OPTIMIZATION_GAP.md"
   },
   "WU9_STORAGE": {
    "target": "Mac + Droplet CBB footprint",
@@ -237,12 +265,31 @@
   },
   "WU10_RELEASE": {
    "target": "candidate SHA -> owner authorization -> guarded activation",
-   "status": "AWAITING_OWNER_AUTHORIZATION",
+   "status": "IMPLEMENTED_AND_VALIDATED",
    "candidate": "ab4017e7bbdbf432d289ad2df5004831a9932673",
    "staged": "/opt/sports-models/cbb-originator/releases/ab4017e7bbdbf432d289ad2df5004831a9932673.tmp (inert)",
    "ci": {
     "production_candidate": "46497284110 success",
     "shadow": "46497274825 success"
+   },
+   "deployed": {
+    "authorized": "owner, exact SHA ab4017e7bbdbf432d289ad2df5004831a9932673",
+    "activated_at": "2026-11-30T21:54:03Z",
+    "receipt": "/var/lib/sports-models/cbb-originator/audit/s11-20261130/deploy_receipt.jsonl (PRECONDITIONS_PASS, PREFLIGHT OK, DEPLOYED)",
+    "rollback": "486dc3405a414e06e99d130d80f8319eb464e3c2 (sha256sums verified 23:05Z)",
+    "active_tree": "sha256sums verified 23:05Z",
+    "pruned": [
+     "releases/7d160b1 (76 MB)",
+     "cbb-originator.env.bak-20261126-pre-9f65e7f"
+    ],
+    "natural_run_1800ET": {
+     "refresh": "R20261130T230001Z-0ecbfe PUBLISHED, CODE_COMMIT ab4017e, auth PASS, news CONTINUOUS 25, snapshot 164",
+     "lineups": "8 GETs, 6 slates (5 DK, 1 FD), 252 rows new, automap 102 players added / 7 review, advanced_paywalled=true",
+     "forecast": "F20261130T230326Z-0530fe ROTOWIRE_1800, 7 games, 2448 PMFs; forecast_players 370 rows with rw_* + p_play_base/min_mu_base; 1 CONFIRMED_UNAVAILABLE row at p_play 0 / min 0; 10 PROJECTED_DEPTH_CHART",
+     "exports": "Distributions 3516 rows, Boards, Game Performance, public QA PASS (local only; WIZARDOFODDS_PUBLICATION=disabled)",
+     "resources": "2.7G memory peak, 9m35s CPU; disk free 43.4 GiB after run"
+    },
+    "pending": "first natural morning chain 2026-12-01 11:10Z"
    }
   }
  },
