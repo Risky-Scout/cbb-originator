@@ -1,0 +1,1 @@
+{"stage": "health", "code": 0, "out": {"stage": "HEALTH", "status": "PASS", "MORNING_COMPLETE": true, "FIRST_INCOMPLETE_STAGE": null, "RECOVERY_REQUIRED": false}, "finalize": {"stage": "HEALTH", "service_result": "success", "exit_code": "exited", "exit_status": "0", "error_type": null, "action": "TELEMETRY_ONLY"}}

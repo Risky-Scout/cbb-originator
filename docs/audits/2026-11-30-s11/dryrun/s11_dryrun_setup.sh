@@ -20,6 +20,9 @@ flock -w 1800 "$B/locks/cbb-originator.writer.lock" bash -c '
   sha256sum "$B/prod/state/CURRENT.json" "$B/walkforward/cbb-originator/active/ACTIVE_MODEL.json" > "$Q/out/prod_pointers_at_copy.sha256"
 '
 rm -rf "$Q/prod/ops/forecasts/2026-11-30" "$Q/exports/2026-11-30"
+# pin the sandbox to the state version the live 2026-11-30 morning consumed (FEATURE_WARMUP STATE_VERSION)
+SV=S20261130T063142Z-8a68eadd9717; test -f "$Q/prod/state/versions/$SV/state_manifest.json"
+printf '{"state_version": "%s", "promoted_at": "2026-11-30T06:31:42+00:00", "last_successful_sync": "2026-11-30T06:30:21.874886+00:00", "pinned_by": "s11_dryrun_setup"}\n' "$SV" > "$Q/prod/state/CURRENT.json"
 python3 -B -I - "$Q/prod/ops/forecasts/index.jsonl" <<'EOF2'
 import json, os, sys
 f = sys.argv[1]; ls = [l for l in open(f) if l.strip()]

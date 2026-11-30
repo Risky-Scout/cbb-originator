@@ -40,7 +40,7 @@ if sys.argv[1] == "lineups":
     sel = next(s["slate_id"] for s in RL.parse_slates(std) if s["selected"])
     rows = RL.observation_rows(RL.parse_standard(std), site="DraftKings", slate_id=sel, collected_at=at,
                                page_sha="probe-20261130T1826Z", acquisition_id="PROBE-S11", adv=adv)
-    maps = W._map_counts(W.extend_maps(ctx, W.lineup_map_fields(rows), PC.ROTOWIRE_MAP_ROOT, at)); ident.reload()
+    maps = W._map_counts(W.extend_maps(ctx, W.lineup_map_fields(rows), PC.ROTOWIRE_MAP_ROOT, pd.Timestamp(at).to_pydatetime())); ident.reload()
     n = RL.LineupStore(PC.ROTOWIRE_WEB_ROOT).append(rows, ident)
     st = pd.Series([r.get("identity_resolution_status") for r in rows]).value_counts().to_dict()
     print(json.dumps({"maps": maps, "lineup_rows": n, "identity": st, "roles": pd.Series([r["lineup_role"] for r in rows]).value_counts().to_dict()}))

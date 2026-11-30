@@ -28,31 +28,109 @@
    "input": "/cbasketball/tables/injury-report.php (existing acquisition, 4 ET windows + 08:30 poll)",
    "target": "cbb_platform/prod/rotowire_web_acquire.py + rotowire_feed.player_state",
    "gate": "amendment \u00a71 + tests 1,8,9",
-   "status": "ENGINEERING_IN_PROGRESS",
-   "evidence": {}
+   "status": "IMPLEMENTED_AND_VALIDATED",
+   "evidence": {
+    "defects_fixed": [
+     "D1"
+    ],
+    "before_after": {
+     "method": "same code, S11 switches off vs on, production RotoWire events 11-09..11-30 (news scope recomputed from news_items.jsonl), finalized games",
+     "rows_changed_all_windows": 275,
+     "by_window": {
+      "INITIAL": 77,
+      "REFIT": 15,
+      "R1000": 59,
+      "R1300": 55,
+      "R1600": 40,
+      "R1800": 29
+     },
+     "last_pretip_window_changes": {
+      "UNKNOWN->OUT": [
+       18,
+       "0% played"
+      ],
+      "UNKNOWN->LONG_TERM_OUT": [
+       5,
+       "0% played"
+      ],
+      "UNKNOWN->GTD": [
+       48,
+       "50% played"
+      ],
+      "DOUBTFUL->UNKNOWN": [
+       4,
+       "100% played"
+      ],
+      "OUT->GTD": [
+       1,
+       "0% played"
+      ],
+      "QUESTIONABLE->GTD": [
+       1,
+       "100% played"
+      ]
+     },
+     "participation_brier_changed_rows": {
+      "before": 0.2176,
+      "after": 0.1434,
+      "n": 77
+     }
+    },
+    "tests": [
+     "amendment 1 (injury player absent from every slate)",
+     "8 (later pre-tip revision)",
+     "9 (persistent injury missing from later report)"
+    ]
+   }
   },
   "WU2_RW_INJURY_NEWS": {
    "input": "/cbasketball/news.php?view=injuries",
    "target": "news classifier (+ANALYSIS, effective game, replacements)",
    "gate": "amendment \u00a72 + tests 8,11",
-   "status": "ENGINEERING_IN_PROGRESS"
+   "status": "IMPLEMENTED_AND_VALIDATED",
+   "evidence": {
+    "defects_fixed": [
+     "D2",
+     "D3"
+    ],
+    "before_after": "included in WU1 replay (141/236 news events SINGLE_GAME)",
+    "consumption": "scope/effective game and chronological revision are consumed; ANALYSIS fields (minutes restriction, expected return, named replacements, lineup change) are persisted evidence only -- no participation probabilities invented (amendment 2)",
+    "tests": [
+     "7",
+     "8",
+     "11",
+     "left-game-injured -> POSTGAME_ONLY"
+    ]
+   }
   },
   "WU3_RW_STANDARD_LINEUPS": {
    "input": "/cbasketball/lineups.php?slateID=*",
    "target": "new parser in existing acquisition + event store",
    "gate": "amendment \u00a73 + tests 2,3,4,5,10",
-   "status": "PENDING",
+   "status": "ENGINEERING_FIXED_PREDICTIVE_VALIDATION_PENDING",
    "authenticated_structure": {
     "url": "https://www.rotowire.com/daily/ncaab/lineups.php (?slateID=, ?site=DraftKings|FanDuel)",
     "observed_2026-11-30T18:26Z": "HTTP 200 logged in; 5 DK slates (3726-3730); default 'All' slate = 4 games (production slate larger); per team 5 slots PG/SG/SF/PF/C (one player each observed) + Injuries sublist (Out/OFS/GTD); a team may show 'No Data Available'",
     "provider_semantics": "RotoWire page text: college lineups are NOT Expected/Confirmed; the tool places the top depth-chart player at each position, skipping players marked OUT -> every entry is PROJECTED_DEPTH_CHART, never confirmed"
+   },
+   "evidence": {
+    "implemented": "acquire (allowlisted URLs, <=14 GETs/window, content-hash dedupe), parse (title/href IDs, multi-slot eligibility, 5-distinct COMPLETE else INCOMPLETE/NO_DATA, PROJECTED_DEPTH_CHART never confirmed), store lineup_observations.jsonl, identity via persisted CBBD-roster map rule (extend_maps), point-in-time evidence_frame, rw_* columns attached to model_inputs and persisted in forecast_players",
+    "not_consumed_by_price": "no starting-role / replacement-minutes effect: zero lineup history exists to validate one (amendment 7 'only where empirically supported'); validation requires accumulated pre-tip lineup observations joined to box scores",
+    "tests": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "10",
+     "automap identity"
+    ]
    }
   },
   "WU4_RW_ADVANCED_LINEUPS": {
    "input": "/cbasketball/advanced-lineups.php?slateID=*",
    "target": "parser + evidence fields",
    "gate": "amendment \u00a74 + tests 6,7",
-   "status": "PENDING",
+   "status": "BLOCKED_BY_AUTHENTICATED_EXTERNAL_DEPENDENCY",
    "authenticated_structure": {
     "url": "https://www.rotowire.com/daily/ncaab/advanced-lineups.php",
     "observed_2026-11-30T18:26Z": "HTTP 200 logged in; ONE game (Rider/UConn, 2 team tables, 28 player rows) visible; remainder behind 'full advanced lineup stats are reserved for RotoWire subscribers / Subscribe Now' (paywall-full__box) for the current Fantasy Pass session",
@@ -71,44 +149,109 @@
      "FPTS (next game)"
     ],
     "blocked_part": "advanced lineup rows for all but the teaser game: subscription permission (RotoWire subscriber tier beyond the current session); purchase not authorized"
+   },
+   "evidence": {
+    "dependency": "RotoWire subscription permission for advanced-lineups rows beyond the single teaser game at https://www.rotowire.com/daily/ncaab/advanced-lineups.php ('full advanced lineup stats are reserved for RotoWire subscribers'); purchase not authorized",
+    "implemented": "parser for visible rows (neutral adv_* fields, paywalled flag); evidence only, FPTS=0 never forces p=0 (tests 6, 7)"
    }
   },
   "WU5_RW_CONSUMPTION": {
    "input": "normalized events",
    "target": "rotowire_feed.availability_frame -> inputs.apply_availability (all windows)",
    "gate": "amendment \u00a77 + test 12 + controlled before/after replay",
-   "status": "PENDING"
+   "status": "IMPLEMENTED_AND_VALIDATED",
+   "evidence": {
+    "change": "inputs.CONFIRMED_UNAVAILABLE_ZERO: confirmed unavailable -> p_play 0, min_mu 0 (p_play_base/min_mu_base kept)",
+    "golden": "frozen champion path isolates it; test pins that only p_play/min_mu of confirmed-unavailable rows change",
+    "regression_found_and_fixed": "news-free game baseline lost confirmed-unavailable players (availability_delta_home -0.974 -> 0.0 in sandbox); team_strength(news_free) uses p_play_base for CONFIRMED_UNAVAILABLE rows",
+    "tests": [
+     "12"
+    ]
+   }
   },
   "WU6_PLAYER_OPT": {
    "target": "existing participation/minutes/stat path",
    "gate": "preregistered",
-   "status": "PENDING"
+   "status": "REJECTED_BY_PREREGISTERED_STATISTICAL_GATE",
+   "evidence": {
+    "prior_preregistered": "S10 Checkpoint B: Gate 4 rejected, Gate 6 no adoption (D5 accepted, live in 486dc34); Stage 09 B3/B4_shock rejected; S9_CORE not certified",
+    "s11": "no materially new preregistered challenger; repeating rejected experiments is prohibited. The S11 participation gain is the availability correction (WU1/WU5)."
+   }
   },
   "WU7_TEAM_STRENGTH": {
    "target": "existing CBBD ratings",
    "gate": "preregistered",
-   "status": "PRIOR_EVIDENCE",
-   "evidence": "GSP a89e30c: DSS1/E/D/G rejected by preregistered gate; DSS1R totals mechanism only"
+   "status": "REJECTED_BY_PREREGISTERED_STATISTICAL_GATE",
+   "evidence": "GSP a89e30c (protocol 23339c9 committed before metrics): DSS1/DSS1R/E/D/AV/ALL fail P1 vs incumbent 1.3.0; G rejected; market beats all models"
   },
   "WU8_GAME_CALIBRATION": {
    "target": "existing joint PMF",
    "gate": "preregistered",
-   "status": "PENDING"
+   "status": "REJECTED_BY_PREREGISTERED_STATISTICAL_GATE",
+   "evidence": "GSP a89e30c P1 gates (margin/total MSE, calibration) -- incumbent joint 1.3.0 retained; no challenger passes; DSS1R totals mechanism only (future preregistration candidate)"
   },
   "WU9_STORAGE": {
    "target": "Mac + Droplet CBB footprint",
    "gate": "physical reclamation verified",
-   "status": "PENDING"
+   "status": "IMPLEMENTED_AND_VALIDATED",
+   "evidence": {
+    "mac": {
+     "deleted": {
+      "data/qa/large/v2_phase3": "2026-10-18 phase-3 selection intermediates, superseded (code path cbb_platform/v2/phase3 regenerates; not referenced by production)",
+      "data/qa/large/gsp_20261130": "GSP intermediates; results committed a89e30c"
+     },
+     "freed_KiB": 595004,
+     "retained": {
+      "s10_work, stage09_work": "RETAIN.json -- harness caches for any future preregistered WU6 work",
+      "v2_jm1, v2_jm2": "read by cbb_platform/prod/directional_audit.py",
+      "lockbox_2025_26, canonical, raw, prod": "model/source data"
+     }
+    },
+    "droplet": {
+     "deleted": {
+      "/tmp/pytest-of-cbb-originator": "11-14 pytest scratch",
+      "/tmp S11 diagnostics": "rw_*.py, s11code*",
+      "qa/s11-dryrun-20261130": "sandbox after evidence saved",
+      "releases/47878a6.tmp, fd65caf.tmp": "superseded staged candidates"
+     },
+     "freed_KiB": {
+      "tmp": 98560,
+      "sandbox": 6383644
+     },
+     "not_cbb": "/tmp t20-cohort 5.1G, reprice-fix 697M are nbaquant-owned (NBA) -- not touched",
+     "recurring": "new retention rule ROTOWIRE_LINEUP_RAW (30 d) for lineup page payloads; existing CBB retention unchanged",
+     "pending_after_activation": "remove superseded release 7d160b1 after the new rollback (486dc34) is authenticated; staging/tmp/s11_probe"
+    },
+    "probe_html_removed": {
+     "sha256": [
+      "a274756057951b221f860f51fcf56110b7380683a2d0ea751c6f404aee3ee049  daily_ncaab_advanced_lineups_php.html",
+      "d201736ac1321a931ae24471e5992ca7d57b602d198942493997e34a007a3c1f  daily_ncaab_advanced_lineups_php.html.gz",
+      "aeda302f79bf06c7f81ee7717115b0409c39e83fe6fe298c404f880d7fd526c9  daily_ncaab_lineups_php.html",
+      "e9286905971facd8de4d7905ec495c3a316f849db309548b1a7aa373bf4a4dbe  daily_ncaab_lineups_php.html.gz",
+      "450ee38b92c683853abba24affb11222ab3869e587e1ca93969ca5f38ba20504  news_20261130.html",
+      "a9b875f6fca3e7405d23acc39cc2fd58fee0a414ea7c9cf874584fc213fc3e60  news_20261130.html.gz"
+     ],
+     "note": "authenticated 2026-11-30T18:26Z subscriber HTML used by tests design + dry run; never committed (public repo); deleted after validation on Mac and Droplet"
+    }
+   }
   },
   "WU10_RELEASE": {
    "target": "candidate SHA -> owner authorization -> guarded activation",
-   "status": "PENDING"
+   "status": "AWAITING_OWNER_AUTHORIZATION",
+   "candidate": "ab4017e7bbdbf432d289ad2df5004831a9932673",
+   "staged": "/opt/sports-models/cbb-originator/releases/ab4017e7bbdbf432d289ad2df5004831a9932673.tmp (inert)",
+   "ci": {
+    "production_candidate": "46497284110 success",
+    "shadow": "46497274825 success"
+   }
   }
  },
  "findings": {
   "F1_conflict_suppression_2026-11-30": "CORRECTED: UNKNOWN rows are NOT suppressed -- priced at the baseline P(play) (no shift) and non-actionable (readiness AVAILABILITY_ROW_REASONS). Last pre-tip window, finalized games 11-09..11-30 (production player_state recomputed): news OUT -> newer NOT_LISTED 63 (86% played), news OUT -> newer GTD 54 (46%), newer OUT-like snapshot over older news 23 (0% played; priced at baseline = DEFECT D1).",
   "F2_report_consumption": "Resolved OUT/LONG_TERM_OUT reach forecast_players intact (e.g. 11-30 1300 window); 29 distinct reported OUT/GTD players were never in the forecast candidate set.",
-  "F3_no_lineup_acquisition": "486dc34 acquires only injury-report table + injury news; lineups.php / advanced-lineups.php are not acquired."
+  "F3_no_lineup_acquisition": "486dc34 acquires only injury-report table + injury news; lineups.php / advanced-lineups.php are not acquired.",
+  "F4_lineup_identity": "sandbox on authenticated 18:26Z pages: 13/19 lineup players UNMATCHED with the injury-only map -> fixed (60aea16) by offering lineup rows to the same extend_maps rule",
+  "F5_replay_state_version": "pass-1 sandbox used state S20261130T163157Z (copied post-morning) -> ratings 1288 vs 1286 games; pass 2 pins S20261130T063142Z"
  },
  "defects": {
   "D1_newer_out_like_snapshot_ignored": {
@@ -134,5 +277,46 @@
     "test_s11_left_game_injured_is_not_a_next_game_ruling"
    ]
   }
+ },
+ "dry_run": {
+  "candidate": "ab4017e7bbdbf432d289ad2df5004831a9932673",
+  "scripts": "docs/audits/2026-11-30-s11/dryrun/",
+  "sandbox": "qa/s11-dryrun-20261130 (prod copy, state versions hard-linked + read-only, pinned to S20261130T063142Z = live morning state), transient unit PrivateNetwork, MemoryMax 3200M",
+  "morning": "INITIAL_FORECAST / EXPORTS / HEALTH rc=0 (forecast 7.6 min, cgroup peak 2.94 GB)",
+  "initial_vs_live_486dc34": {
+   "forecast_players": "533/533 rows; only p_play/min_mu of 2 confirmed-unavailable rows differ (OUT 0.165/16.1 -> 0/0; LONG_TERM_OUT 0.008/11.9 -> 0/0)",
+   "player_pmfs": "3516/3516 pmf_sha256 identical",
+   "game_pmfs": "10/10 pmf_sha256 identical, no numeric differences, availability_delta restored (-0.974, -0.032)"
+  },
+  "lineups": {
+   "source": "authenticated pages 2026-11-30T18:26Z",
+   "rows": 23,
+   "identity": {
+    "RESOLVED": 19,
+    "NO_PLAYER": 4
+   },
+   "maps_added": {
+    "players": 13,
+    "teams": 0,
+    "review": 0,
+    "discrepancies": 0
+   }
+  },
+  "window_1600": {
+   "rows": 533,
+   "rw_lineup_role": {
+    "NOT_ON_SLATE": 516,
+    "PROJECTED_DEPTH_CHART": 15,
+    "INJURY_LIST": 2
+   },
+   "unavailable_nonzero": 0,
+   "non_unavailable_p_play_or_minutes_moved": 0
+  },
+  "pass1_fd65caf": "found 2 defects fixed in 60aea16 (lineup identity) and ab4017e (news-free baseline); evidence verify_pass1.json",
+  "sandbox_removed": "6.38 GB reclaimed, disk 47.47 GiB free"
+ },
+ "ci_local": {
+  "47878a6_full_suite": "1886 passed, 7 failed -> 4 fixed (golden isolation, coherence/news-free baseline, 2 retention fixture-clock), 2 walkforward golden-slate fixed by s10_incumbent isolation (re-run pass), 1 environmental (test_stage2 watches a personal file outside the project)",
+  "ab4017e_full_suite": "stopped by owner 2026-11-30 (comprehensive regression via GitHub CI)"
  }
 }
