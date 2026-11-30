@@ -140,6 +140,7 @@ def capture_incumbent(work: Path) -> dict:
         mp.setattr(RRK, "ENABLED", False)                  # S10 B1 hash-free role rank off (frozen id-tiebreak rank)
         mp.setattr(RCV, "ENABLED", False)                  # S10 B1 ROSTER_COVERAGE_RISK disposition off
         mp.setattr(IN, "STATUS_LOGIT_DELTA", {})           # S10 B1 GTD logit shift off
+        mp.setattr(IN, "CONFIRMED_UNAVAILABLE_ZERO", False)  # S11 owner amendment section 7 off (pinned below)
         from cbb_platform.prod import dispersion_d5 as D5S
         mp.setattr(D5S, "ENABLED", False)                  # S10 Gate 5 D5 dispersion multiplier off
         mp.setattr(CX, "ENABLED", False)                   # 2026-11-25 OT1 + OC2 context off
@@ -243,3 +244,24 @@ if __name__ == "__main__":
     GOLDEN.parent.mkdir(parents=True, exist_ok=True)
     GOLDEN.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
     print(f"wrote {GOLDEN}: {len(out['predictions'])} predictions, {len(out['board'])} board rows, banks {list(out['banks'])}")
+
+
+def test_s11_confirmed_unavailable_zero_changes_only_unavailable_p_play_and_minutes(tmp_path_factory):
+    """S11 (owner amendment 2026-11-30 section 7): with CONFIRMED_UNAVAILABLE_ZERO on (everything else as the frozen
+    champion path), the ONLY differences from the golden file are p_play / min_mu of confirmed-unavailable players -> 0."""
+    from cbb_platform.prod import inputs as IN
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(IN, "CONFIRMED_UNAVAILABLE_ZERO", True)
+        import tests.test_prod_golden_equivalence as me
+        real = me.capture
+        def cap(work):
+            with pytest.MonkeyPatch.context() as m2:
+                m2.setattr(IN, "CONFIRMED_UNAVAILABLE_ZERO", True)
+                return real(work)
+        mp.setattr(me, "capture", cap)
+        got = capture_incumbent(tmp_path_factory.mktemp("golden_s11"))
+    bad = compare(got, json.loads(GOLDEN.read_text()))
+    assert bad, "the fixture has confirmed-unavailable players: section 7 must change them"
+    for b in bad:
+        assert b.endswith(("].p_play: 0.0 != " + b.split("!= ")[-1], )) or "].min_mu: 0.0 != " in b, b
+        assert b.split("].")[1].split(":")[0] in ("p_play", "min_mu"), b

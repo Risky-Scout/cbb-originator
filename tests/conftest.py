@@ -107,4 +107,5 @@ def s10_incumbent():
         mp.setattr(IN, "STATUS_LOGIT_DELTA", {})
         from cbb_platform.prod import dispersion_d5 as D5
         mp.setattr(D5, "ENABLED", False)
+        mp.setattr(IN, "CONFIRMED_UNAVAILABLE_ZERO", False)      # S11 section 7 (pinned by test_s11_* tests)
         yield
