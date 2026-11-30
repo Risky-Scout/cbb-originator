@@ -1,0 +1,61 @@
+{
+ "windows": {
+  "live": {
+   "INITIAL_0700": "F20261130T122430Z-9b9a0e",
+   "ROTOWIRE_1000": "F20261130T150052Z-83877a",
+   "ROTOWIRE_1300": "F20261130T180305Z-27d8a5"
+  },
+  "dry": {
+   "INITIAL_0700": "F20261130T122430Z-b85012",
+   "ROTOWIRE_1600": "F20261130T210400Z-2284af"
+  }
+ },
+ "initial_rows": {
+  "live": 533,
+  "dry": 533,
+  "merge": {
+   "both": 533,
+   "left_only": 0,
+   "right_only": 0
+  }
+ },
+ "initial_numeric_cols_differing": {
+  "min_mu": 2,
+  "p_play": 2
+ },
+ "initial_p_play_changed": [
+  {
+   "game_id": "G-9164bc99043c31cf",
+   "player_id": "P-b66dd8e8e5f766ca",
+   "availability_status_live": "OUT",
+   "availability_status_dry": "OUT",
+   "p_play_live": 0.16465385307940802,
+   "p_play_dry": 0.0,
+   "min_mu_live": 16.06872702853223,
+   "min_mu_dry": 0.0
+  },
+  {
+   "game_id": "G-ae4960a2008e72fe",
+   "player_id": "P-e94cc0387c158d60",
+   "availability_status_live": "LONG_TERM_OUT",
+   "availability_status_dry": "LONG_TERM_OUT",
+   "p_play_live": 0.007656587750491462,
+   "p_play_dry": 0.0,
+   "min_mu_live": 11.898783977639248,
+   "min_mu_dry": 0.0
+  }
+ ],
+ "dry_rw_cols": [],
+ "window_ROTOWIRE_1600": {
+  "rows": 533,
+  "rw_lineup_role": null,
+  "status": {
+   "NO_REPORT": 526,
+   "UNKNOWN": 3,
+   "ACTIVE": 2,
+   "OUT": 1,
+   "LONG_TERM_OUT": 1
+  },
+  "unavailable_nonzero": 0
+ }
+}

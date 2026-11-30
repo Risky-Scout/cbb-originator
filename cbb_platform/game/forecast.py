@@ -122,7 +122,11 @@ def team_strength(model_inputs: pd.DataFrame | None, news_free: bool = False) ->
     m = model_inputs.drop_duplicates(["game_id", "player_id"])
     if "player_suppression" in m and not news_free:     # news_free: every candidate at the model's own p_play
         m = m[m["player_suppression"].fillna("").astype(str) == ""]
-    s = (m["p_play"].astype(float).fillna(0) * m["PTS_mu"].astype(float).fillna(0)).groupby(
+    pp = m["p_play"].astype(float)
+    if news_free and {"p_play_base", "player_suppression"} <= set(m.columns):   # S11: apply_availability zeroes a
+        cu = m["player_suppression"].fillna("").astype(str) == "CONFIRMED_UNAVAILABLE"   # confirmed-unavailable p_play;
+        pp = pp.where(~cu, m["p_play_base"].astype(float))   # the news-free baseline keeps its pre-news p_play (as pre-S11)
+    s = (pp.fillna(0) * m["PTS_mu"].astype(float).fillna(0)).groupby(
         [m["game_id"], m["team_id"]]).sum()
     return {k: float(v) for k, v in s.items()}
 

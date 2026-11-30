@@ -321,7 +321,8 @@ def forecast(life: Life, window: str = INITIAL, now=None, game_ids=None) -> dict
     players = pd.DataFrame(columns=PLAYER_COLS)
     if (run_dir / "model_inputs.parquet").exists():
         mi = pd.read_parquet(run_dir / "model_inputs.parquet")
-        players = mi[[c for c in PLAYER_COLS if c in mi.columns]].drop_duplicates(["game_id", "player_id"])
+        prov = [c for c in mi.columns if c in ("p_play_base", "min_mu_base") or c.startswith("rw_")]   # S11 provenance
+        players = mi[[c for c in PLAYER_COLS if c in mi.columns] + prov].drop_duplicates(["game_id", "player_id"])
         players = players[players["game_id"].isin(rec["games"])].reset_index(drop=True)
     players = players.assign(snapshot_id=sid, run_id=s["run_id"], prediction_as_of=now.isoformat(),
                              model_version=ident["model_version"], engine_id=eng)
