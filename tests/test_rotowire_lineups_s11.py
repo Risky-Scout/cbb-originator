@@ -192,3 +192,31 @@ def test_01_injury_report_player_absent_from_every_dfs_slate_reaches_availabilit
     fr, _ = RW.availability_frame(store.frame(), games, T0, states=pd.DataFrame(), omissions=pd.DataFrame())
     assert fr.set_index("player_id").loc["P7", "status"] == "OUT"
     assert RL.evidence_frame([], games, T0).empty                    # no lineup coverage needed
+
+
+def test_s11_lineup_players_are_offered_to_the_persisted_map_rule_before_resolution(tmp_path):
+    """Section 5: a lineup-only player (never on an injury page) is resolved through the SAME persisted CBBD-roster map
+    rule (extend_maps) before storage; the map input carries the full title-attribute name, never the link text."""
+    from cbb_platform.prod import rotowire_web_acquire as W
+    ident, offered = _Ident(), []
+    ident.players = {k: v for k, v in _Ident.players.items() if k != "105"}        # 105 not yet in the persisted map
+
+    def automap(rows):
+        f = W.lineup_map_fields(rows)
+        offered.extend(f)
+        if any(x["rotowire_player_id"] == "105" for x in f):
+            ident.players["105"] = "P5"                                            # what extend_maps + reload would add
+
+    def page(url, name):
+        body = ADV if "advanced" in url else PAGE
+        return {"content": body.encode()}, {"sha256": "sha-" + str(hash(body)), "collected_at": T0.isoformat()}
+    RL.acquire_lineups(page, tmp_path, "W1", identity=ident, sites=("DraftKings",), automap=automap)
+    obs = [r for r in RL.LineupStore(tmp_path).load() if r.get("rotowire_player_id") == "105"]
+    assert obs and all(r["canonical_player_id"] == "P5" and r["identity_resolution_status"] == "RESOLVED" for r in obs)
+    f105 = next(x for x in offered if x["rotowire_player_id"] == "105")
+    assert f105["team_name"] in _Ident.teams and " ".join([f105["first_name"], f105["last_name"]]) == obs[0]["player_name"]
+
+    def boom(rows):
+        raise ValueError("map unavailable")
+    rep = RL.acquire_lineups(page, tmp_path / "b", "W2", identity=_Ident(), sites=("DraftKings",), automap=boom)
+    assert any("automap:ValueError" in x for x in rep["lineup_failures"]) and rep["lineup_rows_new"] > 0

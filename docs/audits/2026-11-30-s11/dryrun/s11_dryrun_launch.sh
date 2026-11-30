@@ -10,7 +10,7 @@ systemd-run --unit=cbb-s11-dryrun --collect --uid=cbb-originator --gid=cbb-origi
   -E CBB_APP_ROOT=$T -E CBB_CODE_COMMIT=$S -E PYTHONPATH=$T \
   -E CBB_PROD_ROOT=$Q/prod -E CBB_WF_ROOT=$Q/walkforward -E CBB_EXPORT_ROOT=$Q/exports -E CBB_LOCK_DIR=$Q/locks \
   -E CBB_WRITER_LOCK=$Q/locks/cbb-originator.writer.lock -E TMPDIR=$Q/tmp -E CBB_DUCKDB_TEMP_DIR=$Q/tmp/duckdb \
-  -E CBB_HEAVY_LOCK=$Q/locks/heavy.lock \
+  -E CBB_HEAVY_LOCK=$Q/locks/heavy.lock -E SKIP_MORNING=${2:-0} \
   -E CBB_DUCKDB_MEMORY_LIMIT=2000MB -E CBB_DUCKDB_HISTORY_MEMORY_LIMIT=700MB \
   -E MALLOC_MMAP_THRESHOLD_=131072 -E MALLOC_TRIM_THRESHOLD_=131072 -E MALLOC_ARENA_MAX=2 \
   -E WIZARDOFODDS_PUBLICATION=disabled -E AUTOMATIC_WAGERING=disabled -E REAL_MONEY_ACTIONABILITY=disabled \

@@ -209,10 +209,13 @@ def team_scenario(team: dict) -> dict:
 
 
 # ============================================================================ acquisition (inside the web refresh)
-def acquire_lineups(page, root: Path, acq_id: str, identity=None, sites=DFS_SITES, max_gets: int = MAX_LINEUP_GETS) -> dict:
+def acquire_lineups(page, root: Path, acq_id: str, identity=None, sites=DFS_SITES, max_gets: int = MAX_LINEUP_GETS,
+                    automap=None) -> dict:
     """page(url, name) -> (fetch, meta) is rotowire_web_acquire.acquire's evidence-storing GET. Per DFS site: the default
     standard page (slate selector + selected slate), then every other listed slate, then the default advanced page;
-    at most max_gets GETs. A slate whose content hash is unchanged since its last observation adds no rows."""
+    at most max_gets GETs. A slate whose content hash is unchanged since its last observation adds no rows.
+    automap(rows), when given, offers the new rows' provider IDs to the existing persisted-map rule (extend_maps: exact
+    normalized name on the mapped team's current CBBD roster, unique) BEFORE they are resolved and stored."""
     store = LineupStore(root)
     last = store.last_sha()
     rep = {"lineup_gets": 0, "lineup_slates": [], "lineup_rows_new": 0, "lineup_failures": [], "advanced_paywalled": None,
@@ -250,6 +253,11 @@ def acquire_lineups(page, root: Path, acq_id: str, identity=None, sites=DFS_SITE
                 rows = observation_rows(parse_standard(h), site=site, slate_id=sid, collected_at=m["collected_at"],
                                         page_sha=m["sha256"], acquisition_id=acq_id,
                                         adv=adv if sid == sel else None)
+                if automap is not None:
+                    try:
+                        automap(rows)
+                    except Exception as e:               # noqa: BLE001 -- unmapped rows stay UNMATCHED (quarantined)
+                        rep["lineup_failures"].append(f"{site}:automap:{type(e).__name__}")
                 rep["lineup_rows_new"] += store.append(rows, identity)
         except Exception as e:                           # noqa: BLE001 -- lineups never fail the injury acquisition
             rep["lineup_failures"].append(f"{site}:{getattr(e, 'reason', None) or type(e).__name__}")

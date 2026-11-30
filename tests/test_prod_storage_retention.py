@@ -61,6 +61,8 @@ def _pmf_run(runs: Path, ops: Path, rid: str, days: float, durable_equal=True):
     p = ops / "ticks" / f"K-{rid}" / PE.FILE
     p.parent.mkdir(parents=True, exist_ok=True)
     ev.to_parquet(p, index=False)
+    t = (NOW - pd.Timedelta(days=days)).timestamp()     # age the run file against the fixed NOW, not the wall clock
+    os.utime(d / "market_pmfs.parquet", (t, t))
     return d
 
 

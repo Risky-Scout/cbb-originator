@@ -31,16 +31,19 @@ if sys.argv[1] == "reset":
 if sys.argv[1] == "lineups":
     import gzip
     from cbb_platform.prod import config as PC, rotowire_feed as RW, rotowire_lineups as RL, rotowire_web_acquire as W
-    ident = W.WebIdentity(RW.load_identity_context(), PC.ROTOWIRE_MAP_ROOT)
+    from cbb_platform.prod import history_extract as HX
+    ctx = RW.load_identity_context(PC.STATE_ROOT, HX.resolve())
+    ident = W.WebIdentity(ctx, PC.ROTOWIRE_MAP_ROOT)
     pdir = Path(sys.argv[2]); at = "2026-11-30T18:26:30+00:00"
     std = gzip.decompress((pdir / "daily_ncaab_lineups_php.html.gz").read_bytes()).decode()
     adv = RL.parse_advanced(gzip.decompress((pdir / "daily_ncaab_advanced_lineups_php.html.gz").read_bytes()).decode())
     sel = next(s["slate_id"] for s in RL.parse_slates(std) if s["selected"])
     rows = RL.observation_rows(RL.parse_standard(std), site="DraftKings", slate_id=sel, collected_at=at,
                                page_sha="probe-20261130T1826Z", acquisition_id="PROBE-S11", adv=adv)
+    maps = W._map_counts(W.extend_maps(ctx, W.lineup_map_fields(rows), PC.ROTOWIRE_MAP_ROOT, at)); ident.reload()
     n = RL.LineupStore(PC.ROTOWIRE_WEB_ROOT).append(rows, ident)
     st = pd.Series([r.get("identity_resolution_status") for r in rows]).value_counts().to_dict()
-    print(json.dumps({"lineup_rows": n, "identity": st, "roles": pd.Series([r["lineup_role"] for r in rows]).value_counts().to_dict()}))
+    print(json.dumps({"maps": maps, "lineup_rows": n, "identity": st, "roles": pd.Series([r["lineup_role"] for r in rows]).value_counts().to_dict()}))
     raise SystemExit(0)
 
 DLM.install()

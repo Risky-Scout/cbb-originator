@@ -573,6 +573,17 @@ def snapshot_fields(r: dict) -> dict:
             "record_sha256": r["record_sha256"]}
 
 
+def lineup_map_fields(rows: list[dict]) -> list[dict]:
+    """extend_maps input for lineup-page players (provider ID + full name from the title attribute + RotoWire team)."""
+    out = []
+    for r in rows:
+        if r.get("rotowire_player_id") and r.get("player_name") and r.get("team_name"):
+            first, last = _split_name(r["player_name"])
+            out.append({"rotowire_player_id": r["rotowire_player_id"], "sportdataio_player_id": None, "first_name": first,
+                        "last_name": last, "position": r.get("position"), "rotowire_team_id": None, "team_name": r["team_name"]})
+    return out
+
+
 def news_fields(i: dict) -> dict:
     first, last = _split_name(i["player_name"])
     return {"rotowire_update_id": "WEB-" + i["item_key"][:24],          # content key, NOT a provider update ID
@@ -1238,7 +1249,12 @@ def acquire(client: WebClient, ctx: RW.IdentityContext | None, *, store: RW.Even
             if url.split("?")[0] not in (RL.STANDARD_URL, RL.ADVANCED_URL):
                 raise WebAcquisitionFailure(R_HTTP, "URL is not on the RotoWire lineup allowlist")
             return page(url, name, "html", True, referer=SITE + "/daily/ncaab/")
-        rep.update(RL.acquire_lineups(lpage, root, acq_id, identity=ident))
+        def lmap(rows):                              # S11 section 5: same deterministic CBBD-roster rule as the injury pages
+            if automap and ctx is not None and ident is not None:
+                c = _map_counts(extend_maps(ctx, lineup_map_fields(rows), map_root, client.clock()))
+                rep.setdefault("lineup_maps", []).append(c)
+                ident.reload()
+        rep.update(RL.acquire_lineups(lpage, root, acq_id, identity=ident, automap=lmap))
         auth_ok[:] = [a for a in auth_ok if not a.startswith(("lineups_", "advanced_lineups_"))]
 
     rep["auth"] = "PASS" if set(auth_ok) == {"news", "snapshot_page"} else "FAIL"
