@@ -1,0 +1,803 @@
+{
+ "live": {
+  "initial": {
+   "snapshot_id": "F20261129T121508Z-c39b6d",
+   "model_version": "cbb-jm1-2026-27-20261129",
+   "availability_source": "ENABLED",
+   "rotowire_refresh": null,
+   "model_source_status": "OK",
+   "pmfs_persisted": 13524,
+   "status": "FORECAST",
+   "games": 39
+  },
+  "engine_ids": [
+   "JM1_FINAL+RA2V1[AST,FG3M,STL,REB]+PTSC1[0]+TOVT1+DEV1+CTX1+PI2+PS2#972018d0ebf9"
+  ],
+  "game_model": [],
+  "player_pmfs": {
+   "rows": 13524,
+   "cols": 17
+  },
+  "game_pmfs": {
+   "rows": 39,
+   "cols": [
+    "S_away",
+    "S_home",
+    "a_min",
+    "availability_base_snapshot",
+    "availability_delta_away",
+    "availability_delta_home",
+    "away_known",
+    "away_team_id",
+    "coherent",
+    "cols",
+    "cutoff_utc",
+    "endgame_ot_manifest_sha256",
+    "endgame_ot_sha256",
+    "expected_possessions",
+    "forecast_id",
+    "game_id",
+    "games_played_min",
+    "h_min",
+    "home_known",
+    "home_team_id",
+    "joint_version",
+    "match_iterations",
+    "mean_basis",
+    "model_away_score",
+    "model_home_score",
+    "model_margin",
+    "model_total",
+    "model_version",
+    "moment_match_error",
+    "neutral_site",
+    "p_away_win",
+    "p_home_win",
+    "params_sha256",
+    "player_engine_id",
+    "player_model_version",
+    "player_run_id",
+    "pmf_sha256",
+    "pmf_sum",
+    "pmf_zlib",
+    "prediction_as_of"
+   ]
+  },
+  "game_forecast_keys": [
+   "availability_baseline",
+   "availability_baseline_requested",
+   "elapsed_s",
+   "failed",
+   "file_sha256",
+   "game_pmfs",
+   "games_due",
+   "information_state",
+   "mode",
+   "params_sha256",
+   "pending_finals_source",
+   "ratings",
+   "ratings_fresh",
+   "ratings_source",
+   "snapshot_id",
+   "status",
+   "version"
+  ],
+  "forecast_players": {
+   "rows": 1841,
+   "games": 39,
+   "avail_cols": [
+    "p_play",
+    "availability_status",
+    "availability_received_at"
+   ],
+   "p_play_mean": 0.4497
+  },
+  "export_files": [
+   "CBB_Boards_11_29_2026.xlsx",
+   "CBB_Distributions_11_29_2026.xlsx",
+   "CBB_Distributions_11_29_2026_pmf_refs.parquet",
+   "CBB_Game_Performance_11_29_2026.xlsx",
+   "CBB_Grades_11_28_2026.xlsx",
+   "CBB_Performance_11_29_2026.xlsx",
+   "board_quote_audit.jsonl.gz",
+   "boards_receipt.json",
+   "distributions_receipt.json",
+   "grades_receipt.json",
+   "performance_receipt.json",
+   "public"
+  ],
+  "workbooks": {
+   "CBB_Boards_11_29_2026.xlsx": {
+    "sheets": [
+     "Player Props",
+     "Game Lines",
+     "Player 60 Percent Plus",
+     "Player 65 Percent Plus",
+     "Model Coverage"
+    ],
+    "header1": [
+     "Slate Date",
+     "Canonical Game ID",
+     "Game",
+     "Tip Time ET",
+     "Legal Cutoff ET",
+     "Player",
+     "Canonical Player ID",
+     "Team",
+     "Opponent",
+     "Player Role",
+     "Stat",
+     "Model Projection",
+     "Best Market Line",
+     "Preferred Side",
+     "Model Probability",
+     "Push Probability",
+     "Fair Market Probability",
+     "Probability Edge",
+     "Model Fair Odds",
+     "Best Book",
+     "Best American Odds",
+     "Best Decimal Odds",
+     "Preferred EV",
+     "Is Actionable",
+     "Reporting Tier",
+     "Actionability Status",
+     "Consensus Line",
+     "Consensus Over Odds",
+     "Consensus Under Odds",
+     "Consensus Fair Over %",
+     "Consensus Fair Under %",
+     "Raw Book Count",
+     "Consensus Book Count",
+     "Outlier Book Count",
+     "Quote Timestamp",
+     "Quote Age",
+     "Forecast ID",
+     "Model Version",
+     "Engine ID",
+     "Market Status",
+     "Best Offer Side",
+     "Books At Line",
+     "Candidate Offers"
+    ]
+   },
+   "CBB_Distributions_11_29_2026.xlsx": {
+    "sheets": [
+     "Distributions"
+    ],
+    "header1": [
+     "GAME",
+     "TEAM",
+     "OPPONENT",
+     "PLAYER",
+     "PROP",
+     "MEAN",
+     "MEDIAN",
+     "SD",
+     "P10",
+     "P25",
+     "P75",
+     "P90",
+     "MAX_OUTCOME",
+     "P_PLAY",
+     "EXP_MINUTES",
+     "AVAILABILITY",
+     "MODEL_VERSION",
+     "ENGINE_ID",
+     "SOURCE",
+     "FORECAST_ID",
+     "PMF_SHA256"
+    ]
+   },
+   "CBB_Game_Performance_11_29_2026.xlsx": {
+    "sheets": [
+     "Game Overall",
+     "Game Daily",
+     "By Market Type",
+     "By Side",
+     "Market Type x Side",
+     "Game Calibration",
+     "Game Market Comparison",
+     "Conference Game",
+     "Favorite-Size Bucket",
+     "Total-Range Bucket",
+     "Game CLV",
+     "Limitations"
+    ],
+    "header1": [
+     "POPULATION",
+     "N",
+     "GRADED",
+     "WINS",
+     "LOSSES",
+     "PUSHES",
+     "PENDING",
+     "HIT_RATE",
+     "MEAN_MODEL_P",
+     "BRIER",
+     "LOG_LOSS",
+     "MARKET_BRIER",
+     "MEAN_EDGE",
+     "MEAN_EV",
+     "UNITS",
+     "ROI",
+     "MEAN_CLV",
+     "POSITIVE_CLV_PCT",
+     "EXACT_LINE_CLV_N",
+     "LINE_MOVED_N",
+     "NO_CLOSE_N"
+    ]
+   },
+   "CBB_Grades_11_28_2026.xlsx": {
+    "sheets": [
+     "Player Props",
+     "Success by Stat and Role",
+     "Game Markets",
+     "Summary",
+     "By Stat",
+     "By Player Role",
+     "Stat x Role",
+     "By Side",
+     "By Reporting Tier",
+     "By Engine",
+     "Status"
+    ],
+    "header1": [
+     "Slate Date",
+     "Game",
+     "Tip Time ET",
+     "Player",
+     "Team",
+     "Opponent",
+     "Player Role",
+     "Stat",
+     "Side",
+     "Preferred Side",
+     "Line",
+     "Book",
+     "American Odds",
+     "Decimal Odds",
+     "Model Probability",
+     "Push Probability",
+     "Fair Market Probability",
+     "Probability Edge",
+     "EV",
+     "Is Actionable",
+     "Reporting Tier",
+     "Actual",
+     "Minutes",
+     "Result",
+     "Units",
+     "Entry Timestamp",
+     "Entry Fair Probability",
+     "Close Timestamp",
+     "Close Book",
+     "Close Line",
+     "Close Fair Probability",
+     "Probability CLV",
+     "Log-Odds CLV",
+     "Directional Line Movement",
+     "CLV Status",
+     "Canonical Game ID",
+     "Canonical Player ID",
+     "Forecast ID",
+     "Model Version",
+     "Engine ID",
+     "Evaluation Hash"
+    ]
+   },
+   "CBB_Performance_11_29_2026.xlsx": {
+    "sheets": [
+     "Overall",
+     "By Stat",
+     "By Player Role",
+     "Stat x Role",
+     "By Side",
+     "By Reporting Tier",
+     "By Engine",
+     "Daily",
+     "Calibration",
+     "Selections"
+    ],
+    "header1": [
+     "Overall"
+    ]
+   }
+  },
+  "receipts": {
+   "boards_receipt.json": {
+    "rows": 15696,
+    "duplicate_keys": 0
+   },
+   "distributions_receipt.json": {
+    "rows": 15696
+   },
+   "grades_receipt.json": {
+    "graded_slate_date": "2026-11-28"
+   },
+   "performance_receipt.json": {
+    "status": "PARTIALLY_GRADED"
+   }
+  },
+  "public": {
+   "contract": "CBB_PUBLIC_DATA_CONTRACT_V1",
+   "actionability_validated": false,
+   "tabs": {
+    "Game Lines & Totals": 195,
+    "Player Props": 83
+   },
+   "game_fields": [
+    "away_team",
+    "best_odds",
+    "devigged_probability",
+    "edge",
+    "ev",
+    "game",
+    "home_team",
+    "market",
+    "market_line",
+    "model_line",
+    "model_probability",
+    "model_side",
+    "projected_away_score",
+    "projected_home_score",
+    "sportsbook",
+    "tip_et"
+   ],
+   "prop_fields": [
+    "best_odds",
+    "devigged_probability",
+    "edge",
+    "ev",
+    "game",
+    "market_line",
+    "model_probability",
+    "model_side",
+    "opponent",
+    "player",
+    "projection",
+    "sportsbook",
+    "stat",
+    "team",
+    "tip_et"
+   ],
+   "qa": "PASS",
+   "mismatches": 0
+  },
+  "morning": {
+   "PREP": [
+    "PASS",
+    1,
+    1991348224
+   ],
+   "FEATURE_WARMUP": [
+    "PASS",
+    1,
+    1265721344
+   ],
+   "WALK_FORWARD": [
+    "PASS",
+    1,
+    2577129472
+   ],
+   "INITIAL_FORECAST": [
+    "PASS",
+    1,
+    2936532992
+   ],
+   "EXPORTS": [
+    "PASS",
+    1,
+    1934385152
+   ],
+   "HEALTH": [
+    "PASS",
+    1,
+    null
+   ],
+   "MORNING_COMPLETE": true
+  }
+ },
+ "dry": {
+  "initial": {
+   "snapshot_id": "F20261129T121300Z-7a142f",
+   "model_version": "cbb-jm1-2026-27-20261129",
+   "availability_source": "ENABLED",
+   "rotowire_refresh": null,
+   "model_source_status": "OK",
+   "pmfs_persisted": 4200,
+   "status": "FORECAST",
+   "games": 12
+  },
+  "engine_ids": [
+   "JM1_FINAL+RA2V1[AST,FG3M,STL,REB]+D5+PTSC1[0]+TOVT1+DEV1+CTX1+PI2+B1#866789e4cfa9"
+  ],
+  "game_model": [],
+  "player_pmfs": {
+   "rows": 4200,
+   "cols": 17
+  },
+  "game_pmfs": {
+   "rows": 12,
+   "cols": [
+    "S_away",
+    "S_home",
+    "a_min",
+    "availability_base_snapshot",
+    "availability_delta_away",
+    "availability_delta_home",
+    "away_known",
+    "away_team_id",
+    "coherent",
+    "cols",
+    "cutoff_utc",
+    "endgame_ot_manifest_sha256",
+    "endgame_ot_sha256",
+    "expected_possessions",
+    "forecast_id",
+    "game_id",
+    "games_played_min",
+    "h_min",
+    "home_known",
+    "home_team_id",
+    "joint_version",
+    "match_iterations",
+    "mean_basis",
+    "model_away_score",
+    "model_home_score",
+    "model_margin",
+    "model_total",
+    "model_version",
+    "moment_match_error",
+    "neutral_site",
+    "p_away_win",
+    "p_home_win",
+    "params_sha256",
+    "player_engine_id",
+    "player_model_version",
+    "player_run_id",
+    "pmf_sha256",
+    "pmf_sum",
+    "pmf_zlib",
+    "prediction_as_of"
+   ]
+  },
+  "game_forecast_keys": [
+   "availability_baseline",
+   "availability_baseline_requested",
+   "elapsed_s",
+   "failed",
+   "file_sha256",
+   "game_pmfs",
+   "games_due",
+   "information_state",
+   "mode",
+   "params_sha256",
+   "pending_finals_source",
+   "ratings",
+   "ratings_fresh",
+   "ratings_source",
+   "snapshot_id",
+   "status",
+   "version"
+  ],
+  "forecast_players": {
+   "rows": 566,
+   "games": 12,
+   "avail_cols": [
+    "p_play",
+    "availability_status",
+    "availability_received_at"
+   ],
+   "p_play_mean": 0.4559
+  },
+  "export_files": [
+   "CBB_Boards_11_29_2026.xlsx",
+   "CBB_Distributions_11_29_2026.xlsx",
+   "CBB_Distributions_11_29_2026_pmf_refs.parquet",
+   "CBB_Game_Performance_11_29_2026.xlsx",
+   "CBB_Grades_11_28_2026.xlsx",
+   "CBB_Performance_11_29_2026.xlsx",
+   "board_quote_audit.jsonl.gz",
+   "boards_receipt.json",
+   "distributions_receipt.json",
+   "grades_receipt.json",
+   "performance_receipt.json",
+   "public"
+  ],
+  "workbooks": {
+   "CBB_Boards_11_29_2026.xlsx": {
+    "sheets": [
+     "Player Props",
+     "Game Lines",
+     "Player 60 Percent Plus",
+     "Player 65 Percent Plus",
+     "Model Coverage"
+    ],
+    "header1": [
+     "Slate Date",
+     "Canonical Game ID",
+     "Game",
+     "Tip Time ET",
+     "Legal Cutoff ET",
+     "Player",
+     "Canonical Player ID",
+     "Team",
+     "Opponent",
+     "Player Role",
+     "Stat",
+     "Model Projection",
+     "Best Market Line",
+     "Preferred Side",
+     "Model Probability",
+     "Push Probability",
+     "Fair Market Probability",
+     "Probability Edge",
+     "Model Fair Odds",
+     "Best Book",
+     "Best American Odds",
+     "Best Decimal Odds",
+     "Preferred EV",
+     "Is Actionable",
+     "Reporting Tier",
+     "Actionability Status",
+     "Consensus Line",
+     "Consensus Over Odds",
+     "Consensus Under Odds",
+     "Consensus Fair Over %",
+     "Consensus Fair Under %",
+     "Raw Book Count",
+     "Consensus Book Count",
+     "Outlier Book Count",
+     "Quote Timestamp",
+     "Quote Age",
+     "Forecast ID",
+     "Model Version",
+     "Engine ID",
+     "Market Status",
+     "Best Offer Side",
+     "Books At Line",
+     "Candidate Offers"
+    ]
+   },
+   "CBB_Distributions_11_29_2026.xlsx": {
+    "sheets": [
+     "Distributions"
+    ],
+    "header1": [
+     "GAME",
+     "TEAM",
+     "OPPONENT",
+     "PLAYER",
+     "PROP",
+     "MEAN",
+     "MEDIAN",
+     "SD",
+     "P10",
+     "P25",
+     "P75",
+     "P90",
+     "MAX_OUTCOME",
+     "P_PLAY",
+     "EXP_MINUTES",
+     "AVAILABILITY",
+     "MODEL_VERSION",
+     "ENGINE_ID",
+     "SOURCE",
+     "FORECAST_ID",
+     "PMF_SHA256"
+    ]
+   },
+   "CBB_Game_Performance_11_29_2026.xlsx": {
+    "sheets": [
+     "Game Overall",
+     "Game Daily",
+     "By Market Type",
+     "By Side",
+     "Market Type x Side",
+     "Game Calibration",
+     "Game Market Comparison",
+     "Conference Game",
+     "Favorite-Size Bucket",
+     "Total-Range Bucket",
+     "Game CLV",
+     "Limitations"
+    ],
+    "header1": [
+     "POPULATION",
+     "N",
+     "GRADED",
+     "WINS",
+     "LOSSES",
+     "PUSHES",
+     "PENDING",
+     "HIT_RATE",
+     "MEAN_MODEL_P",
+     "BRIER",
+     "LOG_LOSS",
+     "MARKET_BRIER",
+     "MEAN_EDGE",
+     "MEAN_EV",
+     "UNITS",
+     "ROI",
+     "MEAN_CLV",
+     "POSITIVE_CLV_PCT",
+     "EXACT_LINE_CLV_N",
+     "LINE_MOVED_N",
+     "NO_CLOSE_N"
+    ]
+   },
+   "CBB_Grades_11_28_2026.xlsx": {
+    "sheets": [
+     "Player Props",
+     "Success by Stat and Role",
+     "Game Markets",
+     "Summary",
+     "By Stat",
+     "By Player Role",
+     "Stat x Role",
+     "By Side",
+     "By Reporting Tier",
+     "By Engine",
+     "Status"
+    ],
+    "header1": [
+     "Slate Date",
+     "Game",
+     "Tip Time ET",
+     "Player",
+     "Team",
+     "Opponent",
+     "Player Role",
+     "Stat",
+     "Side",
+     "Preferred Side",
+     "Line",
+     "Book",
+     "American Odds",
+     "Decimal Odds",
+     "Model Probability",
+     "Push Probability",
+     "Fair Market Probability",
+     "Probability Edge",
+     "EV",
+     "Is Actionable",
+     "Reporting Tier",
+     "Actual",
+     "Minutes",
+     "Result",
+     "Units",
+     "Entry Timestamp",
+     "Entry Fair Probability",
+     "Close Timestamp",
+     "Close Book",
+     "Close Line",
+     "Close Fair Probability",
+     "Probability CLV",
+     "Log-Odds CLV",
+     "Directional Line Movement",
+     "CLV Status",
+     "Canonical Game ID",
+     "Canonical Player ID",
+     "Forecast ID",
+     "Model Version",
+     "Engine ID",
+     "Evaluation Hash"
+    ]
+   },
+   "CBB_Performance_11_29_2026.xlsx": {
+    "sheets": [
+     "Overall",
+     "By Stat",
+     "By Player Role",
+     "Stat x Role",
+     "By Side",
+     "By Reporting Tier",
+     "By Engine",
+     "Daily",
+     "Calibration",
+     "Selections"
+    ],
+    "header1": [
+     "Overall"
+    ]
+   }
+  },
+  "receipts": {
+   "boards_receipt.json": {
+    "rows": 15696,
+    "duplicate_keys": 0
+   },
+   "distributions_receipt.json": {
+    "rows": 15696
+   },
+   "grades_receipt.json": {
+    "graded_slate_date": "2026-11-28"
+   },
+   "performance_receipt.json": {
+    "status": "PARTIALLY_GRADED"
+   }
+  },
+  "public": {
+   "contract": "CBB_PUBLIC_DATA_CONTRACT_V1",
+   "actionability_validated": false,
+   "tabs": {
+    "Game Lines & Totals": 44,
+    "Player Props": 0
+   },
+   "game_fields": [
+    "away_team",
+    "best_odds",
+    "devigged_probability",
+    "edge",
+    "ev",
+    "game",
+    "home_team",
+    "market",
+    "market_line",
+    "model_line",
+    "model_probability",
+    "model_side",
+    "projected_away_score",
+    "projected_home_score",
+    "sportsbook",
+    "tip_et"
+   ],
+   "prop_fields": [],
+   "qa": "PASS",
+   "mismatches": 0
+  },
+  "morning": {
+   "PREP": [
+    "PASS",
+    1,
+    1991348224
+   ],
+   "FEATURE_WARMUP": [
+    "PASS",
+    1,
+    809291776
+   ],
+   "WALK_FORWARD": [
+    "PASS",
+    1,
+    2843230208
+   ],
+   "INITIAL_FORECAST": [
+    "PASS",
+    1,
+    2936537088
+   ],
+   "EXPORTS": [
+    "PASS",
+    1,
+    2936537088
+   ],
+   "HEALTH": [
+    "PASS",
+    1,
+    null
+   ],
+   "MORNING_COMPLETE": true
+  }
+ },
+ "compare": {
+  "same_export_files": true,
+  "same_workbook_sheets": {
+   "CBB_Boards_11_29_2026.xlsx": true,
+   "CBB_Distributions_11_29_2026.xlsx": true,
+   "CBB_Game_Performance_11_29_2026.xlsx": true,
+   "CBB_Grades_11_28_2026.xlsx": true,
+   "CBB_Performance_11_29_2026.xlsx": true
+  },
+  "same_workbook_headers": {
+   "CBB_Boards_11_29_2026.xlsx": true,
+   "CBB_Distributions_11_29_2026.xlsx": true,
+   "CBB_Game_Performance_11_29_2026.xlsx": true,
+   "CBB_Grades_11_28_2026.xlsx": true,
+   "CBB_Performance_11_29_2026.xlsx": true
+  },
+  "same_public_fields": false,
+  "same_initial_games": false
+ }
+}
