@@ -54,7 +54,7 @@ def team_features(rows: pd.DataFrame, month: pd.Series | None = None) -> pd.Data
               n_mu_ge15=("min_mu", lambda s: int((s >= 15).sum()))).reset_index()
     if month is None:
         cut = pd.to_datetime(d.groupby("game_id")["prediction_cutoff_utc"].first(), utc=True)
-        month = cut.dt.tz_convert("US/Eastern").dt.month
+        month = cut.dt.tz_convert("America/New_York").dt.month
     t["month"] = t["game_id"].map(month).to_numpy()
     return t
 
