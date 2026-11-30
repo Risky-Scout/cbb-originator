@@ -47,7 +47,7 @@ import os
 import re
 import stat
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
@@ -205,6 +205,65 @@ RULES = (  # (group, normalized, rule id, pattern) -- order inside a group = pre
 _COMPILED = [(g, n, rid, re.compile(p)) for g, n, rid, p in RULES]
 UNC_PRECEDENCE = ("DOUBTFUL", "GTD", "QUESTIONABLE", "RETURN_DESIGNATION")
 OUT_PRECEDENCE = ("LONG_TERM_OUT", "SUSPENDED", "UNAVAILABLE", "OUT")
+
+
+# S11 (owner amendment 2026-11-30 §2): effective-game scope of a news ruling. A game-specific OUT / unresolved statement
+# ("out Sunday against Norfolk State", "questionable for Tuesday's game", "ruled out tonight") applies through the named
+# day only; after it the ruling expires (rotowire_feed.player_state: uncertain, never cleared, never OUT).
+SCOPED_RULES = ("RULED_OUT", "IS_OUT", "WONT_PLAY", "WILL_MISS", "HELD_OUT", "DOUBTFUL", "GAME_TIME_DECISION", "QUESTIONABLE")
+WEEKDAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+_DAY_RE = re.compile(r"\b(" + "|".join(WEEKDAYS) + r")(?:'s)?\b|\b(tonight|today)(?:'s)?\b")
+_LONG_RE = re.compile(r"\b(?:weeks?|months?|season|indefinitely|foreseeable future|rest of|remainder)\b")
+
+
+def news_scope(headline, summary, displayed_date, rule) -> dict:
+    """{news_scope: SINGLE_GAME | PERSISTENT, effective_through: ISO date | None} from the item's own text only."""
+    if rule not in SCOPED_RULES or not displayed_date:
+        return {"news_scope": "PERSISTENT", "effective_through": None}
+    text = " ".join(t for t in (_clean(headline), _clean(summary)) if t).lower().replace("\u2019", "'")
+    if _LONG_RE.search(text):
+        return {"news_scope": "PERSISTENT", "effective_through": None}
+    d0 = datetime.strptime(displayed_date, "%Y-%m-%d").date()
+    days = []
+    for m in _DAY_RE.finditer(text):
+        if m.group(2):
+            days.append(d0)
+        else:
+            k = (WEEKDAYS.index(m.group(1)) - d0.weekday()) % 7
+            days.append(d0 + timedelta(days=k))
+    if not days:
+        return {"news_scope": "PERSISTENT", "effective_through": None}
+    return {"news_scope": "SINGLE_GAME", "effective_through": max(days).isoformat()}
+
+
+# S11 (owner amendment §2): subscriber ANALYSIS = analyst expectation, never a ruling. Extracted evidence only (no
+# status change, no participation probability): minutes restriction, expected return text, explicitly named
+# replacement / lineup-change candidates (names as written; identity resolved downstream on the player's own team).
+ANALYSIS_FIELDS = ("analysis_minutes_restriction", "analysis_expected_return", "analysis_named_replacements",
+                   "analysis_lineup_change")
+_MIN_RE = re.compile(r"\bminutes? (?:restriction|limit|cap)\b|\b(?:limited|reduced) minutes\b|\bon a minutes\b")
+_RET_RE = re.compile(r"\b(?:expected|projected|slated|targeting|hopes?|aims?|on track) to (?:return|be back|be available)"
+                     r"[^.;]{0,60}|\breturn timetable[^.;]{0,60}|\b(?:next|earliest) chance to play[^.;]{0,60}")
+_NAME = r"([A-Z][a-zA-Z'\-]+(?: [A-Z][a-zA-Z'\-]+){1,2})"
+_REPL_RE = re.compile(_NAME + r" (?:should|could|will|is expected to|figures to|stands to|is likely to|may|would) "
+                      r"(?:see|pick up|absorb|draw|get|start|step into|slide into|take over|enter|move into)"
+                      r"(?: an?)?(?: (?:increased|expanded|bigger|larger|more|extra|additional|the))?"
+                      r" (?:minutes|role|start|starting|run|opportunit|usage|playing time|lineup|spot)")
+_START_RE = re.compile(_NAME + r" (?:will|should|could|is expected to|figures to|is likely to) (?:start|draw the start|"
+                       r"enter the starting lineup|move into the starting lineup)")
+
+
+def analysis_evidence(text) -> dict:
+    """Evidence fields from the ANALYSIS paragraph (None when absent or locked)."""
+    if not text:
+        return {k: None for k in ANALYSIS_FIELDS}
+    t = text.replace("\u2019", "'")
+    names = sorted({m.group(1) for m in _REPL_RE.finditer(t)} | {m.group(1) for m in _START_RE.finditer(t)})
+    r = _RET_RE.search(t.lower())
+    return {"analysis_minutes_restriction": bool(_MIN_RE.search(t.lower())),
+            "analysis_expected_return": r.group(0).strip() if r else None,
+            "analysis_named_replacements": names or None,
+            "analysis_lineup_change": bool(_START_RE.search(t))}
 
 
 def classify_news(headline, summary) -> dict:
@@ -477,7 +536,8 @@ def parse_news_html(html: str, collected_at: str, source_sha: str) -> tuple[list
             "news_summary": summary, "subscriber_analysis": analysis, "subscriber_analysis_locked": locked,
             "player_url": (SITE + url) if url and url.startswith("/") else url, "source_url": NEWS_URL,
             "collected_at_utc": collected_at, "source_content_sha256": source_sha,
-            "item_key": item_key(pid, disp_raw, headline, summary), **{f"classification_{k}": v for k, v in cls.items()}})
+            "item_key": item_key(pid, disp_raw, headline, summary), **{f"classification_{k}": v for k, v in cls.items()},
+            **news_scope(headline, summary, parse_displayed_date(disp_raw), cls["rule"]), **analysis_evidence(analysis)})
     stats = {"blocks": len(blocks), "items": len(items), "items_missing_elements": missing,
              "items_without_provider_id": sum(1 for i in items if not i["provider_player_id"]),
              "items_without_displayed_date": sum(1 for i in items if not i["provider_displayed_date"])}
@@ -522,7 +582,9 @@ def news_fields(i: dict) -> dict:
             "source_datetime": i["provider_timestamp"], "source_datetime_status": i["provider_timestamp_status"],
             "source_last_edited": None, "source_last_edited_status": "MISSING",
             "normalized_status": i["classification_normalized_status"], "record_sha256": i["item_key"],
-            "provider_displayed_date": i["provider_displayed_date"], "classification_rule": i["classification_rule"]}
+            "provider_displayed_date": i["provider_displayed_date"], "classification_rule": i["classification_rule"],
+            "news_scope": i.get("news_scope"), "effective_through": i.get("effective_through"),
+            **{k: i.get(k) for k in ANALYSIS_FIELDS}}
 
 
 # ============================================================================ strict identity (maps only)

@@ -1,0 +1,138 @@
+{
+ "program": "S11 FINAL BINDING EXECUTION (owner directives 2026-11-30: final binding rules + RotoWire source-specific amendment)",
+ "base": {
+  "production": "486dc34",
+  "rollback": "7d160b1",
+  "branch": "release/s11-rotowire-20261130",
+  "branch_base": "e9dce78"
+ },
+ "dispositions_allowed": [
+  "IMPLEMENTED_AND_VALIDATED",
+  "ENGINEERING_FIXED_PREDICTIVE_VALIDATION_PENDING",
+  "REJECTED_BY_PREREGISTERED_STATISTICAL_GATE",
+  "BLOCKED_BY_AUTHENTICATED_EXTERNAL_DEPENDENCY"
+ ],
+ "resource_admission": {
+  "disk_floor_gib": 38.5,
+  "mem_floor_gib": "max(4, 0.2*RAM)",
+  "droplet_2026-11-30T18:23Z": {
+   "disk_avail_gib": 47.46,
+   "mem_avail_gib": 6.44,
+   "mem_total_gib": 7.76,
+   "nproc": 4,
+   "pass": true
+  }
+ },
+ "work_units": {
+  "WU1_RW_INJURY_REPORT": {
+   "input": "/cbasketball/tables/injury-report.php (existing acquisition, 4 ET windows + 08:30 poll)",
+   "target": "cbb_platform/prod/rotowire_web_acquire.py + rotowire_feed.player_state",
+   "gate": "amendment \u00a71 + tests 1,8,9",
+   "status": "ENGINEERING_IN_PROGRESS",
+   "evidence": {}
+  },
+  "WU2_RW_INJURY_NEWS": {
+   "input": "/cbasketball/news.php?view=injuries",
+   "target": "news classifier (+ANALYSIS, effective game, replacements)",
+   "gate": "amendment \u00a72 + tests 8,11",
+   "status": "ENGINEERING_IN_PROGRESS"
+  },
+  "WU3_RW_STANDARD_LINEUPS": {
+   "input": "/cbasketball/lineups.php?slateID=*",
+   "target": "new parser in existing acquisition + event store",
+   "gate": "amendment \u00a73 + tests 2,3,4,5,10",
+   "status": "PENDING",
+   "authenticated_structure": {
+    "url": "https://www.rotowire.com/daily/ncaab/lineups.php (?slateID=, ?site=DraftKings|FanDuel)",
+    "observed_2026-11-30T18:26Z": "HTTP 200 logged in; 5 DK slates (3726-3730); default 'All' slate = 4 games (production slate larger); per team 5 slots PG/SG/SF/PF/C (one player each observed) + Injuries sublist (Out/OFS/GTD); a team may show 'No Data Available'",
+    "provider_semantics": "RotoWire page text: college lineups are NOT Expected/Confirmed; the tool places the top depth-chart player at each position, skipping players marked OUT -> every entry is PROJECTED_DEPTH_CHART, never confirmed"
+   }
+  },
+  "WU4_RW_ADVANCED_LINEUPS": {
+   "input": "/cbasketball/advanced-lineups.php?slateID=*",
+   "target": "parser + evidence fields",
+   "gate": "amendment \u00a74 + tests 6,7",
+   "status": "PENDING",
+   "authenticated_structure": {
+    "url": "https://www.rotowire.com/daily/ncaab/advanced-lineups.php",
+    "observed_2026-11-30T18:26Z": "HTTP 200 logged in; ONE game (Rider/UConn, 2 team tables, 28 player rows) visible; remainder behind 'full advanced lineup stats are reserved for RotoWire subscribers / Subscribe Now' (paywall-full__box) for the current Fantasy Pass session",
+    "columns": [
+     "NAME (* = Started Last Game)",
+     "POS",
+     "GP",
+     "GS",
+     "Usage%",
+     "MPG",
+     "PPG",
+     "RPG",
+     "3PA/G",
+     "FPTS/G (last 5 games)",
+     "SAL",
+     "FPTS (next game)"
+    ],
+    "blocked_part": "advanced lineup rows for all but the teaser game: subscription permission (RotoWire subscriber tier beyond the current session); purchase not authorized"
+   }
+  },
+  "WU5_RW_CONSUMPTION": {
+   "input": "normalized events",
+   "target": "rotowire_feed.availability_frame -> inputs.apply_availability (all windows)",
+   "gate": "amendment \u00a77 + test 12 + controlled before/after replay",
+   "status": "PENDING"
+  },
+  "WU6_PLAYER_OPT": {
+   "target": "existing participation/minutes/stat path",
+   "gate": "preregistered",
+   "status": "PENDING"
+  },
+  "WU7_TEAM_STRENGTH": {
+   "target": "existing CBBD ratings",
+   "gate": "preregistered",
+   "status": "PRIOR_EVIDENCE",
+   "evidence": "GSP a89e30c: DSS1/E/D/G rejected by preregistered gate; DSS1R totals mechanism only"
+  },
+  "WU8_GAME_CALIBRATION": {
+   "target": "existing joint PMF",
+   "gate": "preregistered",
+   "status": "PENDING"
+  },
+  "WU9_STORAGE": {
+   "target": "Mac + Droplet CBB footprint",
+   "gate": "physical reclamation verified",
+   "status": "PENDING"
+  },
+  "WU10_RELEASE": {
+   "target": "candidate SHA -> owner authorization -> guarded activation",
+   "status": "PENDING"
+  }
+ },
+ "findings": {
+  "F1_conflict_suppression_2026-11-30": "CORRECTED: UNKNOWN rows are NOT suppressed -- priced at the baseline P(play) (no shift) and non-actionable (readiness AVAILABILITY_ROW_REASONS). Last pre-tip window, finalized games 11-09..11-30 (production player_state recomputed): news OUT -> newer NOT_LISTED 63 (86% played), news OUT -> newer GTD 54 (46%), newer OUT-like snapshot over older news 23 (0% played; priced at baseline = DEFECT D1).",
+  "F2_report_consumption": "Resolved OUT/LONG_TERM_OUT reach forecast_players intact (e.g. 11-30 1300 window); 29 distinct reported OUT/GTD players were never in the forecast candidate set.",
+  "F3_no_lineup_acquisition": "486dc34 acquires only injury-report table + injury news; lineups.php / advanced-lineups.php are not acquired."
+ },
+ "defects": {
+  "D1_newer_out_like_snapshot_ignored": {
+   "fix": "rotowire_feed.CHRONOLOGICAL_SNAPSHOT_REVISION (newer OUT-like snapshot supersedes older news)",
+   "evidence": "0/23 played",
+   "tests": [
+    "test_s11_newer_out_like_snapshot_confirms_unavailability",
+    "test_s11_persistent_injury_missing_from_later_report_is_not_cleared"
+   ]
+  },
+  "D2_game_scoped_news_persists": {
+   "fix": "rotowire_web_acquire.news_scope -> effective_through; rotowire_feed.news_expired (NEWS_SCOPE_EXPIRY)",
+   "evidence": "e.g. Wesley Yates 11-29 'out Sunday against Norfolk State' (next game Dec 2) persisted as OUT",
+   "tests": [
+    "test_s11_08_*",
+    "test_s11_08b_*"
+   ]
+  },
+  "D3_analysis_unused": {
+   "fix": "rotowire_web_acquire.analysis_evidence (minutes restriction, expected return, named replacements, lineup change) persisted on events; evidence only",
+   "tests": [
+    "test_s11_11_*",
+    "test_s11_left_game_injured_is_not_a_next_game_ruling"
+   ]
+  }
+ }
+}

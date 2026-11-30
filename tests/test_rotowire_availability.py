@@ -639,3 +639,38 @@ def test_state_cache_equals_uncached_player_state_at_every_instant(tmp_path, ctx
         b = RW.player_state(ev, q).reset_index(drop=True)
         pd.testing.assert_frame_equal(a, b)
     assert cache.hits > 0 and cache.misses <= len(ev) + 1
+
+
+# ============================================================================ S11 chronological revision (owner 11-30)
+def test_s11_newer_out_like_snapshot_confirms_unavailability(tmp_path, ctx):
+    """News LONG_TERM_OUT (IR) then a newer injury-report OUT row: both rulings say out -> confirmed unavailable,
+    not UNKNOWN priced at the baseline P(play) (production 11-09..11-30: 0 / 23 such players played)."""
+    store, clock = RW.EventStore(tmp_path / "ev"), [T0]
+    _ingest(tmp_path, ctx, store, clock, "news_injuries",
+            {"Updates": [news("u1", "r1", "Jon", "Doe", "IR", "2026-11-10T09:00:00-05:00")]})
+    clock[0] = T0 + pd.Timedelta(minutes=10)
+    _ingest(tmp_path, ctx, store, clock, "snapshot", {"Players": [snap("r1", "Jon", "Doe", "OUT")]})
+    st = _state(store, clock[0] + pd.Timedelta(seconds=1))
+    assert (st.loc["r1", "effective_status"], st.loc["r1", "gate"]) == ("OUT", "")
+    fr, _ = RW.availability_frame(store.frame(), GAMES, clock[0] + pd.Timedelta(seconds=1))
+    assert fr.set_index("player_id").loc["P1", "status"] == "OUT"
+    import unittest.mock as _m
+    with _m.patch.object(RW, "CHRONOLOGICAL_SNAPSHOT_REVISION", False):          # 486dc34 behaviour reproduced
+        st0 = _state(store, clock[0] + pd.Timedelta(seconds=1))
+    assert (st0.loc["r1", "effective_status"], st0.loc["r1", "gate"]) == ("UNKNOWN", RW.GATE_CONFLICT)
+
+
+def test_s11_persistent_injury_missing_from_later_report_is_not_cleared(tmp_path, ctx):
+    """Amendment test 9: an OUT player who disappears from a subsequent report is never cleared (stays a conflict,
+    priced at the baseline and non-actionable) -- and never confirmed ACTIVE."""
+    store, clock = RW.EventStore(tmp_path / "ev"), [T0]
+    _ingest(tmp_path, ctx, store, clock, "news_injuries",
+            {"Updates": [news("u1", "r1", "Jon", "Doe", "OUT", "2026-11-10T09:00:00-05:00")]})
+    clock[0] = T0 + pd.Timedelta(minutes=5)
+    _ingest(tmp_path, ctx, store, clock, "snapshot", {"Players": [snap("r1", "Jon", "Doe", "OUT"),
+                                                                   snap("r5", "Kai", "Ito", "Q", team=("1002", "Away St"), pos="C")]})
+    clock[0] = T0 + pd.Timedelta(minutes=15)
+    _ingest(tmp_path, ctx, store, clock, "snapshot", {"Players": [snap("r5", "Kai", "Ito", "Q", team=("1002", "Away St"), pos="C")]})
+    st = _state(store, clock[0] + pd.Timedelta(seconds=1))
+    assert st.loc["r1", "snapshot_status"] == "NOT_LISTED"
+    assert (st.loc["r1", "effective_status"], st.loc["r1", "gate"]) == ("UNKNOWN", RW.GATE_CONFLICT)

@@ -57,9 +57,10 @@ def row(pid, first, last, team, pos, inj, status, ret="Nov 20", url=True):
     return r
 
 
-DEFAULT_NEWS = news_page(
+DEFAULT_NEWS_ITEMS = (
     item("101", "Jon Doe", "Home U", "G", "Knee", "Ruled out Tuesday", "Doe (knee) is out Tuesday against Away St."),
     item("201", "Kai Ito", "Away St", "C", "Ankle", "Game-time decision", "Ito (ankle) is a game-time decision."))
+DEFAULT_NEWS = news_page(*DEFAULT_NEWS_ITEMS)
 DEFAULT_ROWS = [row("101", "Jon", "Doe", "Home U", "G", "Knee", "Out"),
                 row("201", "Kai", "Ito", "Away St", "C", "Ankle", "Game Time Decision")]
 
@@ -1383,3 +1384,49 @@ def test_conflict_availability_table_validation_and_model_isolation(tmp_path):
     for m in ("inputs.py", "features.py", "universe.py", "simulate.py", "pricing.py"):
         txt = (prod / m).read_text()
         assert "conflict_blocks" not in txt and "current_game_available" not in txt, m
+
+
+# ============================================================================ S11 owner amendment (2026-11-30)
+def test_s11_08_single_game_news_expires_then_later_pretip_revision_governs(env):
+    """Amendment tests 8 / §2: 'out Tuesday' (displayed Mon 11-09) applies through Tue 11-10 only; on Wed with no
+    injury-report row it is uncertain (never OUT, never cleared); a later pre-tip news revision then governs."""
+    env["run"](Site(rows=[row("201", "Kai", "Ito", "Away St", "C", "Ankle", "Game Time Decision")]))
+    e = [x for x in env["store"].load() if x["rotowire_player_id"] == "101" and x["event_kind"] == "NEWS_UPDATE"][0]
+    assert (e["news_scope"], e["effective_through"]) == ("SINGLE_GAME", "2026-11-10")
+    tue = state(env, pd.Timestamp("2026-11-10T23:00:00Z")).set_index("rotowire_player_id").loc["101"]
+    assert tue["effective_status"] == "OUT"
+    wed = state(env, pd.Timestamp("2026-11-11T16:00:00Z")).set_index("rotowire_player_id").loc["101"]
+    assert (wed["effective_status"], wed["gate"]) == ("UNKNOWN", RW.GATE_UNCERTAIN)
+    import unittest.mock as _m
+    with _m.patch.object(RW, "NEWS_SCOPE_EXPIRY", False):                       # 486dc34 behaviour reproduced
+        assert state(env, pd.Timestamp("2026-11-11T16:00:00Z")).set_index("rotowire_player_id").loc["101", "effective_status"] == "OUT"
+    env["clock"].t = datetime(2026, 11, 11, 17, 0, tzinfo=timezone.utc)
+    env["run"](Site(news=news_page(item("101", "Jon Doe", "Home U", "G", "Knee", "Questionable Wednesday",
+                                        "Doe (knee) is questionable for Wednesday's game.", date="November 11, 2026"),
+                                   *DEFAULT_NEWS_ITEMS),                       # overlapping window (continuity guard)
+                    rows=[row("201", "Kai", "Ito", "Away St", "C", "Ankle", "Game Time Decision")]))
+    rev = state(env, pd.Timestamp("2026-11-11T18:00:00Z")).set_index("rotowire_player_id").loc["101"]
+    assert (rev["effective_status"], rev["gate"]) == ("QUESTIONABLE", RW.GATE_UNCERTAIN)
+
+
+def test_s11_08b_expired_news_keeps_a_persistent_injury_report_ruling(env):
+    env["run"](Site())                                     # default rows list 101 Out on the injury report
+    wed = state(env, pd.Timestamp("2026-11-11T16:00:00Z")).set_index("rotowire_player_id").loc["101"]
+    assert wed["effective_status"] == "OUT"
+
+
+def test_s11_11_named_replacement_in_analysis_is_evidence_not_a_ruling(env):
+    html = news_page(item("101", "Jon Doe", "Home U", "G", "Knee", "Ruled out Tuesday",
+                          "Doe (knee) is out Tuesday against Away St.", locked=False)).replace(
+        "Synthetic subscriber analysis.", "Ann Lee should see increased minutes, and Ann Lee will start in his place.")
+    env["run"](Site(news=html))
+    i = [x for x in W.OS.read_jsonl(env["root"] / "news_items.jsonl") if x["provider_player_id"] == "101"][-1]
+    assert i["analysis_named_replacements"] == ["Ann Lee"] and i["analysis_lineup_change"] is True
+    e = [x for x in env["store"].load() if x["rotowire_player_id"] == "101" and x["event_kind"] == "NEWS_UPDATE"][0]
+    assert e["analysis_named_replacements"] == ["Ann Lee"] and e["normalized_status"] == "OUT"   # ruling from news text
+    assert "102" not in {x["rotowire_player_id"] for x in env["store"].load()}             # no event for the replacement
+
+
+def test_s11_left_game_injured_is_not_a_next_game_ruling():
+    c = W.classify_news("Exits with ankle injury", "Doe left Saturday's game with an ankle injury and did not return.")
+    assert c["normalized_status"] == "POSTGAME_ONLY"

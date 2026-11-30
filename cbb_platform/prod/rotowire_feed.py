@@ -65,6 +65,11 @@ GATE_UNCERTAIN = "AVAILABILITY_UNCERTAIN"
 GATE_CONFLICT = "AVAILABILITY_SOURCE_CONFLICT"
 CURATED_SOURCE = "CURATED_VERIFIED_STATE"          # Stage 05: verified curated non-participation (prod/rotowire_player_states)
 GATE_UNRECOGNIZED = "AVAILABILITY_STATUS_UNRECOGNIZED"
+# S11: a newer OUT-like injury-report designation supersedes older news (switch False reproduces 486dc34 exactly).
+# Unresolved / NOT_LISTED snapshots over conflicting news stay AVAILABILITY_SOURCE_CONFLICT (news OUT -> newer GTD:
+# 25 / 54 played, genuinely ambiguous; NOT_LISTED never clears an injury, owner amendment §1).
+CHRONOLOGICAL_SNAPSHOT_REVISION = True
+SNAPSHOT_REVISES = OUT_LIKE
 
 
 def normalize_status(raw) -> str:
@@ -348,7 +353,10 @@ EVENT_FIELDS = ("provider", "event_kind", "event_id", "semantic_key", "rotowire_
                 "injury_type", "injury_location", "injury_detail", "injury_side", "return_date", "source_datetime",
                 "source_datetime_status", "source_last_edited", "source_last_edited_status", "collected_at_utc",
                 "knowable_at", "source_endpoint", "raw_payload_sha256", "record_sha256", "identity_resolution_status",
-                "identity_method", "team_resolution", "reconciliation", "feed_version")
+                "identity_method", "team_resolution", "reconciliation", "feed_version",
+                # S11 evidence fields (not in SEMANTIC: event identity of 486dc34 events is unchanged)
+                "news_scope", "effective_through", "analysis_minutes_restriction", "analysis_expected_return",
+                "analysis_named_replacements", "analysis_lineup_change")
 SEMANTIC = ("event_kind", "rotowire_update_id", "rotowire_player_id", "raw_status", "normalized_status", "priority",
             "injury_type", "injury_location", "injury_detail", "injury_side", "return_date", "source_datetime",
             "source_last_edited")
@@ -447,6 +455,26 @@ def usable(events: pd.DataFrame, as_of) -> pd.DataFrame:
     return events[(k < T) & (c < T) & ~events["normalized_status"].isin(POSTGAME)]
 
 
+NEWS_SCOPE_EXPIRY = True        # S11 switch (False reproduces 486dc34: every news ruling persists until superseded)
+_ET = None
+
+
+def news_expired(n, as_of) -> bool:
+    """A SINGLE_GAME news ruling whose effective day (ET) is before as_of's ET date."""
+    global _ET
+    if not NEWS_SCOPE_EXPIRY:
+        return False
+    eff = n.get("effective_through") if hasattr(n, "get") else None
+    if not _txt(eff) or n.get("news_scope") != "SINGLE_GAME":
+        return False
+    if _ET is None:
+        from zoneinfo import ZoneInfo
+        _ET = ZoneInfo("America/New_York")        # the Droplet tzdata has no US/Eastern alias (486dc34)
+    T = pd.Timestamp(as_of)
+    T = T.tz_localize("UTC") if T.tzinfo is None else T
+    return T.tz_convert(_ET).date().isoformat() > str(eff)[:10]
+
+
 def player_state(events: pd.DataFrame, as_of) -> pd.DataFrame:
     """One row per rotowire_player_id: the effective pregame status at as_of (news primary, snapshot reconciliation)."""
     u = usable(events, as_of)
@@ -463,15 +491,32 @@ def player_state(events: pd.DataFrame, as_of) -> pd.DataFrame:
         n = news.iloc[-1] if len(news) else None
         s = snap.iloc[-1] if len(snap) else None
         gate = ""
-        if n is not None and (s is None or s["_col"] <= _ts(n["knowable_at"])):
+        expired = n is not None and news_expired(n, as_of)
+        if expired:                                      # S11: a game-scoped news ruling past its effective day
+            if s is not None:
+                eff, src = s["normalized_status"], s
+                if eff == NOT_LISTED:                    # never cleared by an absence from the list (amendment §1)
+                    eff, gate = "UNKNOWN", GATE_UNCERTAIN
+            else:
+                eff, src, gate = "UNKNOWN", n, GATE_UNCERTAIN
+        elif n is not None and (s is None or s["_col"] <= _ts(n["knowable_at"])):
             eff, src = n["normalized_status"], n
         elif n is None:
             eff, src = s["normalized_status"], s
         else:                                            # a newer snapshot than the latest news update
             same = s["normalized_status"] == n["normalized_status"] or (
                 s["normalized_status"] == NOT_LISTED and n["normalized_status"] == "ACTIVE")
-            eff, src = (n["normalized_status"], n) if same else ("UNKNOWN", s)
-            gate = "" if same else GATE_CONFLICT
+            if same:
+                eff, src = n["normalized_status"], n
+            elif CHRONOLOGICAL_SNAPSHOT_REVISION and s["normalized_status"] in SNAPSHOT_REVISES:
+                # S11 (owner amendment 2026-11-30 §2 "resolve revisions chronologically"): a NEWER injury-report
+                # OUT-like designation supersedes the older news status (confirmed unavailable).
+                # Evidence (production 11-09..11-30, last pre-tip window): newer OUT-like snapshot over older news
+                # 0 / 23 played. A newer NOT_LISTED never clears an injury (amendment §1): it stays a conflict.
+                eff, src = s["normalized_status"], s
+            else:
+                eff, src = "UNKNOWN", s
+                gate = GATE_CONFLICT
         if eff in UNRESOLVED and not gate:
             gate = GATE_UNCERTAIN
         elif eff == "UNKNOWN" and not gate:
