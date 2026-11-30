@@ -123,3 +123,49 @@ def test_history_rerank_matches_production_sql_and_is_idempotent(tmp_path):
 def test_walkforward_history_uses_hash_free_rank():
     s = (Path(__file__).resolve().parents[1] / "cbb_platform/walkforward/fit.py").read_text()
     assert s.count("RR.apply(") == 2
+
+
+# ---------------------------------------------------------------- S10 dry-run defect: the CANDIDATE minimal history DB
+def _stores(tmp_path):
+    """A full store (lockbox shape) and a minimal projection of it WITHOUT the rank inputs (the Droplet history DB)."""
+    df = _frame(seed=11, games=30)
+    df["player_game_example_id"] = [f"X{i:05d}" for i in range(len(df))]
+    df["season"] = np.where(df["game_example_id"].str[1:].astype(int) < 15, 2024, 2025)   # a game lies in one season
+    full, mini = tmp_path / "full.duckdb", tmp_path / "mini.duckdb"
+    c = duckdb.connect(str(full)); c.register("d", df); c.execute("CREATE SCHEMA feat")
+    c.execute("CREATE TABLE feat.player_features AS SELECT * FROM d"); c.close()
+    c = duckdb.connect(str(mini)); c.execute("CREATE SCHEMA feat")
+    c.execute(f"ATTACH '{full}' AS f (READ_ONLY)")
+    c.execute(f"""CREATE TABLE feat.player_features AS SELECT player_game_example_id, canonical_player_id, season,
+                  {RR.INCUMBENT_SQL} AS role_l5_minutes_rank FROM f.feat.player_features"""); c.close()
+    return full, mini
+
+
+def test_minimal_history_db_reads_the_sealed_sidecar(tmp_path, monkeypatch):
+    full, mini = _stores(tmp_path)
+    side = tmp_path / RR.SIDECAR_NAME
+    sha = RR.build_sidecar(full, side)["sha256"]
+    monkeypatch.setattr(RR, "SIDECAR_SHA256", sha)
+    monkeypatch.setattr(RR, "sidecar_path", lambda: side)
+    want = RR.ranks(full, (2025,)).sort_index()
+    got = RR.ranks(mini, (2025,)).sort_index()                       # failed in production: Binder Error game_example_id
+    pd.testing.assert_frame_equal(got, want)
+    frame = duckdb.connect(str(mini), read_only=True).execute(
+        "SELECT * FROM feat.player_features WHERE season = 2025").df()
+    out = RR.apply(frame, got)                                       # stored incumbent rank passes the provenance check
+    assert (out["role_l5_minutes_rank"].to_numpy() == got.reindex(frame["player_game_example_id"])["rank_hf"].to_numpy()).all()
+
+
+def test_sidecar_absent_or_altered_fails_closed(tmp_path, monkeypatch):
+    full, mini = _stores(tmp_path)
+    side = tmp_path / RR.SIDECAR_NAME
+    monkeypatch.setattr(RR, "sidecar_path", lambda: side)
+    import pytest
+    with pytest.raises(RR.RoleRankProvenanceError, match="absent"):
+        RR.ranks(mini, (2025,))
+    RR.build_sidecar(full, side)
+    monkeypatch.setattr(RR, "SIDECAR_SHA256", "0" * 64)
+    with pytest.raises(RR.RoleRankProvenanceError, match="sha256"):
+        RR.ranks(mini, (2025,))
+    with pytest.raises(RR.RoleRankProvenanceError, match="lacks the rank inputs"):
+        RR.build_sidecar(mini, tmp_path / "x.parquet")

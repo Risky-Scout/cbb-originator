@@ -154,6 +154,10 @@ OPS="$CBB_PROD_ROOT/ops"
 mem_available_mb() { awk '/^MemAvailable:/ {printf "%.0f", $2 / 1024}' "${CBB_MEMINFO:-/proc/meminfo}"; }
 
 if [ "$CMD" = "preflight" ]; then
+  if [ "${CBB_HISTORY_SOURCE:-CONTROL}" = "CANDIDATE" ]; then   # S10: the sealed role-rank sidecar beside the candidate DB
+    RRS="$("$PY" -B -c 'from cbb_platform.walkforward import role_rank as RR; print(RR.verify_sidecar())' 2>&1)" \
+      || refuse "role-rank sidecar not verified: $(echo "$RRS" | tail -1)"
+  fi
   log "PREFLIGHT OK: commit $HEAD_SHA; prod root $CBB_PROD_ROOT; MemAvailable $(mem_available_mb) MB; history ${CBB_HISTORY_SOURCE:-CONTROL}; rotowire source ${ROTOWIRE_SOURCE:-DISABLED}; publication/wagering disabled"
   exit 0
 fi

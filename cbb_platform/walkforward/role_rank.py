@@ -31,13 +31,74 @@ class RoleRankProvenanceError(ValueError):
     pass
 
 
-def ranks(features_db: Path, seasons) -> pd.DataFrame:
-    """player_game_example_id -> (rank_hf, rank_inc) over the full feat.player_features universe of the seasons."""
-    lo, hi = min(seasons), max(seasons)
+# The CANDIDATE minimal history DB (walkforward.history_source; the Droplet's production history) projects
+# feat.player_features WITHOUT the rank inputs (game_example_id, pr_l5_appearances), so its ranks cannot be recomputed in
+# place. They are computed ONCE from the full frozen lockbox features store (same SQL, same partition, same universe) into
+# this sealed sidecar, stored next to the candidate DB and pinned by sha256. Built by build_sidecar(PV.LB_FEATURES, out):
+# 3,229,691 rows = every minimal-DB row, and rank_inc equals the minimal DB's stored rank on every row (S10 2026-11-30).
+SIDECAR_NAME = "cbb_history_role_rank_hf_v1.parquet"
+SIDECAR_SHA256 = "251dbae1f9594a281dd5b4123255040f3e4f6f9aceee4e4455dbf39cbb99426d"
+INPUT_COLUMNS = ("game_example_id", "canonical_team_id", "canonical_player_id", "pr_l5_min_per_app", "pr_l5_appearances")
+
+
+def sidecar_path() -> Path:
+    from cbb_platform.walkforward import history_source as HS
+    return HS.candidate_path().parent / SIDECAR_NAME
+
+
+def _sha256(p: Path) -> str:
+    import hashlib
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def verify_sidecar(path: Path | None = None) -> Path:
+    """The sealed sidecar, or RoleRankProvenanceError (absent / bytes differ from SIDECAR_SHA256)."""
+    p = Path(path or sidecar_path())
+    if not p.is_file():
+        raise RoleRankProvenanceError(f"role-rank sidecar {p} is absent")
+    got = _sha256(p)
+    if got != SIDECAR_SHA256:
+        raise RoleRankProvenanceError(f"role-rank sidecar {p} sha256 {got[:16]} != pinned {SIDECAR_SHA256[:16]}")
+    return p
+
+
+def _has_inputs(con) -> bool:
+    cols = {r[0] for r in con.execute("SELECT column_name FROM information_schema.columns WHERE table_schema = 'feat' "
+                                      "AND table_name = 'player_features'").fetchall()}
+    return set(INPUT_COLUMNS) <= cols
+
+
+def build_sidecar(features_db: Path, out: Path) -> dict:
+    """Write the sidecar from a features store that carries the rank inputs (the frozen lockbox), every season."""
     con = duckdb.connect(str(features_db), read_only=True)
     try:
-        df = con.execute(f"""SELECT player_game_example_id, {HASH_FREE_SQL} AS rank_hf, {INCUMBENT_SQL} AS rank_inc
-            FROM feat.player_features WHERE season BETWEEN {lo} AND {hi}""").df()
+        if not _has_inputs(con):
+            raise RoleRankProvenanceError(f"{features_db} lacks the rank inputs {INPUT_COLUMNS}")
+        con.execute(f"""COPY (SELECT player_game_example_id, season::SMALLINT AS season, {HASH_FREE_SQL} AS rank_hf,
+                        {INCUMBENT_SQL} AS rank_inc FROM feat.player_features ORDER BY player_game_example_id)
+                        TO '{out}' (FORMAT parquet, COMPRESSION zstd, ROW_GROUP_SIZE 262144)""")
+    finally:
+        con.close()
+    return {"path": str(out), "sha256": _sha256(Path(out))}
+
+
+def ranks(features_db: Path, seasons) -> pd.DataFrame:
+    """player_game_example_id -> (rank_hf, rank_inc) over the full feat.player_features universe of the seasons: computed
+    in the store when it carries the rank inputs, else read from the sealed sidecar (sha256-verified)."""
+    lo, hi = int(min(seasons)), int(max(seasons))
+    con = duckdb.connect(str(features_db), read_only=True)
+    try:
+        if _has_inputs(con):
+            df = con.execute(f"""SELECT player_game_example_id, {HASH_FREE_SQL} AS rank_hf, {INCUMBENT_SQL} AS rank_inc
+                FROM feat.player_features WHERE season BETWEEN {lo} AND {hi}""").df()
+        else:
+            p = verify_sidecar()
+            df = con.execute(f"""SELECT player_game_example_id, rank_hf, rank_inc FROM read_parquet('{p}')
+                WHERE season BETWEEN {lo} AND {hi}""").df()
     finally:
         con.close()
     return df.set_index("player_game_example_id")
