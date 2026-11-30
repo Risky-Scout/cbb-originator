@@ -453,8 +453,9 @@ def test_20_no_invented_p_play(env):
     # owner 2026-11-29: GTD shift is SHADOW-only -> official P(play) exactly unchanged; shadow column carries -0.86
     gtd = 1 / (1 + np.exp(-(np.log(0.77 / 0.23) + IN.SHADOW_STATUS_LOGIT_DELTA["GTD"])))
     assert IN.STATUS_LOGIT_DELTA == {} and IN.SHADOW_STATUS_LOGIT_DELTA == {"GTD": -0.86}
-    assert np.allclose(o["p_play"].to_numpy(), [0.91, 0.8, 0.77, 0.6]) and np.allclose(o["p_play_base"].to_numpy(), [0.91, 0.8, 0.77, 0.6])
-    assert np.allclose(o["p_play_shadow_s10"].to_numpy(), [0.91, 0.8, gtd, 0.6])
+    # S11 owner amendment §7: the confirmed-unavailable P1 is P(play) 0 (official and shadow); the model value stays in p_play_base
+    assert np.allclose(o["p_play"].to_numpy(), [0.0, 0.8, 0.77, 0.6]) and np.allclose(o["p_play_base"].to_numpy(), [0.91, 0.8, 0.77, 0.6])
+    assert np.allclose(o["p_play_shadow_s10"].to_numpy(), [0.0, 0.8, gtd, 0.6])
     assert o.loc["P1", "player_suppression"] == "CONFIRMED_UNAVAILABLE"
     assert o.loc["P5", "player_suppression"] == "" and o.loc["P5", "availability_gate"] == RW.GATE_UNCERTAIN
     assert "UNSUPPORTED_ROTATION_SHOCK" in flags["G1"]["reasons"]
@@ -1002,8 +1003,9 @@ def test_active_current_players_and_p_play_are_untouched_by_operational_states(e
     # owner 2026-11-29: GTD shift is SHADOW-only -> official P(play) exactly unchanged; shadow column carries -0.86
     gtd = 1 / (1 + np.exp(-(np.log(0.77 / 0.23) + IN.SHADOW_STATUS_LOGIT_DELTA["GTD"])))
     assert IN.STATUS_LOGIT_DELTA == {} and IN.SHADOW_STATUS_LOGIT_DELTA == {"GTD": -0.86}
-    assert np.allclose(o["p_play"].to_numpy(), [0.91, 0.8, 0.77, 0.6]) and np.allclose(o["p_play_base"].to_numpy(), [0.91, 0.8, 0.77, 0.6])
-    assert np.allclose(o["p_play_shadow_s10"].to_numpy(), [0.91, 0.8, gtd, 0.6])
+    # S11 owner amendment §7: the confirmed-unavailable P1 is P(play) 0 (official and shadow); the model value stays in p_play_base
+    assert np.allclose(o["p_play"].to_numpy(), [0.0, 0.8, 0.77, 0.6]) and np.allclose(o["p_play_base"].to_numpy(), [0.91, 0.8, 0.77, 0.6])
+    assert np.allclose(o["p_play_shadow_s10"].to_numpy(), [0.0, 0.8, gtd, 0.6])
 
 
 def test_operational_states_never_touch_roster_maps_or_model_code(env, tmp_path):

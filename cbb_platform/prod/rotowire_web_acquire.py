@@ -65,6 +65,7 @@ SNAPSHOT_PAGE_URL = SITE + "/cbasketball/injury-report.php"
 SNAPSHOT_TABLE_URL = SITE + "/cbasketball/tables/injury-report.php?team=ALL&pos=ALL&conf=ALL"
 NEWS_URL = SITE + "/cbasketball/news.php?view=injuries"
 ALLOWED_URLS = (SNAPSHOT_PAGE_URL, SNAPSHOT_TABLE_URL, NEWS_URL)
+LINEUPS_ENABLED = True              # S11: DFS standard / advanced lineup pages (rotowire_lineups); False = 486dc34
 USER_AGENT = "cbb-originator-availability/1.0 (authenticated subscriber session; python-requests)"
 TIMEOUT = 30
 TEAM_MAP_FILE = "rotowire_web_team_map.csv"
@@ -934,6 +935,16 @@ def _dump_cookie_file(path: Path, jar) -> None:
     os.replace(tmp, path)
 
 
+def _lineup_url(url: str) -> bool:
+    """S11 allowlist: the two DFS lineup pages with only site / slateID query parameters."""
+    if not LINEUPS_ENABLED:
+        return False
+    base, _, q = url.partition("?")
+    if base not in (SITE + "/daily/ncaab/lineups.php", SITE + "/daily/ncaab/advanced-lineups.php"):
+        return False
+    return all(re.fullmatch(r"site=(?:DraftKings|FanDuel)|slateID=\d{1,7}", kv) for kv in q.split("&")) if q else True
+
+
 class WebClient:
     """GETs of the three allowlisted URLs with the subscriber session. `get` is injectable (tests): url -> response
     with status_code, content, url (final), headers. Exceptions are reduced to their type name (no URL / cookie text)."""
@@ -966,7 +977,7 @@ class WebClient:
         self._loaded = sorted((c.name, c.value) for c in s.cookies)
 
     def fetch(self, url: str, referer: str | None = None) -> dict:
-        if url not in ALLOWED_URLS:
+        if url not in ALLOWED_URLS and not _lineup_url(url):
             raise WebAcquisitionFailure(R_HTTP, "URL is not on the RotoWire web allowlist")
         requested = self.clock()
         try:
@@ -1219,6 +1230,16 @@ def acquire(client: WebClient, ctx: RW.IdentityContext | None, *, store: RW.Even
         if ingest:
             led._log({"endpoint": "snapshot", "status": "FAILED", "reason": e.reason, "detail": e.detail[:200],
                       "http_status": e.meta.get("http_status"), "raw_payload_sha256": e.meta.get("sha256")})
+
+    # ---------------------------------------------------------------- S11: DFS lineup pages (slate-scoped evidence)
+    if ingest and LINEUPS_ENABLED and {"news", "snapshot_page"} <= set(auth_ok):
+        from cbb_platform.prod import rotowire_lineups as RL
+        def lpage(url, name):
+            if url.split("?")[0] not in (RL.STANDARD_URL, RL.ADVANCED_URL):
+                raise WebAcquisitionFailure(R_HTTP, "URL is not on the RotoWire lineup allowlist")
+            return page(url, name, "html", True, referer=SITE + "/daily/ncaab/")
+        rep.update(RL.acquire_lineups(lpage, root, acq_id, identity=ident))
+        auth_ok[:] = [a for a in auth_ok if not a.startswith(("lineups_", "advanced_lineups_"))]
 
     rep["auth"] = "PASS" if set(auth_ok) == {"news", "snapshot_page"} else "FAIL"
     if rep["auth"] == "PASS" and not [x for x in rep["reasons"] if x != R_NEWS_GAP]:

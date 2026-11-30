@@ -148,7 +148,8 @@ def test_out_like_states_are_unavailable(status):
     rows, flags = IN.apply_availability(_rows(), _frame({"P2": status}))
     r = rows.set_index("player_id")
     assert r.loc["P2", "player_suppression"] == "CONFIRMED_UNAVAILABLE" and not r.loc["P2", "_scored"]
-    assert r.loc["P2", "p_play"] == 0.8                                  # P(play) itself is never rewritten
+    # S11 owner amendment §7: confirmed unavailable -> P(play) 0 and minutes 0; the model's own value is kept as *_base
+    assert r.loc["P2", "p_play"] == 0.0 and r.loc["P2", "p_play_base"] == 0.8 and r.loc["P2", "min_mu"] == 0.0
     assert flags["G1"]["reasons"] == []                                  # bench player: no rotation shock
     _, flags = IN.apply_availability(_rows(), _frame({"P1": status}))
     assert "UNSUPPORTED_ROTATION_SHOCK" in flags["G1"]["reasons"]
@@ -512,7 +513,8 @@ def test_run_daily_conditions_on_rotowire_point_in_time(tmp_path, smoke_state):
     np.testing.assert_array_equal(a["p_play"].to_numpy(), b.loc[a.index, "p_play_base"].to_numpy())   # model untouched
     # S10 Checkpoint B: only the GTD player's P(play) moves (estimated logit shift); every other row is the model's own
     moved = ~np.isclose(b.loc[a.index, "p_play"].to_numpy(), a["p_play"].to_numpy(), rtol=0, atol=0)
-    assert set(b.loc[a.index][moved].index.get_level_values("player_id")) <= {star}
+    assert set(b.loc[a.index][moved].index.get_level_values("player_id")) <= {star, bench}
+    assert (b.xs(bench, level="player_id")[["p_play", "min_mu"]] == 0.0).all().all()      # S11 §7 confirmed unavailable
     assert (b.xs(bench, level="player_id")["player_suppression"] == "CONFIRMED_UNAVAILABLE").all()
     sg = b.xs(star, level="player_id")
     assert (sg["availability_status"] == "GTD").all() and (sg["availability_gate"] == RW.GATE_UNCERTAIN).all()

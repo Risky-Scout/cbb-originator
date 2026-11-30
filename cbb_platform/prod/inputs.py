@@ -34,6 +34,7 @@ SHADOW_STATUS_LOGIT_DELTA = {"GTD": -0.86}
 # A provider-confirmed starter plays (P(play) = 1); a confirmed reserve carries no P(play) information in M1_RAW (no
 # start model). No current provider emits either; the clamp is inert until one does.
 STARTER_STATUSES = ("WILL_START", "CONFIRMED_STARTER")
+CONFIRMED_UNAVAILABLE_ZERO = True   # S11 switch (False = 486dc34: unavailable rows kept baseline p_play / min_mu, unscored)
 # Optional provider columns (prod/rotowire_feed.availability_frame) carried beside the status. availability_gate marks an
 # unresolved status (GTD / QUESTIONABLE / DOUBTFUL / RETURN_DESIGNATION: PRICED_BUT_NON_ACTIONABLE), an unrecognized
 # code or a source conflict (suppressed on the boards): the player is still forecast with the model's own P(play),
@@ -131,4 +132,9 @@ def apply_availability(rows: pd.DataFrame, availability: pd.DataFrame | None) ->
         if cov.get(gid):
             f.append(RC.REASON)
         flags[gid] = {"reasons": f, "shock_players": shock["player_id"].tolist(), "roster_coverage": cov_status}
+    if CONFIRMED_UNAVAILABLE_ZERO:     # S11 (owner amendment §7): confirmed unavailable -> P(play) 0 and minutes 0
+        rows["min_mu_base"] = rows["min_mu"].astype(float)
+        rows.loc[out, "p_play"] = 0.0
+        rows.loc[out, "p_play_shadow_s10"] = 0.0
+        rows.loc[out, "min_mu"] = 0.0
     return rows.sort_values(["game_id", "team_id", "player_id"], kind="mergesort").reset_index(drop=True), flags

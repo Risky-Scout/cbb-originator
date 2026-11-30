@@ -20,6 +20,7 @@ import duckdb
 import numpy as np
 import pandas as pd
 
+from cbb_platform.prod import rotowire_lineups as RL
 from cbb_platform.prod import (board as BO, bundle as BD, config as PC, engine as ENG, features as PF, identity_conflicts as IC, pool_grain as PG, run_receipts as RR,
                                inputs as IN, ledger as LG, loader as LD, matching as MT, model_source as MS, odds_feed as OF, quotes as QT, readiness as RD,
                                rate_a2 as RA2, roster_omissions as RO, tov_trend as TT, dev_trend as DV, context_adj as CX, preseason_prior as PI, rotowire_acquire as RA, rotowire_feed as RW, side_monitor as SD, simulate as SM, slate as SL, state as ST, universe as UV)
@@ -189,9 +190,12 @@ def daily(as_of, quotes_paths=(), availability: pd.DataFrame | None = None, stat
         notes.append("preseason membership evidence (portal 2026 / recruits 2026) incomplete: pregame universe incomplete")
     score_ids = slate.loc[slate["slate_status"] == "SCORE", "canonical_game_id"].tolist()
     avail_summary = None
+    lineup_ev = None
     if rotowire_root is not None and availability is None:       # RotoWire availability, point in time at each game
         sg = slate[slate["canonical_game_id"].isin(score_ids)]
         ev = RW.EventStore(rotowire_root).frame()
+        if RL.EVIDENCE_ENABLED:                                  # S11: DFS lineup evidence (no probability effect)
+            lineup_ev = RL.evidence_frame(RL.LineupStore(PC.ROTOWIRE_WEB_ROOT).load(), sg, aso)
         availability, areasons = RW.availability_frame(ev, sg, aso, participation=RW.participation_keys(
             st["increment_db"], aso) if not fixture else None)
         fresh = RW.freshness(RA.ledger(rotowire_ledger), sg, aso)
@@ -272,6 +276,8 @@ def daily(as_of, quotes_paths=(), availability: pd.DataFrame | None = None, stat
                                                       if (g, t) not in envd)
         if len(rows):
             rows, aflags = IN.apply_availability(rows, availability)
+            if lineup_ev is not None:
+                rows = RL.attach(rows, lineup_ev)
             PG.assert_canonical_key_is_unique(rows, ["game_id", "player_id"], "model inputs")
             for gid, f in aflags.items():
                 game_reasons[gid] += f["reasons"]

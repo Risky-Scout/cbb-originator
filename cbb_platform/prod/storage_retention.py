@@ -95,6 +95,7 @@ EXPORT_TEMP_DAYS = 1
 FORECAST_LEDGER_MIN_AGE_DAYS = 2
 RAW_DAYS = 14
 ROTOWIRE_RAW_DAYS = 14
+ROTOWIRE_LINEUP_RAW_DAYS = 30     # S11: DFS lineup pages -> parsed into lineup_observations.jsonl; payload kept 30 d
 STATE_PACK_DAYS = 3
 STATE_PACK_MAX = 400
 STATE_MATERIALIZED_HOURS = 2
@@ -339,6 +340,36 @@ def plan_rotowire_raw(P: Paths, now: datetime) -> list[dict]:
     return out
 
 
+def plan_rotowire_lineup_raw(P: Paths, now: datetime) -> list[dict]:
+    """S11 ROTOWIRE_LINEUP_RAW: a DFS lineup page payload of an ET day older than 30 d is deleted. Its parsed rows live in
+    rotowire_web/lineup_observations.jsonl and its .meta.json (url, sha256, times) stays as provenance. A payload whose
+    sha256 is also referenced by a non-lineup page (identical bytes) is kept."""
+    root = P.prod / "availability" / "rotowire_web" / "raw"
+    last = now.astimezone(ET).date() - timedelta(days=ROTOWIRE_LINEUP_RAW_DAYS)
+    out = []
+    for d in sorted(root.iterdir()) if root.exists() else []:
+        try:
+            day = datetime.strptime(d.name, "%Y-%m-%d").date()
+        except ValueError:
+            continue
+        if day >= last:
+            continue
+        lineup, other = set(), set()
+        for m in d.glob("*.meta.json"):
+            try:
+                meta = json.loads(m.read_text())
+            except (OSError, ValueError):
+                continue
+            (lineup if str(meta.get("page", "")).startswith(("lineups_", "advanced_lineups_")) else other).add(
+                meta.get("payload_file"))
+        for name in sorted(x for x in lineup - other if x):
+            f = d / name
+            if f.is_file():
+                out.append(_item("ROTOWIRE_LINEUP_RAW", f, "DELETE",
+                                 f"DFS lineup page payload of {day}: parsed rows in lineup_observations.jsonl, meta kept"))
+    return out
+
+
 def plan_run_pmfs(P: Paths, now: datetime, durable: dict | None = None) -> list[dict]:
     from cbb_platform.prod import retention as RT
     durable = RT.durable_runs(P.ops) if durable is None else durable
@@ -484,7 +515,7 @@ def plan_state_materialized(P: Paths, now: datetime) -> list[dict]:
 
 
 PLANNERS = (plan_incomplete_runs, plan_validation_runs, plan_spill, plan_staging, plan_qa, plan_export_temp,
-            plan_forecast_ledgers, plan_raw_cache, plan_rotowire_raw, plan_run_pmfs, plan_run_json, plan_pmf_compact, plan_ledger_links,
+            plan_forecast_ledgers, plan_raw_cache, plan_rotowire_raw, plan_rotowire_lineup_raw, plan_run_pmfs, plan_run_json, plan_pmf_compact, plan_ledger_links,
             plan_state_pack, plan_state_materialized)
 ALLOWED = {"ORPHAN_RUN_RECEIPT": "prod/runs/*/run_failure.json",
            "INCOMPLETE_RUN_SCRATCH": "prod/runs/*/features/*.duckdb",
@@ -496,6 +527,7 @@ ALLOWED = {"ORPHAN_RUN_RECEIPT": "prod/runs/*/run_failure.json",
            "FORECAST_LEDGER_GZIP": "prod/ops/forecasts/*/*/forecast_ledger.jsonl",
            "RAW_CACHE_SUPERSEDED": "prod/cache/raw/*/*/*",
            "ROTOWIRE_RAW_GZIP": "prod/availability/rotowire_web/raw/*/*",
+           "ROTOWIRE_LINEUP_RAW": "prod/availability/rotowire_web/raw/*/*",
            "RUN_PMF_DUPLICATE": "prod/runs/*/market_pmfs.parquet",
            "RUN_JSON_GZIP": "prod/runs/*.json",
            "PMF_LONG_TO_COMPACT": "prod/ops/forecasts/*/*/pmfs.parquet",

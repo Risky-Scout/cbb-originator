@@ -404,3 +404,26 @@ def test_durable_vectors_stream_across_batches(tmp_path, monkeypatch):
     bad.to_parquet(g, index=False)
     with pytest.raises(PE.PMFEvidenceError):
         PE._durable_vectors(g, "RA")
+
+
+def test_s11_lineup_raw_payloads_pruned_after_30_days_meta_and_shared_payloads_kept(tmp_path):
+    b = tmp_path / "base"
+    raw = b / "prod" / "availability" / "rotowire_web" / "raw"
+    old, new = raw / "2026-10-20", raw / "2026-11-25"
+    for d in (old, new):
+        d.mkdir(parents=True)
+        (d / "aaa.html.gz").write_bytes(b"lineup")
+        (d / "bbb.html.gz").write_bytes(b"news")
+        (d / "W1__lineups_DraftKings.meta.json").write_text(json.dumps({"page": "lineups_DraftKings", "payload_file": "aaa.html.gz"}))
+        (d / "W1__news.meta.json").write_text(json.dumps({"page": "news", "payload_file": "bbb.html.gz"}))
+    (old / "ccc.html.gz").write_bytes(b"same-bytes")                         # shared by a lineup and a news page
+    (old / "W2__advanced_lineups_FanDuel.meta.json").write_text(json.dumps({"page": "advanced_lineups_FanDuel", "payload_file": "ccc.html.gz"}))
+    (old / "W2__news.meta.json").write_text(json.dumps({"page": "news", "payload_file": "ccc.html.gz"}))
+    P = SR.Paths(b, b / "prod", b / "staging" / "tmp" / "duckdb")
+    items = SR.plan_rotowire_lineup_raw(P, NOW.to_pydatetime())
+    assert [(i["rule"], Path(i["path"]).name, i["action"]) for i in items] == [("ROTOWIRE_LINEUP_RAW", "aaa.html.gz", "DELETE")]
+    assert Path(items[0]["path"]).parent.name == "2026-10-20"
+    SR.run(P, apply=True, now=NOW.to_pydatetime())
+    assert not (old / "aaa.html.gz").exists()
+    assert (old / "W1__lineups_DraftKings.meta.json").exists() or (old / "W1__lineups_DraftKings.meta.json.gz").exists()  # gzipped by ROTOWIRE_RAW_GZIP
+    assert (old / "ccc.html.gz").exists() and (old / "bbb.html.gz").exists() and (new / "aaa.html.gz").exists()
