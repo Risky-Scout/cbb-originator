@@ -21,6 +21,7 @@ import numpy as np
 import pandas as pd
 
 from cbb_platform.prod import rotowire_lineups as RL
+from cbb_platform.prod import replacement_s12 as RS12
 from cbb_platform.prod import (board as BO, bundle as BD, config as PC, engine as ENG, features as PF, identity_conflicts as IC, pool_grain as PG, run_receipts as RR,
                                inputs as IN, ledger as LG, loader as LD, matching as MT, model_source as MS, odds_feed as OF, quotes as QT, readiness as RD,
                                rate_a2 as RA2, roster_omissions as RO, tov_trend as TT, dev_trend as DV, context_adj as CX, preseason_prior as PI, rotowire_acquire as RA, rotowire_feed as RW, side_monitor as SD, simulate as SM, slate as SL, state as ST, universe as UV)
@@ -276,6 +277,7 @@ def daily(as_of, quotes_paths=(), availability: pd.DataFrame | None = None, stat
                                                       if (g, t) not in envd)
         if len(rows):
             rows, aflags = IN.apply_availability(rows, availability)
+            rows, summary["replacement_s12"] = RS12.apply(rows)   # S12 R_RD (inert unless RS12.ENABLED)
             if lineup_ev is not None:
                 rows = RL.attach(rows, lineup_ev)
             PG.assert_canonical_key_is_unique(rows, ["game_id", "player_id"], "model inputs")

@@ -26,7 +26,7 @@ WORK = Path("work"); RES = Path("results")
 ST, COMBOS, ALLS, SIMS, SEED, B = H.ST, H.COMBOS, H.ALLS, H.SIMS, H.SEED, H.B
 ABS_P, ABS_MU, CAP_MU = 0.5, 10.0, 38.0
 GAMMAS = (0.0, 1.0, 2.0)
-TRAIN = {"F2025": ["F2026"], "F2026": ["F2025"]}     # amendment A1: F2024 has no native OOS incumbent predictions
+TRAIN = {"F2025": ["F2026"], "F2026": ["F2025"], "POOLED": ["F2025", "F2026"]}     # amendment A1: F2024 has no native OOS incumbent predictions
 t0 = time.time()
 log = lambda *a: print(f"[{time.time()-t0:.0f}s]", *a, flush=True)
 _b1 = H.b1_params

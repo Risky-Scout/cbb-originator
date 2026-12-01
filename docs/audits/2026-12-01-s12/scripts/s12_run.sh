@@ -19,10 +19,12 @@ ok_to_start() {
 for step in "$@"; do
   until ok_to_start; do sleep 60; done
   echo "$(date -u +%FT%TZ) START $step"
+  prog=s12_harness.py; args=$step
+  case "$step" in p2\ *) prog=s12_p2.py; args=${step#p2 };; esac
   systemd-run --wait --pipe --quiet --uid=cbb-originator --gid=cbb-originator -p MemoryMax=${S12_MEM:-700M} -p MemorySwapMax=0 \
     -p CPUQuota=100% -p Nice=15 -p IOSchedulingClass=idle -p WorkingDirectory=$Q \
     -E PYTHONPATH=$Q/scripts:$Q -E OMP_NUM_THREADS=1 -E OPENBLAS_NUM_THREADS=1 -E MKL_NUM_THREADS=1 -E NUMEXPR_NUM_THREADS=1 \
-    -E PYTHONDONTWRITEBYTECODE=1 $V -B $Q/scripts/s12_harness.py $step 2>&1 | grep -v -i cookie
+    -E PYTHONDONTWRITEBYTECODE=1 $V -B $Q/scripts/$prog $args 2>&1 | grep -v -i cookie
   rc=${PIPESTATUS[0]}; echo "$(date -u +%FT%TZ) END $step rc=$rc"; [ $rc -eq 0 ] || exit $rc
 done
 echo ALLDONE

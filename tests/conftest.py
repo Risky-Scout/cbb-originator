@@ -108,4 +108,6 @@ def s10_incumbent():
         from cbb_platform.prod import dispersion_d5 as D5
         mp.setattr(D5, "ENABLED", False)
         mp.setattr(IN, "CONFIRMED_UNAVAILABLE_ZERO", False)      # S11 section 7 (pinned by test_s11_* tests)
+        from cbb_platform.prod import replacement_s12 as RS12
+        mp.setattr(RS12, "ENABLED", False)                       # S12 R_RD (pinned by test_replacement_s12 / test_s12_*)
         yield

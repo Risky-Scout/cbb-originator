@@ -141,6 +141,8 @@ def capture_incumbent(work: Path) -> dict:
         mp.setattr(RCV, "ENABLED", False)                  # S10 B1 ROSTER_COVERAGE_RISK disposition off
         mp.setattr(IN, "STATUS_LOGIT_DELTA", {})           # S10 B1 GTD logit shift off
         mp.setattr(IN, "CONFIRMED_UNAVAILABLE_ZERO", False)  # S11 owner amendment section 7 off (pinned below)
+        from cbb_platform.prod import replacement_s12 as RS12
+        mp.setattr(RS12, "ENABLED", False)                 # S12 R_RD replacement minutes off (pinned below)
         from cbb_platform.prod import dispersion_d5 as D5S
         mp.setattr(D5S, "ENABLED", False)                  # S10 Gate 5 D5 dispersion multiplier off
         mp.setattr(CX, "ENABLED", False)                   # 2026-11-25 OT1 + OC2 context off
@@ -265,3 +267,34 @@ def test_s11_confirmed_unavailable_zero_changes_only_unavailable_p_play_and_minu
     for b in bad:
         assert b.endswith(("].p_play: 0.0 != " + b.split("!= ")[-1], )) or "].min_mu: 0.0 != " in b, b
         assert b.split("].")[1].split(":")[0] in ("p_play", "min_mu"), b
+
+
+def test_s12_replacement_changes_only_minutes_of_teammates_of_confirmed_absences(tmp_path_factory):
+    """S12 R_RD on top of S11: relative to the S11 run, model inputs differ only in min_mu / p_play (teammates of a
+    confirmed-unavailable rotation player); the confirmed-unavailable rows stay at zero."""
+    from cbb_platform.prod import inputs as IN, replacement_s12 as RS12
+    import tests.test_prod_golden_equivalence as me
+    real = me.capture
+    runs = {}
+    for tag, on in (("s11", False), ("s12", True)):
+        with pytest.MonkeyPatch.context() as mp:
+            def cap(work, on=on):
+                with pytest.MonkeyPatch.context() as m2:
+                    m2.setattr(IN, "CONFIRMED_UNAVAILABLE_ZERO", True)
+                    m2.setattr(RS12, "ENABLED", on)
+                    return real(work)
+            mp.setattr(me, "capture", cap)
+            runs[tag] = capture_incumbent(tmp_path_factory.mktemp(f"golden_{tag}"))
+    a, b = runs["s11"]["model_inputs"], runs["s12"]["model_inputs"]
+    assert [r["key"] for r in a] == [r["key"] for r in b]
+    changed = set()
+    for ra, rb in zip(a, b):
+        for c in INPUT_COLS:
+            if not _close(rb[c], ra[c], EXACT_ATOL):
+                assert c in ("min_mu", "p_play"), (ra["key"], c)
+                changed.add(ra["key"])
+                if c == "min_mu":
+                    assert rb[c] >= ra[c] - 1e-9                    # redistribution only adds minutes
+    for rb in b:
+        if rb.get("p_play") == 0.0 and rb["key"] in changed:
+            raise AssertionError(f"a zeroed row was changed: {rb['key']}")
