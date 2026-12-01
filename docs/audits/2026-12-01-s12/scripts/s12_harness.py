@@ -29,6 +29,17 @@ GAMMAS = (0.0, 1.0, 2.0)
 TRAIN = {"F2025": ["F2026"], "F2026": ["F2025"]}     # amendment A1: F2024 has no native OOS incumbent predictions
 t0 = time.time()
 log = lambda *a: print(f"[{time.time()-t0:.0f}s]", *a, flush=True)
+_b1 = H.b1_params
+
+
+def b1_chunked(mu, sigma, n=8000):
+    """H.b1_params in row chunks (b1_solve materializes rows x quantile knots); elementwise, so results are identical."""
+    mu, sigma = np.asarray(mu, float), np.asarray(sigma, float)
+    parts = [_b1(mu[i:i + n], sigma[i:i + n]) for i in range(0, len(mu), n)]
+    return tuple(np.concatenate([p[k] for p in parts]) for k in range(3))
+
+
+H.b1_params = b1_chunked
 
 
 # ============================================================================ rows (identical order to S10 build for F2025/F2026)
@@ -54,6 +65,10 @@ def build():
         log("built", f, len(d), "lineup_ok", float(d["lineup_ok"].mean()), "absent rows", int(d["absent"].sum()),
             "affected team-games", int(d.loc[d["abs_team"], "tg"].nunique()))
         del d
+
+
+def season_of(d):
+    return str(d["fold_id"].iloc[0])
 
 
 def rows(folds):
@@ -211,9 +226,9 @@ def arm_table(d, arm, fp):
                 pi[nz] = np.minimum(5 * (1 - r) * pi0[nz] / max(pi0[nz].sum(), 1e-9), 0.99)
         T["pi"] = np.where(ok, pi, 0.0)
         T["q"] = np.where(ok, q, d["p_nat"].to_numpy(float))
-    elif arm in ("R_S11", "R_RD", "R_RDU"):
+    elif arm in ("R_S11", "R_RD", "R_RDU", "R_P2"):
         ab = d["absent"].to_numpy()
-        if arm in ("R_RD", "R_RDU"):
+        if arm in ("R_RD", "R_RDU", "R_P2"):
             Rp = fp["R"]
             mu2, p2, lost, _ = redistribute(d, Rp["kappa"], Rp["gamma"], Rp["lambda"])
             l, sc, bn = H.b1_params(mu2, d["sigma_nat"].to_numpy(float))
@@ -229,6 +244,11 @@ def arm_table(d, arm, fp):
                     sp = pd.Series(np.where(~ab, d["p_nat"] * sm, 0.0)).groupby(d["tg"]).transform("sum").to_numpy()
                     u = np.where(sp > 0, sa / np.where(sp > 0, sp, 1), 0.0)
                     mus[s_] = np.where(tm, sm * np.maximum(1 + fp["RDU"][s_]["eta"] * u, 1e-6), sm)
+            if arm == "R_P2":                 # P2: point-in-time on-court shot-usage factor for PTS / FG3M (s12_p2.py)
+                f = d[["game_id", "team_id", "player_id"]].merge(pd.read_parquet(WORK / f"p2_factor_{season_of(d)}.parquet"),
+                                                                 on=["game_id", "team_id", "player_id"], how="left")["p2_factor"].fillna(1.0).to_numpy()
+                for s_ in ("PTS", "FG3M"):
+                    mus[s_] = mus[s_] * f
         T["q"] = np.where(ab, 0.0, T["q"])
     T["bn0"], T["bn1"] = T["bn0"].astype(int), T["bn1"].astype(int)
     return T, mus
@@ -298,6 +318,8 @@ def crncheck(season):
     res = {"season": season, "games": len(g), "rows": int(len(e)), "same_row_set": same_rows, "max_abs_diff": diff}
     json.dump(res, open(RES / f"crncheck_{season}.json", "w"), indent=1)
     log("crncheck", res)
+    if not (res["same_row_set"] and max(diff.values()) < 1e-6):
+        raise SystemExit("CRN_MISMATCH: arms would not be paired with the existing S10 baseline")
 
 
 # ============================================================================ paired report on masks

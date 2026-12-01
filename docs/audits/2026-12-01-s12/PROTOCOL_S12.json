@@ -35,6 +35,14 @@
    "before_any_fit_or_result": true,
    "reason": "native out-of-sample incumbent predictions (p_nat, mu_nat) exist only for F2025 and F2026 (S10 native_oos); F2024 rows carry none, so no F2024 training is possible",
    "change": "F2026 (2025-26) tested with fits on F2025 (chronological, confirmatory); F2025 (2024-25) tested with fits on F2026 (cross-fit replication). Gates unchanged: both seasons must pass."
+  },
+  {
+   "id": "A2",
+   "at": "2026-12-01T18:58Z",
+   "before_any_P2_computation": true,
+   "arm": "R_P2 = R_RD + teammates' PTS and FG3M means x f_i, f_i = exp(sum_{j absent} log g_ij), g_ij = [(FGA_i,j-off + 2400 r_i)/(sec_i,j-off + 2400)]/r_i from CBBD substitution stints x shots, same season and team, games with tip < this tip only; clip [0.67, 1.5] (scripts/s12_p2.py)",
+   "data": "compact derived tables only: subs_2022p (lockbox substitutions, timing_complete, seasons 2024-2026 present) and shots_2022p (lockbox shots, seasons 2022-2025 present); joint coverage 2024-2025 -> testable on F2025 only",
+   "gate": "R_P2 vs R_RD on F2025 affected-teammate rows: PTS CRPS 95% UB < 0 and FG3M UB <= 0.005 x level. Single-season evidence (no 2025-26 shots): a pass yields SHADOW status only, never production pricing."
   }
  ]
 }
