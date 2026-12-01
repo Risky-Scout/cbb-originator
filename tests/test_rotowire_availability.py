@@ -513,7 +513,15 @@ def test_run_daily_conditions_on_rotowire_point_in_time(tmp_path, smoke_state):
     np.testing.assert_array_equal(a["p_play"].to_numpy(), b.loc[a.index, "p_play_base"].to_numpy())   # model untouched
     # S10 Checkpoint B: only the GTD player's P(play) moves (estimated logit shift); every other row is the model's own
     moved = ~np.isclose(b.loc[a.index, "p_play"].to_numpy(), a["p_play"].to_numpy(), rtol=0, atol=0)
-    assert set(b.loc[a.index][moved].index.get_level_values("player_id")) <= {star, bench}
+    # S12 R_RD: teammates of the CONFIRMED_UNAVAILABLE player (same game, same team) may also move (validated
+    # replacement minutes; fitted lambda ~ -1e-3 gives |dp| ~ 1e-5); nobody else, and their minutes only increase
+    bt = b.xs(bench, level="player_id")[["team_id"]].reset_index()
+    bb = b.loc[a.index].reset_index()
+    mate = bb.merge(bt, on=["game_id", "team_id"], how="left", indicator=True)["_merge"].eq("both").to_numpy()
+    mv = bb[moved & ~mate]
+    assert set(mv["player_id"]) <= {star, bench}
+    rs = bb[moved & mate & (bb["player_id"] != bench).to_numpy()]
+    assert (rs["min_mu"] >= rs["min_mu_s12_base"] - 1e-12).all() and (np.abs(rs["p_play"] - a.loc[list(zip(rs.game_id, rs.player_id)), "p_play"].to_numpy()) < 1e-3).all()
     assert (b.xs(bench, level="player_id")[["p_play", "min_mu"]] == 0.0).all().all()      # S11 §7 confirmed unavailable
     assert (b.xs(bench, level="player_id")["player_suppression"] == "CONFIRMED_UNAVAILABLE").all()
     sg = b.xs(star, level="player_id")
