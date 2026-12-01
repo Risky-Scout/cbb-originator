@@ -26,35 +26,38 @@ WORK = Path("work"); RES = Path("results")
 ST, COMBOS, ALLS, SIMS, SEED, B = H.ST, H.COMBOS, H.ALLS, H.SIMS, H.SEED, H.B
 ABS_P, ABS_MU, CAP_MU = 0.5, 10.0, 38.0
 GAMMAS = (0.0, 1.0, 2.0)
-TRAIN = {"F2025": ["F2024"], "F2026": ["F2024", "F2025"]}
+TRAIN = {"F2025": ["F2026"], "F2026": ["F2025"]}     # amendment A1: F2024 has no native OOS incumbent predictions
 t0 = time.time()
 log = lambda *a: print(f"[{time.time()-t0:.0f}s]", *a, flush=True)
 
 
 # ============================================================================ rows (identical order to S10 build for F2025/F2026)
 def build():
-    s9 = pd.read_parquet(WORK / "s9_rows.parquet")
-    ids = pd.read_parquet(WORK / "oos_ids.parquet")
-    nat = pd.read_parquet(WORK / "native_oos.parquet").merge(ids, on=["player_game_example_id", "fold_id"], how="left", validate="one_to_one")
+    S9C = ["fold_id", "game_id", "team_id", "player_id", "eligible", "tip", "cold_start_class", "played", "starter", "y_min", "tgi",
+           "h_st_last", "h_st_l5", "h_st_n", "h_app_n", "h_app_l5", "h_min_l3", "h_miss_streak"] + [f"y_{s}" for s in ST]
     keepn = ["fold_id", "game_id", "team_id", "player_id", "rank_hf", "p_nat", "mu_nat", "sigma_nat"] + [f"{s}_mu_nat" for s in ST]
-    out = []
-    for folds in (["F2025", "F2026"], ["F2024"]):
-        d = s9[s9["eligible"] & s9["fold_id"].isin(folds)].copy()
+    for f in ("F2025", "F2026"):                      # per-fold slices (s9_{f}, nat_{f}: same columns / order as s9_rows, native_oos+ids)
+        d = pd.read_parquet(WORK / f"s9_{f}.parquet")
+        d = d[d["eligible"]].copy()
         d["tip"] = pd.to_datetime(d["tip"], utc=True)
-        d = d.merge(nat[keepn], on=["fold_id", "game_id", "team_id", "player_id"], how="left", validate="one_to_one")
+        d = d.merge(pd.read_parquet(WORK / f"nat_{f}.parquet"), on=["fold_id", "game_id", "team_id", "player_id"], how="left", validate="one_to_one")
         d = d[d["p_nat"].notna()].reset_index(drop=True)
-        out.append(d)
-    d = pd.concat(out, ignore_index=True)
-    d["role_tier"] = R.role_tier(d["rank_hf"])
-    m, s, bn = H.b1_params(d["mu_nat"].to_numpy(float), d["sigma_nat"].to_numpy(float))
-    d["M1_loc"], d["M1_scale"], d["M1_bin"] = m, s, bn
-    d["tg"] = d["game_id"] + "|" + d["team_id"]
-    ns = d.groupby("tg")["starter"].transform("sum")
-    d["lineup_ok"] = (ns == 5) & (d.groupby("tg")["player_id"].transform("size") >= 7)
-    d["absent"] = (d["played"] == 0) & (d["p_nat"] >= ABS_P) & (d["mu_nat"] >= ABS_MU)
-    d["abs_team"] = d.groupby("tg")["absent"].transform("any")
-    d.to_parquet(WORK / "rows12.parquet", index=False)
-    log("built", d["fold_id"].value_counts().to_dict(), "lineup_ok", float(d["lineup_ok"].mean()), "absent rows", int(d["absent"].sum()))
+        d["role_tier"] = R.role_tier(d["rank_hf"])
+        m, s, bn = H.b1_params(d["mu_nat"].to_numpy(float), d["sigma_nat"].to_numpy(float))
+        d["M1_loc"], d["M1_scale"], d["M1_bin"] = m, s, bn
+        d["tg"] = d["game_id"] + "|" + d["team_id"]
+        ns = d.groupby("tg")["starter"].transform("sum")
+        d["lineup_ok"] = (ns == 5) & (d.groupby("tg")["player_id"].transform("size") >= 7)
+        d["absent"] = (d["played"] == 0) & (d["p_nat"] >= ABS_P) & (d["mu_nat"] >= ABS_MU)
+        d["abs_team"] = d.groupby("tg")["absent"].transform("any")
+        d.to_parquet(WORK / f"rows12_{f}.parquet", index=False)
+        log("built", f, len(d), "lineup_ok", float(d["lineup_ok"].mean()), "absent rows", int(d["absent"].sum()),
+            "affected team-games", int(d.loc[d["abs_team"], "tg"].nunique()))
+        del d
+
+
+def rows(folds):
+    return pd.concat([pd.read_parquet(WORK / f"rows12_{f}.parquet") for f in folds], ignore_index=True)
 
 
 # ============================================================================ P1 design
@@ -94,8 +97,7 @@ def redistribute(d, kappa, gamma, lam):
 
 
 def fit(season):
-    d = pd.read_parquet(WORK / "rows12.parquet")
-    tr = d[d["fold_id"].isin(TRAIN[season])].reset_index(drop=True)
+    tr = rows(TRAIN[season])
     out = {"season": season, "train_folds": TRAIN[season], "train_rows": int(len(tr))}
     # ---- P1: pi0 (all rows, lineup_ok teams), conditional minutes per start state (played rows), q (non-starters)
     t = tr[tr["lineup_ok"]].reset_index(drop=True)
@@ -234,8 +236,7 @@ def arm_table(d, arm, fp):
 
 # ============================================================================ simulation (CRN identical to s10_harness.sim)
 def sim(arm, season, games=None):
-    d = pd.read_parquet(WORK / "rows12.parquet")
-    d = d[d["fold_id"] == season].reset_index(drop=True)
+    d = rows([season])
     fp = json.load(open(RES / f"fit_{season}.json"))
     T, mus = arm_table(d, arm, fp)
     recs = []
@@ -288,7 +289,7 @@ def crncheck(season):
     """Re-simulates 25 games of the baseline with this harness and compares to the existing S10 M1_RAW evaluation."""
     base = pd.read_parquet(WORK / f"eval_{season}_M1_RAW.parquet")
     g = sorted(base["game_id"].unique())[::max(1, base["game_id"].nunique() // 25)][:25]
-    d = pd.read_parquet(WORK / "rows12.parquet"); d = d[d["fold_id"] == season].reset_index(drop=True)
+    d = rows([season])
     keys = ["game_id", "team_id", "player_id"]
     same_rows = len(base) == len(d) and bool((base[keys].sort_values(keys).values == d[keys].sort_values(keys).values).all())
     e = sim("BASE", season, set(g))
@@ -301,7 +302,7 @@ def crncheck(season):
 
 # ============================================================================ paired report on masks
 def report(season, arm_b, arm_a):
-    d = pd.read_parquet(WORK / "rows12.parquet"); d = d[d["fold_id"] == season].reset_index(drop=True)
+    d = rows([season])
     keys = ["game_id", "team_id", "player_id"]
     ea = pd.read_parquet(WORK / f"eval_{season}_{arm_a}.parquet"); eb = pd.read_parquet(WORK / f"eval_{season}_{arm_b}.parquet")
     m = d[keys + ["played", "y_min", "role_tier", "cold_start_class", "tgi", "tip", "starter", "lineup_ok", "absent", "abs_team"]].merge(
