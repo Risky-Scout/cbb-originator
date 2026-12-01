@@ -223,5 +223,14 @@ def test_e2e_no_unrelated_game_or_player_is_affected(e2e):
     m0 = _read(base, "model_inputs.parquet").drop(columns=["_scored"], errors="ignore")
     m1 = _read(conf, "model_inputs.parquet").drop(columns=["_scored"], errors="ignore")
     keep = lambda m: m[~m["player_id"].isin([a, b])].sort_values(["game_id", "player_id"]).reset_index(drop=True)
-    pd.testing.assert_frame_equal(keep(m0), keep(m1))                                         # every other input row identical
+    k0, k1 = keep(m0), keep(m1)
+    # S12 R_RD: in the conflict game, if the team also has a CONFIRMED_UNAVAILABLE player, the suppressed identity no
+    # longer absorbs a share of the lost minutes, so its present teammates' min_mu (only) rises; nothing else may move
+    ct = set(m0.loc[(m0["game_id"] == gid) & m0["player_id"].isin([a, b]), "team_id"])
+    hit = set(m1.loc[(m1["game_id"] == gid) & m1["team_id"].isin(ct) & (m1["player_suppression"] == "CONFIRMED_UNAVAILABLE"), "team_id"])
+    rr = ((k1["game_id"] == gid) & k1["team_id"].isin(hit)).to_numpy()
+    assert (k1.loc[rr, "min_mu"].to_numpy() >= k0.loc[rr, "min_mu"].to_numpy() - 1e-12).all()
+    assert (k1.loc[rr, "min_mu_s12_base"].to_numpy() == k0.loc[rr, "min_mu_s12_base"].to_numpy()).all()
+    pd.testing.assert_frame_equal(k0.drop(columns="min_mu"), k1.drop(columns="min_mu"))       # every other input identical
+    pd.testing.assert_series_equal(k0.loc[~rr, "min_mu"], k1.loc[~rr, "min_mu"])             # every other row identical
     assert "identity_conflicts" not in base
