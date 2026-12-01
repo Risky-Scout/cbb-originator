@@ -1,0 +1,31 @@
+{
+ "program": "CBB S12 incremental player enhancements (OPTIMIZATION_GAP.md P1, replacement minutes, P2 box-level teammate usage)",
+ "frozen_before_any_fit": true,
+ "declared_at": "2026-12-01T18:50Z",
+ "incumbent": "M1_RAW = native player engine + B1 minutes law + D5 (production ab4017e path); existing S10 evaluations eval_{F2025,F2026}_M1_RAW reused (not re-simulated)",
+ "estimation_window": "seasons 2023-24 (F2024) onward only (2021-22 restriction satisfied); chronological: F2025 tested with fits on F2024; F2026 tested with fits on F2024+F2025",
+ "harness": "docs/audits/2026-12-01-s12/scripts/s12_harness.py (S10 primitives, common random numbers, SIMS 400, SEED 20261129, game bootstrap B 1000)",
+ "distinct_from_rejected": {
+  "P1": "Stage 09 Hook B/C and S10 M1 modelled starters WITHOUT external lineup information (rejected). P1 conditions on an observed lineup (oracle / reliability-degraded), the information RotoWire DFS now supplies live.",
+  "R_RD": "Stage 09 B4_shock reallocated on PRIOR-GAME shocks (h_miss_streak>=1, return ramp, player status uncertain) vs S9_CORE (rejected). R_RD conditions on a CONFIRMED absence in the current game and is compared to the current S11 production treatment (absent p=0, teammates unchanged).",
+  "R_RDU": "never tested (RD1/RD2 scaled stat means of low-minute PMFs; R_RDU scales teammates' per-minute rates by the absent share of team production, after minute redistribution)"
+ },
+ "arms": {
+  "P1_ORACLE": "realized starters known (team-games with exactly 5 starters, >=7 candidates): starter p=1 with minutes target m1 = mu*exp(z theta_1), sigma*rho_1; non-starter p=q(x), target m0; z=[1, logit pi0, log(mu/20), st_l5]; theta by Poisson quasi-likelihood on played rows; pi0 ridge logistic; q logistic on non-starters",
+  "P1_R90": "projected lineup, each realized starter swapped w.p. 0.10 (replacement drawn proportional to pi0); posterior pi = 0.90 projected / 5(0.10) pi0/sum pi0 others",
+  "P1_R80": "as P1_R90 with r = 0.80",
+  "P1_NOINFO": "pi = pi0 (no lineup information)",
+  "R_S11": "absent (played 0, p_nat>=0.5, mu_nat>=10) at p=0; all else incumbent",
+  "R_RD": "R_S11 + teammates mu_i' = min(mu_i + kappa L w_i / p_i, max(38, mu_i)), w_i = p_i mu_i^gamma / sum, L = sum_absent p mu; p_i' = 1-(1-p_i) exp(-lambda L/40); gamma in {0,1,2} by SSE, kappa closed form, lambda MLE",
+  "R_RDU": "R_RD + teammate stat mean * (1 + eta_stat * S_absent/S_present), eta by Poisson quasi-likelihood per stat"
+ },
+ "gates": {
+  "P1_ORACLE_vs_M1_RAW": "both F2025 and F2026: overall crps_c 95% UB < 0, crps_u UB < 0, ll UB < 0; every stat/combination CRPS UB <= 0.005 x incumbent level",
+  "P1_R_vs_M1_RAW": "same rule at the given r; live activation threshold = smallest tested r that passes both seasons; live r must be measured prospectively (RotoWire PROJECTED vs CBBD box starter) on >= 200 team-games before activation",
+  "P1_NOINFO_vs_M1_RAW": "diagnostic only: no adoption",
+  "R_RD_vs_R_S11": "affected-teammate rows, both seasons: crps_c UB < 0 and crps_u UB < 0; stat CRPS UB <= 0.005 x level",
+  "R_RDU_vs_R_RD": "affected-teammate rows, both seasons: PTS CRPS UB < 0 and every other stat/combination UB <= 0.005 x level",
+  "no_threshold_changes_after_results": true
+ },
+ "integration_if_passed": "cbb_platform/prod/inputs.apply_availability after CONFIRMED_UNAVAILABLE_ZERO (R_RD/R_RDU); lineup-conditioned targets on rw_lineup_role (P1) behind a reliability gate; frozen Stage 3 code and the joint game PMF untouched"
+}
