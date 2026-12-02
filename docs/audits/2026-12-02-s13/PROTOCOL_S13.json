@@ -46,5 +46,12 @@
  },
  "multiplicity": "GSP P6 Holm across the S13 challengers' P1 primary p-values.",
  "resources": "Mac: DuckDB threads=1, memory_limit 1-2 GB, one job at a time, BLAS 1 thread; Droplet: research only under systemd-run --uid=cbb-originator with MemoryMax <= 1500M, CPUQuota 50%, Nice 10, never under the writer or heavy lock, never inside a release tree; S12 GSP cache preserved read-only until every S13 evaluation completes.",
- "not_repeated": "R_RDU, R_P2, T1 (joint), T2 (game-score persistent absence), T4, GSP DSS1/E/D/G/AV oracle."
+ "not_repeated": "R_RDU, R_P2, T1 (joint), T2 (game-score persistent absence), T4, GSP DSS1/E/D/G/AV oracle.",
+ "amendment_A1": {
+  "declared_at": "2026-12-02 (commit time), BEFORE any amended metric; after the declared T5 run",
+  "trigger": "declared T5 produced zero adjustments: the rotation rule 'minutes share >= 0.15' (copied from S12 T2) is a share of TEAM minutes, where a 40-minute player has 0.20, so it requires ~30 min/game over the previous <= 10 games. 721 pre-tip OUT_CLASS rows on 202 games; 74 OUT players had any prior minutes; 0 met 0.15. The same rule explains S12 T2's 1.4% and T2R's 0.7% nonzero rates.",
+  "change": "T5 and T2R are additionally run with share >= 0.075 (~15 min/game). Every other element unchanged (coefficients re-estimated on the same declared windows under the same rule: T5 b_o/b_d on 2022-2023, T2R a_o/a_d on 2024).",
+  "reporting": "declared results are reported first (T5 declared: NO_ADJUSTMENTS); A1 results labelled AMENDED_POST_HOC. S12 T2 remains rejected and is not re-run.",
+  "tags": "t5L_a1, t5I_a1, t2r_a1"
+ }
 }

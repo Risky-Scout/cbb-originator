@@ -55,3 +55,4 @@ Thumbs.db
 *.pfx
 id_rsa*
 id_ed25519*
+data/qa/s13/
