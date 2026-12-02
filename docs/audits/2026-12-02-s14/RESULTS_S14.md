@@ -6,7 +6,7 @@ Directive: `S14_EXECUTION_DIRECTIVE.md` (cf30d96). Production stays `0f82c51`, r
 |---|---|---|
 | WU0 TR prospective | **COLLECTING (live pre-tip shadow)** | TR had no live predictions. Collector installed; 23 early games recorded as missing |
 | WU1 four-factor correction | **REJECTED (P1)** | margin 2024 UB +0.175; total 2025 UB +0.234 |
-| WU2 strength/level penalty | **REJECTED (P5, P6)** | P1 passes on totals, but 2027 margin MSE is +0.396 and the Holm-adjusted p is 0.111 |
+| WU2 strength/level penalty | **REJECTED (P6)** | P1 passes on totals, but the Holm-adjusted p is 0.111. P5 was never formally reached; it would also fail, since 2027 margin MSE is +0.396. See the S14-R ledger |
 | WU3 component dynamics | **REJECTED (P1)** | total MSE +1.51 [+0.30, +2.70] in 2024 and +1.73 in 2025 |
 | WU4 expected margin → minutes | **REJECTED (F2025 protected tier)** | BENCH_9PLUS conditional-minutes CRPS point is +0.0045 (rule ≤ 0) |
 | WU6 game PMF variance/covariance (V6) | **REJECTED (gate a, 2024 and 2025)** | total CRPS UB +0.0009 in both seasons; margin CRPS 2024 UB +0.0021 |
