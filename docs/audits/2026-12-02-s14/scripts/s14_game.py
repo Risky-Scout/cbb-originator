@@ -387,13 +387,13 @@ def kf_season(g, pri, qo, qd, qp, predict_days=True):
     p0 = np.array([pri.pace[pr_ix[t]] if t in pr_ix else 0.0 for t in tset]) if pri else np.zeros(n)
     mu0, h0, pi0 = (pri.mu, pri.hca, pri.pi) if pri else (100.0, 3.0, 68.0)
     m = 2 * n + 2
-    Lam = np.diag(np.concatenate([np.full(n, rp.lam_off), np.full(n, rp.lam_def), [rp.lam_league, rp.lam_league]]))
+    Lam = np.diag(np.concatenate([np.full(n, rp.lam_off), np.full(n, rp.lam_def), [rp.lam_league, rp.lam_league]]).astype(float))
     for blk in (slice(0, n), slice(n, 2 * n)):
         Lam[blk, blk] += 1e3 / n
     x = np.concatenate([o0, d0, [mu0, h0]]); P = np.linalg.inv(Lam)
-    Lp = np.diag(np.concatenate([np.full(n, rp.lam_pace), [rp.lam_league]])); Lp[:n, :n] += 1e3 / n
+    Lp = np.diag(np.concatenate([np.full(n, rp.lam_pace), [rp.lam_league]]).astype(float)); Lp[:n, :n] += 1e3 / n
     xp = np.concatenate([p0, [pi0]]); Pp = np.linalg.inv(Lp)
-    qv = np.concatenate([np.full(n, qo), np.full(n, qd), [0.0, 0.0]]); qpv = np.concatenate([np.full(n, qp), [0.0]])
+    qv = np.concatenate([np.full(n, qo), np.full(n, qd), [0.0, 0.0]]).astype(float); qpv = np.concatenate([np.full(n, qp), [0.0]]).astype(float)
     g = g.sort_values("knowable_at")
     ll = [0.0, 0.0, 0, 0.0, 0.0, 0]          # eff: sum v'S^-1 v, logdet, N; pace same
     preds, stab, last_t, last_s = [], [], None, None

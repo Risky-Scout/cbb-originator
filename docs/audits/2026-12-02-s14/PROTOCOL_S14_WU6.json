@@ -1,0 +1,25 @@
+{
+ "program": "CBB-S14-WU6-20261202: existing game PMF optimization (S14_EXECUTION_DIRECTIVE.md WU6)",
+ "declared_at": "2026-12-02 (commit time of this file); after WU1-WU3 dispositions (all REJECTED: WU1 P1, WU2 P5 + P6, WU3 P1), BEFORE any WU6 residual, calibration, fit or metric",
+ "mean_basis": "incumbent means (no WU1-WU3 mean specification accepted). The residual basis is therefore the S10 Gate 6 basis: the S10 refit of the sealed 4-parameter law (a, c, tau, k on games played and expected total) and constant rho_mt (ckb_gate6_var, NOT ADOPTED) is NOT repeated. WU6 tests only predictors the sealed law does not contain, as multiplicative increments on top of it.",
+ "data": "S12 GSP cache (read-only): incumbent walk inc_hist (2022-2023, + reproduced expected possessions from S14 WU2 verification) and inc.parquet (2024-2027: means, inc_poss, ngp, inc_sd_m, inc_sd_t); games.parquet outcomes; lines.parquet CBBD close 2024/2025/2027. ngp for 2022-2023 = min over the two teams of season games knowable before the refit cutoff (production games_played rule). No new data, no lockbox.",
+ "diagnostics_reported_not_gated": {
+  "mean_vs_dispersion": "per season: margin / total / home / away mean error (bias), RMSE, and standardized residual variance z^2 = r^2 / sd_sealed^2 overall and by ngp band {0-3, 4-10, 11+}, |pm| band {<5, 5-12, >=12} and expected-possessions tercile",
+  "calibration_reproduction": "incumbent production-joint P(home cover) and P(over) at the CBBD close (pushes excluded), logit calibration intercept / slope by IRLS on 2024, 2025 and 2027 separately (the earlier 0.42 slope is not assumed)"
+ },
+ "challenger_V6": {
+  "sd_margin": "sd_m = sd_m_sealed * exp(b_m1 * (|pm|/10 - c1) + b_m2 * (poss_hat - 68)/10)",
+  "sd_total": "sd_t = sd_t_sealed * exp(b_t1 * (|pm|/10 - c1) + b_t2 * (poss_hat - 68)/10)",
+  "rho": "rho_mt = tanh(r0 + r1 * pm/10) (pm = expected home margin; |rho| < 1 => positive-definite bivariate covariance for every game)",
+  "predictors": "expected strength mismatch |pm| and signed pm, expected pace poss_hat (incumbent pace block) -- not in the sealed law. Expected scoring environment and season games played already enter the sealed law (k, c / tau) and are not re-estimated (S10 refit not repeated). Authenticated pregame uncertainty: the incumbent ridge has no posterior variance; games played is the existing proxy (no new measure invented).",
+  "centering": "c1 = mean |pm|/10 of the 2022-2023 estimation rows",
+  "estimation": "bivariate Gaussian maximum likelihood of (margin, total) residuals around the incumbent means on 2022-2023 (incumbent walk, chronological, out of sample to each game), L-BFGS-B, 6 parameters, start at 0 (= sealed law with rho_mt = tanh(r0); r0 started at atanh(0.056)).",
+  "pmf": "the production joint (game/model.build with the sealed endgame / OT kernel) built from (incumbent means, sd_m, sd_t, rho_mt): coherence, overtime treatment, push probabilities, alternate-line monotonicity and team-total consistency are those of the unchanged joint; no market is recalibrated separately."
+ },
+ "evaluation": "production-joint PMF scoring (s12_gsp_score, unchanged) of incumbent (sealed sd, rho 0.056) and V6 on identical games 2024, 2025, 2027 (+2026 report). Paired per-game differences, date-block bootstrap 2,000 reps seed 20261130.",
+ "gate": "BOTH 2024 and 2025: (a) margin CRPS and total CRPS diff 95% UB <= 0 with at least one UB < 0; (b) ML log loss diff UB <= +0.001; (c) ATS and O/U Brier at the close (pushes excluded) UB <= +0.001; (d) 90% central-interval coverage of margin and total within [0.87, 0.93]; (e) 2027 live (exposed): margin and total CRPS point <= 0. Single challenger (no Holm).",
+ "market": "closing-market comparison (CBBD close) and calibration reported separately; never a gate; no market-superiority claim without the GSP rule.",
+ "terminal_rule": "fail -> REJECTED, no re-tuning, no alternative predictor set.",
+ "integration_if_passed": "cbb_platform/game/model.targets: sealed V6 coefficients in game_model.json (variance block), forecast receipts carry the new params_sha256; production CI + SHADOW CI + sandbox replay; exact-SHA authorization.",
+ "resources": "Droplet, production venv (numpy/pandas only; ML by a deterministic Newton / gradient routine), one unit at a time, MemoryMax 1400M, CPUQuota 100%, Nice 15, idle I/O, RuntimeMaxSec 2040, production windows protected; scoring chunked by season and arm. Budget <= 120 CPU-min."
+}
