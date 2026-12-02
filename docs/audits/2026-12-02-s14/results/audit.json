@@ -1,0 +1,42 @@
+{
+ "at": "2026-12-02T19:45:04.534491+00:00",
+ "T0": "2026-12-02T00:55:54+00:00",
+ "state_version": "S20261202T162904Z-ee122b45c593",
+ "challenger_id": "S13-TR-nu8-p2@e921801/s12_t.py:6eb40c9a7aa1",
+ "eligible_scheduled": 4137,
+ "by_status": {
+  "PENDING": 4052,
+  "PREDICTED_PRETIP": 63,
+  "MISSING_NO_PRETIP_PREDICTION": 22
+ },
+ "finals_after_T0": 21,
+ "population_so_far": 21,
+ "population_missing_pretip": 21,
+ "population_settled_in_ledger": 0,
+ "incumbent_reproduced_all": true,
+ "missing_game_ids": [
+  "G-1cc361557ef95518",
+  "G-a27cd65c8a6376d9",
+  "G-aefa2f61803e83b3",
+  "G-ccc9f51efe72688a",
+  "G-dc6bb47c27f748d0",
+  "G-e91b43c23eb263e8",
+  "G-fe21918bb7e26285",
+  "G-04ff9f4cde0dffa9",
+  "G-05dfe62c47307bf7",
+  "G-2eb09f67a6cdc00c",
+  "G-66155c5dbb83217d",
+  "G-829130551f5185a5",
+  "G-8883f2b049609238",
+  "G-8cb9223152a31096",
+  "G-a6029d74627295d5",
+  "G-bd3a3ff704e8b018",
+  "G-f36b998e6992d136",
+  "G-3b93fc21d0dbd4c6",
+  "G-6069cada6dc3633f",
+  "G-e44ed444b6e85219",
+  "G-9df4d2b0d7e9a65f",
+  "G-daa5b84db7d66453"
+ ],
+ "predicted_not_in_eligible": []
+}

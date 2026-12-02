@@ -1,0 +1,18 @@
+{
+ "2024": {
+  "wu3_mean_abs_daily_ds": 0.22116985182268722,
+  "incumbent_mean_abs_daily_ds": 0.21545976496733044
+ },
+ "2025": {
+  "wu3_mean_abs_daily_ds": 0.2229677180218017,
+  "incumbent_mean_abs_daily_ds": 0.21763103471406522
+ },
+ "2026": {
+  "wu3_mean_abs_daily_ds": 0.2304279124768743,
+  "incumbent_mean_abs_daily_ds": 0.22510877215429673
+ },
+ "2027": {
+  "wu3_mean_abs_daily_ds": 0.4478710667001431,
+  "incumbent_mean_abs_daily_ds": 0.4412664339979751
+ }
+}

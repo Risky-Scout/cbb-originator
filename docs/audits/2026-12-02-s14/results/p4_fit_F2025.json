@@ -1,0 +1,32 @@
+{
+ "season_evaluated": "F2025",
+ "trained_on": "F2026",
+ "rows_played": 112334,
+ "centering_abs_em10": {
+  "TOP5_MINUTES": 0.8369441793134602,
+  "ROTATION_6_8": 0.8550862440548522,
+  "BENCH_9PLUS": 0.940239324657828
+ },
+ "theta": {
+  "TOP5_MINUTES:signed_em10": -0.003420433489445882,
+  "TOP5_MINUTES:abs_em10_centered": -0.030992196777187016,
+  "ROTATION_6_8:signed_em10": 0.0057325017978896355,
+  "ROTATION_6_8:abs_em10_centered": 0.0005646622605507706,
+  "BENCH_9PLUS:signed_em10": -0.001893388882023517,
+  "BENCH_9PLUS:abs_em10_centered": 0.03278993505229902
+ },
+ "delta": {
+  "TOP5_MINUTES": -0.013407472262348901,
+  "ROTATION_6_8": -0.03882497007792215,
+  "BENCH_9PLUS": 0.000470324747214189
+ },
+ "loc_success": true,
+ "disp_success": true,
+ "dev_gain_loc": 0.004698321032655883,
+ "nll_gain_disp": 0.00023476557805457432,
+ "mean_ratio_by_tier": {
+  "TOP5_MINUTES": 1.0002055318013894,
+  "ROTATION_6_8": 1.0001868755713268,
+  "BENCH_9PLUS": 1.0003387708020315
+ }
+}
