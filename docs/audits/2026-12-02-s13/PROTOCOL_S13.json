@@ -1,0 +1,50 @@
+{
+ "program": "CBB-S13-GAME-20261202: remaining game-level enhancements T3, T5, T2R (completed T2 mechanism) and TR (totals-only robust estimation)",
+ "declared_at": "2026-12-02 (commit time of this file); frozen BEFORE any S13 data extraction or metric",
+ "owner_directive": "2026-12-02: complete T3 (compact CBBD shot features on the Mac, no full-database transfer), T5 (later-window RotoWire availability on team offense/defense from authenticated point-in-time observations), T2 (determine what was estimated; complete the untested mechanism), totals-only robust hypothesis under a preregistered protocol. No repeat of rejected experiments, no model rebuild, no historical scope expansion.",
+ "baseline": "incumbent cbb-game-model 1.3.0 point-in-time walk exactly as reconstructed in S12 (Droplet qa/s12-20261201/gsp/work: inc_hist.parquet 2021-2023, inc.parquet 2024-2027; games.parquet). Unchanged.",
+ "evaluation_machinery": "S12 PROTOCOL_S12_T.json screening verbatim: per-game squared-error difference challenger - incumbent for margin (dseM) and total (dseT), date-block bootstrap 2000 reps seed 20261130 (s12_t.py boot). GSP gates P1-P5 (PROTOCOL.json 23339c9) verbatim; P1 on point predictions is a necessary screen; only a challenger passing the P1 screen is PMF-scored with the production joint (gsp_score) and judged on P2-P5.",
+ "t2_determination": "S12 T2 (s12_t2.py, results/gsp/t2_fit.json) estimated ONE scalar beta on a box-score Hollinger game-score value of players absent from the team's previous game; it did NOT estimate any player's on-court offensive or defensive contribution. The S11 OPTIMIZATION_GAP item 'T2 on-court RAPM' therefore remains untested and is completed here as T2R. S12 T2 stays rejected and is not re-run.",
+ "challengers": {
+  "TR": {
+   "name": "totals-only robust estimation",
+   "spec": "total_c = exp_home + exp_away of the S12 T1 robust walk (s12_t.py fit_robust, Student-t IRLS on the efficiency block, 2 passes, spec unchanged); margin_c = incumbent margin. exp_home_c = (total_c + margin_inc)/2, exp_away_c = (total_c - margin_inc)/2. dseM = 0 by construction.",
+   "estimation": "nu in {4, 8, 16} by 2022-2023 TOTAL SSE only, read from S12 results/gsp/t_select.json (already computed, no new estimation): nu = 8 (3,111,136.6 < 16: 3,111,760.3 < 4: 3,111,912.7). Requires the nu=8 walk for 2024-2027 (new computation).",
+   "contamination_disclosure": "the hypothesis was formed after S12 observed T1 nu=16 totals improving in 2024-2026 and GSP DSS1R totals improving. Historical 2024/2025 P1-P5 results are therefore EXPLORATORY even though nu=8 2024+ values were never computed.",
+   "confirmatory_test": "PROSPECTIVE: 2027 games with tip_utc after this file's commit time, first 600 such games with final scores (expected ~late December). Gate: dseT 95% upper bound < 0 AND P5-style point dseT <= 0. Computed later by the identical point-in-time walk (ratings use only games knowable before each refit cutoff, so a later reconstruction is equivalent to live shadow; no production change). Until then status = PENDING_PROSPECTIVE regardless of historical results.",
+   "integration_if_passed": "cbb_platform/game ratings: sealed total-only robust parameter set, production CI + sandbox replay, deploy only on owner authorization of an exact SHA."
+  },
+  "T3": {
+   "name": "shot-location-adjusted efficiency (S12 T3 spec, now executed)",
+   "data": "compact per team-game extract from the Mac lockbox fact.shots (seasons 2021-2025 only; no other table, no row-level shots leave the Mac): game_id, team_id, season, shot_range in {rim, jumper, three_pointer}, attempts, makes, points. Free throws excluded. Lockbox has no 2026 shot rows; production ingests none (2027).",
+   "spec": "for team t before game g (same season, games knowable before the refit cutoff, >= 5 games else L = 0): L_off = 100 * (FG points - sum_range attempts * league season-to-date points-per-attempt of that range) / possessions; L_def = same for t's opponents in those games; L = L_off - L_def. League rates are season-to-date (before the cutoff). margin += beta * (L_home - L_away). Possessions = games.parquet poss_game.",
+   "estimation": "beta by OLS of incumbent margin residual on (L_home - L_away), 2022-2023.",
+   "evaluation": "P1 screen 2024 and 2025 (target margin; total unchanged). 2026/2027: NOT EVALUABLE (no shot data); P5 cannot be met.",
+   "integration": "BLOCKED regardless of result: production has no shot-event feed."
+  },
+  "T2R": {
+   "name": "on-court player contributions (RAPM) for absent players (completes T2)",
+   "data": "compact stint extract from the Mac lockbox fact.plays (on_floor_player_ids, on_floor_quality = VALID_5V5) for 2024-2025 only (the only seasons with valid on-floor data): one row per maximal run of identical 10-player units: game_id, season, home 5, away 5, seconds, home points, away points.",
+   "rapm": "two rows per stint (home offense vs away defense, away offense vs home defense); response = 100 * points / possessions_stint, possessions_stint = seconds/2400 * poss_game; weight = possessions_stint * exp(-age_days/365); design = +1 offense players, +1 defense players (defensive coefficient d_i: positive = more opponent points), intercept; ridge lambda in {1000, 3000, 10000} chosen on 2024 by next-week stint weighted squared error. Refit weekly: cutoff = WC.refit_cutoff(Monday) using stints of games knowable before the cutoff (2025 refits use all 2024 + 2025-to-date).",
+   "team_feature": "absent players exactly as S12 T2 (minutes share >= 0.15 over the team's previous <= 10 games, >= 3 games, no minutes in the team's previous game). O_t = sum_absent 5*share_i*o_i, X_t = sum_absent 5*share_i*d_i (per 100 possessions).",
+   "adjustment": "exp_home_c = exp_home - a_o*O_home - a_d*X_away ; exp_away_c = exp_away - a_o*O_away - a_d*X_home (losing a good offensive player lowers own points; d_i > 0 is a bad defender, so losing him lowers opponent points).",
+   "estimation": "a_o, a_d by OLS of stacked home and away score residuals (incumbent) on (O_own, X_opp), 2024.",
+   "evaluation": "P1 screen on 2025 only (margin AND total both targeted: both upper bounds < 0 for the targeted component(s); declared target = margin, total other component <= +0.5). Single evaluation season: a pass is reported as SINGLE_SEASON_EVIDENCE, not GSP-complete.",
+   "integration": "BLOCKED regardless of result: production ingests no on-floor play data."
+  },
+  "T5": {
+   "name": "later-window RotoWire availability effects on team offense and defense",
+   "data": "production point-in-time snapshots ops/forecasts/<D>/<snapshot>/forecast_players.parquet (availability_status as consumed by production, prediction_as_of) for 2027 games 2026-11-11 (RotoWire WEB acquisition) through 2026-12-01; read-only on the Droplet. 2027 player box: S12 pbox_2027 extraction method from the production CURRENT increment (read-only).",
+   "status_classes": "OUT_CLASS = {OUT, LONG_TERM_OUT, UNAVAILABLE, SUSPENDED}; GTD/QUESTIONABLE/DOUBTFUL excluded from the primary arm.",
+   "arms": "T5L: latest snapshot with prediction_as_of < tip; T5I: first (INITIAL) snapshot of that export day (shows the later-window increment).",
+   "value": "for each OUT_CLASS player with minutes share >= 0.15 over the team's previous <= 10 games (>= 3): offensive value vo_i = share_i * (40*GSoff_i/min_i - 40*GSoff_team/team_min), defensive value vd_i = share_i * (40*GSdef_i/min_i - 40*GSdef_team/team_min); GSoff = PTS + 0.4 FGM - 0.7 FGA - 0.4 (FTA - FTM) + 0.7 ORB + 0.7 AST - TOV; GSdef = 0.3 DRB + STL + 0.7 BLK - 0.4 PF. Team: VO_t = sum vo_i, VD_t = sum vd_i.",
+   "adjustment": "exp_t_c = exp_t - b_o*VO_t ; exp_opp_c = exp_opp + b_d*VD_t (losing a good defender raises opponent points).",
+   "estimation": "b_o, b_d FROZEN from 2022-2023 by OLS of stacked team score residuals (incumbent) on (VO_own, VD_opp) using previous-game absences as the absence indicator (compact component box re-extracted on the Mac from lockbox fact.player_games 2021-2023 only). No 2027 data is used for estimation.",
+   "evaluation": "2027 games with >= 1 snapshot: dseM and dseT vs incumbent, date-block bootstrap; also the subset of games where any OUT_CLASS valued player exists. Gate (single live season): target margin dseM 95% upper bound < 0 and total dseT upper bound <= +0.5; P5 point <= 0. A pass makes T5 a SHADOW candidate requiring prospective confirmation on post-declaration games (first 600 2027 games after this commit) before any integration proposal.",
+   "integration_if_passed": "player availability already in production state; a game-level adjustment layer behind an ENABLED switch, SHADOW first, deploy only on exact-SHA authorization."
+  }
+ },
+ "multiplicity": "GSP P6 Holm across the S13 challengers' P1 primary p-values.",
+ "resources": "Mac: DuckDB threads=1, memory_limit 1-2 GB, one job at a time, BLAS 1 thread; Droplet: research only under systemd-run --uid=cbb-originator with MemoryMax <= 1500M, CPUQuota 50%, Nice 10, never under the writer or heavy lock, never inside a release tree; S12 GSP cache preserved read-only until every S13 evaluation completes.",
+ "not_repeated": "R_RDU, R_P2, T1 (joint), T2 (game-score persistent absence), T4, GSP DSS1/E/D/G/AV oracle."
+}
