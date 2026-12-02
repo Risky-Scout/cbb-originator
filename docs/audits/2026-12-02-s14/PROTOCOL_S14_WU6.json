@@ -21,5 +21,10 @@
  "market": "closing-market comparison (CBBD close) and calibration reported separately; never a gate; no market-superiority claim without the GSP rule.",
  "terminal_rule": "fail -> REJECTED, no re-tuning, no alternative predictor set.",
  "integration_if_passed": "cbb_platform/game/model.targets: sealed V6 coefficients in game_model.json (variance block), forecast receipts carry the new params_sha256; production CI + SHADOW CI + sandbox replay; exact-SHA authorization.",
- "resources": "Droplet, production venv (numpy/pandas only; ML by a deterministic Newton / gradient routine), one unit at a time, MemoryMax 1400M, CPUQuota 100%, Nice 15, idle I/O, RuntimeMaxSec 2040, production windows protected; scoring chunked by season and arm. Budget <= 120 CPU-min."
+ "resources": "Droplet, production venv (numpy/pandas only; ML by a deterministic Newton / gradient routine), one unit at a time, MemoryMax 1400M, CPUQuota 100%, Nice 15, idle I/O, RuntimeMaxSec 2040, production windows protected; scoring chunked by season and arm. Budget <= 120 CPU-min.",
+ "amendment_A1": {
+  "declared_at": "2026-12-02 ~08:45Z (commit time), BEFORE any WU6 evaluation metric (no challenger or incumbent PMF score computed; only the diagnostic and the estimation fit had run)",
+  "trigger": "(1) the production-joint scoring of one season-arm needs > 34 CPU-min (2024 incumbent hit the 2,040 s unit limit at 33.9 CPU-min), so 8 season-arms exceed the declared 120 CPU-min budget; (2) a unit defect (microsecond vs nanosecond timestamps) in the 2022-2023 games-played rule was found and fixed before any evaluation: ngp now reproduces the incumbent's own ngp on all 5,719 2024 games; the V6 fit is re-estimated with the corrected sealed sd baseline.",
+  "change": "evaluation seasons 2024, 2025 (gate) and 2027 (P5) only; 2026 (report-only, no lines) not scored. Each season-arm scored in 4 deterministic game chunks (array_split of the season's rows in frame order), each its own unit (< 34 min). Budget raised to 300 CPU-min. Gate, estimator, predictors, populations of 2024/2025/2027 and inference unchanged."
+ }
 }
