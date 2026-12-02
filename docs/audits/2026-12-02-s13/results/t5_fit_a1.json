@@ -1,0 +1,25 @@
+{
+ "estimation": {
+  "b_o": 0.732200652800933,
+  "se_o": 0.3895085547007564,
+  "b_d": 1.0667112236038372,
+  "se_d": 1.3227999790688096,
+  "n_team_rows_nonzero": 7564,
+  "seasons": [
+   2022,
+   2023
+  ]
+ },
+ "t5L_a1": {
+  "games": 1292,
+  "games_with_snapshot": 729,
+  "games_affected": 9,
+  "valued_out_players": 9
+ },
+ "t5I_a1": {
+  "games": 1292,
+  "games_with_snapshot": 729,
+  "games_affected": 2,
+  "valued_out_players": 2
+ }
+}

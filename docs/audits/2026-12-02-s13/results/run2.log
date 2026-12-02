@@ -1,0 +1,29 @@
+2026-12-02T01:14:57Z START t5
+{"estimation": {"b_o": 1.61583465386969, "se_o": 1.3999909545873894, "b_d": 5.727468274582359, "se_d": 5.3791713757034785, "n_team_rows_nonzero": 330, "seasons": [2022, 2023]}, "t5L": {"games": 1292, "games_with_snapshot": 729, "games_affected": 0, "valued_out_players": 0}, "t5I": {"games": 1292, "games_with_snapshot": 729, "games_affected": 0, "valued_out_players": 0}}
+2026-12-02T01:16:06Z END t5 rc=0
+2026-12-02T01:16:06Z START screen t5L
+{"2027": {"dseM": [0.0, 0.0, 0.0, 1292], "dseT": [0.0, 0.0, 0.0, 1292]}}
+{}
+2026-12-02T01:16:08Z END screen t5L rc=0
+2026-12-02T01:16:08Z START screen t5I
+{"2027": {"dseM": [0.0, 0.0, 0.0, 1292], "dseT": [0.0, 0.0, 0.0, 1292]}}
+{}
+2026-12-02T01:16:10Z END screen t5I rc=0
+2026-12-02T01:16:10Z START t5_a1
+{"estimation": {"b_o": 0.732200652800933, "se_o": 0.3895085547007564, "b_d": 1.0667112236038372, "se_d": 1.3227999790688096, "n_team_rows_nonzero": 7564, "seasons": [2022, 2023]}, "t5L_a1": {"games": 1292, "games_with_snapshot": 729, "games_affected": 9, "valued_out_players": 9}, "t5I_a1": {"games": 1292, "games_with_snapshot": 729, "games_affected": 2, "valued_out_players": 2}}
+2026-12-02T01:17:17Z END t5_a1 rc=0
+2026-12-02T01:17:18Z START screen t5L_a1
+{"2027": {"dseM": [0.009, -0.002, 0.023, 1292], "dseT": [0.027, -0.036, 0.097, 1292]}}
+{}
+2026-12-02T01:17:20Z END screen t5L_a1 rc=0
+2026-12-02T01:17:20Z START screen t5I_a1
+{"2027": {"dseM": [0.001, -0.0, 0.005, 1292], "dseT": [0.005, 0.0, 0.013, 1292]}}
+{}
+2026-12-02T01:17:22Z END screen t5I_a1 rc=0
+2026-12-02T01:17:22Z START t2r_a1
+{"a_o": 0.09034968316282256, "se_o": 0.21699584195490512, "a_d": 0.5244359142247484, "se_d": 0.2262354508644953, "n_est_games": 5719, "team_rows_nonzero_2024": 3574, "games_nonzero_by_season": {"2024": 1787, "2025": 1814}}
+2026-12-02T01:17:24Z END t2r_a1 rc=0
+2026-12-02T01:17:24Z START screen t2r_a1
+{"2024": {"dseM": [0.128, -0.072, 0.307, 5719], "dseT": [-0.326, -0.582, -0.077, 5719]}, "2025": {"dseM": [0.02, -0.185, 0.26, 5753], "dseT": [-0.083, -0.345, 0.205, 5753]}}
+2026-12-02T01:17:27Z END screen t2r_a1 rc=0
+ALLDONE
