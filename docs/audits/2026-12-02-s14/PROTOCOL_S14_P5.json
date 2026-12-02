@@ -1,0 +1,32 @@
+{
+ "program": "CBB-S14-P5-20261202: shot-location-based PTS and FG3M rates (OPTIMIZATION_GAP.md P5, never tested)",
+ "declared_at": "2026-12-02 (commit time of this file); frozen BEFORE any P5 feature extraction, fit or metric",
+ "owner_directive": "2026-12-02: the absence of a production shot feed does not justify abandoning P5; proceed with the P5 protocol and evaluation. No full historical database transfer; no resource-intensive MacBook computation.",
+ "pre_declaration_disclosure": "before this file only descriptive coverage was read: lockbox fact.shots 2021-2025 field-goal rows per season (466k-724k), shooter present >= 99.8%, location_valid 1.0; 2025 make rates by range and by distance band / corner flag (corner three 0.355 vs above-break 0.333). No player-level feature, fit or harness metric was computed.",
+ "feed_determination": "CBBD /plays/game serves 2026-27 shotInfo (range, x/y, shooter, made) on the existing subscription (probe 2026-12-02, game 375503). Production integration needs plays/game on the cbbd_acquire allowlist (new SHA, owner exact-SHA authorization). Not an integration block.",
+ "incumbent": "R_RD = production 0f82c51 player path in the S12 harness (M1_RAW native + B1 + S11 confirmed absences + R_RD redistribution). Existing evaluation qa/s12-20261201/work/eval_F2025_R_RD.parquet is reused, not re-simulated.",
+ "harness": "S12 harness unchanged (docs/audits/2026-12-01-s12/scripts/s12_harness.py + s10_harness: SIMS 400, SEED 20261129, common random numbers, game bootstrap B 1000). P5 arm = R_RD arm table, then PTS and FG3M conditional means multiplied by point-in-time factors (the same injection point S12 R_P2 used). CRN pre-check: 25 games of R_RD re-simulated with this harness must reproduce eval_F2025_R_RD (max abs diff < 1e-6 on Ecm, crps_c, crps_u, ll, PTS, PRA) before any P5 simulation.",
+ "evaluation_season": "F2025 (2024-25) only: the only harness season with native out-of-sample incumbent predictions AND lockbox shots (2025-26 has no shot rows). No P5 parameter is fitted on F2025.",
+ "data": "one compact Mac extract (scripts/s14_extract.py; DuckDB threads=1, memory_limit 1000MB): per player-game for seasons 2022-2025: game_id, team_id, player_id, season, tip (flagship.games scheduled_tip_utc), knowable_at (player_games.historical_knowable_at), minutes, points, three_pm, ftm, and attempts/makes per zone. Nothing else leaves the Mac.",
+ "zones": "from fact.shots field-goal rows (free throws excluded), distance d (feet) to the nearer basket = sqrt((min(x, 940-x) - 52.5)^2 + (y - 250)^2) / 10: RIM = shot_range rim; SHORT2 = jumper with d < 10; MID2 = jumper with d >= 10 or no location; CORNER3 = three_pointer with min(x, 940-x) <= 140 and |y - 250| >= 200; ABOVE3 = other three_pointer. Values v = 2, 2, 2, 3, 3.",
+ "features": {
+  "window": "for player i before game g: the player's games of the same season with knowable_at < tip_g (weight 1) plus all of the player's previous-season games (weight w_prev = 0.5). Attempts A_iz, makes M_iz, minutes, free-throw makes F_i are weighted sums.",
+  "league_rates": "L_z = league make rate of zone z over the previous complete season.",
+  "shrinkage": "p_hat_iz = (M_iz + k_z L_z) / (A_iz + k_z); k_z per zone by beta-binomial method of moments over player-seasons with >= 50 zone attempts, pooled over seasons 2023 and 2024 (estimation only; never F2025): tau2 = var(obs rate) - mean(L(1-L)/A); k_z = L(1-L)/tau2 - 1 (k_z = 1000 if tau2 <= 0).",
+  "factor_PTS": "f_P = (F_i + sum_z v_z A_iz p_hat_iz) / (F_i + sum_z v_z M_iz)",
+  "factor_FG3M": "f_3 = sum_{CORNER3, ABOVE3} A_iz p_hat_iz / sum_{CORNER3, ABOVE3} M_iz",
+  "exponent": "applied factor = clip(f^omega, 0.8, 1.25); omega_P and omega_3 estimated on seasons 2023-2024 player-games (minutes > 0, weighted window FGA >= 20 for PTS / 3PA >= 10 for FG3M) by Poisson quasi-likelihood: y_g ~ minutes_g * r_raw * f^omega, r_raw = raw weighted window rate (PTS: (F + sum v M)/minutes; FG3M: 3PM/minutes); omega on [0, 2] by golden section. Disclosure: r_raw is a proxy for the native engine's basis (native predictions do not exist for 2023-2024).",
+  "eligibility": "factor = 1 when the weighted window has FGA < 20 (PTS) or 3PA < 10 (FG3M), or when the player has no shots in the window."
+ },
+ "gates": {
+  "primary": "P5 vs R_RD on F2025 all eligible rows (stat CRPS on played rows), paired game-bootstrap 95% CI: PTS passes if Delta CRPS UB < 0; FG3M passes if Delta CRPS UB < 0. Holm over the two one-sided bootstrap p-values at alpha 0.05.",
+  "guards": "for each passing target stat, adoption also requires: every combination containing it (PRA, PR, PA for PTS) Delta CRPS UB <= 0.005 x incumbent level; every unchanged stat Delta exactly 0 (CRN check); protected subsets (role tiers, COLD_NO_HISTORY) Delta point <= +0.005 x level.",
+  "no_threshold_changes_after_results": true
+ },
+ "dispositions": {
+  "pass": "SHADOW_CANDIDATE (single-season evidence). Confirmation required before any production pricing: (a) prospective 2026-27 shadow after plays/game acquisition is deployed (exact-SHA authorization), first 2,000 played 2026-27 player-games after shadow start, same gate; or (b) F2026 replication if the owner authorizes 2025-26 play-by-play acquisition through the lockbox opening protocol (~300 CBBD calls).",
+  "fail": "REJECTED_BY_PREREGISTERED_GATE on F2025 for the failing stat(s)."
+ },
+ "distinct_from_rejected": "T3 (S13) adjusted TEAM margin by team shot luck; R_P2 (S12) redistributed teammate usage given an absence from substitution stints. P5 is the player's own zone-level shot-quality regression of PTS and FG3M rates for every player-game; neither rejected experiment is repeated.",
+ "resources": "Mac: one extract, DuckDB single-threaded, <= 1 GB. Droplet: S12 runner pattern (transient units uid cbb-originator, MemoryMax <= 1500M, CPUQuota <= 100%, Nice 15, IO idle, RuntimeMaxSec 2040, production windows avoided, disk gate 41,339,060,224 B); isolated research venv recreated with the S12 pins (numpy 2.5.3, pandas 3.0.6, pyarrow 25.0.1, scipy 1.18.1) because the S12 sim needs scipy, removed after the evaluation. Production paths read-only; S12 GSP cache and R_RD evaluations untouched."
+}
