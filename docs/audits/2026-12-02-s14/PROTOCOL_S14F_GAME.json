@@ -1,0 +1,47 @@
+{
+ "program": "CBB-S14F-GAME-20261202: corrected game-mean challengers WU2-L, WU1-C, WU3-C (+ one combination) per S14_FINAL_EXECUTION.md sections 2-4, 7, 8",
+ "declared_at": "2026-12-02 (commit time of this file), BEFORE any WU1-C / WU3-C fit and BEFORE any WU2-L(2.5, 6.1) prediction is computed. Inputs already seen: S14 WU1-WU3 results (RESULTS_S14.md), the S14-R ledger e276f5f including the 2022-2023 C1/C2/WU3 diagnostics and the incumbent-only monthly total bias for 2024-2027.",
+ "evidence_status": "Every season 2024-2027 (to 2026-11-30) has been examined in S12-S14 => all retrospective results below are DEVELOPMENT EVIDENCE, not independent confirmation. Independent confirmation = the registered prospective SHADOW test (section prospective_confirmation). The original S14 WU1-WU3 gates and REJECTED records stand unchanged.",
+ "data": "S12 GSP cache (read-only): games.parquet (CBBD team box, 2014-2027 to 11-30), inc_hist (incumbent walk 2021-2023) + gwork/inc_hist_poss, inc.parquet (2024-2027 incumbent means, poss, ngp, sealed sd_m / sd_t), lines.parquet (CBBD close 2024, 2025, 2027). Estimation 2022-2023 only (2021 = point-in-time history). No lockbox data in the game program.",
+ "candidates": {
+  "WU2-L": {
+   "spec": "incumbent GR.fit with the O/D ridge replaced by lam_s (s - s0)^2 + lam_l (l - l0)^2, lam_s = 2.5 (incumbent), lam_l = 6.1 (the S14 WU2 estimate 6.1038 rounded to the directive value 6.1). Pace block, league / hca terms, sum-to-zero, decay, prior chain unchanged. In-season change only: historical seasons use the incumbent prior chain and 2027 the sealed GF.prior(2027) (production-faithful for a 2026-27 deployment).",
+   "verification_before_evaluation": "(V1) lam_s = lam_l = 2.5 reproduces inc_hist 2021-2023 exactly (max diff < 1e-6); (V2) margin separability: WU2-L margins == incumbent margins on every 2021-2027 game (max |diff| < 1e-9 points), with the incumbent chain AND with a WU2-L-built prior chain (season_final with fit_sl + Ratings.prior_for, GC3 carry) for 2022-2026; (V3) Q matrix, prior transformation (s0 = o0 - d0, l0 = o0 + d0), intercept identification (mu by lam_league prior, hca only in margin, soft sum-to-zero on o and d) documented from code. Failure of V1 or V2 => WU2-L not evaluated (implementation defect).",
+   "primary_component": "total"
+  },
+  "WU1-C": {
+   "factor_stage": "factor_fit as S14 WU1 except: factor-specific ridge lam_f,off / lam_f,def = mean over seasons 2021-2023 of the implied lambdas in results/s14r_wu1_diag.json (s2_unit / tau2); previous-season observation weights multiplied by the factor persistence p_f = mean of the 2022 and 2023 year-over-year offense and defense correlations in the same file. 150-day decay and current + previous season window unchanged.",
+   "residual_stage": "on 2022-2023 side-games: y = 100 (pts - exp) / poss, weight poss/70, c = 100 exp / poss. Orthogonalization: z_tilde_f = z_f - (g0_f + g1_f c) with (g0, g1) by weighted LS on the training rows. Model y = a + b c + beta . (z_tilde - m) / sd (m, sd training moments); ridge on beta only, lam_beta in {0, 10, 100, 1000, 10000} by 2-fold season CV (bounded set, as S14 WU1).",
+   "factor_inclusion_rule": "decided on 2022-2023 only, before any evaluation: the factor block is included iff the 2-fold season CV weighted SSE of [1, c, z_tilde] is lower than that of [1, c] in BOTH folds; otherwise WU1-C = calibration-only [1, c].",
+   "inference": "exactly the fitted transformations: dpts_side = poss * (a + b c + beta . (z_tilde - m) / sd) / 100 with the training g0, g1, m, sd; applied to both sides (changes margin and total).",
+   "decomposition_reported": "development metrics of the calibration-only part [a + b c] (from the same fit's refit without z) are REPORTED to quantify the four-factor marginal contribution; not a second challenger.",
+   "primary_component": "the component (margin or total) with the smaller primary p"
+  },
+  "WU3-C": {
+   "spec": "S14 WU3 Kalman dynamic ridge (state o, d, mu, h; pace p, pi; prior covariance = incumbent precision; observation variance 70 / poss in sigma^2 units; elapsed-day random walk) with random-walk process variance on the league scoring level mu (q_mu) and league pace pi (q_pi). hca static (q_h = 0): no hca dynamics (not separately estimable from mu at daily resolution within the bounded program).",
+   "estimation": "one-step-ahead (pregame) predictive Gaussian log-likelihood of every 2022-2023 game at its refit cutoff, sigma^2 concentrated. Efficiency: Nelder-Mead over (log q_O, log q_D, log q_mu), start at the S14 WU3 estimates and q_mu = 1e-3, <= 40 evaluations, bounds [1e-7, 1e-1]. Pace: Nelder-Mead over (log q_P, log q_pi), start S14 q_P and 1e-3, <= 30 evaluations.",
+   "verification": "report: process covariance diag, elapsed-time scaling, positive-definiteness (Cholesky of every innovation covariance), and the zero-process-variance effect: posterior variance of mu and the Kalman gain of one day's games on mu at Nov 30 / Jan 15 / Feb 15 under q_mu = 0 vs fitted.",
+   "primary_component": "total"
+  }
+ },
+ "development_evaluation": {
+  "seasons": "2024, 2025 (lines; gate), 2026 (report), 2027 to 2026-11-30 (live exposed; gate items 5)",
+  "metrics": "per game paired challenger - incumbent: margin and total squared error (dse); Gaussian CRPS of margin and total with the sealed sd law (sd_m = inc_sd_m; sd_t = inc_sd_t * (ET_c / ET_i)^0.5, k_t = 0.5); home and away team-total squared error; at the CBBD close (pushes excluded): ATS Brier P(home cover) = Phi((pm + spread) / sd_m), O/U Brier P(over) = 1 - Phi((total_line - ET) / sd_t), ML log loss P(home win) = Phi(pm / sd_m) on decided games. Date-block bootstrap 2,000 reps, seed 20261130 (S14 screen).",
+  "gate_G_DEV": "(1) primary component dse 95% UB < 0 on 2024 AND 2025; (2) other component dse UB <= +0.5 on 2024 AND 2025; (3) Gaussian CRPS margin and total point <= 0 on 2024, 2025, 2027; (4) ATS and O/U Brier UB <= +0.001 and ML log loss UB <= +0.001 on 2024 and 2025; (5) 2027 live margin and total MSE point <= 0; (6) protected subsets ngp0-3, |close spread| >= 12, conference, nonconference: point MSE diff <= +1.0 (margin and total) on 2024 and 2025; (7) Holm across the three candidates on primary one-sided p = max(p_2024, p_2025), adjusted < 0.05.",
+  "market": "incumbent and challenger vs the CBBD close on identical games (MSE, Brier) reported; same-time quotes do not exist historically; never a gate; no market-superiority claim."
+ },
+ "combination": {
+  "rule": "if >= 2 candidates pass G_DEV: one combined candidate. Ratings: WU3-C filter (if passed) with its initial covariance built from the WU2-L precision (lam_s 2.5, lam_l 6.1) if WU2-L passed, else WU2-L fit; WU1-C (if passed) re-estimated with the identical rule on the combined 2022-2023 walk residuals (prevents double-counting the level correction). One combination only.",
+  "gate": "G_DEV (1)-(6) with primary = total, plus production-joint check: production joint (s12_gsp_score, unchanged sealed variance law with the mean-dependent sd_t) on 2027 live (all) and 2025 chunk 0 of 4 (deterministic array_split): margin and total CRPS point <= 0 and ML log loss point <= +0.001; PSD covariance, push / alternate-line / team-total coherence inherited from the unchanged joint.",
+  "fallback": "combination fails => retain the strongest individually passing compatible candidate (smallest Holm-adjusted p)."
+ },
+ "prospective_confirmation": {
+  "what": "every G_DEV-passing candidate and the combination (if any) frozen at commit SHA of their fitted parameters; pre-tip shadow collector (isolated, read-only on production, same design as the S14 WU0 collector, separate unit and ledger; the WU0 nu=8 experiment is not modified).",
+  "start": "T1 = collector install time (recorded); every eligible 2027 DI-vs-DI game tipping after T1; missing pre-tip predictions recorded, never back-filled.",
+  "stopping_rule": "first of: 2,500 settled eligible games, or all games through 2027-03-08 (regular season end).",
+  "gate_confirm": "primary component dse one-sided 95% date-block UB < 0; Gaussian CRPS margin and total point <= 0; same-time O/U and ATS Brier UB <= +0.001 against the latest pre-prediction production quote; Holm across the shadowed candidates.",
+  "disposition_until_stop": "PROSPECTIVE_VALIDATION_RUNNING; integration only after gate_confirm passes and exact-SHA owner authorization."
+ },
+ "terminal_rule": "a failed G_DEV closes that candidate REJECTED_BY_REGISTERED_GATE; no re-tuning, no alternative specification.",
+ "resources": "Droplet guarded runner (uid cbb-originator, MemoryMax 1400M, swap 0, CPUQuota 100%, Nice 15, idle I/O, RuntimeMaxSec 2040, production windows +35/-25 min, MemAvailable - 1400M >= 4 GiB, disk >= 41.3 GB). Budget <= 120 CPU-min for fits + development evaluation + the production-joint check."
+}
