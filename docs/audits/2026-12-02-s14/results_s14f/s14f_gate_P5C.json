@@ -1,0 +1,22 @@
+{
+ "arm": "P5C",
+ "P5C": {
+  "PTS": {
+   "ub_lt0": false,
+   "p": 0.1,
+   "holm": 0.1,
+   "combos_ub": true,
+   "protected_points": true,
+   "pass": false
+  },
+  "FG3M": {
+   "ub_lt0": true,
+   "p": 0.004,
+   "holm": 0.008,
+   "combos_ub": true,
+   "protected_points": true,
+   "pass": true
+  },
+  "unchanged_exact_zero": true
+ }
+}

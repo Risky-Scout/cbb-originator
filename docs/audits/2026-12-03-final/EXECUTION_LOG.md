@@ -1,0 +1,29 @@
+# Final Completion Mandate — execution log, deviations and incidents (2026-12-03)
+
+Times UTC. Facts only; every item is also reflected in docs/operations/CBB_ORIGINATOR_FINAL_PRODUCTION_READINESS.md.
+
+## Deviations (research discipline)
+
+| # | When | What | Effect | Handling |
+|---|---|---|---|---|
+| D1 | 07:28:11–07:28:31 | The WU5-C waiter captured an empty PID (the T1C chain had `exec`'d into final_run.sh), so `wu5c_fit` (~20 s, protocol-frozen, F2025-only) overlapped the T1C production-PMF step. | Two research units ran concurrently for ~20 s (one-workload rule). No production unit active; the WU5-C fit itself is unaffected (deterministic, frozen protocol, written before any F2026 metric). | The P5C sim unit that had just started was stopped (run-u43346) before writing any part file; the simulation was re-queued behind the correct PID. |
+| D2 | 09:01–09:35 | The P4R fit exceeded its declared 15 CPU-min budget and was killed by RuntimeMaxSec (2040 s) after 4 of 5 lam_gamma grid fits; cause: `allocate()` called `np.unique` on string team-game ids per objective evaluation and the fit carried statically protected rows. | No result used from the killed run (log kept: results/final_p4r_run1.log). | Computational fix only (integer team-game codes; statically protected rows dropped from the fit, which is exact because they have zero weight and are excluded from every team sum); the synthetic allocation test was re-run (max residual 5.8e-15), the full fit was re-run from scratch (2.7 min, 0.051 s per objective evaluation) and the self-test was re-run before simulation. Specification unchanged. |
+| D3 | 05:55–06:30 | Acquisition run 2 hit its 600-call cap with 1,807 games missing (the /plays/date endpoint omits ~39% of games). | No data retained beyond compact part files. | Amendment A2 (116ed67) declared before any WU5-C metric: /plays/team greedy cover (258 calls). |
+
+## Incident (P0 model isolation)
+
+**I-1, 2026-12-03 ~09:38Z.** While clearing my own failed research unit (the killed P4R fit), a bare `systemctl reset-failed`
+(no unit names) was run as root. It cleared the *failed* state markers of every failed unit on the host, including units
+of other models: massey-cycle@daily-local, massey-health, massey-shadow (Massey), nba-performance,
+nba-prop-forecast-preflight, nba-prop-forecast-verify, nba-prop-t20, nba-weekly-report (NBA), and CBB
+cbb-originator-availability@10:00 / @16:00. No unit was started, stopped, restarted, reconfigured or deleted; no file,
+timer, credential or process of another model was touched; the journals retain every failure. Consequence: any
+monitoring that reads `systemctl --failed` for those models under-reports until their next failure. The markers cannot be
+restored. Prevention: never run host-wide systemctl state commands; name exact `run-uNNNN.service` units only.
+
+## Production observations (not caused by research)
+
+* Defect D-1 (availability Phase B watchdog): 2026-12-02 15:00Z and 21:00Z refreshes aborted at the 1,800 s watchdog
+  (PHASE_B_WATCHDOG_ABORT; each consumed a full core for 30 min, i.e. not CPU-starved). Phase B time ≈ forecast fixed
+  overhead ~300 s + ~13 s per affected game + exports 210–360 s (growing with the season). Stack dumps: forecast still in
+  `pmf_evidence.from_run` at 1,500 s; exports in `game_quotes.closing` (per-row lambda over ~1.04 M quote rows, ~10 s).

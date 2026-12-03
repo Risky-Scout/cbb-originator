@@ -31,7 +31,10 @@ def allocate(d, w, q, lo, hi, tg):
     """min sum (d' - d)^2 / w  s.t.  sum q d' = 0 per group, lo <= d' <= hi; rows with w <= 0 are protected (d' = 0).
     Returns (d', suppressed_group_mask_per_row)."""
     act = (w > 0) & (q > 0)
-    u, g = np.unique(tg, return_inverse=True); G = len(u)
+    if np.issubdtype(np.asarray(tg).dtype, np.integer):
+        g = np.asarray(tg); G = int(g.max()) + 1 if len(g) else 0
+    else:
+        _, g = np.unique(tg, return_inverse=True); G = int(g.max()) + 1 if len(g) else 0
     a = np.where(act, w * q, 0.0)
     num = np.bincount(g, np.where(act, q * d, 0.0), G); den = np.bincount(g, a * q, G)
     lam = np.where(den > 0, num / np.where(den > 0, den, 1.0), 0.0)
@@ -74,7 +77,7 @@ def design(d, mu2, cent=None):
         pl = (d["played"] > 0).to_numpy()
         cent = {t: F[pl & (tier == t)].mean(0).tolist() for t in TIERS}
     F = F - np.array([cent[t] for t in TIERS])[ti]
-    return {"ti": ti, "x": x, "n": n, "F": F, "absent": d["absent"].to_numpy(bool), "tg": d["tg"].to_numpy()}, cent
+    return {"ti": ti, "x": x, "n": n, "F": F, "absent": d["absent"].to_numpy(bool), "tg": pd.factorize(d["tg"])[0]}, cent
 
 
 def adjust(par, X, base, q):
@@ -108,6 +111,11 @@ def fit():
     sd0 = np.sqrt(np.maximum(np.nan_to_num(Vcm, nan=1e-6), 1e-6)); base = np.nan_to_num(Ecm, nan=0.0)
     tip = pd.to_datetime(d["tip"], utc=True); cutd = tip.quantile(0.6)
     tr_g = (tip < cutd).to_numpy()
+    keep = (X["n"] > 0) & ~X["absent"] & (q > 0) & np.isfinite(X["x"]) & np.isfinite(Ecm)        # static part of `prot`
+    X = {k: (v[keep] if isinstance(v, np.ndarray) and len(v) == len(keep) else v) for k, v in X.items()}
+    X["tg"] = pd.factorize(X["tg"])[0]
+    Ecm, Vcm, q, y, pl, sd0, base, tr_g = Ecm[keep], Vcm[keep], q[keep], y[keep], pl[keep], sd0[keep], base[keep], tr_g[keep]
+    log("fit rows (statically unprotected)", int(keep.sum()), "of", len(keep))
 
     def obj(v, rows_mask, lg):
         dp, s, prot, _ = adjust(par_of(v), X, base, q)
@@ -119,6 +127,8 @@ def fit():
         k = rows_mask & pl & ~prot & (Vcm > 0)
         return float(SP.crps_g(base[k] + dp[k], sd0[k] * s[k], y[k]).mean())
 
+    import time as _t
+    _t0 = _t.time(); obj(np.array([0.1] * 9 + [np.log(10.0)]), tr_g, 1e-3); log("objective eval sec", round(_t.time() - _t0, 3))
     bnds = [(-1, 1)] * 6 + [(-2, 2)] * 3 + [(np.log(0.1), np.log(200))]
     v0 = np.array([0.0] * 9 + [np.log(10.0)]); sel = {}
     for lg in (1e-4, 1e-3, 1e-2, 1e-1, 1.0):
@@ -126,14 +136,14 @@ def fit():
         sel[str(lg)] = {"val_crps": score(r.x, ~tr_g), "train_obj": float(r.fun), "nit": int(r.nit), "gamma": r.x[6:9].tolist()}
         log("lam_gamma", lg, sel[str(lg)])
     lg = float(min(sel, key=lambda k: sel[k]["val_crps"]))
-    r = minimize(obj, v0, args=(np.ones(len(d), bool), lg), method="L-BFGS-B", bounds=bnds, options={"maxiter": 200})
+    r = minimize(obj, v0, args=(np.ones(len(base), bool), lg), method="L-BFGS-B", bounds=bnds, options={"maxiter": 200})
     par = par_of(r.x)
     dp, s, prot, sup = adjust(par, X, base, q)
     k = pl & ~prot & (Vcm > 0)
     out = {"trained_on": TRAIN, "lam_gamma_selection": sel, "lam_gamma": lg, **par, "centering_F": cent, "centering_EabsM": C_T,
            "success": bool(r.success), "nit": int(r.nit), "rows_fit": int(k.sum()), "protected_rows": int(prot.sum()),
            "suppressed_team_rows": int(sup.sum()), "crps_train_incumbent": float(SP.crps_g(base[k], sd0[k], y[k]).mean()),
-           "crps_train_fitted": score(r.x, np.ones(len(d), bool)),
+           "crps_train_fitted": score(r.x, np.ones(len(base), bool)),
            "max_abs_team_sum_qd": float(np.abs(pd.Series(q * dp).groupby(X["tg"]).sum()).max())}
     json.dump(out, open(RES / "final_p4r_fit.json", "w"), indent=1); log(json.dumps(out))
 
