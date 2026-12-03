@@ -37,5 +37,10 @@
  },
  "combination": "if WU4-C and WU5-C (>= 1 stat) both pass: one combined arm P4C+P5C on F2026 judged on the union of both gates; if it fails, keep the passing candidate with the smaller (Holm-adjusted) primary p.",
  "terminal_rule": "failed gate => REJECTED_BY_REGISTERED_GATE; no re-tuning, no threshold change after results.",
- "resources": "Droplet: research venv recreated with the S12 pins (numpy 2.5.3, pandas 3.0.6, pyarrow 25.0.1, scipy 1.18.1), removed after; guarded transient units (1400M, 1 core, Nice 15, idle I/O, RuntimeMaxSec 2040, production windows); simulation in 3 chunks per arm (~7 min each). Mac: two compact read-only lockbox queries (threads 1, <= 800 MB). Budget <= 150 CPU-min."
+ "resources": "Droplet: research venv recreated with the S12 pins (numpy 2.5.3, pandas 3.0.6, pyarrow 25.0.1, scipy 1.18.1), removed after; guarded transient units (1400M, 1 core, Nice 15, idle I/O, RuntimeMaxSec 2040, production windows); simulation in 3 chunks per arm (~7 min each). Mac: two compact read-only lockbox queries (threads 1, <= 800 MB). Budget <= 150 CPU-min.",
+ "amendment_A1": {
+  "declared_at": "2026-12-03 ~05:50Z, BEFORE any WU5-C feature, fit, factor or metric (no 2025-26 shot data retained: the first run kept nothing)",
+  "trigger": "first acquisition run 2026-12-02 22:06-22:14Z: 28 dates succeeded (191 MB transferred, reduced in memory), then 4 consecutive read timeouts on 2025-12-01 aborted the run; the script wrote output only at the end, so nothing was retained.",
+  "change": "computational only: per-date compact part files (play id, CBBD game, team, shooter, range, made) for resumability, removed after the mapped summary is verified; read timeout 180 s, 2 retries per request; a date failing all retries is fetched per game via GET /plays/game/{gameId}?shootingPlaysOnly=true; listed 2025-26 DI games without shot rows after the date pass are fetched per game; cross-request duplicates dropped by play id; hard cap raised from 200 to 600 calls. Fields, reduction, mapping, features, estimation, gates unchanged."
+ }
 }
