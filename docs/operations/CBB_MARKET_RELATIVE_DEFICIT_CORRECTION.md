@@ -1,5 +1,7 @@
-<!-- Received 2026-12-03 ~23:27Z. RECEIPT STATUS: TRUNCATED. The pasted text ends mid-section at §15 ("Report: - Number");
-no final termination marker was received. Saved verbatim as received; the remainder is pending from the owner. -->
+<!-- Sections 1-14 received 2026-12-03 ~23:27Z (verbatim). Section 15 (complete) and Sections 16-20 received in the owner's
+continuation 2026-12-03 ~23:35Z, which replaced the truncated Section 15. RECEIPT STATUS: COMPLETE; final termination marker
+received ("END OF CBB MARKET-RELATIVE DEFICIT CORRECTION DIRECTIVE."). Continuation instruction: do not begin substantial new
+research until the D-1 deployment has passed its remaining natural production verification. -->
 
 # CBB ORIGINATOR — TARGETED MARKET-RELATIVE PREDICTIVE DEFICIT CORRECTION
 
@@ -647,6 +649,174 @@ Evaluate paper-traded selections prospectively using immutable pregame receipts.
 
 Report:
 
-- Number
+- Number of eligible contracts.
+- Selection coverage.
+- Probability calibration.
+- Quoted-price expected value.
+- Realized paper results.
+- Uncertainty.
+- Closing-line comparison where meaningful.
 
-<!-- END OF RECEIVED TEXT (truncated; no termination marker received) -->
+Do not enable real-money wagering or unconfirmed actionable classifications.
+
+Do not represent expected value as guaranteed profit.
+
+## 16. FINITE EXECUTION BUDGET
+
+This is a targeted corrective program, not a renewed model-development project.
+
+After completing the compact error decomposition:
+
+- Construct at most one new integrated game correction addressing authenticated remaining deficiencies.
+- Construct at most one new integrated player correction addressing authenticated remaining deficiencies.
+- Evaluate at most one combined production candidate when justified.
+
+Existing T1C, P4R and P4R5C are frozen candidates, not invitations to repeat their development work.
+
+Do not launch a separate expensive challenger for each market or statistical category.
+
+Use the existing evidence to target common mathematical mechanisms.
+
+Allow one bounded implementation-correction pass for authenticated software defects.
+
+No repeated hyperparameter searches.
+
+No additional research stages.
+
+No exhaustive feature exploration.
+
+No architectural replacement.
+
+If a measured deficit cannot be defensibly corrected within this finite scope, document the precise limitation and preserve the strongest verified incumbent.
+
+Do not continue experimenting until a favorable result happens to appear.
+
+## 17. RESOURCE AND STORAGE DISCIPLINE
+
+All substantial computations must run on the Droplet.
+
+Enforce:
+
+- One substantial research workload at a time.
+- Robust workload locking, not fragile PID-only waiting.
+- One research CPU core maximum.
+- 1,400 MB research memory cap.
+- No research swap.
+- At least 4 GiB available memory after admission.
+- At least 38.5 GiB available disk.
+- Enforced runtime limits.
+- Protected production windows.
+
+No intensive MacBook computation.
+
+Reuse existing fitted artifacts, prediction receipts, compact shot summaries, caches and evaluation records.
+
+Do not acquire another full historical database.
+
+Use existing CBBD and RotoWire subscriptions.
+
+Do not purchase additional subscriptions.
+
+Remove verified unnecessary intermediate files after dependent work finishes.
+
+Preserve all active prospective collectors and their reproducibility dependencies.
+
+Never interfere with another Droplet model.
+
+## 18. INTEGRATION AND PRODUCTION COMPLETION
+
+Integrate every independently confirmed enhancement into the existing executable forecasting pathway.
+
+Do not leave validated enhancements stranded in research scripts.
+
+Preserve:
+
+- Parameter persistence.
+- Engine and model identities.
+- Feature parity.
+- Prediction timestamps.
+- Cache invalidation.
+- Prediction and selection receipts.
+- Settlement compatibility.
+- Daily exports.
+- Recovery and rollback.
+
+Pass mathematical tests, production CI, SHADOW CI and bounded production-compatible validation.
+
+Do not deploy without explicit authorization of the exact successor SHA.
+
+Maintain one active release and one verified rollback following authorized activation.
+
+Verify the autonomous production lifecycle without dependence on the MacBook.
+
+Preserve external publication and wagering authorization boundaries.
+
+## 19. FINAL MARKET-RELATIVE SCORECARD
+
+Produce one consolidated report:
+
+`docs/operations/CBB_MARKET_RELATIVE_OPTIMIZATION_FINAL.md`
+
+For each game and player category, report:
+
+- Original market-relative deficit.
+- Authenticated principal error mechanism.
+- Corrective mathematical specification.
+- Fitted parameters.
+- Data consumed.
+- Current-season evaluation population.
+- Incumbent-relative improvement.
+- Market-relative improvement.
+- Confidence intervals.
+- Protected-category results.
+- Production integration status.
+- Prospective confirmation status.
+- Remaining measured deficit.
+
+Clearly distinguish historical development evidence from genuine prospective results.
+
+Report whether the remaining disadvantage has been:
+
+- Eliminated with credible evidence.
+- Reduced but not eliminated.
+- Left statistically inconclusive.
+- Left unchanged.
+- Worsened by a rejected candidate.
+
+Include actual computational and storage costs.
+
+Do not conclude with a recommendation for another broad optimization program.
+
+## 20. TERMINATION MANDATE
+
+The objective is to correct the largest measurable predictive deficiencies of the existing CBB Originator while preserving its validated components and operational reliability.
+
+Prioritize spread and PTS deficiencies.
+
+Address common mathematical mechanisms responsible for moneyline, totals, AST and PRA underperformance.
+
+Protect FG3M, REB and other competitive categories.
+
+Use current-season and future-season predictive performance as the central objective.
+
+Do not rebuild.
+
+Do not repeat completed work.
+
+Do not compromise independent validation.
+
+Do not interfere with other Droplet models.
+
+Complete this finite corrective program, integrate independently supported improvements and leave the model operating autonomously.
+
+EXECUTE WITH MATHEMATICAL RIGOR.
+
+FIX THE MEASURED DEFICITS.
+
+OPTIMIZE THE EXISTING MODEL.
+
+PRESERVE PRODUCTION.
+
+FINISH.
+
+END OF CBB MARKET-RELATIVE DEFICIT CORRECTION DIRECTIVE.
