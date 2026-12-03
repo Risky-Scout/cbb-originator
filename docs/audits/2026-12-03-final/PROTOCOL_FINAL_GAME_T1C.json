@@ -1,0 +1,29 @@
+{
+ "program": "CBB-FINAL-GAME-T1C: the single final integrated game-model candidate under docs/operations/CBB_ORIGINATOR_FINAL_COMPLETION_MANDATE.md section 7.2 / 12 and the P0 addendum (in-place, no rebuild)",
+ "declared_at": "2026-12-03 ~07:00Z, BEFORE any T1C prediction file, production-PMF computation or metric exists",
+ "selection_disclosure": "T1C is SELECTED FROM PREVIOUSLY EXAMINED RESULTS: S14-FINAL WU1-C (rejected by its registered G_DEV, 2026-12-03 05:55Z) improved total MSE in 2024 (-3.26), 2025 (-1.39), 2026 (-2.07), 2027 (-3.35) while 2027 margin and ATS / ML deteriorated. Its total MSE / total CRPS on 2024-2027 are therefore KNOWN before this declaration; the retrospective evaluation below is development evidence only and is not represented as confirmation. Confirmation is prospective (section 'prospective_shadow').",
+ "specification": {
+  "frozen_inputs": "WU1-C rule exactly as fitted in results/s14f_wu1c_fit.json (fit on 2022-2023 incumbent residuals; lambda_beta 1000; factor block [1, c, z~] included; z = factor-specific shrinkage / persistence opponent-adjusted four-factor matchup features per s14f_game.wu1c_feat with results/s14f_wu1c_factor_params.json). No parameter is re-estimated.",
+  "per_side_correction": "dpts_side = poss_inc * rule(c_side, z_side) / 100, c_side = 100 * exp_side_inc / poss_inc",
+  "totals_only": "Delta_T = dpts_h + dpts_a; mu_T' = mu_T_inc + Delta_T; mu_M' = mu_M_inc (incumbent margin mean, unchanged); exp_home' = (mu_T' + mu_M') / 2, exp_away' = (mu_T' - mu_M') / 2",
+  "distribution": "unchanged production game model 1.3.0 pathway: GMod.targets(exp_home', exp_away', n, variance, adjust) -> GMod.build (joint PMF, endgame/OT kernel by expected total, rho_mt) -> canonical -> coherence. Variance params unchanged (k_m = 0 so sd_margin does not depend on E[T]; sd_total scales with (E[T]/142)^0.5 as in production).",
+  "no_other_change": "ratings, prior chain, availability (gamma 0), player engine untouched"
+ },
+ "retrospective_development_evaluation": {
+  "population": "all games in the S12 GSP evaluation frame (inc.parquet x lines.parquet), seasons 2024-2027 (2027 through the cache's latest ingested final), same rows as S14-FINAL eval",
+  "metrics_A_gaussian": "s14f_game.evaluate (identical code path) -> dseT, dcrpsT, dseH, dseA, dbrierOU, subsets, total bias, closing-line comparison (dseM, dbrierATS, dllML are identically 0 by construction in this Gaussian evaluator)",
+  "metrics_B_production_pmf": "production joint PMF for incumbent and T1C on ALL 2027 games and on 2025 game chunk 0 of 4 (sorted game_id, np.array_split): P(home win) excluding ties->OT handled by the PMF, P(cover) at the closing spread with pushes void, P(over) at the closing total with pushes void; deltas in ML log loss, ML Brier, ATS Brier, O/U Brier, total CRPS (PMF-exact), margin CRPS (PMF-exact), max and mean |Delta P(home win)|, coherence of every PMF",
+  "development_gate_D": "(1) dseT 95% UB < 0 in 2024 and 2025; (2) dcrpsT point <= 0 in 2024, 2025 and 2027; (3) production-PMF ML log loss, ML Brier and ATS Brier Delta 95% UB <= 0.001 on 2027 and on the 2025 chunk; (4) 100% PMF coherence; (5) protected subsets dseT <= +1.0 in 2024 and 2025. Bootstrap: date blocks, seed 20261130, 2000 reps (s14f_game.bp).",
+  "if_D_fails": "REJECTED_BY_REGISTERED_GATE (no re-tuning); incumbent retained"
+ },
+ "prospective_shadow": {
+  "condition": "started only if gate D passes",
+  "collector": "separate guarded unit (qa/final-t1c), read-only on production, append-only ledgers, same eligibility / pre-tip / MISSING discipline as WU0 (s14_tr_shadow.py); incumbent reproduced from the production snapshot (ratings_state_id + top_down); T1C computed from the frozen rule with features built from production state through the snapshot's information cutoff; same-time market (latest GAME_TOTAL / GAME_SPREAD / MONEYLINE capture before prediction) and closing market (last capture before tip) recorded separately",
+  "population": "first 1,500 final 2026-27 DI-vs-DI games with tip after the collector's T0 (registered population, MISSING counted and reported)",
+  "terminal_rule": "evaluate once, at 1,500 settled games or 2027-02-15 23:59Z, whichever first: CONFIRMED iff total MSE Delta 95% UB < 0 AND total CRPS (production PMF) point <= 0 AND ML log loss / ATS Brier Delta 95% UB <= 0.001; otherwise REJECTED. No interim efficacy look. Power note: per-game sd of Delta SE_T ~33 (2027 dev); n 1,500 gives ~80% power one-sided 0.05 at a true Delta of about -2.1.",
+  "market": "T1C vs same-time market total and vs closing total reported separately on matched contracts (de-vigged two-way, pushes void); never used as an input",
+  "on_confirm": "production integration behind the existing sealed params pathway (new game_model.json version with the frozen rule) -> exact-SHA authorization; until then T1C is never used for pricing or actionability"
+ },
+ "budget": "retrospective: <= 60 CPU-min on the Droplet (guarded unit, 1400M, production windows); shadow: <= 2 CPU-min per run, 3 runs/day",
+ "resources": "Droplet only; Mac none"
+}
