@@ -155,7 +155,10 @@ _arm = SP.arm_table
 def arm_table(d, arm, fp, par=None):
     if arm not in ("P4R", "P4R5C"):
         return _arm(d, arm, fp)
-    T, mus = _arm(d, "P5C" if arm == "P4R5C" else "R_RD", fp)
+    T, mus = _arm(d, "R_RD", fp)
+    if arm == "P4R5C":                     # amendment A1: WU5-C qualifying component only (FG3M factor)
+        f = d[SP.KEYS].merge(pd.read_parquet(S.WORK / "f5c_factor_F2026.parquet"), on=SP.KEYS, how="left", validate="one_to_one")
+        mus["FG3M"] = mus["FG3M"] * f["f5c_f3"].fillna(1.0).to_numpy()
     par = par or json.load(open(RES / "final_p4r_fit.json"))
     mu2, _, _, _ = S.redistribute(d, fp["R"]["kappa"], fp["R"]["gamma"], fp["R"]["lambda"])
     X, _ = design(d, mu2, par["centering_F"])
@@ -259,14 +262,13 @@ def gate(arm):
     g["pass"] = bool(g["overall_crps_c_ub_lt0"] and g["overall_crps_u_ub_lt0"] and g["stats_ub_le_0.005_level"] and all(all(v.values()) for v in g["protected"].values()))
     out = {"arm": arm, "P4R_gate": g,
            "effects": {k: {"played": r[k]["played"], **{m: [D(k, m)["delta"], *D(k, m)["ci"]] for m in ["crps_c", "crps_u"] + stats12}} for k in ["overall"] + prot}}
-    if arm == "P4R5C":
-        ps = {s: SP.boot_p(arm, s) for s in ("PTS", "FG3M")}; srt = sorted(ps, key=ps.get); adj, run = {}, 0.0
-        for i, s in enumerate(srt):
-            run = max(run, min(1.0, (2 - i) * ps[s])); adj[s] = run
-        combos = {"PTS": ["PRA", "PR", "PA"], "FG3M": []}
-        out["P5C_gate"] = {s: {"ub_lt0": D("overall", s)["ci"][1] < 0, "p": ps[s], "holm": adj[s],
-                               "combos_ub": all(D("overall", c)["ci"][1] <= 0.005 * lv[c] for c in combos[s]),
-                               "protected_points": all(D(k, s)["delta"] <= 0.005 * lv[s] for k in prot)} for s in ("PTS", "FG3M")}
+    if arm == "P4R5C":                     # amendment A1: union with the WU5-C FG3M component
+        p3 = SP.boot_p(arm, "FG3M")
+        g3 = {"ub_lt0": D("overall", "FG3M")["ci"][1] < 0, "p": p3, "p_x2": min(1.0, 2 * p3),
+              "protected_points": all(D(k, "FG3M")["delta"] <= 0.005 * lv["FG3M"] for k in prot)}
+        g3["pass"] = bool(g3["ub_lt0"] and g3["p_x2"] <= 0.05 and g3["protected_points"])
+        out["P5C_FG3M_gate"] = g3
+        out["pass_union"] = bool(g["pass"] and g3["pass"])
     json.dump(out, open(RES / f"final_gate_{arm}.json", "w"), indent=1, default=bool); log(json.dumps(out, default=bool)[:3000])
 
 

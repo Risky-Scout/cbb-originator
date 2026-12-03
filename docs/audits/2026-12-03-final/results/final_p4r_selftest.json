@@ -1,0 +1,32 @@
+{
+ "syn_sum_qd": 1.1102230246251565e-16,
+ "syn_protected_zero": true,
+ "syn_bounds": true,
+ "syn_suppressed": false,
+ "syn_zero_in_zero_out": true,
+ "clip_sum": 0.0,
+ "clip_bounds": true,
+ "clip_suppressed": false,
+ "extreme_input_sum": 6.661338147750939e-16,
+ "extreme_bounds": true,
+ "zero_table_identical": true,
+ "big_rows_changed": 139772,
+ "big_protected_rows": 105872,
+ "big_protected_table_identical": true,
+ "big_q_identical_all": true,
+ "big_absent_q_zero": true,
+ "big_max_team_sum_qd": 3.2240876635114546e-13,
+ "big_bounds": true,
+ "big_cold_no_history_all_protected": true,
+ "big_mus_identical": true,
+ "sim_zero_max_abs_diff": 0.0,
+ "sim_big_protected_max_abs_diff": 0.0,
+ "sim_big_unprotected_changed_rows": 48,
+ "sim_games": [
+  "G-0005c31d9b04f71a",
+  "G-b29d06f6bbc673aa"
+ ],
+ "sim_rows": 79,
+ "sim_protected_rows": 31,
+ "pass": true
+}

@@ -1,0 +1,11 @@
+2026-12-03T08:50:09Z START selftest
+/var/lib/sports-models/cbb-originator/qa/s14-20261202/scripts/final_p4r.py:216: RuntimeWarning: All-NaN slice encountered
+  out["sim_big_protected_max_abs_diff"] = float(max(np.nanmax(np.abs(eg[c].to_numpy(float)[pk] - bg[c].to_numpy(float)[pk])) for c in ["Ecm", "Vcm", "crps_c", "crps_u", "ll"]))
+{"syn_sum_qd": 1.1102230246251565e-16, "syn_protected_zero": true, "syn_bounds": true, "syn_suppressed": false, "syn_zero_in_zero_out": true, "clip_sum": 0.0, "clip_bounds": true, "clip_suppressed": false, "extreme_input_sum": 6.661338147750939e-16, "extreme_bounds": true, "zero_table_identical": true, "big_rows_changed": 139772, "big_protected_rows": 105872, "big_protected_table_identical": true, "big_q_identical_all": true, "big_absent_q_zero": true, "big_max_team_sum_qd": 3.2240876635114546e-13, "big_bounds": true, "big_cold_no_history_all_protected": true, "big_mus_identical": true, "sim_zero_max_abs_diff": 0.0, "sim_big_protected_max_abs_diff": 0.0, "sim_big_unprotected_changed_rows": 48, "sim_games": ["G-0005c31d9b04f71a", "G-b29d06f6bbc673aa"], "sim_rows": 79, "sim_protected_rows": 31, "pass": true}
+2026-12-03T09:01:12Z END selftest rc=0
+2026-12-03T09:01:12Z START fit
+lam_gamma 0.0001 {'val_crps': 3.281329098063618, 'train_obj': 3.40925640498738, 'nit': 48, 'gamma': [-0.05891618015733047, -0.007268546393225667, 0.026265988772731015]}
+lam_gamma 0.001 {'val_crps': 3.2813279481436184, 'train_obj': 3.4092601701190914, 'nit': 46, 'gamma': [-0.05879532673253896, -0.007191455001684033, 0.02557775850145063]}
+lam_gamma 0.01 {'val_crps': 3.281322841512718, 'train_obj': 3.409296029297518, 'nit': 39, 'gamma': [-0.057639773837400175, -0.005713398092062704, 0.02161484964954905]}
+lam_gamma 0.1 {'val_crps': 3.2813439342291573, 'train_obj': 3.409566656009824, 'nit': 38, 'gamma': [-0.048848708198074416, 0.0002965707676874211, 0.009785991723713446]}
+2026-12-03T09:35:13Z END fit rc=1

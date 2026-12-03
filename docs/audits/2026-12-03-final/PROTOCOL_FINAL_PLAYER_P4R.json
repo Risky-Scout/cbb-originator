@@ -20,5 +20,14 @@
  "combination": "if P4R passes AND WU5-C passes its registered gate: one combined arm P4R+P5C judged on the union of both gates; if it fails, keep the passing component with the smaller primary p (P4R: overall crps_c bootstrap p; P5C: Holm-adjusted)",
  "prospective_shadow": "if P4R (or the combination) passes: frozen parameters; live collector over production player forecasts (incumbent R_RD minutes distribution from the production snapshot vs P4R) scored on the first 25,000 settled played player-games after T0 or 2027-02-15; CONFIRMED iff overall crps_c UB < 0 and protected-tier points <= 0 per the same gate; until then not used for pricing or actionability",
  "terminal_rule": "failed gate => REJECTED_BY_REGISTERED_GATE; no re-tuning; incumbent retained",
- "budget": "fit <= 15 CPU-min; selftest <= 5 CPU-min; simulation 3 x ~12 min per arm; total <= 90 CPU-min including a possible combined arm"
+ "budget": "fit <= 15 CPU-min; selftest <= 5 CPU-min; simulation 3 x ~12 min per arm; total <= 90 CPU-min including a possible combined arm",
+ "amendment_A1_combination": {
+  "registered_at": "2026-12-03T12:58Z, after P4R and WU5-C gates (both recorded), before any P4R5C simulation or metric",
+  "trigger": "P4R passed its registered gate (final_gate_P4R.json); WU5-C passed its registered per-stat gate for FG3M only (s14f_gate_P5C.json: FG3M UB<0, Holm 0.008, guards true; PTS failed, p 0.10)",
+  "interpretation": "WU5-C qualifies as its passing component only: the FG3M conversion factor f5c_f3 (frozen F2026 factors, omega_3 0.2686). The failed PTS factor is NOT carried into the combination.",
+  "arm": "P4R5C = R_RD arm table -> FG3M per-game mean x f5c_f3 (WU5-C injection point) -> P4R minutes adjustment (frozen final_p4r_fit.json). PTS mean unchanged by WU5-C.",
+  "gate": "union: (a) the P4R registered gate unchanged on P4R5C - R_RD; (b) WU5-C FG3M component on P4R5C - R_RD: FG3M dCRPS UB < 0, one-sided bootstrap p x 2 <= 0.05 (conservative: Holm first step over the two registered WU5-C tests), FG3M protected-tier points <= 0.005 x level.",
+  "decision": "pass -> P4R5C is the player shadow candidate; fail -> keep the passing component with the smaller primary p per the registered combination rule (P4R overall crps_c bootstrap p vs P5C FG3M Holm 0.008).",
+  "no_retuning": true
+ }
 }
