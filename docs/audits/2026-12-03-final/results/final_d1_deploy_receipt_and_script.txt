@@ -1,0 +1,91 @@
+{"at":"2026-12-03T21:31:03Z","event":"WAIT","detail":"cbb-originator-quotes.service activating"}
+{"at":"2026-12-03T21:45:13Z","event":"WAIT","detail":"cbb-originator-retention.service activating"}
+{"at":"2026-12-03T21:46:45Z","event":"PRECONDITIONS_PASS","detail":"free=43025932288 mem_kB=6863512 minute=46"}
+{"at":"2026-12-03T21:46:46Z","event":"DEPLOY_RELEASE","detail":"rc=0 current -> releases/f6f0937397f3eeaeaa3f59bdcb71d91c10eb3a58; rollback -> 0f82c512b682568e71f6d63411d1c81bd3501ec8 "}
+{"at":"2026-12-03T21:46:54Z","event":"INSTALL_UNITS","detail":"rc=0 backup: /var/lib/sports-models/cbb-originator/evidence/unit-backups/20261203T214646Z Thu 2026-12-03 21:50:00 UTC  3min 5s Thu 2026-12-03 21:40:30 UTC     6min ago cbb-originator-quotes.timer            cbb-originator-quotes.service Thu 2026-12-03 22:45:00 UTC    58min Thu 2026-12-03 21:45:00 UTC 1min 54s ago cbb-originator-retention.timer         cbb-originator-retention.service Thu 2026-12-03 23:00:00 UTC 1h 13min Wed 2026-12-02 23:00:00 UTC      22h ago cbb-originator-availability-1800.timer cbb-originator-availability@18:00.service Fri 2026-12-04 11:10:00 UTC      13h Thu 2026-12-03 11:10:0"}
+{"at":"2026-12-03T21:46:56Z","event":"PREFLIGHT","detail":"rc=0 Running as unit: run-u43879.service; invocation ID: f54c160346b145df887001609351b5a4 cbb-originator-run[preflight]: PREFLIGHT OK: commit f6f0937397f3eeaeaa3f59bdcb71d91c10eb3a58; prod root /var/lib/sports-models/cbb-originator/prod; MemAvailable 6686 MB; history CANDIDATE; rotowire source WEB; publication/wagering disabled Finished with result: success Main processes terminated with: code=exited/status=0 Service runtime: 1.797s CPU time consumed: 1.823s Memory peak: 256.0K Memory swap peak: 0B "}
+{"at":"2026-12-03T21:46:56Z","event":"ROLLBACK_VERIFIED","detail":"ROLLBACK_RELEASE=0f82c512b682568e71f6d63411d1c81bd3501ec8 tree=OK expected_commit=CBB_EXPECTED_COMMIT=f6f0937397f3eeaeaa3f59bdcb71d91c10eb3a58"}
+{"at":"2026-12-03T21:46:56Z","event":"PRUNE_PLAN","detail":"KEEP   0f82c512b682568e71f6d63411d1c81bd3501ec8 DELETE ab4017e7bbdbf432d289ad2df5004831a9932673 (81401731 B) KEEP   f6f0937397f3eeaeaa3f59bdcb71d91c10eb3a58 DELETE env backup cbb-originator.env.bak-20261130-pre-486dc34 (dry run: nothing deleted) "}
+{"at":"2026-12-03T21:46:56Z","event":"PRUNE_APPLY","detail":"KEEP   0f82c512b682568e71f6d63411d1c81bd3501ec8 DELETE ab4017e7bbdbf432d289ad2df5004831a9932673 (81401731 B) KEEP   f6f0937397f3eeaeaa3f59bdcb71d91c10eb3a58 DELETE env backup cbb-originator.env.bak-20261130-pre-486dc34 "}
+{"at":"2026-12-03T21:46:56Z","event":"DEPLOYED","detail":"current=f6f0937397f3eeaeaa3f59bdcb71d91c10eb3a58 rollback=0f82c512b682568e71f6d63411d1c81bd3501ec8 free_after=43110166528"}
+#!/bin/bash
+# FINAL-D1 (2026-12-03 owner authorization of exact SHA f6f0937, Phase B output-identical perf fix): derived from cbb-s12-deploy.sh; auto-rollback restores current=0f82c51, ROLLBACK_RELEASE=ab4017e; bounded to 22:20Z (before the 23:00Z window guard).
+# S12 (2026-12-01 owner authorization of exact SHA 0f82c51, R_RD replacement minutes): derived from cbb-s11-deploy.sh; auto-rollback restores current=ab4017e, ROLLBACK_RELEASE=486dc34.
+# S11 (2026-11-30 owner authorization of exact SHA ab4017e): derived from cbb-s10-deploy.sh; auto-rollback restores current=486dc34, ROLLBACK_RELEASE=7d160b1.
+# S10 (2026-11-29 owner authorization of 25b3a72, fixed as 486dc34 after the sandbox dry run): derived from cbb-s7-deploy-w3c.sh; auto-rollback restores ROLLBACK_RELEASE=9f65e7f.
+# W3c: preflight runs as a fresh transient unit (re-reads EnvironmentFile after the CBB_EXPECTED_COMMIT edit, + the unit Environment), exactly as the production units see it.
+# W3b: W3 re-run after a launcher-environment rollback (unit Environment + EnvironmentFile now supplied). W3 (2026-11-28 owner P0 directive: one bounded window now..+105 min; exclusivity = CBB writer lock held non-blocking
+# through swap/units/preflight instead of the fixed-minute rule; every other safeguard unchanged). Derived from cbb-s7-deploy.sh 5aceb74e.
+# Stage 07 one-shot guarded deploy of 7d160b1 (authorized 2026-11-27: "after the 04:45Z retention pass, only if CI and all
+# established deployment safeguards pass"). CI 46078107204 = success (verified before scheduling). Bounded: window W1
+# 2026-11-28 04:50-05:40Z, fallback W2 16:50-17:25Z; then gives up. Never lowers a threshold, never stops a timer.
+set -uo pipefail
+S=f6f0937397f3eeaeaa3f59bdcb71d91c10eb3a58; EXPECT_CUR=0f82c512b682568e71f6d63411d1c81bd3501ec8
+R=/opt/sports-models/cbb-originator; REL=$R/releases; ENV=/etc/sports-models/cbb-originator.env
+A=/var/lib/sports-models/cbb-originator/audit/final-d1-20261203; LOG=$A/deploy_receipt.jsonl; STATE=/root/cbb-final-d1-deploy.state
+SUMS=$A/candidate_$S.sha256sums; CANCEL=/root/cbb-final-d1-deploy.CANCEL
+MIN_FREE=41339060224          # 38.5 GiB: the established gate, strictest reading
+MIN_MEM_KB=4194304            # 4 GiB
+rec(){ printf '{"at":"%s","event":"%s","detail":"%s"}\n' "$(date -u +%FT%TZ)" "$1" "$2" >> "$LOG"; }
+exec 9>/run/cbb-final-d1-deploy.lock; flock -n 9 || { rec SKIP "another instance holds the lock"; exit 0; }
+[ "${DRYRUN:-0}" != 1 ] && [ -f "$STATE" ] && { rec SKIP "terminal state already recorded: $(cat $STATE)"; exit 0; }
+final(){ echo "$1" > "$STATE"; rec "$1" "$2"; exit 0; }
+H=FINALD1; DEADLINE=$(date -u -d "2026-12-03 22:20:00" +%s); WL=/var/lib/sports-models/cbb-originator/locks/cbb-originator.writer.lock
+PFX="systemd-run --pipe --wait --collect -p EnvironmentFile=$ENV $(cat /root/cbb-unit-env.args)"
+LAST=""
+while [ "$(date -u +%s)" -lt "$DEADLINE" ]; do
+  [ -e "$CANCEL" ] && final CANCELLED "cancel file present"
+  CUR=$(basename "$(readlink -f $R/current)")
+  [ "$CUR" = "$S" ] && final ALREADY_DEPLOYED "current already $S"
+  [ "$CUR" = "$EXPECT_CUR" ] || final ABORT_SUPERSEDED "current is $CUR, expected $EXPECT_CUR: production changed, not racing it"
+  OTHER=$(ls -d $REL/*.tmp 2>/dev/null | grep -v "/$S.tmp$" || true)
+  [ -z "$OTHER" ] || final ABORT_SUPERSEDED "another staged candidate exists: $OTHER"
+  [ -d "$REL/$S.tmp" ] || final ABORT "staged tree missing"
+  M=$((10#$(date -u +%M))); why=""; exec 8>>"$WL"
+  :
+  if [ -z "$why" ]; then
+    for u in $(systemctl list-units --all --plain --no-legend 'cbb-originator-*.service' | awk '{print $1}'); do
+      a=$(systemctl show "$u" -p ActiveState --value); case "$a" in inactive|failed) ;; *) why="$u $a";; esac; done
+  fi
+  FREE=$(df -B1 --output=avail / | tail -1 | tr -d ' '); MEM=$(awk '/MemAvailable/ {print $2}' /proc/meminfo)
+  [ -z "$why" ] && [ "$FREE" -lt "$MIN_FREE" ] && why="free disk $FREE < $MIN_FREE"
+  [ -z "$why" ] && [ "$MEM" -lt "$MIN_MEM_KB" ] && why="MemAvailable ${MEM}kB < 4GiB"
+  if [ -z "$why" ]; then flock -n 8 || why="CBB writer lock busy"; fi
+  if [ -z "$why" ]; then
+    for u in $(systemctl list-units --all --plain --no-legend 'cbb-originator-*.service' | awk '{print $1}'); do
+      a=$(systemctl show "$u" -p ActiveState --value); case "$a" in inactive|failed) ;; *) why="$u $a (after lock)";; esac; done
+    [ -n "$why" ] && flock -u 8
+  fi
+  if [ -z "$why" ]; then
+    if ! (cd "$REL/$S.tmp" && find . -type f -print0 | sort -z | xargs -0 sha256sum | LC_ALL=C sort -k2 | diff -q - <(LC_ALL=C sort -k2 "$SUMS") >/dev/null); then
+      final ABORT "staged tree does not match $SUMS"; fi
+    rec PRECONDITIONS_PASS "free=$FREE mem_kB=$MEM minute=$M"
+    OUT=$(bash "$REL/$S.tmp/deploy/droplet/ops/cbb-deploy-release" "$S" 2>&1); RC=$?
+    rec DEPLOY_RELEASE "rc=$RC $(echo "$OUT" | tr '\n"' ' ' | cut -c1-600)"
+    if [ $RC -ne 0 ]; then
+      [ "$(basename "$(readlink -f $R/current)")" = "$EXPECT_CUR" ] || final FAILED_NEEDS_OPERATOR "deploy-release rc=$RC and current moved"
+      [ -d "$REL/$S" ] && [ ! -d "$REL/$S.tmp" ] && final FAILED_NEEDS_OPERATOR "deploy-release rc=$RC after rename; current unchanged"
+      rec RETRY "deploy-release refused rc=$RC (current unchanged)"; flock -u 8; sleep 60; continue
+    fi
+    IU=$(bash "$R/current/deploy/droplet/ops/cbb-install-units" 2>&1); rec INSTALL_UNITS "rc=$? $(echo "$IU" | tr '\n"' ' ' | cut -c1-600)"
+    PF=$($PFX "$R/current/deploy/droplet/bin/cbb-originator-run" preflight 2>&1); PRC=$?
+    rec PREFLIGHT "rc=$PRC $(echo "$PF" | tr '\n"' ' ' | tail -c 600)"
+    if [ $PRC -ne 0 ] || ! echo "$PF" | grep -q "PREFLIGHT OK"; then
+      cd "$R" && ln -sfn "releases/$EXPECT_CUR" current.new && mv -T current.new current
+      echo ab4017e7bbdbf432d289ad2df5004831a9932673 > ROLLBACK_RELEASE.new && mv -T ROLLBACK_RELEASE.new ROLLBACK_RELEASE
+      sed -i "s/^CBB_EXPECTED_COMMIT=.*/CBB_EXPECTED_COMMIT=$EXPECT_CUR/" "$ENV"
+      PF2=$($PFX "$R/current/deploy/droplet/bin/cbb-originator-run" preflight 2>&1)
+      final ROLLED_BACK "preflight failed on $S; restored $EXPECT_CUR: $(echo "$PF2" | tr '\n"' ' ' | tail -c 300)"
+    fi
+    RB=$(cat $R/ROLLBACK_RELEASE)
+    RBV=$(cd "$REL/$RB" && sha256sum -c --quiet "$REL/$RB.sha256sums" >/dev/null 2>&1 && echo OK || echo MISMATCH)
+    rec ROLLBACK_VERIFIED "ROLLBACK_RELEASE=$RB tree=$RBV expected_commit=$(grep ^CBB_EXPECTED_COMMIT= $ENV)"
+    PR=$(bash "$R/current/deploy/droplet/ops/cbb-prune-releases" 2>&1); rec PRUNE_PLAN "$(echo "$PR" | tr '\n"' ' ' | cut -c1-600)"
+    if [ "$RB" = "$EXPECT_CUR" ] && [ "$RBV" = OK ]; then
+      PA=$(bash "$R/current/deploy/droplet/ops/cbb-prune-releases" --apply 2>&1); rec PRUNE_APPLY "$(echo "$PA" | tr '\n"' ' ' | cut -c1-600)"
+    else rec PRUNE_SKIPPED "rollback not verified"; fi
+    final DEPLOYED "current=$(basename $(readlink -f $R/current)) rollback=$RB free_after=$(df -B1 --output=avail / | tail -1 | tr -d ' ')"
+  fi
+  [ "$why" != "$LAST" ] && rec WAIT "$why"; LAST="$why"; sleep 30
+done
+final NOT_DEPLOYED_W3_EXHAUSTED "last blocker: $LAST"

@@ -1,6 +1,6 @@
 # CBB Originator — Final Production Readiness (Final Completion Mandate §18)
 
-Status: FINAL 2026-12-03. Production: release 0f82c51 (unchanged). Successor awaiting owner exact-SHA authorization: f6f0937 (D-1, §E).
+Status: FINAL 2026-12-03. Production: release **f6f0937** (D-1 corrective pass), deployed 2026-12-03 21:46:56Z under owner exact-SHA authorization; rollback 0f82c51. Natural-run verification: §E.1.
 Governing: CBB_ORIGINATOR_FINAL_COMPLETION_MANDATE.md, CBB_ORIGINATOR_P0_NO_REBUILD_ADDENDUM.md,
 CBB_ORIGINATOR_FINAL_MINUTES_CORRECTION_DIRECTIVE.md. Execution log, deviations and incident I-1:
 docs/audits/2026-12-03-final/EXECUTION_LOG.md.
@@ -14,12 +14,12 @@ collected after a candidate is frozen; no candidate in this report has such conf
 
 | Question | Answer |
 |---|---|
-| Is the production model operational? | Yes. Release 0f82c51 (live since 2026-12-02 01:07Z; rollback ab4017e) produced every scheduled forecast. On 2026-12-02, 2 of 4 availability refreshes published forecasts but the Phase B watchdog cut their exports (defect D-1, §D). The corrected successor f6f0937 is awaiting authorization. |
-| Is the daily lifecycle fully autonomous? | Yes on the Droplet (settlement, state, walk-forward refit, morning forecast, 4 availability refreshes, 10-min quote wakes, exports, retention, health). No MacBook step. D-1 can delay a window's workbooks on large slates until the next export. |
-| Has the model been mathematically improved? | In development, yes; in production, not yet. P4R (constrained game-script minutes allocation) passed its registered gate on F2026. The P4R + WU5-C FG3M combination (P4R5C) also passed. T1C (totals) passed its development gate. None is confirmed prospectively. T1C and P4R have frozen automatic shadows that are never used for pricing. P4R5C cannot be shadowed without owner authorization of 2026-27 shooting-play acquisition. |
+| Is the production model operational? | Yes. 0f82c51 produced every scheduled forecast through 2026-12-03. On 2026-12-02 the Phase B watchdog cut 2 of 4 refreshes' exports (D-1). The output-identical correction f6f0937 has been live since 21:46:56Z (rollback 0f82c51). Its first natural refresh (18:00 ET) PUBLISHED with Phase B 695 s, versus 942–971 s for the day's earlier refreshes. Morning verification with all five workbooks is scheduled automatically (§E.1). |
+| Is the daily lifecycle fully autonomous? | Yes on the Droplet (settlement, state, walk-forward refit, morning forecast, 4 availability refreshes, 10-min quote wakes, exports, retention, health). No MacBook step. The D-1 export lag is corrected in f6f0937. |
+| Has the model been mathematically improved? | In development, yes; in production, not yet. P4R (constrained game-script minutes allocation) passed its registered gate on F2026. The P4R + WU5-C FG3M combination (P4R5C) also passed. T1C (totals) passed its development gate. None is confirmed prospectively. T1C and P4R have frozen automatic shadows that are never used for pricing. P4R5C has a frozen automatic shadow from 2026-12-05 (owner authorized 2026-27 shot acquisition 2026-12-03). |
 | Is market superiority established? | No, in no category. Game markets (2026-27 production, 2,733 graded official selections): same-book no-vig market Brier 0.2357 vs model 0.2451; the market is better in ML, spread, total and team totals. Historical closing markets beat the game model on totals and margin in every season; T1C narrows the gap but does not close it. Player props (2026-27 same-time lines, 3,722): model − market Brier +0.0038 [−0.0020, +0.0096], not significant overall. PTS is significantly worse than the market: +0.0118 [0.0005, 0.0231] (992 lines). |
 | Is the model validated for actionable use? | No. Actionability stays fail-closed (SHADOW_ONLY, wagering disabled). |
-| Genuine remaining dependencies | (1) Owner exact-SHA authorization to deploy f6f0937 (D-1). (2) Automatic prospective decisions for T1C and P4R (by 2027-02-15 at the latest). (3) Owner decision on 2026-27 CBBD shooting-play acquisition, which is needed for the WU5-C FG3M / P4R5C shadow. (4) WizardOfOdds publication stays disabled by owner policy. |
+| Genuine remaining dependencies | (1) Automatic natural verification of f6f0937 on the 2026-12-04 morning (12:40Z and 14:05Z; auto-rollback only on hard failure). (2) Automatic prospective decisions for T1C, P4R and P4R5C (by 2027-02-15 at the latest). A CONFIRMED candidate still needs a successor SHA and owner exact-SHA authorization. (3) WizardOfOdds publication stays disabled by owner policy. |
 
 ## B. Mathematical changes
 
@@ -105,8 +105,16 @@ collected after a candidate is frozen; no candidate in this report has such conf
   then the P4R minutes adjustment.
 * F2026 (P4R5C − R_RD, n played 112,504): the minutes and all non-FG3M effects equal P4R's. FG3M −0.00027 [−0.00044, −0.00009],
   p 0.002, Holm ×2 0.004 → the FG3M gate passes. The P4R gate passes in every protected population (COLD exactly 0). Union PASS.
-* Production: NOT integrated. A prospective shadow needs live 2026-27 shot-range factors, which are not authorized, so P4R5C stays
-  DEVELOPMENT PASS / UNCONFIRMED. The P4R shadow (B.3) confirms or rejects the minutes component independently.
+* Production: NOT integrated (shadow only). On 2026-12-03 the owner authorized compact 2026-27 CBBD shooting-play acquisition
+  for this test.
+  * Backfill: 268 calls; 1,694 of 1,781 finals covered.
+  * Daily fill: ≤ 60 calls/day, ≤ 4,000 in total.
+  * Collector: frozen cbb-final-p4r5c-shadow.timer, protocol amendment A3 (registered before T0 = 2026-12-05 00:00Z).
+  * Selftest on 2026-12-03: factor mean 1.012, sd 0.054, 46% of players adjusted (F2026 reference: 1.011, 0.048, 49%);
+    shot-derived vs box 3PA / 3PM agree 99.7% / 99.9%.
+  * Replay on 2026-12-02: end-to-end implementation exercise only (1,305 rows); it is not population evidence.
+  * Terminal rule: CONFIRMED iff the P4R shadow is CONFIRMED, the FG3M component beats P4R alone (UB < 0, p×2 ≤ 0.05, protected
+    points within the guard), and no 12-stat deterioration beyond 0.005 × level.
 
 ## C. Complete performance scorecard
 
@@ -173,8 +181,8 @@ category shows model superiority over either the same-time or the closing market
 
 | Item | Status |
 |---|---|
-| Active release | 0f82c512b682568e71f6d63411d1c81bd3501ec8 (`current` symlink), live since 2026-12-02 01:07Z |
-| Rollback release | ab4017e7bbdbf432d289ad2df5004831a9932673 (ROLLBACK_RELEASE; tree and sha256sums present). Exactly one active and one rollback release are retained |
+| Active release | f6f0937397f3eeaeaa3f59bdcb71d91c10eb3a58 (`current` symlink), live since 2026-12-03 21:46:56Z (previously 0f82c51, from 2026-12-02 01:07Z). The health rows below were verified on 0f82c51 at ~16:45Z; post-activation evidence is in §E.1 |
+| Rollback release | 0f82c512b682568e71f6d63411d1c81bd3501ec8 (ROLLBACK_RELEASE; tree sha256 verified after the deploy). ab4017e was pruned at deploy. Exactly one active and one rollback release are retained |
 | Engine / parameter identity | engine JM1_FINAL+RA2V1[AST,FG3M,STL,REB]+D5+PTSC1[0]+TOVT1+DEV1+CTX1+PI2+B1#866789e4cfa9; R_RD in run.daily; game model 1.3.0; active walk-forward model cbb-jm1-2026-27-20261203 (manifest cac606a0…, promoted 11:51:56Z, gates PASS) |
 | Lifecycle 2026-12-03 | MORNING_COMPLETE true; PREP, FEATURE_WARMUP, WALK_FORWARD, INITIAL_FORECAST, EXPORTS, HEALTH all PASS. 10:00 ET availability refresh PUBLISHED (Phase B 942 s, 1,016 s total). Timers armed: 13:00 / 16:00 / 18:00 ET refreshes, 10-min quotes, retention, selection audit, morning, morning-recover |
 | Data freshness | state S20261203T163027Z-d28216875e9c, last_successful_sync 16:30:27Z; training cutoff D-1; RotoWire acquisition 15:00Z auth PASS (7 curated identity actions pending, flagged EXPIRING_SOON) |
@@ -238,10 +246,39 @@ Evidence:
 4. Exports check: the 2026-12-03 production exports on 0f82c51 are complete (§D). The successor produces identical outputs
    for the changed components.
 
-Deploy procedure (same as previous releases): stage releases/f6f0937….tmp, verify sha256sums, swap `current` outside the
-35/25-min production windows, rollback = 0f82c51 (ab4017e retired). **Not deployed: owner exact-SHA authorization required.**
-If it is not authorized, the strongest verified incumbent is 0f82c51, which is operational (§D) with the D-1 risk on large
-slates.
+### E.1 Deployment (owner exact-SHA authorization, 2026-12-03)
+
+Pre-deploy verification (21:29–21:31Z):
+* Both CI runs succeeded on exactly f6f0937 (production 47152494094, SHADOW 47152488264).
+* Release integrity: git archive staged at releases/f6f0937….tmp. It differs from the 0f82c51 tree in exactly the 4 committed
+  files, with the candidate hashes verified before. Both the 0f82c51 and ab4017e trees passed sha256 checks.
+* Production health: the 16:00 ET refresh PUBLISHED at 21:22Z; morning 12-03 all PASS.
+* Resources: 43.1 GB free (≥ gate); MemAvailable 6.65 GB.
+* Isolation: no NBA, Massey or In-Play file, unit or timer touched.
+* Staged code import-checked in the production venv.
+
+Activation: /root/cbb-final-d1-deploy.sh (derived from the S12 script; auto-rollback on preflight failure). It waited for the
+in-flight quotes tick, then deployed at 21:46:56Z. Receipt audit/final-d1-20261203/deploy_receipt.jsonl:
+* PREFLIGHT OK on f6f0937;
+* ROLLBACK_RELEASE = 0f82c51, tree OK;
+* CBB_EXPECTED_COMMIT = f6f0937;
+* units unchanged;
+* ab4017e pruned.
+
+Natural verification:
+* Quotes ticks after activation succeed and are faster: idle 2.7–4.1 CPU-min versus 4–5.5 before; due tick 11.4 versus 13.3 min.
+* 18:00 ET availability refresh (23:00Z, first natural Phase B): PUBLISHED, Phase B lock held 695 s versus 942 s and 971 s for
+  the day's earlier refreshes on 0f82c51.
+  * Boards, Distributions and Game Performance were rewritten by the refresh. Performance and Grades were rewritten by
+    post-activation ticks.
+  * All five workbooks are valid. Grades 2nd tab is "Success by Stat and Role". Public QA PASS, 0 mismatches.
+* The morning chain of 2026-12-04, which writes all five workbooks including Grades, is verified automatically by
+  cbb-final-d1-verify.timer at 12:40Z and 14:05Z (receipt audit/final-d1-20261203/verify_receipt.jsonl):
+  * PASS requires every morning stage PASS, all five workbooks valid, public QA PASS, and no Phase B watchdog abort since
+    deploy.
+  * A hard failure (INITIAL_FORECAST or EXPORTS FAILED, a watchdog abort, or workbooks missing at 14:05Z) rolls back to
+    0f82c51 with preflight. Anything else is recorded for review without action.
+  * Both paths were dry-run tested.
 
 ## F. Outstanding prospective confirmation
 
@@ -254,9 +291,10 @@ production, never used for pricing, and decided automatically (decision.json). T
 | cbb-final-p4r-shadow | P4R player minutes | first 25,000 settled played player-games after 2026-12-04 00:00Z, or 2027-02-15 | CONFIRMED iff overall minutes crps_c UB < 0 and TOP5/ROT/BENCH/COLD crps_c and crps_u points ≤ 0 |
 | cbb-s14-tr-shadow | TR (S13 protocol, pre-existing) | per its protocol | per its protocol |
 
-Not shadowed (owner decision required): the WU5-C FG3M component / P4R5C. It needs 2026-27 CBBD shooting-play acquisition,
-which the current authorization (2025-26 only) does not cover. A CONFIRMED decision makes a candidate eligible for a
-production successor; it still requires an exact-SHA owner authorization.
+| cbb-final-p4r5c-shadow | P4R5C (P4R + WU5-C FG3M factor) | first 25,000 settled played player-games after 2026-12-05 00:00Z, or 2027-02-15 | CONFIRMED iff the P4R shadow is CONFIRMED, FG3M (P4R5C − P4R) UB < 0 with p×2 ≤ 0.05 and protected points ≤ 0.005 × level, and 12-stat (P4R5C − INC) UB / protected points ≤ 0.005 × level |
+| cbb-final-d1-verify (one-time) | f6f0937 natural verification | 2026-12-04 12:40Z and 14:05Z | PASS, or automatic rollback to 0f82c51 on hard failure |
+
+A CONFIRMED decision makes a candidate eligible for a production successor; it still requires an exact-SHA owner authorization.
 
 ## Acceptance criteria (§17)
 
@@ -271,8 +309,8 @@ production successor; it still requires an exact-SHA owner authorization.
 | 7 | RotoWire availability and lineup consumption | PASS (availability, standard lineups); advanced lineups blocked by subscription tier (owner dependency, not a model failure) | 15:00Z acquisition auth PASS; refresh PUBLISHED |
 | 8 | Complete automated daily lifecycle | PASS | §D lifecycle row. No MacBook step |
 | 9 | Accurate daily workbooks and exports | PASS on 2026-12-03. D-1 lag on 2026-12-02 (2 windows) is corrected by successor f6f0937 | §D, §D.1 |
-| 10 | Stable deployment or validated successor | PASS: 0f82c51 stable. Successor f6f0937 awaiting owner authorization | §E |
-| 11 | Verified rollback and recovery | PASS | ab4017e present with sha256sums; morning-recover timer; rollback used in earlier releases |
+| 10 | Stable deployment or validated successor | PASS (activation verified); natural verification in progress. f6f0937 deployed under exact-SHA authorization; first natural refresh PUBLISHED, Phase B 695 s; morning check automatic | §E.1 |
+| 11 | Verified rollback and recovery | PASS | 0f82c51 tree verified after the deploy; automatic rollback guard (cbb-final-d1-verify) tested in dry run on both pass and fail paths; morning-recover timer |
 | 12 | Sustainable storage and resources | PASS | Disk above gate; retention timer; research cleanup §D.2 |
 | 13 | No daily MacBook dependency | PASS | All timers on the Droplet |
 | 14 | Explicit actionability classifications | PASS | Game and player SHADOW_ONLY; wagering disabled |

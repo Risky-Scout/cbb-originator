@@ -1,0 +1,27 @@
+{"at": "2026-12-03T21:48:42.662764+00:00", "calls": 8, "calls_total": 8, "finals": 1781, "finals_with_shots": 8, "games_added": 8, "mode": "backfill"}
+{"at": "2026-12-03T22:05:28.513692+00:00", "calls": 260, "calls_total": 268, "finals": 1781, "finals_with_shots": 1694, "games_added": 2299, "mode": "backfill"}
+{
+ "frozen_at": "2026-12-03T21:37:21.566197+00:00",
+ "k_THREE": 359.93973037543776,
+ "omega_FG3M": 0.268590452522923,
+ "L_THREE_2026": 0.3387175721977484,
+ "clip": [
+  0.8,
+  1.25
+ ],
+ "min_a": 10,
+ "prev_weight": 0.5,
+ "source": "s14f_wu5c_fit.json + qa/s14 f5 (2025-26 shot plays, canonical ids)"
+}2dd7bf7d21a2583c92967a1faad071cc83a4e2b1ebe7ddd490248f6d9978b415  /var/lib/sports-models/cbb-originator/qa/s14-20261202/scripts/final_p4r5c_shadow.py
+02763084eda434618fd448d4b8388211e397af19797d69895b4162325ee1fccd  /var/lib/sports-models/cbb-originator/qa/s14-20261202/scripts/final_p4r_shadow.py
+ce2e87d26cfc86f306ed29739c9699fbc4303eeff8c97733ee6dc11cc845c175  /var/lib/sports-models/cbb-originator/qa/s14-20261202/scripts/final_p4r.py
+8fa2918c0de0db1cb4d8fa9b35bfd2596d410fe434d9caae9120baf491c13526  /var/lib/sports-models/cbb-originator/qa/s14-20261202/scripts/s14f_player.py
+9a841c801904ab3b445aaee6af3b08824de453871397efb764b3aaf0171f9706  /var/lib/sports-models/cbb-originator/qa/s12-20261201/scripts/s12_harness.py
+e143567f2c41acbb80ac93e00cf4801468d46f30db0649bc64d3e1a7b9d2a109  /var/lib/sports-models/cbb-originator/qa/s12-20261201/scripts/s10_harness.py
+5cd335273f34e80ac8bbf07b45d387d59811514f255e47f7059243a25eab83f3  /var/lib/sports-models/cbb-originator/qa/s14-20261202/results/final_p4r_fit.json
+cfc3bb0ee9326f1757324838c3e4354767e6a91caf82d2782c679c1191184170  /var/lib/sports-models/cbb-originator/qa/s14-20261202/results/s14f_wu5c_fit.json
+f17ef3b5458db9d8066b1c047681f49726b9fcffe19c3ab5199eec5643f29fad  /var/lib/sports-models/cbb-originator/qa/s14-20261202/f5/f5_shots_2026.parquet
+5f4283e188b1eab7a293839c77b4d3dd93f382ef83578cab4d85e5cda8c75254  /var/lib/sports-models/cbb-originator/qa/s14-20261202/f5/f5_box_2023_2026.parquet
+e1ca064f65f237e8974d204baa69250b2b9cde42cc2a117ee8d346d62f86fbdd  /var/lib/sports-models/cbb-originator/qa/final-p4r5c/frozen_params.json
+7aea9984225d77ce7ff09ec5c8e3d859dd0d9154a28616a31cc39d078b59fa2f  /etc/systemd/system/cbb-final-p4r5c-shadow.service
+ac8f6f00cc47d7a145a2135ad753f21846a609c7f24fc12e847eefec77a704f6  /etc/systemd/system/cbb-final-p4r5c-shadow.timer

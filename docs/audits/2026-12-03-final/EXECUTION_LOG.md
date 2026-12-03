@@ -40,3 +40,17 @@ restored. Prevention: never run host-wide systemctl state commands; name exact `
   frozen hash manifest was updated. (The T1C service has the same no-op line; its 600 s bound is not enforced. Its runs take
   about 30 s. It is left unchanged because it is frozen after T0.)
 * Cleanup: see the readiness report §D.2.
+
+## Deployment and P4R5C setup (2026-12-03 evening, owner authorization)
+
+* 21:29–21:47Z: f6f0937 deployed (receipt results/final_d1_deploy_receipt_and_script.txt). Rollback 0f82c51; ab4017e pruned.
+  My own failed research transient units (run-u43529/43530/43626/43651/43687/43692) were cleared by exact name only.
+* 23:00Z: first natural refresh on f6f0937 PUBLISHED (Phase B 695 s). The morning verifier is scheduled (scripts/cbb-final-d1-verify.sh).
+* P4R5C:
+  * The first backfill attempt made 8 calls. The increment `core.teams` holds only 12 new teams, so D-I teams had no name; the
+    script was fixed to use the frozen history core.teams.
+  * The second backfill made 260 calls (two 502s) and covers 1,694 of 1,781 finals.
+  * Freeze, selftest, replay, timer enabled.
+  * During the first attempt an output filter on "key" hid a traceback line, so stdout filters now match only secret-bearing patterns.
+* 23:27Z: the market-relative deficit directive was received TRUNCATED (it ends at §15, "Report: - Number"; no termination marker).
+  It was saved verbatim as received. New research is held until the full text arrives.

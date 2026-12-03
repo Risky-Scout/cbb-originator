@@ -32,7 +32,7 @@
  },
  "amendment_A2_shadow": {
   "registered_at": "2026-12-03T16:40Z, before T0 and before any population data",
-  "candidate": "P4R (minutes). The P4R5C FG3M component (WU5-C f5c_f3) is NOT shadowed: live factors need 2026-27 CBBD shooting plays, outside the owner's acquisition authorization (2025-26 only). It is shadowed only if the owner authorizes that acquisition; until then P4R5C cannot be confirmed and is not production-eligible.",
+  "candidate": "P4R (minutes). The P4R5C FG3M component (WU5-C f5c_f3) is NOT shadowed: live factors need 2026-27 CBBD shooting plays, outside the owner's acquisition authorization (2025-26 only). It is shadowed only if the owner authorizes that acquisition; until then P4R5C cannot be confirmed and is not production-eligible. [Superseded for P4R5C by amendment A3 after the owner authorized 2026-27 acquisition on 2026-12-03.]",
   "collector": "docs/audits/2026-12-03-final/scripts/final_p4r_shadow.py (Droplet qa/s14-20261202/scripts), timer cbb-final-p4r-shadow.timer, research venv qa/s14-20261202/rvenv (numpy 2.5.3, scipy 1.18.1, pandas 3.0.6, duckdb 1.5.6), PYTHONPATH as the research runs (S12 cbb_platform copy: rotation_s9, its sealed params, game params/model byte-identical to release 0f82c51)",
   "inputs": "incumbent = production forecast_players (p_play, min_mu post R_RD, min_sigma) of the latest snapshot before the collector run; role tier = rotation_s9.role_tier(model_inputs.role_l5_minutes_rank) (production rank; research used the hash-free rank: differs only within ties); history = rotation_s9.history_features on flagship.player_game_outcomes (knowable before prediction_as_of); mu_nat = min_mu_s12_base, sigma_nat = min_sigma; game script from the snapshot's incumbent game model (top_down, VarianceParams.sd); absence = production CONFIRMED_UNAVAILABLE with p_play_base >= .5 and min_mu_base >= 10",
   "T0": "2026-12-04T00:00:00Z (games tipping after T0, first pre-tip prediction per game kept)",
@@ -41,5 +41,18 @@
   "terminal_rule": "CONFIRMED iff overall crps_c UB < 0 AND TOP5_MINUTES, ROTATION_6_8, BENCH_9PLUS, COLD_NO_HISTORY crps_c and crps_u points <= 0; else REJECTED. Evaluated once, automatically (decision.json). The 12 stat-category guards of the development gate are not re-evaluated prospectively (the collector does not simulate stats).",
   "implementation_checks": "selftest 2026-12-02 (63 games, 2,962 players): protected identical (1,191), cold/absent/q0 all protected, max |sum q dmu| 1.7e-14, bounds ok, 0 suppressed; replay 2026-12-02 end-to-end (pre-T0 implementation exercise only, never part of the population, no change made after it).",
   "use": "never used for pricing or actionability before CONFIRMED; integration into production after CONFIRMED requires a successor SHA and owner exact-SHA authorization"
+ },
+ "amendment_A3_p4r5c_shadow": {
+  "registered_at": "2026-12-03T22:55Z, after the owner authorization (2026-12-03) and the season-to-date shot backfill, before T0 and before any P4R5C population data or score",
+  "authorization": "owner 2026-12-03: compact acquisition of 2026-27 CBBD shooting-play data for autonomous P4R5C prospective validation, existing subscription, existing resource and isolation restrictions",
+  "collector": "docs/audits/2026-12-03-final/scripts/final_p4r5c_shadow.py; timer cbb-final-p4r5c-shadow.timer (3 min after each P4R shadow run); writes only qa/final-p4r5c; reads production state/forecasts/runs and qa/final-p4r read-only",
+  "acquisition": "compact (play id, game, team, shooter, range, made) only; raw payloads never stored; backfill /plays/team greedy cover (260-call cap, run once 2026-12-03 21:49-22:05Z: 1,694/1,781 finals); daily once per UTC day after 12:00: /plays/date for the <=3 most recent missing ET dates + /plays/game fill (<=3 tries per game), cap 60 calls/day, total cap 4,000 calls; key from the unit EnvironmentFile, never logged",
+  "factor": "frozen: k_THREE 359.94 and omega_FG3M 0.26859 (s14f_wu5c_fit.json), L = 2025-26 league THREE rate 0.338718 (frozen_params.json; previous season, as the F2026 evaluation used 2024-25); W = player's 2026-27 THREE attempts/makes knowable before the P4R prediction_as_of + 0.5 x 2025-26 counts; f3 = a(m+kL)/((a+k)m) if a>=10 and m>0 else 1; factor = clip(f3^omega, 0.8, 1.25); applied to FG3M mean only (PTS factor not carried)",
+  "stat_means": "production run model_inputs {stat}_mu at anchor min_mu_s12_base (native, as the research {stat}_mu_nat at mu_nat)",
+  "T0": "2026-12-05T00:00:00Z: games tipping after T0 that are in the P4R shadow population and captured pre-tip",
+  "population": "captured games in tip order until >= 25,000 settled played player-games, or 2027-02-15",
+  "scoring": "P4R shadow CRN minutes draws (identical seeds) -> S10 stat_block for INC (incumbent minutes), P4R (P4R minutes), P4R5C (P4R minutes, FG3M x factor); played rows; game bootstrap B 1000 seed 20261203; levels = P4R5C mean CRPS (as levels_a in development)",
+  "terminal_rule": "CONFIRMED iff (a) the P4R shadow decision is CONFIRMED, (b) FG3M (P4R5C - P4R) UB < 0, one-sided bootstrap p x2 <= 0.05, TOP5/ROT/BENCH/COLD FG3M points <= 0.005 x level, and (c) 12-stat (P4R5C - INC) overall UB <= 0.005 x level and protected-population points <= 0.005 x level; else REJECTED. Evaluated once automatically (decision.json) when both the P4R5C terminal condition and the P4R decision exist.",
+  "use": "never used for pricing or actionability; production integration after CONFIRMED requires a successor SHA and owner exact-SHA authorization"
  }
 }
