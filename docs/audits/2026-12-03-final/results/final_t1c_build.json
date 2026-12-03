@@ -1,0 +1,8 @@
+{
+ "rows_inc": 18515,
+ "rows_t1c": 18515,
+ "max_abs_margin_minus_incumbent": 1.4210854715202004e-14,
+ "max_abs_total_minus_wu1c": 1.4210854715202004e-14,
+ "mean_delta_total": 0.452903419559148,
+ "sd_delta_total": 0.8235896419783588
+}

@@ -1,0 +1,12 @@
+{
+ "day": "2026-11-28",
+ "games": 55,
+ "t1c_total_vs_retro": {
+  "matched": 54,
+  "max_abs_diff_total": 2.5607255828803375,
+  "max_abs_diff_inc_total": 2.5607255828803375
+ },
+ "z_max_abs_diff_vs_retro": 3.5214886562329184e-16,
+ "coherent_all": true,
+ "with_market": 55
+}

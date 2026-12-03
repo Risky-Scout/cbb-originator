@@ -32,7 +32,7 @@ N_POP, DEADLINE = 1500, pd.Timestamp("2027-02-15T23:59:00Z")
 RULE = json.load(open(RES / "s14f_wu1c_fit.json"))["rule"]
 FP = json.load(open(RES / "s14f_wu1c_factor_params.json"))
 CHALLENGER_ID = "FINAL-T1C@0ff51cb/wu1c_fit:" + str(RULE["lam_beta"])
-MK = ("GAME_TOTAL", "GAME_SPREAD", "MONEYLINE")
+MK = ("GAME_TOTAL", "SPREAD", "MONEYLINE")
 
 
 def now():
@@ -75,7 +75,13 @@ def prod_box(sv, season=2027):
     return d
 
 
+def feature_sv(sv):
+    """the snapshot's state version, or CURRENT when retention pruned it (point-in-time via historical_knowable_at < cutoff)"""
+    return sv if increment(sv).exists() else json.loads((PROD / "state" / "CURRENT.json").read_text())["state_version"]
+
+
 def history(sv):
+    sv = feature_sv(sv)
     cols = ["game_id", "season", "home", "away", "neutral", "knowable_at"] + [f"{s}_{c}" for s in "ha" for c in
                                                                               ("fga", "fgm", "three_pm", "fta", "orb", "drb", "tov_total")]
     prev = F.SG.G(); prev = prev[prev.season == 2026][cols]
@@ -170,7 +176,7 @@ def predict(selftest_day=None):
                 pi, pc = pmf_summary(x.top_down_home, x.top_down_away, x.games_played_min), pmf_summary(ch, ca, x.games_played_min)
                 rows.append({"game_id": x.game_id, "home_team_id": x.home_team_id, "away_team_id": x.away_team_id,
                              "neutral_site": bool(day_.neutral[i]), "scheduled_tip_utc": x.tip.isoformat(), "predicted_at": now().isoformat(),
-                             "information_cutoff_utc": cut.isoformat(), "state_version": sv, "production_snapshot_id": x.snapshot_id,
+                             "information_cutoff_utc": cut.isoformat(), "state_version": sv, "features_state_version": feature_sv(sv), "production_snapshot_id": x.snapshot_id,
                              "production_prediction_as_of": str(x.prediction_as_of), "production_ratings_state_id": x.ratings_state_id,
                              "incumbent_model": x.model_version, "incumbent_params_sha256": x.params_sha256,
                              "games_played_min": int(x.games_played_min), "expected_possessions": float(x.expected_possessions),
@@ -247,6 +253,51 @@ def audit():
            "population_settled_in_ledger": int(pop.game_id.isin(O).sum()), "terminal_condition_reached": terminal,
            "registered_population_ids_sha": __import__("hashlib").sha256(",".join(pop.game_id).encode()).hexdigest()}
     (OUT / "audit.json").write_text(json.dumps(rep, indent=1, default=str)); print(json.dumps(rep, default=str), flush=True)
+    if terminal and not (OUT / "decision.json").exists():
+        decide(pop)
+
+
+def pmf_full(h, a, n):
+    gm = GP.game_model(); v = GMod.VarianceParams(**gm["variance"]); adj = GMod.AdjustParams(**gm["adjust"])
+    return GF.canonical(GMod.build(GMod.targets(float(h), float(a), float(n), v, adj), GP.endgame_ot()))
+
+
+def decide(pop):
+    """registered terminal rule (PROTOCOL_FINAL_GAME_T1C.json): evaluated exactly once on the registered population."""
+    P = {r["game_id"]: r for r in jl(OUT / "predictions.jsonl")}; O = {r["game_id"]: r for r in jl(OUT / "outcomes.jsonl")}
+    ids = [g for g in pop.game_id if g in P and g in O]
+    rows = []
+    for g in ids:
+        p, o = P[g], O[g]; ym, yt = o["home_pts"] - o["away_pts"], o["home_pts"] + o["away_pts"]
+        gi = pmf_full(p["inc_exp_home"], p["inc_exp_away"], p["games_played_min"]); gc = pmf_full(p["t1c_exp_home"], p["t1c_exp_away"], p["games_played_min"])
+        r = {"game_id": g, "date": p["scheduled_tip_utc"][:10], "dseT": (yt - p["t1c_total"]) ** 2 - (yt - p["inc_total"]) ** 2}
+        cl = (o.get("closing_market") or {}).get("quotes") or []
+        sp = [q[3] for q in cl if q[1] == "SPREAD" and q[2] == "HOME" and q[3] is not None]
+        sp_home = float(np.median(sp)) if sp else np.nan
+        for tag, gg in (("i", gi), ("c", gc)):
+            mv, mp = gg.margin(); tv, tp = gg.total()
+            Ft = np.cumsum(tp); r[f"crpsT_{tag}"] = float(((Ft - (tv >= yt)) ** 2).sum() + max(0, tv[0] - yt))
+            pw = float(mp[mv > 0].sum() / max(mp[mv != 0].sum(), 1e-12)); r[f"pw_{tag}"] = pw
+            if np.isfinite(sp_home):
+                x = mv + sp_home; pu = float(mp[x == 0].sum()); r[f"pc_{tag}"] = float(mp[x > 0].sum()) / max(1 - pu, 1e-12)
+        r["win"] = np.nan if ym == 0 else float(ym > 0)
+        r["cover"] = np.nan if not np.isfinite(sp_home) or ym + sp_home == 0 else float(ym + sp_home > 0)
+        rows.append(r)
+    d = pd.DataFrame(rows); eps = 1e-12
+    ll = lambda pw: -(d.win * np.log(np.clip(pw, eps, 1 - eps)) + (1 - d.win) * np.log(np.clip(1 - pw, eps, 1 - eps)))  # noqa: E731
+    X = {"dseT": d.dseT.to_numpy(float), "dcrpsT_pmf": (d.crpsT_c - d.crpsT_i).to_numpy(float), "dllML": (ll(d.pw_c) - ll(d.pw_i)).to_numpy(float),
+         "dbrierATS": (((d.get("pc_c", np.nan) - d.cover) ** 2) - ((d.get("pc_i", np.nan) - d.cover) ** 2)).to_numpy(float)}
+    dd = d.date.to_numpy(); B = {}
+    u, inv = np.unique(dd, return_inverse=True); idx = np.random.default_rng(20261130).integers(0, len(u), (2000, len(u)))
+    for k, x in X.items():
+        ok = np.isfinite(x); s_, n_ = np.bincount(inv[ok], x[ok], len(u)), np.bincount(inv[ok], None, len(u))
+        b = s_[idx].sum(1) / np.maximum(n_[idx].sum(1), 1)
+        B[k] = {"d": float(np.nanmean(x)), "lo": float(np.quantile(b, .025)), "hi": float(np.quantile(b, .975)), "n": int(ok.sum())}
+    conf = B["dseT"]["hi"] < 0 and B["dcrpsT_pmf"]["d"] <= 0 and B["dllML"]["hi"] <= 0.001 and B["dbrierATS"]["hi"] <= 0.001
+    dec = {"decided_at": now().isoformat(), "challenger_id": CHALLENGER_ID, "population": int(len(pop)), "scored": int(len(d)),
+           "missing_or_unsettled": int(len(pop) - len(d)), "metrics": B,
+           "decision": "CONFIRMED" if conf else "REJECTED", "rule": "dseT UB < 0 AND production-PMF total CRPS point <= 0 AND ML log loss UB <= 0.001 AND ATS Brier UB <= 0.001 (closing HOME spread median across books, pushes void)"}
+    (OUT / "decision.json").write_text(json.dumps(dec, indent=1, default=str)); print(json.dumps(dec, default=str), flush=True)
 
 
 if __name__ == "__main__":
