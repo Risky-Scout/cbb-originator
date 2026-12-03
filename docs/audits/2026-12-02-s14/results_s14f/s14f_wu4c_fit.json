@@ -1,0 +1,25 @@
+{
+ "trained_on": "F2025",
+ "rows_played_with_em": 112725,
+ "centering_EabsM": {
+  "TOP5_MINUTES": 12.247874469373766,
+  "ROTATION_6_8": 12.390190062054419,
+  "BENCH_9PLUS": 13.010978133996906
+ },
+ "theta": {
+  "TOP5_MINUTES": 0.4972892578651911,
+  "ROTATION_6_8": 0.5531072056119853,
+  "BENCH_9PLUS": 0.6300538622809928
+ },
+ "delta": {
+  "TOP5_MINUTES": 0.03166747123492519,
+  "ROTATION_6_8": -0.06362521797700459,
+  "BENCH_9PLUS": 0.0007628740539166319
+ },
+ "kappa": 0.19024575630527368,
+ "success": true,
+ "nit": 28,
+ "crps_train_incumbent": 3.4170360210924646,
+ "crps_train_fitted": 3.403494294699452,
+ "em_coverage_eval": 0.9999080900717296
+}

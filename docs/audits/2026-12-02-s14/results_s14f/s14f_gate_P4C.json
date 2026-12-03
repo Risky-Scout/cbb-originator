@@ -1,0 +1,31 @@
+{
+ "arm": "P4C",
+ "P4C": {
+  "overall_crps_c_ub_lt0": true,
+  "overall_crps_u_ub_lt0": true,
+  "stats_ub_le_0.005_level": true,
+  "protected": {
+   "tier=TOP5_MINUTES": {
+    "crps_c_point_le0": true,
+    "crps_u_point_le0": true,
+    "stats_point_le_0.005": true
+   },
+   "tier=ROTATION_6_8": {
+    "crps_c_point_le0": false,
+    "crps_u_point_le0": true,
+    "stats_point_le_0.005": true
+   },
+   "tier=BENCH_9PLUS": {
+    "crps_c_point_le0": true,
+    "crps_u_point_le0": true,
+    "stats_point_le_0.005": true
+   },
+   "cold=COLD_NO_HISTORY": {
+    "crps_c_point_le0": false,
+    "crps_u_point_le0": false,
+    "stats_point_le_0.005": true
+   }
+  },
+  "pass": false
+ }
+}

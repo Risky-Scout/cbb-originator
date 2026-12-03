@@ -1,0 +1,14 @@
+{
+ "season": "F2026",
+ "games": 25,
+ "rows": 1098,
+ "max_abs_diff": {
+  "Ecm": 0.0,
+  "crps_c": 0.0,
+  "crps_u": 0.0,
+  "ll": 0.0,
+  "PTS": 0.0,
+  "PRA": 0.0,
+  "FG3M": 0.0
+ }
+}
