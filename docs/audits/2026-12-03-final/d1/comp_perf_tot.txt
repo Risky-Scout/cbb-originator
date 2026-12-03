@@ -1,0 +1,38 @@
+         40349052 function calls (40316498 primitive calls) in 48.547 seconds
+
+   Ordered by: internal time
+   List reduced from 1029 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+  7853081    4.973    0.000    6.274    0.000 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/market_exports.py:134(_f)
+     2174    4.772    0.002   23.016    0.011 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/market_exports.py:649(metrics)
+    10882    3.106    0.000    9.697    0.001 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/market_exports.py:639(_m)
+        1    2.597    2.597    6.936    6.936 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/exports.py:885(read_xlsx)
+5969109/5968827    1.543    0.000    1.596    0.000 {built-in method builtins.isinstance}
+  7523707    1.394    0.000    1.394    0.000 {built-in method math.isfinite}
+  1046813    1.385    0.000    2.104    0.000 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/market_exports.py:661(<genexpr>)
+   550314    1.154    0.000    1.155    0.000 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pandas/core/arrays/arrow/array.py:875(__iter__)
+   656591    1.116    0.000    1.116    0.000 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/market_exports.py:674(<genexpr>)
+   921189    1.102    0.000    1.804    0.000 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/market_exports.py:168(_clean)
+     4348    1.099    0.000    4.158    0.001 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/market_exports.py:644(_med)
+     6958    1.070    0.000    1.070    0.000 /usr/lib/python3.12/json/encoder.py:205(iterencode)
+      350    1.015    0.003    1.047    0.003 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pyarrow/parquet/core.py:1525(read)
+   254091    0.861    0.000    3.414    0.000 {built-in method builtins.sum}
+   256336    0.805    0.000    1.567    0.000 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/exports.py:733(_cell)
+       97    0.801    0.008    3.148    0.032 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pandas/core/methods/to_dict.py:97(to_dict)
+  1046813    0.792    0.000    0.792    0.000 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/market_exports.py:671(<genexpr>)
+   963456    0.786    0.000    3.224    0.000 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/performance.py:71(v)
+        3    0.780    0.260    7.065    2.355 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/performance.py:66(read_dataset)
+    21740    0.773    0.000    0.773    0.000 {method 'count' of 'list' objects}
+       16    0.755    0.047    0.755    0.047 {method 'feed' of 'xml.etree.ElementTree.XMLParser' objects}
+  1046813    0.678    0.000    0.678    0.000 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/market_exports.py:670(<genexpr>)
+    18506    0.608    0.000    0.608    0.000 /usr/lib/python3.12/json/decoder.py:343(raw_decode)
+  1580459    0.603    0.000    0.603    0.000 {method 'get' of 'dict' objects}
+   546152    0.542    0.000    0.673    0.000 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pandas/core/dtypes/cast.py:186(maybe_box_native)
+7918/7824    0.487    0.000    0.496    0.000 {built-in method numpy.asarray}
+        1    0.412    0.412    3.809    3.809 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/exports.py:756(write_xlsx)
+   262341    0.379    0.000    2.377    0.000 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/exports.py:785(<genexpr>)
+   726982    0.328    0.000    0.328    0.000 {method 'get' of 'xml.etree.ElementTree.Element' objects}
+    93466    0.322    0.000    0.465    0.000 /usr/lib/python3.12/xml/etree/ElementPath.py:360(iterfind)
+
+

@@ -1,0 +1,15 @@
+2026-12-03T16:13:13Z START comp perf 2026-12-02 2026-12-02T23:10:00+00:00
+{"component": "perf", "sec": 134.7, "status": "WRITTEN"}
+2026-12-03T16:15:30Z END comp perf 2026-12-02 2026-12-02T23:10:00+00:00 rc=0
+2026-12-03T16:15:30Z START comp gperf 2026-12-02 2026-12-02T23:10:00+00:00
+2026-12-03T16:16:29Z END comp gperf 2026-12-02 2026-12-02T23:10:00+00:00 rc=1
+2026-12-03T16:16:29Z START comp ggrades 2026-12-02 2026-12-02T23:10:00+00:00
+{"component": "ggrades", "sec": 16.5, "status": "WRITTEN"}
+2026-12-03T16:16:51Z END comp ggrades 2026-12-02 2026-12-02T23:10:00+00:00 rc=0
+2026-12-03T16:16:51Z START comp grades 2026-12-02 2026-12-02T23:10:00+00:00
+{"component": "grades", "sec": 90.2, "status": "list"}
+2026-12-03T16:18:23Z END comp grades 2026-12-02 2026-12-02T23:10:00+00:00 rc=0
+2026-12-03T16:18:23Z START pmfev /var/lib/sports-models/cbb-originator/prod/ops/forecasts/2026-12-02/F20261202T180307Z-2fad13 20
+{"games": 20, "pmfs": 7236, "long_rows": 614938, "from_run_old_sec": 28.93, "from_run_new_sec": 1.49, "write_sec": 4.89, "identical": true, "dtype_diff": {}, "old_mem_mb": 301}
+2026-12-03T16:19:02Z END pmfev /var/lib/sports-models/cbb-originator/prod/ops/forecasts/2026-12-02/F20261202T180307Z-2fad13 20 rc=0
+ALLDONE

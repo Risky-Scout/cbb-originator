@@ -1,0 +1,68 @@
+         40349052 function calls (40316498 primitive calls) in 48.547 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1029 to 60 due to restriction <60>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000   49.302   49.302 /var/lib/sports-models/cbb-originator/qa/s14-20261202/scripts/final_d1_profile.py:63(<lambda>)
+        1    0.026    0.026   49.302   49.302 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/exports.py:1322(_performance)
+        1    0.025    0.025   49.259   49.259 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/performance.py:239(export)
+        1    0.011    0.011   23.799   23.799 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/performance.py:149(tables)
+     2174    0.169    0.000   23.185    0.011 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/performance.py:45(_metrics)
+     2174    4.772    0.002   23.016    0.011 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/market_exports.py:649(metrics)
+        6    0.012    0.002   22.952    3.825 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/performance.py:179(grp)
+    10882    3.106    0.000    9.697    0.001 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/market_exports.py:639(_m)
+        1    0.143    0.143    9.531    9.531 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/performance.py:210(verify)
+        1    0.012    0.012    9.313    9.313 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/performance.py:104(update)
+        3    0.780    0.260    7.065    2.355 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/performance.py:66(read_dataset)
+        1    2.597    2.597    6.936    6.936 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/exports.py:885(read_xlsx)
+  7853081    4.973    0.000    6.274    0.000 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/market_exports.py:134(_f)
+        1    0.096    0.096    6.114    6.114 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/performance.py:88(build)
+       17    0.033    0.002    6.000    0.353 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/market_exports.py:614(graded_rows)
+       16    0.033    0.002    4.625    0.289 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/market_exports.py:566(actuals)
+     4348    1.099    0.000    4.158    0.001 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/market_exports.py:644(_med)
+        1    0.003    0.003    3.812    3.812 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/performance.py:194(workbook)
+        1    0.412    0.412    3.809    3.809 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/exports.py:756(write_xlsx)
+   254091    0.861    0.000    3.414    0.000 {built-in method builtins.sum}
+   963456    0.786    0.000    3.224    0.000 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/performance.py:71(v)
+       97    0.002    0.000    3.151    0.032 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pandas/core/frame.py:2125(to_dict)
+       97    0.801    0.008    3.148    0.032 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pandas/core/methods/to_dict.py:97(to_dict)
+168451/168415    0.321    0.000    2.894    0.000 {method 'join' of 'str' objects}
+      350    0.029    0.000    2.880    0.008 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pandas/io/parquet.py:508(read_parquet)
+      350    0.049    0.000    2.767    0.008 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pandas/io/parquet.py:240(read)
+   262341    0.379    0.000    2.377    0.000 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/exports.py:785(<genexpr>)
+  1046813    1.385    0.000    2.104    0.000 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/market_exports.py:661(<genexpr>)
+     4048    0.031    0.000    2.104    0.001 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/market_exports.py:553(_actual_games)
+   921189    1.102    0.000    1.804    0.000 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/market_exports.py:168(_clean)
+5969109/5968827    1.543    0.000    1.596    0.000 {built-in method builtins.isinstance}
+   256336    0.805    0.000    1.567    0.000 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/exports.py:733(_cell)
+  7523707    1.394    0.000    1.394    0.000 {built-in method math.isfinite}
+      350    0.010    0.000    1.375    0.004 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pyarrow/parquet/core.py:1884(read_table)
+       17    0.129    0.008    1.202    0.071 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/market_exports.py:475(load_evaluations)
+      350    0.047    0.000    1.195    0.003 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pandas/io/_util.py:78(arrow_table_to_pandas)
+   550314    1.154    0.000    1.155    0.000 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pandas/core/arrays/arrow/array.py:875(__iter__)
+     6958    0.022    0.000    1.123    0.000 /usr/lib/python3.12/json/__init__.py:183(dumps)
+   656591    1.116    0.000    1.116    0.000 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/market_exports.py:674(<genexpr>)
+     6958    0.018    0.000    1.097    0.000 /usr/lib/python3.12/json/encoder.py:183(encode)
+     6958    1.070    0.000    1.070    0.000 /usr/lib/python3.12/json/encoder.py:205(iterencode)
+      350    1.015    0.003    1.047    0.003 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pyarrow/parquet/core.py:1525(read)
+       16    0.193    0.012    0.948    0.059 /usr/lib/python3.12/xml/etree/ElementTree.py:1322(XML)
+      350    0.232    0.001    0.916    0.003 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pyarrow/pandas_compat.py:799(table_to_dataframe)
+    93456    0.103    0.000    0.816    0.000 {method 'find' of 'xml.etree.ElementTree.Element' objects}
+     2556    0.021    0.000    0.810    0.000 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3914(median)
+  1046813    0.792    0.000    0.792    0.000 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/market_exports.py:671(<genexpr>)
+     2556    0.035    0.000    0.790    0.000 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3827(_ureduce)
+    93526    0.133    0.000    0.782    0.000 {built-in method builtins.sorted}
+        3    0.004    0.001    0.781    0.260 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/performance.py:80(_content_sha)
+    21740    0.773    0.000    0.773    0.000 {method 'count' of 'list' objects}
+   242121    0.227    0.000    0.764    0.000 /usr/lib/python3.12/re/__init__.py:164(match)
+    18506    0.030    0.000    0.756    0.000 /usr/lib/python3.12/json/__init__.py:299(loads)
+       16    0.755    0.047    0.755    0.047 {method 'feed' of 'xml.etree.ElementTree.XMLParser' objects}
+    93456    0.149    0.000    0.714    0.000 /usr/lib/python3.12/xml/etree/ElementPath.py:404(find)
+    18506    0.061    0.000    0.713    0.000 /usr/lib/python3.12/json/decoder.py:332(decode)
+  1046813    0.678    0.000    0.678    0.000 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/market_exports.py:670(<genexpr>)
+   546152    0.542    0.000    0.673    0.000 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pandas/core/dtypes/cast.py:186(maybe_box_native)
+    18506    0.608    0.000    0.608    0.000 /usr/lib/python3.12/json/decoder.py:343(raw_decode)
+  1580459    0.603    0.000    0.603    0.000 {method 'get' of 'dict' objects}
+
+

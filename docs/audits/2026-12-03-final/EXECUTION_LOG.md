@@ -27,3 +27,16 @@ restored. Prevention: never run host-wide systemctl state commands; name exact `
   (PHASE_B_WATCHDOG_ABORT; each consumed a full core for 30 min, i.e. not CPU-starved). Phase B time ≈ forecast fixed
   overhead ~300 s + ~13 s per affected game + exports 210–360 s (growing with the season). Stack dumps: forecast still in
   `pmf_evidence.from_run` at 1,500 s; exports in `game_quotes.closing` (per-row lambda over ~1.04 M quote rows, ~10 s).
+
+## Later events (2026-12-03 afternoon)
+
+* Wait-loop defect: a local wait loop used `pgrep -f chain_d1c.sh`, which matched its own command line and never exited. It was
+  stopped locally; no remote process remained. Rule: no `pgrep -f`/`pkill -f`; use PIDs and `kill -0`.
+* The research start guard deferred work behind NBA jobs (nba-prop-daily, weekly_performance), the walk-forward run, the morning
+  forecast and the production windows, as designed.
+* 16:39–16:41Z: the D-1 Grades identity runs (one core, 1,400M) overlapped the P4R shadow collector's first timer run (~3 s,
+  read-only). Both are light. The guard checks only production units, not the research shadow timers.
+* P4R shadow service: `RuntimeMaxSec` has no effect on Type=oneshot, so it was replaced by `TimeoutStartSec=900` before T0. The
+  frozen hash manifest was updated. (The T1C service has the same no-op line; its 600 s bound is not enforced. Its runs take
+  about 30 s. It is left unchanged because it is frozen after T0.)
+* Cleanup: see the readiness report §D.2.

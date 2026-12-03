@@ -1,0 +1,30 @@
+2026-12-03T16:26:29Z START comp perf 2026-12-02 2026-12-02T23:10:00+00:00
+{"component": "perf", "sec": 49.3, "status": "WRITTEN"}
+2026-12-03T16:27:20Z END comp perf 2026-12-02 2026-12-02T23:10:00+00:00 rc=0
+2026-12-03T16:27:20Z START comp ggrades 2026-12-02 2026-12-02T23:10:00+00:00
+Traceback (most recent call last):
+  File "/var/lib/sports-models/cbb-originator/qa/s14-20261202/scripts/final_d1_profile.py", line 81, in <module>
+    {"exports": lambda: exports(sys.argv[2], sys.argv[3]), "pmfev": lambda: pmfev(*sys.argv[2:4]), "comp": lambda: comp(*sys.argv[2:5])}[sys.argv[1]]()
+  File "/var/lib/sports-models/cbb-originator/qa/s14-20261202/scripts/final_d1_profile.py", line 81, in <lambda>
+    {"exports": lambda: exports(sys.argv[2], sys.argv[3]), "pmfev": lambda: pmfev(*sys.argv[2:4]), "comp": lambda: comp(*sys.argv[2:5])}[sys.argv[1]]()
+                                                                                                                   ^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/sports-models/cbb-originator/qa/s14-20261202/scripts/final_d1_profile.py", line 70, in comp
+    names = EX.team_names(HX.resolve(), st); prior = EX.MX.prior_day(day)
+                          ^^^^^^^^^^^^
+  File "/var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/history_extract.py", line 145, in resolve
+    HS.verify_candidate()
+  File "/var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/walkforward/history_source.py", line 233, in verify_candidate
+    dv = json.loads(FROZEN_MANIFEST.read_text())["data_versions"]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/modeling/player_props_v2/jm1_final_production_manifest_2026_27.json'
+2026-12-03T16:27:24Z END comp ggrades 2026-12-02 2026-12-02T23:10:00+00:00 rc=1
+2026-12-03T16:27:24Z START comp grades 2026-12-02 2026-12-02T23:10:00+00:00
+{"component": "grades", "sec": 82.1, "status": "list"}
+2026-12-03T16:28:48Z END comp grades 2026-12-02 2026-12-02T23:10:00+00:00 rc=0
+ALLDONE

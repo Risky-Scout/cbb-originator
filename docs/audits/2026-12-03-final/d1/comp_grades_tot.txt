@@ -1,0 +1,38 @@
+         47082066 function calls (46207129 primitive calls) in 82.008 seconds
+
+   Ordered by: internal time
+   List reduced from 1125 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+8848247/8847537    3.492    0.000    5.551    0.000 {built-in method builtins.isinstance}
+   207911    3.243    0.000    5.943    0.000 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pandas/core/arrays/arrow/array.py:778(__getitem__)
+   408810    1.922    0.000    1.993    0.000 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pandas/core/arrays/arrow/array.py:875(__iter__)
+   103663    1.646    0.000    4.653    0.000 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pandas/core/internals/managers.py:1226(iget)
+   102912    1.540    0.000   17.065    0.000 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pandas/core/indexing.py:1058(_getitem_lowerdim)
+     5696    1.531    0.000   35.736    0.006 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pandas/core/methods/to_dict.py:97(to_dict)
+    63580    1.500    0.000    2.663    0.000 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pandas/core/arrays/arrow/array.py:1757(to_numpy)
+   125886    1.468    0.000    1.692    0.000 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/market_exports.py:142(_utc)
+2282190/1416932    1.424    0.000    1.930    0.000 {built-in method builtins.len}
+   121723    1.406    0.000    1.813    0.000 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pandas/core/generic.py:6119(__finalize__)
+264194/263835    1.354    0.000    1.902    0.000 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pandas/core/generic.py:6196(__setattr__)
+   207021    1.312    0.000    3.363    0.000 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pandas/core/dtypes/common.py:1821(pandas_dtype)
+      359    0.992    0.003    1.024    0.003 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pyarrow/parquet/core.py:1525(read)
+     5688    0.961    0.000   11.845    0.002 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pandas/core/internals/managers.py:1898(_interleave)
+  1478652    0.889    0.000    1.984    0.000 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pandas/core/dtypes/generic.py:43(_instancecheck)
+    82376    0.888    0.000    1.188    0.000 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pandas/core/arrays/datetimes.py:670(__iter__)
+    22752    0.831    0.000    1.082    0.000 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pandas/core/arrays/datetimelike.py:461(astype)
+  1163723    0.830    0.000    0.988    0.000 /var/lib/sports-models/cbb-originator/qa/s14-20261202/d1/tree/cbb_platform/prod/market_exports.py:134(_f)
+     6145    0.803    0.000    1.166    0.000 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pandas/core/arrays/string_arrow.py:195(_from_sequence)
+  1478652    0.761    0.000    1.095    0.000 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pandas/core/dtypes/generic.py:38(_check)
+   139064    0.723    0.000    0.974    0.000 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pandas/core/generic.py:258(__init__)
+    68648    0.693    0.000    1.817    0.000 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pandas/core/arrays/_mixins.py:287(__getitem__)
+    61684    0.692    0.000    1.405    0.000 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pandas/core/arrays/string_arrow.py:134(__init__)
+  1989691    0.676    0.000    0.748    0.000 {built-in method builtins.getattr}
+    51943    0.676    0.000    5.770    0.000 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pandas/core/arrays/string_arrow.py:325(astype)
+    21405    0.666    0.000    3.505    0.000 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pandas/core/construction.py:531(sanitize_array)
+   102912    0.664    0.000   21.835    0.000 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pandas/core/indexing.py:1710(_getitem_tuple)
+   102912    0.663    0.000   24.908    0.000 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pandas/core/indexing.py:1192(__getitem__)
+23070/17382    0.645    0.000    7.753    0.000 /opt/sports-models/cbb-originator/venv/lib/python3.12/site-packages/pandas/core/series.py:369(__init__)
+   429508    0.644    0.000    1.598    0.000 {built-in method builtins.any}
+
+
