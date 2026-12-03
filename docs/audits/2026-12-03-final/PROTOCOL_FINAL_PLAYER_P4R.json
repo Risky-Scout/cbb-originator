@@ -29,5 +29,17 @@
   "gate": "union: (a) the P4R registered gate unchanged on P4R5C - R_RD; (b) WU5-C FG3M component on P4R5C - R_RD: FG3M dCRPS UB < 0, one-sided bootstrap p x 2 <= 0.05 (conservative: Holm first step over the two registered WU5-C tests), FG3M protected-tier points <= 0.005 x level.",
   "decision": "pass -> P4R5C is the player shadow candidate; fail -> keep the passing component with the smaller primary p per the registered combination rule (P4R overall crps_c bootstrap p vs P5C FG3M Holm 0.008).",
   "no_retuning": true
+ },
+ "amendment_A2_shadow": {
+  "registered_at": "2026-12-03T16:40Z, before T0 and before any population data",
+  "candidate": "P4R (minutes). The P4R5C FG3M component (WU5-C f5c_f3) is NOT shadowed: live factors need 2026-27 CBBD shooting plays, outside the owner's acquisition authorization (2025-26 only). It is shadowed only if the owner authorizes that acquisition; until then P4R5C cannot be confirmed and is not production-eligible.",
+  "collector": "docs/audits/2026-12-03-final/scripts/final_p4r_shadow.py (Droplet qa/s14-20261202/scripts), timer cbb-final-p4r-shadow.timer, research venv qa/s14-20261202/rvenv (numpy 2.5.3, scipy 1.18.1, pandas 3.0.6, duckdb 1.5.6), PYTHONPATH as the research runs (S12 cbb_platform copy: rotation_s9, its sealed params, game params/model byte-identical to release 0f82c51)",
+  "inputs": "incumbent = production forecast_players (p_play, min_mu post R_RD, min_sigma) of the latest snapshot before the collector run; role tier = rotation_s9.role_tier(model_inputs.role_l5_minutes_rank) (production rank; research used the hash-free rank: differs only within ties); history = rotation_s9.history_features on flagship.player_game_outcomes (knowable before prediction_as_of); mu_nat = min_mu_s12_base, sigma_nat = min_sigma; game script from the snapshot's incumbent game model (top_down, VarianceParams.sd); absence = production CONFIRMED_UNAVAILABLE with p_play_base >= .5 and min_mu_base >= 10",
+  "T0": "2026-12-04T00:00:00Z (games tipping after T0, first pre-tip prediction per game kept)",
+  "population": "games in tip order until >= 25,000 settled PLAYED player-games, or 2027-02-15",
+  "scoring": "S10 CRN (seed per game, 400 sims, B1 law, participation Up < p_play): minutes crps_c (played rows) and crps_u (all rows), P4R - incumbent; game bootstrap B 1000 seed 20261203",
+  "terminal_rule": "CONFIRMED iff overall crps_c UB < 0 AND TOP5_MINUTES, ROTATION_6_8, BENCH_9PLUS, COLD_NO_HISTORY crps_c and crps_u points <= 0; else REJECTED. Evaluated once, automatically (decision.json). The 12 stat-category guards of the development gate are not re-evaluated prospectively (the collector does not simulate stats).",
+  "implementation_checks": "selftest 2026-12-02 (63 games, 2,962 players): protected identical (1,191), cold/absent/q0 all protected, max |sum q dmu| 1.7e-14, bounds ok, 0 suppressed; replay 2026-12-02 end-to-end (pre-T0 implementation exercise only, never part of the population, no change made after it).",
+  "use": "never used for pricing or actionability before CONFIRMED; integration into production after CONFIRMED requires a successor SHA and owner exact-SHA authorization"
  }
 }

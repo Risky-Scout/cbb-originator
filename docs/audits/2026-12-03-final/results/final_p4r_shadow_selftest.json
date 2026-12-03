@@ -1,0 +1,30 @@
+{
+ "day": "2026-12-02",
+ "games": 63,
+ "players": 2962,
+ "protected_rows": 1191,
+ "protected_identical": true,
+ "cold_no_history_all_protected": true,
+ "absent_all_protected": true,
+ "q0_all_protected": true,
+ "max_abs_team_sum_q_dmu": 1.7166823518266483e-14,
+ "bounds_ok": true,
+ "changed_rows": 1771,
+ "suppressed_rows": 0,
+ "tier_counts": {
+  "BENCH_9PLUS": 1959,
+  "TOP5_MINUTES": 626,
+  "ROTATION_6_8": 377
+ },
+ "x_by_tier_mean": {
+  "BENCH_9PLUS": 0.0865,
+  "ROTATION_6_8": 0.1577,
+  "TOP5_MINUTES": 0.1793
+ },
+ "dmu_by_tier_mean_abs": {
+  "BENCH_9PLUS": 0.1298,
+  "ROTATION_6_8": 0.1753,
+  "TOP5_MINUTES": 0.3794
+ },
+ "h_app_n_missing": 0
+}
