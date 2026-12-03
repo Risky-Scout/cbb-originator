@@ -222,7 +222,7 @@ No model, parameter, engine or schedule change: the engine id and every forecast
 Evidence:
 1. Unit tests: test_d1_phase_b_perf.py (5 identity tests against the former implementations, including cache invalidation)
    PASS. 324 affected-suite tests passed, 1 skipped.
-2. SHADOW CI (release/**): run 47152488264 success. Production CI (production/final-d1-20261203): run 47152494094 {PROD_CI}.
+2. SHADOW CI (release/**): run 47152488264 success. Production CI (production/final-d1-20261203): run 47152494094 success (2026-12-03 16:50:57Z).
 3. Sandbox replay: component-level, on 2026-12-02 production data. Each component ran in the production availability-unit
    environment (EnvironmentFile, CBB_GAME_MODEL=SHADOW, /var/lib/sports-models read-only, outputs under qa/):
    * Performance workbook byte-identical (sha 1248af42…); the receipt differs only in writer_sha256, which causes one benign
