@@ -1,0 +1,32 @@
+{
+ "V1_reproduction_2021_2023": {
+  "rows": 15119,
+  "max_abs_diff": 2.4584778657299466e-12
+ },
+ "reproduction_2024_2027_vs_inc_parquet": {
+  "rows": 18515,
+  "max_abs_diff": 1.6626700016786344e-12
+ },
+ "V2a_margin_separability_incumbent_chain": {
+  "rows": 33634,
+  "max_abs_margin_diff": 6.714628852932947e-12,
+  "mean_total_diff": 0.014077131162109409,
+  "sd_total_diff": 1.4889039980649479,
+  "max_abs_total_diff": 7.414531199088088
+ },
+ "V2b_margin_separability_wu2l_chain_2022_2026": {
+  "rows": 28399,
+  "max_abs_margin_diff": 3.4646063795662485e-11,
+  "mean_total_diff": 0.014747308218069882
+ },
+ "V3_documented": {
+  "Q": "[[lam_s+lam_l, lam_l-lam_s],[lam_l-lam_s, lam_s+lam_l]] on (o_t, d_t) = lam_s (s-s0)^2 + lam_l (l-l0)^2, s = o - d, l = o + d (d = points allowed: exp_home = mu + o_home + d_away + h loc)",
+  "prior": "th0 = (o0, d0) from the prior Ratings => s0 = o0 - d0, l0 = o0 + d0 implicitly",
+  "intercept": "mu prior lam_league; hca enters only margins; soft sum-to-zero 1e3/n on the o and d blocks (= on s and l)",
+  "scaling": "lam in the incumbent's weight units (w = decay * poss / 70); lam_s = lam_l = 2.5 <=> lam_off = lam_def = 5",
+  "rho_carry": 1.0,
+  "carry_level": 0.6,
+  "carry_pace": 0.6
+ },
+ "verification_pass": true
+}

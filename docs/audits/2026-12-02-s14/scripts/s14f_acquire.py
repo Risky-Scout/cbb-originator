@@ -60,6 +60,43 @@ def reduce(plays):
     return pd.DataFrame(out, columns=["play_id", "cbbd_game_id", "cbbd_team_id", "athlete_id", "rg", "made"])
 
 
+def team_fill(teams_csv, games_csv, out_dir):
+    """amendment A2: GET /plays/team?season=2026&team=SCHOOL&shootingPlaysOnly=true for a greedy cover of the listed games
+    still without shot rows; only plays of listed games are kept; per-team part files; then the normal aggregation."""
+    global CAP
+    CAP = 300
+    key = os.environ.get("CBBD_API_KEY")
+    if not key:
+        raise SystemExit("CBBD_API_KEY missing from environment")
+    out = Path(out_dir); parts = out / "parts"; G = pd.read_csv(games_csv, dtype=str); want = set(G.cbbd_game_id)
+    logf = open(out / "acq_requests.jsonl", "a")
+    for t in pd.read_csv(teams_csv, dtype=str).team:
+        pf = parts / f"team_{hashlib.sha1(t.encode()).hexdigest()[:10]}.parquet"
+        if pf.exists():
+            continue
+        pl = get("/plays/team", {"season": 2026, "team": t, "shootingPlaysOnly": "true"}, key, logf, f"team:{t}")
+        if pl is not None:
+            x = reduce(pl); x = x[x.cbbd_game_id.isin(want)]; x.to_parquet(pf, index=False); print("team", t, len(x), "calls", STATE["calls"], flush=True)
+    aggregate(G, out, parts, [])
+
+
+def aggregate(G, out, parts, fill):
+    allp = pd.concat([pd.read_parquet(f) for f in sorted(parts.glob("*.parquet"))], ignore_index=True)
+    n0 = len(allp); allp = allp.drop_duplicates("play_id")
+    allp["a"] = 1
+    agg = allp.pivot_table(index=["cbbd_game_id", "cbbd_team_id", "athlete_id"], columns="rg", values=["a", "made"], aggfunc="sum", fill_value=0)
+    agg.columns = [f"{'a' if c0 == 'a' else 'm'}_{c1}" for c0, c1 in agg.columns]
+    agg = agg.reset_index()
+    for r in RANGES.values():
+        for p_ in ("a", "m"):
+            if f"{p_}_{r}" not in agg:
+                agg[f"{p_}_{r}"] = 0
+    agg.to_parquet(out / "shots_2026_cbbd_pg.parquet", index=False)
+    rep = {"calls_this_run": STATE["calls"], "play_rows": n0, "duplicate_plays_dropped": n0 - len(allp), "games_listed": int(G.cbbd_game_id.nunique()),
+           "games_with_shots": int(allp.cbbd_game_id.nunique()), "fill_fetched": len(fill), "player_game_rows": len(agg)}
+    json.dump(rep, open(out / "acq_summary.json", "w"), indent=1); print(json.dumps(rep), flush=True)
+
+
 def main(games_csv, out_dir):
     key = os.environ.get("CBBD_API_KEY")
     if not key:
@@ -109,4 +146,7 @@ def main(games_csv, out_dir):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    if sys.argv[1] == "team":
+        team_fill(sys.argv[2], sys.argv[3], sys.argv[4])
+    else:
+        main(sys.argv[1], sys.argv[2])

@@ -1,0 +1,20 @@
+{
+ "wu2l": {
+  "primary_p": 0.0185,
+  "holm_adj": 0.037,
+  "pass_1_6": false,
+  "G_DEV_pass": false
+ },
+ "wu1c": {
+  "primary_p": 0.0,
+  "holm_adj": 0.0,
+  "pass_1_6": false,
+  "G_DEV_pass": false
+ },
+ "wu3c": {
+  "primary_p": 0.985,
+  "holm_adj": 0.985,
+  "pass_1_6": false,
+  "G_DEV_pass": false
+ }
+}

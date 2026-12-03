@@ -58,7 +58,7 @@ def crps_g(m, s, y):
 
 
 def wu4c_design(d, A, c):
-    tier = R.role_tier(d["rank_hf"]).astype(str).to_numpy()
+    tier = d["role_tier"].astype(str).to_numpy()          # incumbent hash-free role tier (the report's tier column)
     X = np.zeros((len(d), 3))
     for j, t in enumerate(R.TIERS):
         k = (tier == t) & np.isfinite(A)
@@ -79,7 +79,7 @@ def wu4c_apply(par, X, n, base_mu, p, tg):
 def wu4c_fit():
     d = rows([TRAIN]); e = d[KEYS].merge(pd.read_parquet(S12W / f"eval_{TRAIN}_R_RD.parquet")[KEYS + ["Ecm", "Vcm", "p"]], on=KEYS, how="left", validate="one_to_one")
     A = margin_feature(d); pl = (d["played"] > 0).to_numpy() & d["y_min"].notna().to_numpy()
-    tier = R.role_tier(d["rank_hf"]).astype(str).to_numpy()
+    tier = d["role_tier"].astype(str).to_numpy()
     c = {t: float(np.nanmean(A[pl & (tier == t) & np.isfinite(A)])) for t in R.TIERS}
     X, n = wu4c_design(d, A, c); tg = d["tg"].to_numpy(); Ecm, Vcm, p = e.Ecm.to_numpy(float), e.Vcm.to_numpy(float), e.p.to_numpy(float)
     y = d["y_min"].fillna(0).to_numpy(float); k = pl & np.isfinite(A) & (Vcm > 0)
