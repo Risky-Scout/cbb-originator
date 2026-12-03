@@ -547,6 +547,22 @@ def freeze(ops_root: Path, day: str, pmfs: list, names: dict, ctx: dict, cutoffs
 
 
 # ============================================================================ grading
+_ACTUAL_GAMES: dict = {}
+
+
+def _actual_games(p: Path) -> frozenset:
+    """The game ids of one tick's actuals file, read once per process (game_id column only) and keyed by the file's
+    (mtime_ns, size). D-1 (2026-12-03): actuals() used to read EVERY tick's full actuals file on every call -- once per
+    graded day in Performance (O(season^2): 4,051 full reads, ~75 s of a 135 s Performance export on 2026-12-02)."""
+    st = p.stat()
+    key = (str(p), st.st_mtime_ns, st.st_size)
+    g = _ACTUAL_GAMES.get(key)
+    if g is None:
+        g = frozenset(pd.read_parquet(p, columns=["game_id"])["game_id"].tolist())
+        _ACTUAL_GAMES[key] = g
+    return g
+
+
 def actuals(ops_root: Path, game_ids) -> dict:
     """(game_id, player_id) -> final box row (prod.shadow_tick settlement: participation, minutes, act_<stat>)."""
     want = set(game_ids)
@@ -554,6 +570,8 @@ def actuals(ops_root: Path, game_ids) -> dict:
     if not want:
         return out
     for p in sorted(Path(ops_root, "ticks").glob("*/actuals.parquet")):
+        if _actual_games(p).isdisjoint(want):            # D-1: skip files without a wanted game (no full read)
+            continue
         a = pd.read_parquet(p)
         a = a[a["game_id"].isin(want)]
         for r in a.to_dict(orient="records"):

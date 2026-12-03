@@ -324,7 +324,8 @@ def closing(q: pd.DataFrame, tips: dict) -> pd.DataFrame:
     """The closing quote per key: the last row received strictly before the tip and within CLOSE_WINDOW_MIN of it."""
     if not len(q):
         return q
-    tip = q["game_id"].map(lambda g: pd.Timestamp(tips[g]) if g in tips else pd.NaT)
+    # D-1 (2026-12-03): one Timestamp per game, not per quote row (the per-row lambda cost ~9 s on ~1M rows).
+    tip = q["game_id"].map({g: pd.Timestamp(t) for g, t in tips.items()})
     x = q[(q["collector_received_at"] < tip) & (tip - q["collector_received_at"] <= pd.Timedelta(minutes=CLOSE_WINDOW_MIN))]
     x = x.assign(_pt=x["point"].fillna(-9999.0)).sort_values("collector_received_at")
     return x.drop_duplicates(["game_id", "book", "market_type", "side", "_pt"], keep="last").drop(columns="_pt")

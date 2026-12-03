@@ -73,20 +73,30 @@ def from_run(run_dir: Path, run_id: str, prediction_as_of, model_version: str, g
     if engine_id is None and (Path(run_dir) / "run_summary.json").exists():
         engine_id = (json.loads((Path(run_dir) / "run_summary.json").read_text()).get("model_identity") or {}).get("engine_id")
     eid = ENG.attribute(engine_id, aso)
-    out = []
-    for r in mp.sort_values(["game_id", "player_id", "market"]).itertuples(index=False):
-        pmf = np.asarray(r.pmf, dtype=float)
-        check(pmf, f"{r.game_id} {r.player_id} {r.market}")
-        rid = receipt_id(run_id, r.game_id, r.player_id, r.market)
-        gl = getattr(r, "game_label", None)
-        pl = getattr(r, "player_label", None)
-        out.append(pd.DataFrame({"prediction_receipt_id": rid, "game_id": r.game_id, "player_id": r.player_id,
-                                 "team_id": r.team_id, "stat": r.market, "prediction_as_of": aso,
-                                 "model_version": model_version, "engine_id": eid, "outcome": np.arange(len(pmf), dtype=np.int64),
-                                 "probability": pmf, "mean": float(r.projection), "run_id": run_id, "method": r.method,
-                                 "game_label": gl if isinstance(gl, str) else r.game_id,
-                                 "player_label": pl if isinstance(pl, str) else r.player_id}))
-    return pd.concat(out, ignore_index=True)[COLUMNS] if out else pd.DataFrame(columns=COLUMNS)
+    if not len(mp):
+        return pd.DataFrame(columns=COLUMNS)
+    # D-1 (2026-12-03): built column-wise. The former per-PMF DataFrame + concat cost ~90-150 s on a 60-game slate
+    # (21.5k PMFs) inside the availability Phase B watchdog; this frame is identical (tests: test_pmf_evidence_vectorized).
+    mp = mp.sort_values(["game_id", "player_id", "market"]).reset_index(drop=True)
+    pmfs = [np.asarray(v, dtype=float) for v in mp["pmf"]]
+    for pmf, g, p_, m in zip(pmfs, mp["game_id"], mp["player_id"], mp["market"]):
+        check(pmf, f"{g} {p_} {m}")
+    n = np.fromiter((len(v) for v in pmfs), dtype=np.int64, count=len(pmfs))
+    rep = lambda col: np.repeat(np.asarray(col, dtype=object), n)                          # noqa: E731
+    rids = [receipt_id(run_id, g, p_, m) for g, p_, m in zip(mp["game_id"], mp["player_id"], mp["market"])]
+    gl = [v if isinstance(v, str) else g for v, g in zip(mp["game_label"] if "game_label" in mp.columns else [None] * len(mp), mp["game_id"])]
+    pl = [v if isinstance(v, str) else p_ for v, p_ in zip(mp["player_label"] if "player_label" in mp.columns else [None] * len(mp), mp["player_id"])]
+    starts = np.r_[0, np.cumsum(n)[:-1]]
+    out = pd.DataFrame({"prediction_receipt_id": rep(rids), "game_id": rep(mp["game_id"]), "player_id": rep(mp["player_id"]),
+                        "team_id": rep(mp["team_id"]), "stat": rep(mp["market"]), "prediction_as_of": aso,
+                        "model_version": model_version, "engine_id": eid,
+                        "outcome": (np.arange(int(n.sum()), dtype=np.int64) - np.repeat(starts, n)),
+                        "probability": np.concatenate(pmfs) if len(pmfs) else np.empty(0),
+                        "mean": np.repeat(mp["projection"].to_numpy(dtype=float), n), "run_id": run_id,
+                        "method": rep(mp["method"]), "game_label": rep(gl), "player_label": rep(pl)})
+    for c in ("team_id", "method"):                       # the per-PMF build inferred these from scalar values
+        out[c] = out[c].infer_objects()
+    return out[COLUMNS]
 
 
 RUN_FILE = "market_pmfs.parquet"
