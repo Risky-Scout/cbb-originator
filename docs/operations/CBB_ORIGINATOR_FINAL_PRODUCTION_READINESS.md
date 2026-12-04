@@ -17,7 +17,7 @@ collected after a candidate is frozen; no candidate in this report has such conf
 | Is the production model operational? | Yes. 0f82c51 produced every scheduled forecast through 2026-12-03. On 2026-12-02 the Phase B watchdog cut 2 of 4 refreshes' exports (D-1). The output-identical correction f6f0937 has been live since 21:46:56Z (rollback 0f82c51). Its first natural refresh (18:00 ET) PUBLISHED with Phase B 695 s, versus 942–971 s for the day's earlier refreshes. Morning verification with all five workbooks is scheduled automatically (§E.1). |
 | Is the daily lifecycle fully autonomous? | Yes on the Droplet (settlement, state, walk-forward refit, morning forecast, 4 availability refreshes, 10-min quote wakes, exports, retention, health). No MacBook step. The D-1 export lag is corrected in f6f0937. |
 | Has the model been mathematically improved? | In development, yes; in production, not yet. P4R (constrained game-script minutes allocation) passed its registered gate on F2026. The P4R + WU5-C FG3M combination (P4R5C) also passed. T1C (totals) passed its development gate. None is confirmed prospectively. T1C and P4R have frozen automatic shadows that are never used for pricing. P4R5C has a frozen automatic shadow from 2026-12-05 (owner authorized 2026-27 shot acquisition 2026-12-03). |
-| Is market superiority established? | No, in no category. Game markets (2026-27 production, 2,733 graded official selections): same-book no-vig market Brier 0.2357 vs model 0.2451; the market is better in ML, spread, total and team totals. Historical closing markets beat the game model on totals and margin in every season; T1C narrows the gap but does not close it. Player props (2026-27 same-time lines, 3,722): model − market Brier +0.0038 [−0.0020, +0.0096], not significant overall. PTS is significantly worse than the market: +0.0118 [0.0005, 0.0231] (992 lines). |
+| Is market superiority established? | No, in no category. Game markets (2026-27 production, 2,733 graded official selections): same-book no-vig market Brier 0.2357 vs model 0.2451; the market is better in ML, spread, total and team totals. Historical closing markets beat the game model on totals and margin in every season; T1C narrows the gap but does not close it. Player props (2026-27 same-time lines, 3,722): model − market Brier +0.0038 [−0.0020, +0.0096], not significant overall. PTS is significantly worse than the market: +0.0118 [0.0005, 0.0231] (992 lines). **[Withdrawn 2026-12-04: mixed-fit population; production daily fit PTS +0.0001 [−0.0103, +0.0104] — see erratum §C.1.]** |
 | Is the model validated for actionable use? | No. Actionability stays fail-closed (SHADOW_ONLY, wagering disabled). |
 | Genuine remaining dependencies | (1) Automatic natural verification of f6f0937 on the 2026-12-04 morning (12:40Z and 14:05Z; auto-rollback only on hard failure). (2) Automatic prospective decisions for T1C, P4R and P4R5C (by 2027-02-15 at the latest). A CONFIRMED candidate still needs a successor SHA and owner exact-SHA authorization. (3) WizardOfOdds publication stays disabled by owner policy. |
 
@@ -119,6 +119,15 @@ collected after a candidate is frozen; no candidate in this report has such conf
 ## C. Complete performance scorecard
 
 ### C.1 Production, 2026-27 prospective (release lineage through 0f82c51, cumulative.json, 1,197 settled games)
+
+> **ERRATUM 2026-12-04 (model attribution, docs/audits/2026-12-04-market/MODEL_ATTRIBUTION_REPORT.md).** The player
+> market comparison below (3,722 lines; PTS 992) pools two fitted models: 1,034 lines priced before the 2026-11-24 tick
+> fix by quote ticks using the frozen opening artifacts (label `cbb-v2-jm1-final-shadow-1.0.0`) and 2,688 lines from the
+> production daily walk-forward fit. Split: daily fit −0.0028 [−0.0090, +0.0034], PTS +0.0001 [−0.0103, +0.0104] (725);
+> frozen artifacts +0.0210 [+0.0100, +0.0320], PTS +0.0436 [+0.0157, +0.0715] (267). The statement "PTS is
+> significantly worse than the market" is **withdrawn** as a statement about the production model; no production-fit
+> category differs significantly from the same-time market in either direction. Original figures are retained below
+> unchanged for the record. Game-market figures are unaffected (single game model version).
 
 Player categories, 22,062 played player-games each. Signed error = mean(projection − actual). Market comparison uses the
 same-time book line (no-vig), model − market; negative means the model is better.
