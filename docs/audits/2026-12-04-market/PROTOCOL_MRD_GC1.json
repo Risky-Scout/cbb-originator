@@ -1,0 +1,37 @@
+{
+  "protocol": "MRD-GC1 information-conditioned margin calibration (the single §16 game correction)",
+  "directive": "docs/operations/CBB_MARKET_RELATIVE_DEFICIT_CORRECTION.md §6.3, §14, §16",
+  "registered_before_any_evaluation_metric": true,
+  "basis": {
+    "mrd_p0": "MRD_P0_DECOMPOSITION.md §2: game deficit = conditional-mean information; margin RMSE gap concentrated in neutral-site and early-season games; MZ beta 0.92; oracle relocation shows the shape is adequate",
+    "estimation_only_diagnostic": "scripts/neutral_diag.py on 2022-23 only (incumbent inc_hist vs finals): MZ beta home-later 0.91-0.92, early(<=21 days) 0.86-0.90, early-neutral 0.74-0.76, neutral 0.86-0.87",
+    "not_a_repeat": "WU1-C calonly = global efficiency [1,c] recalibration on both sides (margin dseM 2025 +0.57, rejected); T4 = team-specific HCA (rejected); WU2-L = strength/level regularization in the walk (rejected); WU6 = variance. GC1 changes only the expected margin, by an information-state-dependent slope, with no intercept, keeping the incumbent HCA, total and PMF shape."
+  },
+  "specification": {
+    "formula": "mu_M* = beta_s * mu_M ; home* = home + (mu_M* - mu_M)/2 ; away* = away - (mu_M* - mu_M)/2 ; total unchanged",
+    "strata_s": {"EN": "neutral and days_since_season_start <= 21", "EH": "home venue and days <= 21", "LN": "neutral and days > 21", "LH": "home venue and days > 21"},
+    "days_since_season_start": "game_date_et minus the earliest game_date_et of that season (point-in-time computable)",
+    "antisymmetry": "no intercept; swapping home and away at a neutral site negates mu_M*; home venue keeps the incumbent HCA inside mu_M scaled by the same beta",
+    "constraint": "beta_s clipped to [0.5, 1.0] (over-separation correction only; the registered hypothesis is beta <= 1)",
+    "pmf_application": "production joint PMF translated along the margin axis by delta = (beta_s - 1) * mu_M with the total fixed (fractional shifts as the two-point mixture used by mrd_p0.Dist.p_gt); no change of shape or width"
+  },
+  "fitted_parameter_rule": "per stratum, least squares without intercept of the realized margin M on the incumbent mu_M over 2022-2023 (inc_hist), pooled across both seasons; frozen to results/mrd_gc1_fit.json before any 2024+ computation",
+  "populations": {
+    "estimation": "2022-2023 incumbent walk (11,176 games)",
+    "development_history": "2024, 2025, 2026 (S12 GSP inc.parquet; closing lines lines.parquet)",
+    "development_current_season": "2027 GSP games (examined season, not a holdout) and the 2026-27 production game-contract population of MRD-P0 (154,495 frozen first-side offers, 11-21..12-03; examined, development only)",
+    "prospective": "first 600 2026-27 finals tipping after the GC1 shadow start, only if development passes"
+  },
+  "forecast_cutoff": "incumbent point-in-time predictions (knowable_at < cutoff) and production frozen PMFs; GC1 adds only the season-day and neutral flag, both known pregame",
+  "primary_metric": "dseM = (M - mu_M*)^2 - (M - mu_M)^2, date-block bootstrap (s14f_game.evaluate, unchanged)",
+  "gate": {
+    "G1_6": "s14f_game.evaluate(tag='gc1', primary='margin') criteria 1-6 exactly as registered for S14-FINAL (not weakened): 1 dseM UB<0 in 2024 and 2025; 2 dseT UB<=0.5; 3 CRPS points<=0 (2024, 2025, 2027); 4 ATS/OU Brier and ML log loss UB<=0.001 (2024, 2025); 5 2027 dseM and dseT points<=0; 6 protected subsets <=1.0",
+    "G7_production_contracts": "2026-27 production contracts (SPREAD, ALT_SPREAD, MONEYLINE, HOME/AWAY_TEAM_TOTAL, ALT team totals) repriced from the frozen PMFs: GC1 - incumbent Brier point <= 0 on SPREAD+ALT_SPREAD+MONEYLINE pooled, game-clustered UB <= 0.001; GC1 - market reported (superiority / inferiority / inconclusive), not gated",
+    "multiplicity": "single candidate (Holm x1)",
+    "minimum_meaningful_effect": "dseM <= -0.10 per game or ATS Brier <= -0.0005",
+    "pass": "G1-G6 all true and G7 true -> DEVELOPMENT_PASS (prospective shadow proposal; never priced before CONFIRMED and owner exact-SHA authorization)",
+    "fail": "any criterion false -> REJECTED_BY_REGISTERED_GATE; no re-specification, no amended strata, no re-fit (terminal stopping rule)"
+  },
+  "computational_budget": "one Droplet unit, 1 core, MemoryMax 1400M, no swap, runtime limit 30 min, outside production windows",
+  "seed": 20261204
+}
