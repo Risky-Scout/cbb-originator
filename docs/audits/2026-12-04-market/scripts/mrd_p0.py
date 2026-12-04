@@ -44,6 +44,26 @@ BASE = {"ALT_SPREAD": "SPREAD", "ALT_TOTAL": "GAME_TOTAL", "ALT_HOME_TEAM_TOTAL"
 FIRST_SIDE = {"MONEYLINE": "HOME", "SPREAD": "HOME", "GAME_TOTAL": "OVER", "HOME_TEAM_TOTAL": "OVER",
               "AWAY_TEAM_TOTAL": "OVER"}
 LOG = []
+ATTR = OUT + "/attribution/contract_attribution.parquet"
+FROZEN_LABEL = "cbb-v2-jm1-final-shadow-1.0.0"
+RELEASES = [("2026-10-01T00:00:00+00:00", "pre-0f82c51"), ("2026-12-02T01:07:00+00:00", "0f82c51"),
+            ("2026-12-03T21:46:56+00:00", "f6f0937")]
+CURRENT_SPEC = {"0f82c51", "f6f0937"}
+# player populations (MRD-A0): the baseline is production daily fit only; frozen opening artifacts are reference only
+POPULATIONS = {
+    "PRODUCTION_DAILY_FIT": lambda m: m["fit"] == "DAILY_WALK_FORWARD",
+    "CURRENT_SPEC_0f82c51_f6f0937": lambda m: (m["fit"] == "DAILY_WALK_FORWARD") & m["release_by_time"].isin(CURRENT_SPEC),
+    "REFERENCE_FROZEN_OPENING_ARTIFACTS": lambda m: m["fit"] == "FROZEN_OPENING_ARTIFACTS",
+}
+
+
+def release_at(t) -> str:
+    t = pd.Timestamp(t)
+    lab = RELEASES[0][1]
+    for start, name in RELEASES:
+        if t >= pd.Timestamp(start):
+            lab = name
+    return lab
 
 
 def log(*a):
@@ -231,6 +251,27 @@ def attribution(pm, pk, y, cl, day):
                            "w_market_ci": [float(x) for x in np.percentile(boot[:, 2], [2.5, 97.5])],
                            "bootstrap": int(len(boot))}
     return res
+
+
+def dispersion(pm, pk, y, cl, nb=400):
+    """MRD-A0 priority: calibration slope of model and market with clustered CIs, the model's logit spread relative to
+    the market (slope of logit pm on logit pk) and mean |p - 0.5| of each."""
+    lm, lk = logit(pm), logit(pk)
+    rng = np.random.default_rng(SEED + 60)
+    codes, inv = np.unique(cl, return_inverse=True)
+    rows_of = [np.flatnonzero(inv == k) for k in range(len(codes))]
+    bs = []
+    for _ in range(nb):
+        i = np.concatenate([rows_of[k] for k in rng.integers(0, len(codes), len(codes))])
+        bs.append([logistic(lm[i], y[i])[1], logistic(lk[i], y[i])[1], np.polyfit(lk[i], lm[i], 1)[0]])
+    bs = np.array(bs)
+    ci = lambda j: [float(x) for x in np.percentile(bs[:, j], [2.5, 97.5])]
+    return {"model_cal_slope": float(logistic(lm, y)[1]), "model_cal_slope_ci": ci(0),
+            "market_cal_slope": float(logistic(lk, y)[1]), "market_cal_slope_ci": ci(1),
+            "logit_model_on_market_slope": float(np.polyfit(lk, lm, 1)[0]), "logit_model_on_market_slope_ci": ci(2),
+            "sd_logit_model": float(lm.std()), "sd_logit_market": float(lk.std()),
+            "mean_abs_dev_model": float(np.abs(pm - 0.5).mean()), "mean_abs_dev_market": float(np.abs(pk - 0.5).mean()),
+            "corr_logit": float(np.corrcoef(lm, lk)[0, 1]), "bootstrap": nb}
 
 
 def tails(pm, pk, y, cl):
@@ -480,7 +521,17 @@ def load_player():
     m["pm"] = np.where(over, m["model_probability"], 1 - m["model_probability"])
     m["pk"] = np.where(over, m["fair_probability"], 1 - m["fair_probability"])
     m["pc"] = np.where(over, m["close_fair_probability"], 1 - m["close_fair_probability"])
-    m["family"] = np.where(m["model_version"].str.startswith("cbb-jm1-2026-27"), "PRODUCTION", m["model_version"])
+    # fit / release attribution from MRD-A0 (contract_attribution.parquet); rows graded after MRD-A0 are attributed
+    # with the same rules (model_version -> fit, prediction_as_of -> release) and flagged attribution_source=DERIVED
+    att = pd.read_parquet(ATTR, columns=["eval_key", "fit", "release_by_time", "engine_id", "receipt"])
+    m = m.merge(att, on="eval_key", how="left")
+    m["attribution_source"] = np.where(m["fit"].notna(), "MRD-A0", "DERIVED")
+    miss = m["fit"].isna()
+    m.loc[miss, "fit"] = m.loc[miss, "model_version"].map(
+        lambda v: "FROZEN_OPENING_ARTIFACTS" if v == FROZEN_LABEL else
+        ("DAILY_WALK_FORWARD" if str(v).startswith("cbb-jm1-2026-27-") else f"OTHER:{v}"))
+    m.loc[miss, "release_by_time"] = m.loc[miss, "prediction_as_of"].map(release_at)
+    m["family"] = m["fit"]
     m["lag_h"] = (pd.to_datetime(m["quote_received_at"], utc=True) -
                   pd.to_datetime(m["prediction_as_of"], utc=True)).dt.total_seconds() / 3600
     log("player rows", n0, "settled", len(m), "orientation mismatches", int((~m["orient_ok"]).sum()))
@@ -491,8 +542,12 @@ def player_pmf_check(m: pd.DataFrame):
     """Reprice settled contracts from ticks/<forecast_id>/pmfs.parquet; PIT/CRPS of the model PMF; pmf mean."""
     rec = []
     for fid, g in m.groupby("forecast_id"):
-        f = OPS + f"/ticks/{fid}/pmfs.parquet"
-        if not os.path.exists(f):
+        rc = g["receipt"].dropna()
+        f = (OPS + "/" + os.path.dirname(rc.iloc[0]) + "/pmfs.parquet") if len(rc) else None
+        if not f or not os.path.exists(f):
+            f = (OPS + f"/ticks/{fid}/pmfs.parquet" if str(fid).startswith("K")
+                 else (glob.glob(OPS + f"/forecasts/*/{fid}/pmfs.parquet") or [None])[0])
+        if not f or not os.path.exists(f):
             continue
         p = pd.read_parquet(f, columns=["game_id", "player_id", "stat", "support_min", "probabilities", "mean"])
         p = p.drop_duplicates(["game_id", "player_id", "stat"]).set_index(["game_id", "player_id", "stat"])
@@ -529,9 +584,12 @@ def player_section(m: pd.DataFrame, pm_chk: pd.DataFrame):
         "prediction_before_cutoff": int((pd.to_datetime(m["prediction_as_of"], utc=True) <
                                          pd.to_datetime(m["cutoff_utc"], utc=True)).sum()),
         "families": m["family"].value_counts().to_dict(), "books": m["book"].value_counts().to_dict(),
+        "attribution_source": m["attribution_source"].value_counts().to_dict(),
+        "fit_x_release": {f"{a}|{b}": int(n) for (a, b), n in m.groupby(["fit", "release_by_time"]).size().items()},
+        "populations": {k: int(f(m).sum()) for k, f in POPULATIONS.items()},
         "push_probability_nonzero": int((m["push_probability"] > 0).sum())}
-    for fam in ["PRODUCTION"] + [f for f in m["family"].unique() if f != "PRODUCTION"]:
-        F = m[(m["family"] == fam) & m["pk"].notna()]
+    for fam, sel in POPULATIONS.items():
+        F = m[sel(m) & m["pk"].notna()]
         if not len(F):
             continue
         out = {}
@@ -544,7 +602,7 @@ def player_section(m: pd.DataFrame, pm_chk: pd.DataFrame):
             cl, day = S["game_id"].to_numpy(), S["slate_date"].astype(str).to_numpy()
             blk = {"same_time": paired(pm, pk, y, cl), "model": forecaster_block(pm, y),
                    "market": forecaster_block(pk, y), "attribution": attribution(pm, pk, y, cl, day),
-                   "tails": tails(pm, pk, y, cl)}
+                   "tails": tails(pm, pk, y, cl), "dispersion": dispersion(pm, pk, y, cl)}
             C = S[S["pc"].notna()]
             if len(C) >= 30:
                 blk["closing"] = paired(C["pm"].to_numpy(), C["pc"].to_numpy(), C["y"].to_numpy(),
@@ -609,7 +667,7 @@ def player_section(m: pd.DataFrame, pm_chk: pd.DataFrame):
                     W.loc[q > qs, "game_id"].to_numpy())["d_brier"]
             out[stat] = blk
         res[fam] = out
-    O = m[m["actionable"] & m["pk"].notna()]
+    O = m[m["actionable"] & m["pk"].notna() & (m["fit"] == "DAILY_WALK_FORWARD")]
     res["official_actionable"] = paired(O["pm"].to_numpy(), O["pk"].to_numpy(), O["y"].to_numpy(),
                                         O["game_id"].to_numpy()) if len(O) >= 10 else {"n": int(len(O))}
     res["official_cbb_performance_rows"] = int(len(pd.read_parquet(OPS + "/performance/cbb_performance.parquet")))
@@ -639,7 +697,10 @@ def game_section(cand, best, finals, pmfs, close):
         "frozen_before_tip": int((pd.to_datetime(cand["frozen_at"], utc=True) <
                                   pd.to_datetime(cand["scheduled_tip_utc"], utc=True)).sum()),
         "slates": [str(cand["slate_date"].min()), str(cand["slate_date"].max())],
-        "books": cand["book"].value_counts().to_dict()}
+        "books": cand["book"].value_counts().to_dict(),
+        "game_model_versions": cand["game_model_version"].astype(str).value_counts().to_dict()}
+    cand["release_by_time"] = [release_at(pmfs[s][1]["prediction_as_of"]) for s in cand["pmf_sha256"]]
+    res["authentication"]["release_by_time"] = cand["release_by_time"].value_counts().to_dict()
     cand["b"] = cand["market_type"].map(base)
     cand["alt"] = cand["market_type"].str.startswith("ALT_")
     # full population per market type; per-game-market equal weights reported as a sensitivity
@@ -656,6 +717,16 @@ def game_section(cand, best, finals, pmfs, close):
             {"d": w * (brier(pm, y) - brier(pk, y)), "n": w}, cl, lambda s: s["d"] / s["n"], seed=SEED + 50)
         full[key] = blk
     res["full_population"] = full
+    rel = {}
+    for lab, S in [("CURRENT_SPEC_0f82c51_f6f0937", cand[cand["release_by_time"].isin(CURRENT_SPEC)]),
+                   ("pre-0f82c51", cand[cand["release_by_time"] == "pre-0f82c51"])]:
+        sub = {}
+        for key, T in [("ALL", S)] + [(k, g) for k, g in S.groupby("market_type")]:
+            if len(T) >= 30:
+                pm, pk, y, cl = T["model_p"].to_numpy(), T["fair_p"].to_numpy(), T["y"].to_numpy(), T["game_id"].to_numpy()
+                sub[key] = {"same_time": paired(pm, pk, y, cl), "dispersion": dispersion(pm, pk, y, cl, nb=200)}
+        rel[lab] = sub
+    res["by_release"] = rel
     # official selections (best per market type)
     bo = best.join(finals[["hp", "ap"]], on="game_id")
     bo = bo[bo["hp"].notna() & bo["fair_p"].notna()].copy()
@@ -773,14 +844,16 @@ def margin_section(cand, finals, pmfs, close):
         strata = {}
         H = H.assign(abs_mu=H[mk].abs() if tgt == "margin" else H[mu])
         qs = H["abs_mu"].quantile([1 / 3, 2 / 3]).to_numpy()
+        _d = sorted(H["slate_date"].astype(str))
+        dmed = _d[len(_d) // 2]
         defs = {"mismatch_low": H["abs_mu"] <= qs[0], "mismatch_mid": (H["abs_mu"] > qs[0]) & (H["abs_mu"] <= qs[1]),
                 "mismatch_high": H["abs_mu"] > qs[1], "neutral": H["neutral"], "home_venue": ~H["neutral"],
                 "conference": H["conference"] == True, "nonconference": H["conference"] == False,
                 "early_gp_lt6": H["gp_min"] < 6, "gp_ge6": H["gp_min"] >= 6,
                 "availability_delta": H["avail_delta"] > 0, "no_availability_delta": H["avail_delta"] == 0,
                 "horizon_le3h": H["horizon_h"] <= 3, "horizon_gt3h": H["horizon_h"] > 3,
-                "first_half_dates": H["slate_date"] <= H["slate_date"].median(),
-                "second_half_dates": H["slate_date"] > H["slate_date"].median()}
+                "first_half_dates": H["slate_date"].astype(str) <= dmed,
+                "second_half_dates": H["slate_date"].astype(str) > dmed}
         for lab, mm in defs.items():
             S = H[mm]
             if len(S) >= 25:
@@ -863,6 +936,12 @@ def counterfactual(cand, G, pmfs):
 def main():
     os.makedirs(OUT, exist_ok=True)
     t0 = time.time()
+    if os.environ.get("MRD_ONLY") == "player":          # smoke test of the player path (writes to $MRD_OUT)
+        pl = load_player()
+        R = {"player": player_section(pl, player_pmf_check(pl))[0], "log": LOG, "bootstrap": B}
+        json.dump(R, open(OUT + "/mrd_p0_player_smoke.json", "w"), indent=1, default=float)
+        log("player smoke done", round(time.time() - t0))
+        return
     finals, db = finals_and_conf()
     cand, best = load_game_evals()
     log("game candidates (first side, eligible)", len(cand), "official", len(best))
