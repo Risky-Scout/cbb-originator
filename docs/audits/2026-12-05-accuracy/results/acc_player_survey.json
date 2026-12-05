@@ -1,0 +1,495 @@
+{
+ "population": "PRODUCTION_DAILY_FIT last pre-cutoff run",
+ "rows": 46562,
+ "games": 1013,
+ "players": 8108,
+ "unprojected_played": 568,
+ "by": {
+  "ALL": {
+   "rows": 46562,
+   "played": 20871,
+   "games": 1013,
+   "players": 8108,
+   "participation_bias(played-p)": [
+    -0.0152,
+    -0.0195,
+    -0.0113
+   ],
+   "min_bias_c(min-mu)": [
+    -0.0338,
+    -0.1209,
+    0.0451
+   ],
+   "min_mae_c": 5.1,
+   "pts_bias_c(pts-PTS_mu)": [
+    -0.0052,
+    -0.0674,
+    0.0525
+   ],
+   "pts_per_min_ratio(real/pred)": [
+    1.0036,
+    0.9963,
+    1.0115
+   ],
+   "pts_given_minutes_bias": [
+    0.0435,
+    -0.0203,
+    0.1127
+   ]
+  },
+  "tier=TOP5": {
+   "rows": 10107,
+   "played": 8495,
+   "games": 1013,
+   "players": 2454,
+   "participation_bias(played-p)": [
+    -0.0087,
+    -0.0139,
+    -0.0036
+   ],
+   "min_bias_c(min-mu)": [
+    -0.0212,
+    -0.205,
+    0.151
+   ],
+   "min_mae_c": 5.03,
+   "pts_bias_c(pts-PTS_mu)": [
+    0.2356,
+    0.1078,
+    0.3705
+   ],
+   "pts_per_min_ratio(real/pred)": [
+    1.0232,
+    1.013,
+    1.034
+   ],
+   "pts_given_minutes_bias": [
+    0.2368,
+    0.1282,
+    0.3443
+   ]
+  },
+  "tier=ROT6_8": {
+   "rows": 6056,
+   "played": 4906,
+   "games": 1013,
+   "players": 2117,
+   "participation_bias(played-p)": [
+    0.0027,
+    -0.0036,
+    0.0093
+   ],
+   "min_bias_c(min-mu)": [
+    0.108,
+    -0.0594,
+    0.2779
+   ],
+   "min_mae_c": 5.41,
+   "pts_bias_c(pts-PTS_mu)": [
+    -0.083,
+    -0.226,
+    0.0411
+   ],
+   "pts_per_min_ratio(real/pred)": [
+    0.9831,
+    0.9673,
+    1.003
+   ],
+   "pts_given_minutes_bias": [
+    -0.1257,
+    -0.2389,
+    -0.0069
+   ]
+  },
+  "tier=BENCH9P": {
+   "rows": 30399,
+   "played": 7470,
+   "games": 1013,
+   "players": 6203,
+   "participation_bias(played-p)": [
+    -0.021,
+    -0.0261,
+    -0.0154
+   ],
+   "min_bias_c(min-mu)": [
+    -0.1411,
+    -0.3073,
+    0.0343
+   ],
+   "min_mae_c": 4.96,
+   "pts_bias_c(pts-PTS_mu)": [
+    -0.2279,
+    -0.3232,
+    -0.1306
+   ],
+   "pts_per_min_ratio(real/pred)": [
+    0.9726,
+    0.9557,
+    0.9926
+   ],
+   "pts_given_minutes_bias": [
+    -0.1182,
+    -0.218,
+    -0.0211
+   ]
+  },
+  "tier=NO_RANK": {
+   "rows": 0,
+   "played": 0,
+   "games": 0,
+   "players": 0
+  },
+  "cold=COLD_EARLY_SEASON": {
+   "rows": 20673,
+   "played": 2225,
+   "games": 1013,
+   "players": 5189,
+   "participation_bias(played-p)": [
+    -0.0147,
+    -0.021,
+    -0.0082
+   ],
+   "min_bias_c(min-mu)": [
+    -0.1609,
+    -0.4483,
+    0.151
+   ],
+   "min_mae_c": 5.33,
+   "pts_bias_c(pts-PTS_mu)": [
+    -0.0836,
+    -0.2821,
+    0.1322
+   ],
+   "pts_per_min_ratio(real/pred)": [
+    1.0153,
+    0.983,
+    1.0478
+   ],
+   "pts_given_minutes_bias": [
+    0.0997,
+    -0.0984,
+    0.3299
+   ]
+  },
+  "cold=COLD_NO_HISTORY": {
+   "rows": 1076,
+   "played": 133,
+   "games": 599,
+   "players": 341,
+   "participation_bias(played-p)": [
+    0.0119,
+    -0.0048,
+    0.0312
+   ],
+   "min_bias_c(min-mu)": [
+    -1.3183,
+    -2.7087,
+    0.2033
+   ],
+   "min_mae_c": 7.01,
+   "pts_bias_c(pts-PTS_mu)": [
+    -0.3768,
+    -1.2388,
+    0.5122
+   ],
+   "pts_per_min_ratio(real/pred)": [
+    1.085,
+    0.9587,
+    1.2162
+   ],
+   "pts_given_minutes_bias": [
+    0.5061,
+    -0.2634,
+    1.3029
+   ]
+  },
+  "cold=COLD_TRANSFER_IN": {
+   "rows": 1828,
+   "played": 1089,
+   "games": 653,
+   "players": 1038,
+   "participation_bias(played-p)": [
+    -0.0178,
+    -0.0365,
+    -0.0003
+   ],
+   "min_bias_c(min-mu)": [
+    -0.0507,
+    -0.5417,
+    0.4135
+   ],
+   "min_mae_c": 6.12,
+   "pts_bias_c(pts-PTS_mu)": [
+    0.2189,
+    -0.1152,
+    0.5706
+   ],
+   "pts_per_min_ratio(real/pred)": [
+    1.0385,
+    0.9992,
+    1.0782
+   ],
+   "pts_given_minutes_bias": [
+    0.3149,
+    0.0151,
+    0.6104
+   ]
+  },
+  "cold=WARM": {
+   "rows": 22985,
+   "played": 17424,
+   "games": 928,
+   "players": 4519,
+   "participation_bias(played-p)": [
+    -0.0168,
+    -0.0219,
+    -0.0122
+   ],
+   "min_bias_c(min-mu)": [
+    -0.0067,
+    -0.0866,
+    0.0872
+   ],
+   "min_mae_c": 4.99,
+   "pts_bias_c(pts-PTS_mu)": [
+    -0.0063,
+    -0.0785,
+    0.0668
+   ],
+   "pts_per_min_ratio(real/pred)": [
+    1.0004,
+    0.9927,
+    1.0081
+   ],
+   "pts_given_minutes_bias": [
+    0.0201,
+    -0.0467,
+    0.0875
+   ]
+  },
+  "hist=APP0": {
+   "rows": 41428,
+   "played": 17463,
+   "games": 1013,
+   "players": 8092,
+   "participation_bias(played-p)": [
+    -0.0146,
+    -0.0188,
+    -0.0105
+   ],
+   "min_bias_c(min-mu)": [
+    -0.0109,
+    -0.1116,
+    0.0853
+   ],
+   "min_mae_c": 5.16,
+   "pts_bias_c(pts-PTS_mu)": [
+    -0.0062,
+    -0.0753,
+    0.0743
+   ],
+   "pts_per_min_ratio(real/pred)": [
+    1.0031,
+    0.9946,
+    1.011
+   ],
+   "pts_given_minutes_bias": [
+    0.0365,
+    -0.0327,
+    0.1061
+   ]
+  },
+  "hist=APP1_3": {
+   "rows": 911,
+   "played": 224,
+   "games": 164,
+   "players": 810,
+   "participation_bias(played-p)": [
+    -0.0099,
+    -0.0485,
+    0.0306
+   ],
+   "min_bias_c(min-mu)": [
+    1.0694,
+    0.3327,
+    1.8075
+   ],
+   "min_mae_c": 3.92,
+   "pts_bias_c(pts-PTS_mu)": [
+    0.4141,
+    -0.0474,
+    0.9328
+   ],
+   "pts_per_min_ratio(real/pred)": [
+    1.0292,
+    0.8924,
+    1.2061
+   ],
+   "pts_given_minutes_bias": [
+    0.1891,
+    -0.5026,
+    0.9531
+   ]
+  },
+  "hist=APP4P": {
+   "rows": 4223,
+   "played": 3184,
+   "games": 165,
+   "players": 3584,
+   "participation_bias(played-p)": [
+    -0.0224,
+    -0.0334,
+    -0.0118
+   ],
+   "min_bias_c(min-mu)": [
+    -0.237,
+    -0.4011,
+    -0.0537
+   ],
+   "min_mae_c": 4.86,
+   "pts_bias_c(pts-PTS_mu)": [
+    -0.029,
+    -0.1941,
+    0.1194
+   ],
+   "pts_per_min_ratio(real/pred)": [
+    1.0061,
+    0.9871,
+    1.0272
+   ],
+   "pts_given_minutes_bias": [
+    0.0754,
+    -0.0709,
+    0.2464
+   ]
+  },
+  "teammate_absent": {
+   "rows": 625,
+   "played": 342,
+   "games": 34,
+   "players": 443,
+   "participation_bias(played-p)": [
+    -0.003,
+    -0.0332,
+    0.0271
+   ],
+   "min_bias_c(min-mu)": [
+    0.1721,
+    -0.4035,
+    0.8432
+   ],
+   "min_mae_c": 4.79,
+   "pts_bias_c(pts-PTS_mu)": [
+    0.3942,
+    -0.0046,
+    0.83
+   ],
+   "pts_per_min_ratio(real/pred)": [
+    1.0462,
+    0.9921,
+    1.1036
+   ],
+   "pts_given_minutes_bias": [
+    0.4288,
+    0.0072,
+    0.8612
+   ]
+  },
+  "teammate_absent&ROT6_8": {
+   "rows": 87,
+   "played": 76,
+   "games": 34,
+   "players": 74,
+   "participation_bias(played-p)": [
+    0.04,
+    -0.0066,
+    0.0767
+   ],
+   "min_bias_c(min-mu)": [
+    0.6191,
+    -0.435,
+    1.698
+   ],
+   "min_mae_c": 5.07,
+   "pts_bias_c(pts-PTS_mu)": [
+    0.4937,
+    -0.5017,
+    1.5955
+   ],
+   "pts_per_min_ratio(real/pred)": [
+    1.0427,
+    0.9018,
+    1.1798
+   ],
+   "pts_given_minutes_bias": [
+    0.3292,
+    -0.727,
+    1.4104
+   ]
+  },
+  "no_absent": {
+   "rows": 45937,
+   "played": 20529,
+   "games": 1013,
+   "players": 8108,
+   "participation_bias(played-p)": [
+    -0.0154,
+    -0.0194,
+    -0.0111
+   ],
+   "min_bias_c(min-mu)": [
+    -0.0372,
+    -0.1137,
+    0.0525
+   ],
+   "min_mae_c": 5.1,
+   "pts_bias_c(pts-PTS_mu)": [
+    -0.0118,
+    -0.0717,
+    0.0532
+   ],
+   "pts_per_min_ratio(real/pred)": [
+    1.0028,
+    0.9952,
+    1.0106
+   ],
+   "pts_given_minutes_bias": [
+    0.0372,
+    -0.0225,
+    0.0958
+   ]
+  },
+  "ROT6_8&no_absent": {
+   "rows": 5969,
+   "played": 4830,
+   "games": 1013,
+   "players": 2099,
+   "participation_bias(played-p)": [
+    0.0021,
+    -0.004,
+    0.0078
+   ],
+   "min_bias_c(min-mu)": [
+    0.0999,
+    -0.0779,
+    0.2945
+   ],
+   "min_mae_c": 5.42,
+   "pts_bias_c(pts-PTS_mu)": [
+    -0.0921,
+    -0.234,
+    0.062
+   ],
+   "pts_per_min_ratio(real/pred)": [
+    0.982,
+    0.9648,
+    0.999
+   ],
+   "pts_given_minutes_bias": [
+    -0.1328,
+    -0.2409,
+    -0.0071
+   ]
+  }
+ }
+}
