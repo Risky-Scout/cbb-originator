@@ -1,0 +1,61 @@
+{
+ "id": "CBB-FT0-20261205",
+ "title": "Full-game team strength (turnover / carryover) diagnostic and challenger gate; player starter-report and unmatched-player audits",
+ "declared_utc": "2026-12-05T09:20Z",
+ "declared_before": "any outcome slice by turnover, continuity, prior strength, transfer competition change or games-played bin was opened in this pass. Only coverage counts and the outcome-free feature rebuild (scripts/ft_features.py) had run.",
+ "baseline": {
+  "branch": "research/s14-20261202",
+  "evidence_start": "96ba727",
+  "live_release": "f6f0937397f3eeaeaa3f59bdcb71d91c10eb3a58 (verified on the Droplet 2026-12-05 08:43Z)",
+  "rollback": "0f82c512b682568e71f6d63411d1c81bd3501ec8",
+  "game_model": "cbb-game-model-1.3.0, game_model.json sha256 eb3ef04aeb30..., params_sha256 ba8cc783eb33",
+  "ratings_params": {"tau_days": 150, "lam_off": 5, "lam_def": 5, "lam_pace": 2, "rho_carry": 1.0, "lam_league": 10, "carry_level": 0.6, "carry_pace": 0.6},
+  "prior_2027": "ratings_prior_2027_tp1p.parquet sha256 e2c7494ad879... (state TR-e2c7494ad87941ff), 368 teams, 364 TP1P, 4 carryover fallback"
+ },
+ "forecast_populations": {
+  "F2024": "historical replay of the intended specification: data/qa/large/game_20261125/g1_TP1P_walk.parquet season 2024 (sha256 71fc997cb60f97b1...), TP1P prior injected into the canonical chain, production rating params, refit at walkforward.config.refit_cutoff(d) for every game day. Previously examined in aggregate (TP1 report); turnover slices unopened.",
+  "F2025": "same file, season 2025.",
+  "P2027": "real production forecasts: the last ops/forecasts/<day>/<snap>/game_pmfs.parquet row per game with prediction_as_of <= cutoff_utc; model_margin; split by model_version (1.0.0 = pre-TP1P prior; 1.2.0 / 1.3.0 = TP1P prior). Examined slates = development evidence.",
+  "R2027": "historical replay of the intended specification for 2026-27 games through 2026-11-24: g1_TP1P_walk season 2027. Kept separate from P2027.",
+  "roster_point_in_time": "F2024/F2025 roster membership comes from lockbox core.rosters (season rosters; may include a few mid-season additions; not independently verified as known pre-season). 2027 sealed prior uses the 2026-11-12 CBBD pull (no longer stored); the diagnostic table uses the 2026-11-08 pull (production evidence cache)."
+ },
+ "definitions": {
+  "margin": "home points minus away points, final score including overtime; a home spread of -5 = market-implied home margin +5",
+  "residual": "actual margin minus predicted margin",
+  "continuity": "RET = prior-season minutes of players on this season's roster who played for the same team / team prior-season minutes (Starter Pack player-season stats; ft_features.py)",
+  "turnover": "T = 1 - RET (per team); home-minus-away contrast dT = T_home - T_away",
+  "prior_strength": "x0 = internal season-final strength (off - def) of season s-1 from the canonical chain, centred by its season mean over D-I teams in the table",
+  "games_before_tip": "per team, D-I-vs-D-I games completed before the game day in the same frame; bins by the game's minimum over the two teams: 0-3 (upcoming games 1-4), 4-7 (5-8), 8-14 (9-15), 15+ (16+)"
+ },
+ "primary_contrast": {
+  "per_team": "z = (x0 - mean x0) / 10 * T   (prior strength in 10-point units x turnover)",
+  "per_game": "dz = z_home - z_away",
+  "estimand": "slope b of residual on dz, OLS with intercept, one observation per game, equal weights",
+  "population": "games whose minimum games-before-tip is 0-7 (bins 0-3 and 4-7); both teams with RET and x0",
+  "expected_direction": "b < 0: excessive carryover (a previously strong team with high turnover is over-rated; a previously weak one under-rated). The sign reverses with prior strength by construction.",
+  "development_fold": "F2024",
+  "evaluation_fold": "F2025",
+  "practical_threshold": "|b| x SD(dz) >= 1.0 margin point in the primary population (equivalently an in-sample MSE reduction >= 1.0 point^2 from a correction b*dz)",
+  "uncertainty": "paired 95% percentile interval, B = 2000, resampling ISO-week date blocks of game_date_et (all games of a block together)",
+  "influence": "leave-one-team-out (max |change in b|), leave-one-week-out (max |change in b|); a result driven by one team or one week does not count"
+ },
+ "update_rate_diagnostic": "the same slope by games-before-tip bin (0-3, 4-7, 8-14, 15+). An effect that decays as games accumulate points to the prior value; one that persists points to strength precision (lam_off / lam_def / tau_days).",
+ "decision_rules": {
+  "turnover_qualifies": "all of: (1) b has the same sign in F2024 and F2025 with both 95% intervals excluding 0; (2) |b| x SD(dz) >= 1.0 in both; (3) P2027 TP1P-served point estimate has the same sign (no interval requirement; development only); (4) influence checks pass; (5) the serving calculation exposes a correctable input or weighting (prior value: the x0 x RET term of TP1P; precision: lam / tau). Then fit at most one challenger under a separately committed specification.",
+  "turnover_adequately_negative": "both F2024 and F2025 intervals for |b| x SD(dz) lie inside (-1.0, +1.0). Only then may the shot-conversion alternative be considered, and only if it meets its own entry conditions (point-in-time box scores, estimator materially different from S13 T3, development evidence of over-reaction after unusual 3P% / FT%).",
+  "inconclusive": "anything else: no challenger; neither branch opens.",
+  "budget": "at most one game challenger fitted in this pass; once fitted the budget is spent whatever its result."
+ },
+ "market_comparison": {
+  "primary": "P2027: same-time no-vig main spread from the frozen evaluation (GAME_CANDIDATE_OFFERS SPREAD rows with |fair_p - 0.5| < 0.06, median line per game; one observation per game). (i) slope of (market margin - model margin) on dz; (ii) paired squared-error difference model - market overall and by dz tercile.",
+  "secondary": "closing line where stored (production close quote); historical folds: CBBD stored close (DraftKings preferred) and opening line as the earlier-time proxy, labelled as such.",
+  "denominators": "outcome scoring uses every settled game; market-matched denominators are reported separately."
+ },
+ "supporting_breakdowns": ["conference vs nonconference", "venue (home / neutral)", "transfer competition change (TVd terciles)", "RET terciles and |dT| terciles", "signed bias, MAE, RMSE per bin", "fallback (non-TP1P) teams", "unique teams / games / dates"],
+ "exclusions": ["half markets", "publication changes", "new injury / usage adjustments", "repeat tests of S/L penalties or home-court advantage", "interim performance of T1C, TR, P4R, P4R5C (health / counts only)"],
+ "player": {
+  "starters": "for each authorized source separately (RotoWire news, RotoWire lineup card; advanced lineups only if entitled), pair the report available by the decision cutoff with the incumbent starter probability at the same forecast opportunity; actual starter flag joined after the game as the label. A starter-calibration fit is authorized only if an exact incumbent starter prediction, point-in-time source coverage and an independent chronological evaluation exist; otherwise record the missing field and stop.",
+  "unmatched": "reproduce the 568 played player-games of the frozen 12-04 cohort with acc_player.py logic; classify each row by the first missing link (roster -> provider/canonical id -> forecast input -> priced distribution -> export); reconcile rows and minutes to the original population."
+ },
+ "write_scope": "docs/audits/2026-12-05-fullgame/ (repo), qa/s14-20261202/ft/ (Droplet), session scratch. Production, immutable forecasts, lockboxes, other models, website files and permissions are read-only."
+}
