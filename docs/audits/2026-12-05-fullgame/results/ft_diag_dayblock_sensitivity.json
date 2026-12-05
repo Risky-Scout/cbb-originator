@@ -1,0 +1,1744 @@
+{
+ "protocol": "PROTOCOL_FT0.json @69f75a1",
+ "fallback_teams_2027": [
+  "T-7ce5fa90a3f67993",
+  "T-a47337d7456db14d",
+  "T-e5f5eb1cef1ba420",
+  "T-ea54c16a5ac1bb32"
+ ],
+ "coverage": {
+  "F2024_games": 5719,
+  "F2025_games": 5753,
+  "R2027_games": 986,
+  "F_missing_dz": {
+   "2024": 29,
+   "2025": 58,
+   "2027": 5
+  },
+  "P2027_settled": 637,
+  "P2027_missing_dz": 3,
+  "P2027_by_version": {
+   "cbb-game-model-1.0.0": 318,
+   "cbb-game-model-1.3.0": 165,
+   "cbb-game-model-1.2.0": 154
+  }
+ },
+ "F2024": {
+  "all_eligible": {
+   "games": 5690,
+   "teams": 361,
+   "dates": 148,
+   "blocks": 148,
+   "bias": -0.284,
+   "mae": 8.948,
+   "rmse": 11.312
+  },
+  "primary": {
+   "games": 1539,
+   "teams": 361,
+   "dates": 47,
+   "blocks": 47,
+   "bias": -0.098,
+   "mae": 9.196,
+   "rmse": 11.746,
+   "b": -0.619,
+   "b_ci": [
+    -1.721,
+    0.398
+   ],
+   "sd_dz": 0.8483,
+   "effect_pts_per_sd": -0.525,
+   "effect_ci": [
+    -1.46,
+    0.338
+   ],
+   "loo_team_max_abs_change": 0.143,
+   "loo_week_max_abs_change": 0.396
+  },
+  "by_games_before_tip": {
+   "0-3": {
+    "games": 783,
+    "teams": 361,
+    "dates": 24,
+    "blocks": 24,
+    "bias": -0.197,
+    "mae": 9.172,
+    "rmse": 11.786,
+    "b": -0.097,
+    "b_ci": [
+     -1.603,
+     0.945
+    ],
+    "effect_pts_per_sd": -0.084
+   },
+   "4-7": {
+    "games": 756,
+    "teams": 361,
+    "dates": 35,
+    "blocks": 35,
+    "bias": 0.005,
+    "mae": 9.221,
+    "rmse": 11.704,
+    "b": -1.201,
+    "b_ci": [
+     -2.519,
+     0.153
+    ],
+    "effect_pts_per_sd": -0.986
+   },
+   "8-14": {
+    "games": 1250,
+    "teams": 361,
+    "dates": 52,
+    "blocks": 52,
+    "bias": -0.278,
+    "mae": 8.861,
+    "rmse": 11.21,
+    "b": -0.368,
+    "b_ci": [
+     -1.153,
+     0.352
+    ],
+    "effect_pts_per_sd": -0.289
+   },
+   "15+": {
+    "games": 2901,
+    "teams": 361,
+    "dates": 87,
+    "blocks": 87,
+    "bias": -0.385,
+    "mae": 8.854,
+    "rmse": 11.119,
+    "b": 0.128,
+    "b_ci": [
+     -0.496,
+     0.774
+    ],
+    "effect_pts_per_sd": 0.087
+   }
+  },
+  "supporting_primary_pop": {
+   "conference": {
+    "games": 58,
+    "teams": 73,
+    "dates": 10,
+    "blocks": 10,
+    "bias": -2.117,
+    "mae": 10.366,
+    "rmse": 12.494,
+    "b": -1.935
+   },
+   "nonconference": {
+    "games": 1481,
+    "teams": 361,
+    "dates": 47,
+    "blocks": 47,
+    "bias": -0.019,
+    "mae": 9.15,
+    "rmse": 11.716,
+    "b": -0.627
+   },
+   "neutral": {
+    "games": 321,
+    "teams": 276,
+    "dates": 27,
+    "blocks": 27,
+    "bias": 0.64,
+    "mae": 8.902,
+    "rmse": 11.53,
+    "b": -2.037
+   },
+   "home_venue": {
+    "games": 1218,
+    "teams": 361,
+    "dates": 46,
+    "blocks": 46,
+    "bias": -0.293,
+    "mae": 9.274,
+    "rmse": 11.802,
+    "b": -0.308
+   },
+   "dT_tercile": {
+    "low": {
+     "games": 513,
+     "teams": 348,
+     "dates": 45,
+     "blocks": 45,
+     "bias": 0.626,
+     "mae": 9.505,
+     "rmse": 11.883,
+     "mean_resid": 0.626,
+     "mean_x": -0.297
+    },
+    "mid": {
+     "games": 513,
+     "teams": 318,
+     "dates": 45,
+     "blocks": 45,
+     "bias": -0.131,
+     "mae": 8.639,
+     "rmse": 11.513,
+     "mean_resid": -0.131,
+     "mean_x": 0.004
+    },
+    "high": {
+     "games": 513,
+     "teams": 345,
+     "dates": 44,
+     "blocks": 44,
+     "bias": -0.789,
+     "mae": 9.444,
+     "rmse": 11.838,
+     "mean_resid": -0.789,
+     "mean_x": 0.308
+    }
+   },
+   "dz_tercile": {
+    "low": {
+     "games": 513,
+     "teams": 350,
+     "dates": 45,
+     "blocks": 45,
+     "bias": 0.724,
+     "mae": 8.753,
+     "rmse": 11.154,
+     "mean_resid": 0.724,
+     "mean_x": -0.492
+    },
+    "mid": {
+     "games": 513,
+     "teams": 324,
+     "dates": 42,
+     "blocks": 42,
+     "bias": -0.539,
+     "mae": 9.383,
+     "rmse": 11.909,
+     "mean_resid": -0.539,
+     "mean_x": 0.312
+    },
+    "high": {
+     "games": 513,
+     "teams": 341,
+     "dates": 43,
+     "blocks": 43,
+     "bias": -0.48,
+     "mae": 9.453,
+     "rmse": 12.151,
+     "mean_resid": -0.48,
+     "mean_x": 1.341
+    }
+   },
+   "TVd_diff_tercile": {
+    "low": {
+     "games": 513,
+     "teams": 343,
+     "dates": 43,
+     "blocks": 43,
+     "bias": -0.108,
+     "mae": 8.985,
+     "rmse": 11.58,
+     "mean_resid": -0.108
+    },
+    "mid": {
+     "games": 513,
+     "teams": 296,
+     "dates": 45,
+     "blocks": 45,
+     "bias": -0.284,
+     "mae": 9.002,
+     "rmse": 11.414,
+     "mean_resid": -0.284
+    },
+    "high": {
+     "games": 513,
+     "teams": 335,
+     "dates": 42,
+     "blocks": 42,
+     "bias": 0.098,
+     "mae": 9.601,
+     "rmse": 12.227,
+     "mean_resid": 0.098
+    }
+   },
+   "abs_dT_tercile_rmse": {
+    "low": {
+     "games": 513,
+     "teams": 318,
+     "dates": 45,
+     "blocks": 45,
+     "bias": -0.131,
+     "mae": 8.639,
+     "rmse": 11.513
+    },
+    "mid": {
+     "games": 513,
+     "teams": 341,
+     "dates": 44,
+     "blocks": 44,
+     "bias": 0.047,
+     "mae": 9.49,
+     "rmse": 11.822
+    },
+    "high": {
+     "games": 513,
+     "teams": 328,
+     "dates": 43,
+     "blocks": 43,
+     "bias": -0.211,
+     "mae": 9.459,
+     "rmse": 11.899
+    }
+   }
+  },
+  "market": {
+   "matched_games_all": 5271,
+   "matched_primary": 1405,
+   "rmse_model_all": 11.342,
+   "rmse_market_all": 11.183,
+   "dse_all": 3.593,
+   "dse_all_ci": [
+    2.278,
+    4.896
+   ],
+   "gap_slope_on_dz_primary": -0.394,
+   "gap_slope_ci": [
+    -0.564,
+    -0.247
+   ],
+   "dse_primary": 5.887,
+   "dse_by_dz_tercile": {
+    "low": {
+     "games": 469,
+     "dse": 5.13,
+     "mean_gap": -0.28
+    },
+    "mid": {
+     "games": 468,
+     "dse": 3.25,
+     "mean_gap": -0.75
+    },
+    "high": {
+     "games": 468,
+     "dse": 9.29,
+     "mean_gap": -1.14
+    }
+   },
+   "resid_slope_matched_primary": -0.555
+  }
+ },
+ "F2025": {
+  "all_eligible": {
+   "games": 5695,
+   "teams": 362,
+   "dates": 150,
+   "blocks": 150,
+   "bias": 0.123,
+   "mae": 8.984,
+   "rmse": 11.421
+  },
+  "primary": {
+   "games": 1537,
+   "teams": 362,
+   "dates": 51,
+   "blocks": 51,
+   "bias": 0.191,
+   "mae": 9.617,
+   "rmse": 12.185,
+   "b": -0.04,
+   "b_ci": [
+    -0.556,
+    0.526
+   ],
+   "sd_dz": 0.9778,
+   "effect_pts_per_sd": -0.039,
+   "effect_ci": [
+    -0.544,
+    0.515
+   ],
+   "loo_team_max_abs_change": 0.138,
+   "loo_week_max_abs_change": 0.115
+  },
+  "by_games_before_tip": {
+   "0-3": {
+    "games": 799,
+    "teams": 362,
+    "dates": 26,
+    "blocks": 26,
+    "bias": -0.077,
+    "mae": 9.624,
+    "rmse": 12.152,
+    "b": -0.085,
+    "b_ci": [
+     -1.014,
+     0.723
+    ],
+    "effect_pts_per_sd": -0.084
+   },
+   "4-7": {
+    "games": 738,
+    "teams": 362,
+    "dates": 39,
+    "blocks": 39,
+    "bias": 0.482,
+    "mae": 9.609,
+    "rmse": 12.221,
+    "b": 0.097,
+    "b_ci": [
+     -0.725,
+     1.065
+    ],
+    "effect_pts_per_sd": 0.092
+   },
+   "8-14": {
+    "games": 1236,
+    "teams": 362,
+    "dates": 52,
+    "blocks": 52,
+    "bias": -0.1,
+    "mae": 8.778,
+    "rmse": 11.266,
+    "b": -0.101,
+    "b_ci": [
+     -0.728,
+     0.608
+    ],
+    "effect_pts_per_sd": -0.09
+   },
+   "15+": {
+    "games": 2922,
+    "teams": 362,
+    "dates": 90,
+    "blocks": 90,
+    "bias": 0.181,
+    "mae": 8.737,
+    "rmse": 11.066,
+    "b": -0.479,
+    "b_ci": [
+     -1.069,
+     0.057
+    ],
+    "effect_pts_per_sd": -0.365
+   }
+  },
+  "supporting_primary_pop": {
+   "conference": {
+    "games": 50,
+    "teams": 78,
+    "dates": 9,
+    "blocks": 9,
+    "bias": -1.173,
+    "mae": 10.434,
+    "rmse": 13.668,
+    "b": -1.238
+   },
+   "nonconference": {
+    "games": 1487,
+    "teams": 362,
+    "dates": 50,
+    "blocks": 50,
+    "bias": 0.237,
+    "mae": 9.589,
+    "rmse": 12.132,
+    "b": -0.045
+   },
+   "neutral": {
+    "games": 316,
+    "teams": 271,
+    "dates": 29,
+    "blocks": 29,
+    "bias": 0.937,
+    "mae": 9.262,
+    "rmse": 11.602,
+    "b": -1.109
+   },
+   "home_venue": {
+    "games": 1221,
+    "teams": 362,
+    "dates": 49,
+    "blocks": 49,
+    "bias": -0.002,
+    "mae": 9.709,
+    "rmse": 12.331,
+    "b": 0.218
+   },
+   "dT_tercile": {
+    "low": {
+     "games": 513,
+     "teams": 340,
+     "dates": 47,
+     "blocks": 47,
+     "bias": 0.367,
+     "mae": 9.446,
+     "rmse": 11.917,
+     "mean_resid": 0.367,
+     "mean_x": -0.314
+    },
+    "mid": {
+     "games": 512,
+     "teams": 333,
+     "dates": 45,
+     "blocks": 45,
+     "bias": 0.377,
+     "mae": 9.607,
+     "rmse": 12.265,
+     "mean_resid": 0.377,
+     "mean_x": -0.005
+    },
+    "high": {
+     "games": 512,
+     "teams": 345,
+     "dates": 45,
+     "blocks": 45,
+     "bias": -0.172,
+     "mae": 9.799,
+     "rmse": 12.369,
+     "mean_resid": -0.172,
+     "mean_x": 0.288
+    }
+   },
+   "dz_tercile": {
+    "low": {
+     "games": 513,
+     "teams": 351,
+     "dates": 48,
+     "blocks": 48,
+     "bias": -0.202,
+     "mae": 9.575,
+     "rmse": 12.028,
+     "mean_resid": -0.202,
+     "mean_x": -0.528
+    },
+    "mid": {
+     "games": 512,
+     "teams": 332,
+     "dates": 42,
+     "blocks": 42,
+     "bias": 1.003,
+     "mae": 9.267,
+     "rmse": 11.873,
+     "mean_resid": 1.003,
+     "mean_x": 0.37
+    },
+    "high": {
+     "games": 512,
+     "teams": 330,
+     "dates": 49,
+     "blocks": 49,
+     "bias": -0.227,
+     "mae": 10.009,
+     "rmse": 12.641,
+     "mean_resid": -0.227,
+     "mean_x": 1.561
+    }
+   },
+   "TVd_diff_tercile": {
+    "low": {
+     "games": 513,
+     "teams": 351,
+     "dates": 48,
+     "blocks": 48,
+     "bias": 0.45,
+     "mae": 9.477,
+     "rmse": 12.09,
+     "mean_resid": 0.45
+    },
+    "mid": {
+     "games": 512,
+     "teams": 297,
+     "dates": 45,
+     "blocks": 45,
+     "bias": -0.149,
+     "mae": 9.588,
+     "rmse": 12.057,
+     "mean_resid": -0.149
+    },
+    "high": {
+     "games": 512,
+     "teams": 335,
+     "dates": 46,
+     "blocks": 46,
+     "bias": 0.272,
+     "mae": 9.786,
+     "rmse": 12.404,
+     "mean_resid": 0.272
+    }
+   },
+   "abs_dT_tercile_rmse": {
+    "low": {
+     "games": 513,
+     "teams": 331,
+     "dates": 46,
+     "blocks": 46,
+     "bias": 0.174,
+     "mae": 9.54,
+     "rmse": 12.158
+    },
+    "mid": {
+     "games": 512,
+     "teams": 348,
+     "dates": 46,
+     "blocks": 46,
+     "bias": 0.345,
+     "mae": 9.74,
+     "rmse": 12.316
+    },
+    "high": {
+     "games": 512,
+     "teams": 335,
+     "dates": 43,
+     "blocks": 43,
+     "bias": 0.054,
+     "mae": 9.571,
+     "rmse": 12.08
+    }
+   }
+  },
+  "market": {
+   "matched_games_all": 5373,
+   "matched_primary": 1537,
+   "rmse_model_all": 11.359,
+   "rmse_market_all": 11.14,
+   "dse_all": 4.937,
+   "dse_all_ci": [
+    3.665,
+    6.362
+   ],
+   "gap_slope_on_dz_primary": 0.133,
+   "gap_slope_ci": [
+    -0.026,
+    0.293
+   ],
+   "dse_primary": 9.47,
+   "dse_by_dz_tercile": {
+    "low": {
+     "games": 513,
+     "dse": 9.4,
+     "mean_gap": -0.12
+    },
+    "mid": {
+     "games": 512,
+     "dse": 2.69,
+     "mean_gap": 0.05
+    },
+    "high": {
+     "games": 512,
+     "dse": 16.33,
+     "mean_gap": 0.01
+    }
+   },
+   "resid_slope_matched_primary": -0.04
+  }
+ },
+ "R2027": {
+  "all_eligible": {
+   "games": 981,
+   "teams": 364,
+   "dates": 24,
+   "blocks": 24,
+   "bias": -0.226,
+   "mae": 9.998,
+   "rmse": 12.543
+  },
+  "primary": {
+   "games": 981,
+   "teams": 364,
+   "dates": 24,
+   "blocks": 24,
+   "bias": -0.226,
+   "mae": 9.998,
+   "rmse": 12.543,
+   "b": 0.402,
+   "b_ci": [
+    -0.22,
+    0.948
+   ],
+   "sd_dz": 1.2176,
+   "effect_pts_per_sd": 0.49,
+   "effect_ci": [
+    -0.268,
+    1.154
+   ],
+   "loo_team_max_abs_change": 0.138,
+   "loo_week_max_abs_change": 0.191
+  },
+  "by_games_before_tip": {
+   "0-3": {
+    "games": 787,
+    "teams": 364,
+    "dates": 24,
+    "blocks": 24,
+    "bias": -0.321,
+    "mae": 9.795,
+    "rmse": 12.387,
+    "b": 0.512,
+    "b_ci": [
+     -0.199,
+     1.081
+    ],
+    "effect_pts_per_sd": 0.611
+   },
+   "4-7": {
+    "games": 194,
+    "teams": 262,
+    "dates": 10,
+    "blocks": 10,
+    "bias": 0.159,
+    "mae": 10.823,
+    "rmse": 13.155,
+    "b": 0.113,
+    "b_ci": [
+     -1.48,
+     1.473
+    ],
+    "effect_pts_per_sd": 0.144
+   },
+   "8-14": {
+    "games": 0
+   },
+   "15+": {
+    "games": 0
+   }
+  },
+  "supporting_primary_pop": {
+   "nonconference": {
+    "games": 981,
+    "teams": 364,
+    "dates": 24,
+    "blocks": 24,
+    "bias": -0.226,
+    "mae": 9.998,
+    "rmse": 12.543,
+    "b": 0.402
+   },
+   "neutral": {
+    "games": 142,
+    "teams": 166,
+    "dates": 20,
+    "blocks": 20,
+    "bias": -0.683,
+    "mae": 9.099,
+    "rmse": 11.226,
+    "b": -1.982
+   },
+   "home_venue": {
+    "games": 839,
+    "teams": 364,
+    "dates": 23,
+    "blocks": 23,
+    "bias": -0.149,
+    "mae": 10.15,
+    "rmse": 12.752,
+    "b": 0.579
+   },
+   "dT_tercile": {
+    "low": {
+     "games": 327,
+     "teams": 297,
+     "dates": 24,
+     "blocks": 24,
+     "bias": 0.051,
+     "mae": 10.399,
+     "rmse": 13.132,
+     "mean_resid": 0.051,
+     "mean_x": -0.293
+    },
+    "mid": {
+     "games": 327,
+     "teams": 295,
+     "dates": 24,
+     "blocks": 24,
+     "bias": 0.015,
+     "mae": 9.538,
+     "rmse": 12.002,
+     "mean_resid": 0.015,
+     "mean_x": -0.017
+    },
+    "high": {
+     "games": 327,
+     "teams": 309,
+     "dates": 23,
+     "blocks": 23,
+     "bias": -0.745,
+     "mae": 10.057,
+     "rmse": 12.47,
+     "mean_resid": -0.745,
+     "mean_x": 0.248
+    }
+   },
+   "dz_tercile": {
+    "low": {
+     "games": 327,
+     "teams": 306,
+     "dates": 22,
+     "blocks": 22,
+     "bias": -0.401,
+     "mae": 9.283,
+     "rmse": 11.592,
+     "mean_resid": -0.401,
+     "mean_x": -0.449
+    },
+    "mid": {
+     "games": 327,
+     "teams": 306,
+     "dates": 24,
+     "blocks": 24,
+     "bias": -1.351,
+     "mae": 9.886,
+     "rmse": 12.395,
+     "mean_resid": -1.351,
+     "mean_x": 0.766
+    },
+    "high": {
+     "games": 327,
+     "teams": 282,
+     "dates": 22,
+     "blocks": 22,
+     "bias": 1.072,
+     "mae": 10.824,
+     "rmse": 13.563,
+     "mean_resid": 1.072,
+     "mean_x": 2.217
+    }
+   },
+   "TVd_diff_tercile": {
+    "low": {
+     "games": 327,
+     "teams": 309,
+     "dates": 23,
+     "blocks": 23,
+     "bias": -0.046,
+     "mae": 9.353,
+     "rmse": 11.929,
+     "mean_resid": -0.046
+    },
+    "mid": {
+     "games": 327,
+     "teams": 286,
+     "dates": 23,
+     "blocks": 23,
+     "bias": -0.628,
+     "mae": 10.045,
+     "rmse": 12.521,
+     "mean_resid": -0.628
+    },
+    "high": {
+     "games": 327,
+     "teams": 282,
+     "dates": 24,
+     "blocks": 24,
+     "bias": -0.005,
+     "mae": 10.597,
+     "rmse": 13.149,
+     "mean_resid": -0.005
+    }
+   },
+   "abs_dT_tercile_rmse": {
+    "low": {
+     "games": 327,
+     "teams": 293,
+     "dates": 24,
+     "blocks": 24,
+     "bias": -0.163,
+     "mae": 9.589,
+     "rmse": 11.988
+    },
+    "mid": {
+     "games": 327,
+     "teams": 319,
+     "dates": 24,
+     "blocks": 24,
+     "bias": -0.415,
+     "mae": 10.026,
+     "rmse": 12.612
+    },
+    "high": {
+     "games": 327,
+     "teams": 286,
+     "dates": 23,
+     "blocks": 23,
+     "bias": -0.102,
+     "mae": 10.378,
+     "rmse": 13.007
+    }
+   }
+  },
+  "market": {
+   "matched_games_all": 976,
+   "matched_primary": 976,
+   "rmse_model_all": 12.55,
+   "rmse_market_all": 11.945,
+   "dse_all": 14.8,
+   "dse_all_ci": [
+    10.838,
+    18.49
+   ],
+   "gap_slope_on_dz_primary": 0.581,
+   "gap_slope_ci": [
+    0.302,
+    0.842
+   ],
+   "dse_primary": 14.8,
+   "dse_by_dz_tercile": {
+    "low": {
+     "games": 326,
+     "dse": 8.51,
+     "mean_gap": -0.49
+    },
+    "mid": {
+     "games": 325,
+     "dse": 19.54,
+     "mean_gap": -0.17
+    },
+    "high": {
+     "games": 325,
+     "dse": 16.36,
+     "mean_gap": 1.15
+    }
+   },
+   "resid_slope_matched_primary": 0.416
+  }
+ },
+ "P2027_all": {
+  "all_eligible": {
+   "games": 634,
+   "teams": 363,
+   "dates": 16,
+   "blocks": 16,
+   "bias": -0.268,
+   "mae": 9.91,
+   "rmse": 12.316
+  },
+  "primary": {
+   "games": 602,
+   "teams": 363,
+   "dates": 16,
+   "blocks": 16,
+   "bias": -0.186,
+   "mae": 9.908,
+   "rmse": 12.318,
+   "b": -0.462,
+   "b_ci": [
+    -1.161,
+    0.208
+   ],
+   "sd_dz": 1.1026,
+   "effect_pts_per_sd": -0.509,
+   "effect_ci": [
+    -1.28,
+    0.229
+   ],
+   "loo_team_max_abs_change": 0.268,
+   "loo_week_max_abs_change": 0.216
+  },
+  "by_games_before_tip": {
+   "0-3": {
+    "games": 74,
+    "teams": 118,
+    "dates": 11,
+    "blocks": 11,
+    "bias": -1.176,
+    "mae": 9.929,
+    "rmse": 12.809,
+    "b": -3.948,
+    "b_ci": [
+     -7.409,
+     -2.496
+    ],
+    "effect_pts_per_sd": -3.697
+   },
+   "4-7": {
+    "games": 528,
+    "teams": 362,
+    "dates": 16,
+    "blocks": 16,
+    "bias": -0.048,
+    "mae": 9.905,
+    "rmse": 12.248,
+    "b": -0.149,
+    "b_ci": [
+     -0.92,
+     0.582
+    ],
+    "effect_pts_per_sd": -0.168
+   },
+   "8-14": {
+    "games": 32
+   },
+   "15+": {
+    "games": 0
+   }
+  },
+  "supporting_primary_pop": {
+   "nonconference": {
+    "games": 564,
+    "teams": 363,
+    "dates": 16,
+    "blocks": 16,
+    "bias": -0.027,
+    "mae": 10.041,
+    "rmse": 12.449,
+    "b": -0.544
+   },
+   "neutral": {
+    "games": 194,
+    "teams": 195,
+    "dates": 12,
+    "blocks": 12,
+    "bias": 0.397,
+    "mae": 9.762,
+    "rmse": 12.157,
+    "b": -3.099
+   },
+   "home_venue": {
+    "games": 408,
+    "teams": 348,
+    "dates": 16,
+    "blocks": 16,
+    "bias": -0.464,
+    "mae": 9.977,
+    "rmse": 12.394,
+    "b": 0.098
+   },
+   "dT_tercile": {
+    "low": {
+     "games": 201,
+     "teams": 262,
+     "dates": 16,
+     "blocks": 16,
+     "bias": -0.042,
+     "mae": 10.248,
+     "rmse": 12.618,
+     "mean_resid": -0.042,
+     "mean_x": -0.293
+    },
+    "mid": {
+     "games": 200,
+     "teams": 254,
+     "dates": 16,
+     "blocks": 16,
+     "bias": -0.028,
+     "mae": 9.408,
+     "rmse": 11.962,
+     "mean_resid": -0.028,
+     "mean_x": -0.024
+    },
+    "high": {
+     "games": 201,
+     "teams": 259,
+     "dates": 16,
+     "blocks": 16,
+     "bias": -0.488,
+     "mae": 10.064,
+     "rmse": 12.364,
+     "mean_resid": -0.488,
+     "mean_x": 0.239
+    }
+   },
+   "dz_tercile": {
+    "low": {
+     "games": 201,
+     "teams": 265,
+     "dates": 16,
+     "blocks": 16,
+     "bias": 0.726,
+     "mae": 9.576,
+     "rmse": 12.073,
+     "mean_resid": 0.726,
+     "mean_x": -0.658
+    },
+    "mid": {
+     "games": 200,
+     "teams": 249,
+     "dates": 16,
+     "blocks": 16,
+     "bias": -1.117,
+     "mae": 9.57,
+     "rmse": 11.801,
+     "mean_resid": -1.117,
+     "mean_x": 0.284
+    },
+    "high": {
+     "games": 201,
+     "teams": 261,
+     "dates": 16,
+     "blocks": 16,
+     "bias": -0.172,
+     "mae": 10.576,
+     "rmse": 13.043,
+     "mean_resid": -0.172,
+     "mean_x": 1.633
+    }
+   },
+   "TVd_diff_tercile": {
+    "low": {
+     "games": 201,
+     "teams": 256,
+     "dates": 16,
+     "blocks": 16,
+     "bias": 0.877,
+     "mae": 9.657,
+     "rmse": 12.3,
+     "mean_resid": 0.877
+    },
+    "mid": {
+     "games": 200,
+     "teams": 234,
+     "dates": 16,
+     "blocks": 16,
+     "bias": -1.491,
+     "mae": 9.077,
+     "rmse": 11.152,
+     "mean_resid": -1.491
+    },
+    "high": {
+     "games": 201,
+     "teams": 246,
+     "dates": 16,
+     "blocks": 16,
+     "bias": 0.049,
+     "mae": 10.984,
+     "rmse": 13.395,
+     "mean_resid": 0.049
+    }
+   },
+   "abs_dT_tercile_rmse": {
+    "low": {
+     "games": 201,
+     "teams": 247,
+     "dates": 16,
+     "blocks": 16,
+     "bias": 0.128,
+     "mae": 9.568,
+     "rmse": 12.12
+    },
+    "mid": {
+     "games": 200,
+     "teams": 264,
+     "dates": 16,
+     "blocks": 16,
+     "bias": -1.15,
+     "mae": 10.145,
+     "rmse": 12.364
+    },
+    "high": {
+     "games": 201,
+     "teams": 254,
+     "dates": 16,
+     "blocks": 16,
+     "bias": 0.459,
+     "mae": 10.012,
+     "rmse": 12.468
+    }
+   }
+  },
+  "market": {
+   "matched_games_all": 510,
+   "matched_primary": 478,
+   "rmse_model_all": 12.131,
+   "rmse_market_all": 11.76,
+   "dse_all": 8.859,
+   "dse_all_ci": [
+    4.063,
+    13.529
+   ],
+   "gap_slope_on_dz_primary": -0.16,
+   "gap_slope_ci": [
+    -0.529,
+    0.141
+   ],
+   "dse_primary": 9.806,
+   "dse_by_dz_tercile": {
+    "low": {
+     "games": 160,
+     "dse": 14.41,
+     "mean_gap": 0.52
+    },
+    "mid": {
+     "games": 159,
+     "dse": 4.26,
+     "mean_gap": -0.17
+    },
+    "high": {
+     "games": 159,
+     "dse": 10.72,
+     "mean_gap": -0.22
+    }
+   },
+   "resid_slope_matched_primary": -0.284
+  }
+ },
+ "P2027_TP1P_served": {
+  "all_eligible": {
+   "games": 317,
+   "teams": 354,
+   "dates": 9,
+   "blocks": 9,
+   "bias": -0.72,
+   "mae": 9.39,
+   "rmse": 11.728
+  },
+  "primary": {
+   "games": 285,
+   "teams": 351,
+   "dates": 9,
+   "blocks": 9,
+   "bias": -0.598,
+   "mae": 9.328,
+   "rmse": 11.666,
+   "b": 0.291,
+   "b_ci": [
+    -0.487,
+    1.255
+   ],
+   "sd_dz": 1.0924,
+   "effect_pts_per_sd": 0.318,
+   "effect_ci": [
+    -0.532,
+    1.371
+   ],
+   "loo_team_max_abs_change": 0.357,
+   "loo_week_max_abs_change": 0.359
+  },
+  "by_games_before_tip": {
+   "0-3": {
+    "games": 5
+   },
+   "4-7": {
+    "games": 280,
+    "teams": 348,
+    "dates": 9,
+    "blocks": 9,
+    "bias": -0.479,
+    "mae": 9.311,
+    "rmse": 11.589,
+    "b": 0.395,
+    "b_ci": [
+     -0.364,
+     1.401
+    ],
+    "effect_pts_per_sd": 0.431
+   },
+   "8-14": {
+    "games": 32
+   },
+   "15+": {
+    "games": 0
+   }
+  },
+  "supporting_primary_pop": {
+   "nonconference": {
+    "games": 247,
+    "teams": 321,
+    "dates": 9,
+    "blocks": 9,
+    "bias": -0.298,
+    "mae": 9.544,
+    "rmse": 11.876,
+    "b": 0.185
+   },
+   "neutral": {
+    "games": 59,
+    "teams": 80,
+    "dates": 5,
+    "blocks": 5,
+    "bias": -0.415,
+    "mae": 9.816,
+    "rmse": 12.164,
+    "b": 1.899
+   },
+   "home_venue": {
+    "games": 226,
+    "teams": 319,
+    "dates": 8,
+    "blocks": 8,
+    "bias": -0.646,
+    "mae": 9.201,
+    "rmse": 11.532,
+    "b": 0.142
+   },
+   "dT_tercile": {
+    "low": {
+     "games": 95,
+     "teams": 163,
+     "dates": 9,
+     "blocks": 9,
+     "bias": -0.46,
+     "mae": 10.447,
+     "rmse": 12.769,
+     "mean_resid": -0.46,
+     "mean_x": -0.306
+    },
+    "mid": {
+     "games": 95,
+     "teams": 161,
+     "dates": 9,
+     "blocks": 9,
+     "bias": -1.254,
+     "mae": 8.384,
+     "rmse": 10.548,
+     "mean_resid": -1.254,
+     "mean_x": -0.039
+    },
+    "high": {
+     "games": 95,
+     "teams": 159,
+     "dates": 9,
+     "blocks": 9,
+     "bias": -0.08,
+     "mae": 9.153,
+     "rmse": 11.574,
+     "mean_resid": -0.08,
+     "mean_x": 0.245
+    }
+   },
+   "dz_tercile": {
+    "low": {
+     "games": 95,
+     "teams": 167,
+     "dates": 9,
+     "blocks": 9,
+     "bias": -1.653,
+     "mae": 8.44,
+     "rmse": 10.447,
+     "mean_resid": -1.653,
+     "mean_x": -0.605
+    },
+    "mid": {
+     "games": 95,
+     "teams": 155,
+     "dates": 9,
+     "blocks": 9,
+     "bias": 0.367,
+     "mae": 9.453,
+     "rmse": 11.659,
+     "mean_resid": 0.367,
+     "mean_x": 0.322
+    },
+    "high": {
+     "games": 95,
+     "teams": 159,
+     "dates": 9,
+     "blocks": 9,
+     "bias": -0.508,
+     "mae": 10.09,
+     "rmse": 12.774,
+     "mean_resid": -0.508,
+     "mean_x": 1.656
+    }
+   },
+   "TVd_diff_tercile": {
+    "low": {
+     "games": 95,
+     "teams": 167,
+     "dates": 9,
+     "blocks": 9,
+     "bias": -0.069,
+     "mae": 8.774,
+     "rmse": 10.897,
+     "mean_resid": -0.069
+    },
+    "mid": {
+     "games": 95,
+     "teams": 153,
+     "dates": 9,
+     "blocks": 9,
+     "bias": -2.885,
+     "mae": 8.914,
+     "rmse": 11.215,
+     "mean_resid": -2.885
+    },
+    "high": {
+     "games": 95,
+     "teams": 161,
+     "dates": 9,
+     "blocks": 9,
+     "bias": 1.16,
+     "mae": 10.297,
+     "rmse": 12.796,
+     "mean_resid": 1.16
+    }
+   },
+   "abs_dT_tercile_rmse": {
+    "low": {
+     "games": 95,
+     "teams": 159,
+     "dates": 9,
+     "blocks": 9,
+     "bias": -0.836,
+     "mae": 8.686,
+     "rmse": 10.844
+    },
+    "mid": {
+     "games": 95,
+     "teams": 159,
+     "dates": 9,
+     "blocks": 9,
+     "bias": -0.414,
+     "mae": 10.114,
+     "rmse": 12.356
+    },
+    "high": {
+     "games": 95,
+     "teams": 159,
+     "dates": 9,
+     "blocks": 9,
+     "bias": -0.544,
+     "mae": 9.184,
+     "rmse": 11.747
+    }
+   }
+  },
+  "market": {
+   "matched_games_all": 317,
+   "matched_primary": 285,
+   "rmse_model_all": 11.728,
+   "rmse_market_all": 11.459,
+   "dse_all": 6.226,
+   "dse_all_ci": [
+    -0.065,
+    12.111
+   ],
+   "gap_slope_on_dz_primary": 0.092,
+   "gap_slope_ci": [
+    -0.181,
+    0.274
+   ],
+   "dse_primary": 7.52,
+   "dse_by_dz_tercile": {
+    "low": {
+     "games": 95,
+     "dse": 2.4,
+     "mean_gap": 0.28
+    },
+    "mid": {
+     "games": 95,
+     "dse": 2.45,
+     "mean_gap": -0.23
+    },
+    "high": {
+     "games": 95,
+     "dse": 17.71,
+     "mean_gap": 0.14
+    }
+   },
+   "resid_slope_matched_primary": 0.291
+  }
+ },
+ "P2027_pre_TP1P_1.0.0": {
+  "all_eligible": {
+   "games": 317,
+   "teams": 342,
+   "dates": 8,
+   "blocks": 8,
+   "bias": 0.184,
+   "mae": 10.429,
+   "rmse": 12.877
+  },
+  "primary": {
+   "games": 317,
+   "teams": 342,
+   "dates": 8,
+   "blocks": 8,
+   "bias": 0.184,
+   "mae": 10.429,
+   "rmse": 12.877,
+   "b": -1.094,
+   "b_ci": [
+    -2.083,
+    -0.564
+   ],
+   "sd_dz": 1.1124,
+   "effect_pts_per_sd": -1.217,
+   "effect_ci": [
+    -2.317,
+    -0.628
+   ]
+  },
+  "by_games_before_tip": {
+   "0-3": {
+    "games": 69,
+    "teams": 115,
+    "dates": 7,
+    "blocks": 7,
+    "bias": -0.737,
+    "mae": 9.905,
+    "rmse": 12.604,
+    "b": -3.625,
+    "b_ci": [
+     NaN,
+     NaN
+    ],
+    "effect_pts_per_sd": -3.368
+   },
+   "4-7": {
+    "games": 248,
+    "teams": 299,
+    "dates": 8,
+    "blocks": 8,
+    "bias": 0.44,
+    "mae": 10.574,
+    "rmse": 12.952,
+    "b": -0.681,
+    "b_ci": [
+     NaN,
+     NaN
+    ],
+    "effect_pts_per_sd": -0.789
+   },
+   "8-14": {
+    "games": 0
+   },
+   "15+": {
+    "games": 0
+   }
+  },
+  "supporting_primary_pop": {
+   "nonconference": {
+    "games": 317,
+    "teams": 342,
+    "dates": 8,
+    "blocks": 8,
+    "bias": 0.184,
+    "mae": 10.429,
+    "rmse": 12.877,
+    "b": -1.094
+   },
+   "neutral": {
+    "games": 135,
+    "teams": 154,
+    "dates": 8,
+    "blocks": 8,
+    "bias": 0.752,
+    "mae": 9.738,
+    "rmse": 12.154,
+    "b": -5.398
+   },
+   "home_venue": {
+    "games": 182,
+    "teams": 257,
+    "dates": 8,
+    "blocks": 8,
+    "bias": -0.238,
+    "mae": 10.941,
+    "rmse": 13.388,
+    "b": 0.038
+   },
+   "dT_tercile": {
+    "low": {
+     "games": 106,
+     "teams": 182,
+     "dates": 8,
+     "blocks": 8,
+     "bias": 0.41,
+     "mae": 9.994,
+     "rmse": 12.373,
+     "mean_resid": 0.41,
+     "mean_x": -0.281
+    },
+    "mid": {
+     "games": 105,
+     "teams": 163,
+     "dates": 8,
+     "blocks": 8,
+     "bias": 0.734,
+     "mae": 10.4,
+     "rmse": 13.154,
+     "mean_resid": 0.734,
+     "mean_x": -0.009
+    },
+    "high": {
+     "games": 106,
+     "teams": 176,
+     "dates": 8,
+     "blocks": 8,
+     "bias": -0.587,
+     "mae": 10.892,
+     "rmse": 13.092,
+     "mean_resid": -0.587,
+     "mean_x": 0.234
+    }
+   },
+   "dz_tercile": {
+    "low": {
+     "games": 106,
+     "teams": 172,
+     "dates": 8,
+     "blocks": 8,
+     "bias": 2.802,
+     "mae": 10.398,
+     "rmse": 13.249,
+     "mean_resid": 2.802,
+     "mean_x": -0.702
+    },
+    "mid": {
+     "games": 105,
+     "teams": 167,
+     "dates": 8,
+     "blocks": 8,
+     "bias": -2.059,
+     "mae": 9.72,
+     "rmse": 11.874,
+     "mean_resid": -2.059,
+     "mean_x": 0.252
+    },
+    "high": {
+     "games": 106,
+     "teams": 178,
+     "dates": 8,
+     "blocks": 8,
+     "bias": -0.213,
+     "mae": 11.162,
+     "rmse": 13.441,
+     "mean_resid": -0.213,
+     "mean_x": 1.608
+    }
+   },
+   "TVd_diff_tercile": {
+    "low": {
+     "games": 106,
+     "teams": 166,
+     "dates": 8,
+     "blocks": 8,
+     "bias": 1.539,
+     "mae": 10.329,
+     "rmse": 13.24,
+     "mean_resid": 1.539
+    },
+    "mid": {
+     "games": 105,
+     "teams": 171,
+     "dates": 7,
+     "blocks": 7,
+     "bias": -0.836,
+     "mae": 9.579,
+     "rmse": 11.604,
+     "mean_resid": -0.836
+    },
+    "high": {
+     "games": 106,
+     "teams": 175,
+     "dates": 8,
+     "blocks": 8,
+     "bias": -0.161,
+     "mae": 11.37,
+     "rmse": 13.681,
+     "mean_resid": -0.161
+    }
+   },
+   "abs_dT_tercile_rmse": {
+    "low": {
+     "games": 106,
+     "teams": 164,
+     "dates": 8,
+     "blocks": 8,
+     "bias": 0.541,
+     "mae": 10.417,
+     "rmse": 13.185
+    },
+    "mid": {
+     "games": 105,
+     "teams": 177,
+     "dates": 8,
+     "blocks": 8,
+     "bias": -0.8,
+     "mae": 9.917,
+     "rmse": 12.178
+    },
+    "high": {
+     "games": 106,
+     "teams": 171,
+     "dates": 8,
+     "blocks": 8,
+     "bias": 0.802,
+     "mae": 10.947,
+     "rmse": 13.233
+    }
+   }
+  },
+  "market": {
+   "matched_games_all": 193,
+   "matched_primary": 193,
+   "rmse_model_all": 12.766,
+   "rmse_market_all": 12.239,
+   "dse_all": 13.182,
+   "dse_all_ci": [
+    6.124,
+    20.181
+   ],
+   "gap_slope_on_dz_primary": -0.593,
+   "gap_slope_ci": [
+    -0.985,
+    0.017
+   ],
+   "dse_primary": 13.182,
+   "dse_by_dz_tercile": {
+    "low": {
+     "games": 65,
+     "dse": 34.33,
+     "mean_gap": 0.8
+    },
+    "mid": {
+     "games": 64,
+     "dse": 5.28,
+     "mean_gap": -0.11
+    },
+    "high": {
+     "games": 64,
+     "dse": -0.4,
+     "mean_gap": -0.64
+    }
+   },
+   "resid_slope_matched_primary": -1.243
+  }
+ },
+ "current_spec_margin": {
+  "games": 103,
+  "rmse_model": 11.063,
+  "market_matched": 103,
+  "rmse_model_matched": 11.063,
+  "rmse_market_same_time": 11.146,
+  "close_matched": 103,
+  "rmse_model_close_matched": 11.063,
+  "rmse_close": 11.124,
+  "dse_same_time": -1.83,
+  "dse_same_time_ci": [
+   -4.23,
+   3.67
+  ],
+  "dates": [
+   "12-02",
+   "12-03",
+   "12-04"
+  ]
+ },
+ "P2027_by_version_margin": {
+  "cbb-game-model-1.0.0": {
+   "games": 318,
+   "rmse_model": 12.872,
+   "market_matched": 194,
+   "rmse_model_matched": 12.759,
+   "rmse_market": 12.219,
+   "close_matched": 254,
+   "rmse_close": 12.322
+  },
+  "cbb-game-model-1.2.0": {
+   "games": 154,
+   "rmse_model": 12.275,
+   "market_matched": 154,
+   "rmse_model_matched": 12.275,
+   "rmse_market": 11.722,
+   "close_matched": 154,
+   "rmse_close": 11.678
+  },
+  "cbb-game-model-1.3.0": {
+   "games": 165,
+   "rmse_model": 11.193,
+   "market_matched": 165,
+   "rmse_model_matched": 11.193,
+   "rmse_market": 11.211,
+   "close_matched": 165,
+   "rmse_close": 11.097
+  }
+ },
+ "block": "day"
+}

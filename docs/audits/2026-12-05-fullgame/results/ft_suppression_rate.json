@@ -1,0 +1,318 @@
+{
+ "games": 1013,
+ "rows": 49235,
+ "by_period_reason": {
+  "<=11-11 | AMBIGUOUS_PLAYER": {
+   "candidates": 12,
+   "played": 10,
+   "played_share": 0.8333,
+   "minutes": 245.0,
+   "min_per_player_game_if_played": 24.5,
+   "newcomer": {
+    "OTHER_NEWCOMER": 12
+   }
+  },
+  "<=11-11 | IDENTITY_CONFLICT": {
+   "candidates": 292,
+   "played": 0,
+   "played_share": 0.0,
+   "minutes": 0.0,
+   "min_per_player_game_if_played": null,
+   "newcomer": {
+    "RETURNING": 291,
+    "TRANSFER": 1
+   }
+  },
+  "<=11-11 | NONE (scored)": {
+   "candidates": 2099,
+   "played": 1599,
+   "played_share": 0.7618,
+   "minutes": 30681.0,
+   "min_per_player_game_if_played": 19.2,
+   "newcomer": {
+    "RETURNING": 1324,
+    "TRANSFER": 621,
+    "FRESHMAN": 154
+   }
+  },
+  "<=11-11 | NOT_ON_CURRENT_ROSTER": {
+   "candidates": 1391,
+   "played": 19,
+   "played_share": 0.0137,
+   "minutes": 338.0,
+   "min_per_player_game_if_played": 17.8,
+   "newcomer": {
+    "RETURNING": 1375,
+    "TRANSFER": 16
+   }
+  },
+  "<=11-11 | NO_FROZEN_MEMBERSHIP_EVIDENCE": {
+   "candidates": 775,
+   "played": 417,
+   "played_share": 0.5381,
+   "minutes": 7174.0,
+   "min_per_player_game_if_played": 17.2,
+   "newcomer": {
+    "OTHER_NEWCOMER": 774,
+    "RETURNING": 1
+   }
+  },
+  "<=11-11 | RECRUIT_IDENTITY_UNAVAILABLE": {
+   "candidates": 17,
+   "played": 0,
+   "played_share": 0.0,
+   "minutes": 0.0,
+   "min_per_player_game_if_played": null,
+   "newcomer": {
+    "FRESHMAN": 17
+   }
+  },
+  "<=11-11 | TRANSFERRED_OUT": {
+   "candidates": 13,
+   "played": 12,
+   "played_share": 0.9231,
+   "minutes": 303.0,
+   "min_per_player_game_if_played": 25.2,
+   "newcomer": {
+    "RETURNING": 13
+   }
+  },
+  ">=11-12 | AMBIGUOUS_PLAYER": {
+   "candidates": 14,
+   "played": 3,
+   "played_share": 0.2143,
+   "minutes": 31.0,
+   "min_per_player_game_if_played": 10.3,
+   "newcomer": {
+    "OTHER_NEWCOMER": 14
+   }
+  },
+  ">=11-12 | DUPLICATE_PROVIDER_IDENTITY": {
+   "candidates": 18,
+   "played": 0,
+   "played_share": 0.0,
+   "minutes": 0.0,
+   "min_per_player_game_if_played": null,
+   "newcomer": {
+    "OTHER_NEWCOMER": 18
+   }
+  },
+  ">=11-12 | IDENTITY_CONFLICT": {
+   "candidates": 2877,
+   "played": 0,
+   "played_share": 0.0,
+   "minutes": 0.0,
+   "min_per_player_game_if_played": null,
+   "newcomer": {
+    "RETURNING": 2863,
+    "TRANSFER": 14
+   }
+  },
+  ">=11-12 | IDENTITY_CONFLICT_SUPPRESSED": {
+   "candidates": 4,
+   "played": 4,
+   "played_share": 1.0,
+   "minutes": 65.0,
+   "min_per_player_game_if_played": 16.2,
+   "newcomer": {
+    "RETURNING": 4
+   }
+  },
+  ">=11-12 | NONE (scored)": {
+   "candidates": 26845,
+   "played": 19209,
+   "played_share": 0.7156,
+   "minutes": 367215.0,
+   "min_per_player_game_if_played": 19.1,
+   "newcomer": {
+    "RETURNING": 19149,
+    "TRANSFER": 6039,
+    "FRESHMAN": 1657
+   }
+  },
+  ">=11-12 | NOT_ON_CURRENT_ROSTER": {
+   "candidates": 13408,
+   "played": 48,
+   "played_share": 0.0036,
+   "minutes": 870.0,
+   "min_per_player_game_if_played": 18.1,
+   "newcomer": {
+    "RETURNING": 13288,
+    "TRANSFER": 120
+   }
+  },
+  ">=11-12 | NO_FROZEN_MEMBERSHIP_EVIDENCE": {
+   "candidates": 1245,
+   "played": 95,
+   "played_share": 0.0763,
+   "minutes": 696.0,
+   "min_per_player_game_if_played": 7.3,
+   "newcomer": {
+    "OTHER_NEWCOMER": 1243,
+    "RETURNING": 2
+   }
+  },
+  ">=11-12 | RECRUIT_IDENTITY_UNAVAILABLE": {
+   "candidates": 220,
+   "played": 2,
+   "played_share": 0.0091,
+   "minutes": 10.0,
+   "min_per_player_game_if_played": 5.0,
+   "newcomer": {
+    "FRESHMAN": 220
+   }
+  },
+  ">=11-12 | TRANSFERRED_OUT": {
+   "candidates": 5,
+   "played": 0,
+   "played_share": 0.0,
+   "minutes": 0.0,
+   "min_per_player_game_if_played": null,
+   "newcomer": {
+    "RETURNING": 5
+   }
+  }
+ },
+ "NO_FROZEN_by_date": {
+  "11-08": {
+   "cand": 321,
+   "played": 206,
+   "games": 24
+  },
+  "11-09": {
+   "cand": 51,
+   "played": 31,
+   "games": 5
+  },
+  "11-10": {
+   "cand": 24,
+   "played": 8,
+   "games": 9
+  },
+  "11-11": {
+   "cand": 379,
+   "played": 172,
+   "games": 56
+  },
+  "11-12": {
+   "cand": 37,
+   "played": 3,
+   "games": 14
+  },
+  "11-13": {
+   "cand": 48,
+   "played": 3,
+   "games": 17
+  },
+  "11-14": {
+   "cand": 53,
+   "played": 5,
+   "games": 25
+  },
+  "11-15": {
+   "cand": 60,
+   "played": 1,
+   "games": 24
+  },
+  "11-16": {
+   "cand": 23,
+   "played": 3,
+   "games": 8
+  },
+  "11-17": {
+   "cand": 31,
+   "played": 6,
+   "games": 17
+  },
+  "11-18": {
+   "cand": 69,
+   "played": 4,
+   "games": 37
+  },
+  "11-19": {
+   "cand": 114,
+   "played": 17,
+   "games": 45
+  },
+  "11-20": {
+   "cand": 54,
+   "played": 1,
+   "games": 26
+  },
+  "11-21": {
+   "cand": 97,
+   "played": 5,
+   "games": 49
+  },
+  "11-22": {
+   "cand": 66,
+   "played": 4,
+   "games": 29
+  },
+  "11-23": {
+   "cand": 33,
+   "played": 2,
+   "games": 15
+  },
+  "11-24": {
+   "cand": 57,
+   "played": 6,
+   "games": 29
+  },
+  "11-25": {
+   "cand": 94,
+   "played": 7,
+   "games": 47
+  },
+  "11-26": {
+   "cand": 46,
+   "played": 2,
+   "games": 26
+  },
+  "11-27": {
+   "cand": 35,
+   "played": 5,
+   "games": 24
+  },
+  "11-28": {
+   "cand": 86,
+   "played": 5,
+   "games": 48
+  },
+  "11-29": {
+   "cand": 57,
+   "played": 1,
+   "games": 29
+  },
+  "11-30": {
+   "cand": 6,
+   "played": 1,
+   "games": 2
+  },
+  "12-01": {
+   "cand": 6,
+   "played": 0,
+   "games": 5
+  },
+  "12-02": {
+   "cand": 64,
+   "played": 8,
+   "games": 36
+  },
+  "12-03": {
+   "cand": 58,
+   "played": 3,
+   "games": 31
+  },
+  "12-04": {
+   "cand": 34,
+   "played": 2,
+   "games": 20
+  },
+  "12-05": {
+   "cand": 17,
+   "played": 1,
+   "games": 6
+  }
+ }
+}

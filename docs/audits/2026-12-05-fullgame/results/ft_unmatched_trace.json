@@ -1,0 +1,240 @@
+{
+ "total": {
+  "rows": 568,
+  "minutes": 8899.0,
+  "games": 176,
+  "players": 551
+ },
+ "by_link_and_universe": {
+  "ELIGIBLE_OMISSION_ON_ROSTER_NEVER_PROJECTED :: SUPPRESSED:IDENTITY_CONFLICT_SUPPRESSED|SUPPRESSED": {
+   "rows": 4,
+   "minutes": 65.0,
+   "games": 4,
+   "players": 1
+  },
+  "ELIGIBLE_OMISSION_ON_ROSTER_NEVER_PROJECTED :: SUPPRESSED:NO_FROZEN_MEMBERSHIP_EVIDENCE|SUPPRESSED": {
+   "rows": 12,
+   "minutes": 126.0,
+   "games": 12,
+   "players": 12
+  },
+  "ELIGIBLE_OMISSION_PLAYER_PROJECTED_FOR_TEAM_IN_OTHER_GAMES :: NOT_IN_PRETIP_UNIVERSE": {
+   "rows": 11,
+   "minutes": 205.0,
+   "games": 11,
+   "players": 11
+  },
+  "ELIGIBLE_OMISSION_PLAYER_PROJECTED_FOR_TEAM_IN_OTHER_GAMES :: SUPPRESSED:AMBIGUOUS_PLAYER|SUPPRESSED": {
+   "rows": 7,
+   "minutes": 124.0,
+   "games": 7,
+   "players": 7
+  },
+  "ELIGIBLE_OMISSION_PLAYER_PROJECTED_FOR_TEAM_IN_OTHER_GAMES :: SUPPRESSED:NO_FROZEN_MEMBERSHIP_EVIDENCE|SUPPRESSED": {
+   "rows": 385,
+   "minutes": 5455.0,
+   "games": 130,
+   "players": 384
+  },
+  "ELIGIBLE_OMISSION_PLAYER_PROJECTED_FOR_TEAM_IN_OTHER_GAMES :: SUPPRESSED:TRANSFERRED_OUT|SUPPRESSED": {
+   "rows": 7,
+   "minutes": 170.0,
+   "games": 7,
+   "players": 7
+  },
+  "EVAL_JOIN_TEAM_KEY_MISMATCH :: SUPPRESSED:NO_FROZEN_MEMBERSHIP_EVIDENCE|SUPPRESSED": {
+   "rows": 1,
+   "minutes": 25.0,
+   "games": 1,
+   "players": 1
+  },
+  "IDENTITY_UNRESOLVED_IN_BOX :: NOT_IN_PRETIP_UNIVERSE": {
+   "rows": 13,
+   "minutes": 118.0,
+   "games": 11,
+   "players": 0
+  },
+  "NOT_ON_PRETIP_ROSTER_OR_POOL :: NOT_IN_PRETIP_UNIVERSE": {
+   "rows": 1,
+   "minutes": 23.0,
+   "games": 1,
+   "players": 1
+  },
+  "PLAYER_ONLY_IN_NON_DAILY_OR_POST_CUTOFF_RUN :: SUPPRESSED:AMBIGUOUS_PLAYER|SUPPRESSED": {
+   "rows": 6,
+   "minutes": 152.0,
+   "games": 5,
+   "players": 6
+  },
+  "PLAYER_ONLY_IN_NON_DAILY_OR_POST_CUTOFF_RUN :: SUPPRESSED:NOT_ON_CURRENT_ROSTER|na": {
+   "rows": 1,
+   "minutes": 19.0,
+   "games": 1,
+   "players": 1
+  },
+  "PLAYER_ONLY_IN_NON_DAILY_OR_POST_CUTOFF_RUN :: SUPPRESSED:NO_FROZEN_MEMBERSHIP_EVIDENCE|SUPPRESSED": {
+   "rows": 114,
+   "minutes": 2264.0,
+   "games": 16,
+   "players": 114
+  },
+  "PLAYER_ONLY_IN_NON_DAILY_OR_POST_CUTOFF_RUN :: SUPPRESSED:TRANSFERRED_OUT|SUPPRESSED": {
+   "rows": 5,
+   "minutes": 133.0,
+   "games": 5,
+   "players": 5
+  },
+  "PLAYER_PROJECTED_FOR_OTHER_TEAM_ONLY :: NOT_IN_PRETIP_UNIVERSE": {
+   "rows": 1,
+   "minutes": 20.0,
+   "games": 1,
+   "players": 1
+  }
+ },
+ "roster_now_by_cls": {
+  "NOT_IN_PRETIP_UNIVERSE": {
+   "on_roster_now": 2,
+   "rows": 26
+  },
+  "SUPPRESSED:AMBIGUOUS_PLAYER|SUPPRESSED": {
+   "on_roster_now": 13,
+   "rows": 13
+  },
+  "SUPPRESSED:IDENTITY_CONFLICT_SUPPRESSED|SUPPRESSED": {
+   "on_roster_now": 4,
+   "rows": 4
+  },
+  "SUPPRESSED:NOT_ON_CURRENT_ROSTER|na": {
+   "on_roster_now": 1,
+   "rows": 1
+  },
+  "SUPPRESSED:NO_FROZEN_MEMBERSHIP_EVIDENCE|SUPPRESSED": {
+   "on_roster_now": 512,
+   "rows": 512
+  },
+  "SUPPRESSED:TRANSFERRED_OUT|SUPPRESSED": {
+   "on_roster_now": 12,
+   "rows": 12
+  }
+ },
+ "by_tip_date": {
+  "11-08": {
+   "count": 214,
+   "sum": 3994
+  },
+  "11-09": {
+   "count": 38,
+   "sum": 795
+  },
+  "11-10": {
+   "count": 10,
+   "sum": 98
+  },
+  "11-11": {
+   "count": 186,
+   "sum": 2994
+  },
+  "11-12": {
+   "count": 4,
+   "sum": 35
+  },
+  "11-13": {
+   "count": 5,
+   "sum": 44
+  },
+  "11-14": {
+   "count": 5,
+   "sum": 21
+  },
+  "11-15": {
+   "count": 2,
+   "sum": 4
+  },
+  "11-16": {
+   "count": 3,
+   "sum": 7
+  },
+  "11-17": {
+   "count": 7,
+   "sum": 78
+  },
+  "11-18": {
+   "count": 7,
+   "sum": 43
+  },
+  "11-19": {
+   "count": 20,
+   "sum": 152
+  },
+  "11-20": {
+   "count": 3,
+   "sum": 43
+  },
+  "11-21": {
+   "count": 6,
+   "sum": 35
+  },
+  "11-22": {
+   "count": 4,
+   "sum": 43
+  },
+  "11-23": {
+   "count": 3,
+   "sum": 24
+  },
+  "11-24": {
+   "count": 6,
+   "sum": 43
+  },
+  "11-25": {
+   "count": 8,
+   "sum": 48
+  },
+  "11-26": {
+   "count": 5,
+   "sum": 61
+  },
+  "11-27": {
+   "count": 6,
+   "sum": 56
+  },
+  "11-28": {
+   "count": 5,
+   "sum": 19
+  },
+  "11-29": {
+   "count": 3,
+   "sum": 35
+  },
+  "11-30": {
+   "count": 1,
+   "sum": 16
+  },
+  "12-02": {
+   "count": 10,
+   "sum": 94
+  },
+  "12-03": {
+   "count": 4,
+   "sum": 94
+  },
+  "12-04": {
+   "count": 2,
+   "sum": 16
+  },
+  "12-05": {
+   "count": 1,
+   "sum": 7
+  }
+ },
+ "roster_as_of_examples": {
+  "2026-11-08T06:44": 251,
+  "2026-10-29T00:55": 196,
+  "2026-11-12T17:40": 82,
+  "2026-11-27T20:10": 9,
+  "2026-12-01T04:50": 8,
+  "2026-12-02T07:00": 5,
+  "2026-11-11T14:50": 4,
+  "2026-11-25T15:21": 3
+ }
+}

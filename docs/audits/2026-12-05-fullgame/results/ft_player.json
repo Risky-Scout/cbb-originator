@@ -1,0 +1,249 @@
+{
+ "state_version": "S20261205T052119Z-9babbe857fd2",
+ "A_reproduction": {
+  "rows": 568,
+  "minutes": 8899.0,
+  "share_of_minutes": 0.0218,
+  "games": 176,
+  "players": 551,
+  "covered_games": 1013,
+  "covered_played_rows": 21443
+ },
+ "roster_columns": [
+  "canonical_player_id",
+  "canonical_team_id",
+  "season",
+  "source_athlete_id",
+  "source_player_source_id",
+  "source_team_id",
+  "source_team_source_id",
+  "player_name",
+  "first_name",
+  "last_name",
+  "jersey",
+  "position",
+  "height_inches",
+  "weight_lbs",
+  "date_of_birth_raw",
+  "hometown_city",
+  "hometown_state",
+  "hometown_country",
+  "hometown_latitude",
+  "hometown_longitude",
+  "hometown_county_fips",
+  "start_season",
+  "end_season",
+  "roster_status",
+  "valid_from",
+  "valid_to",
+  "anchored_by_season_files",
+  "source_system",
+  "source_file",
+  "source_record_key",
+  "ingestion_version",
+  "received_at",
+  "processed_at"
+ ],
+ "player_columns": [
+  "canonical_player_id",
+  "display_name",
+  "first_season",
+  "last_season",
+  "source_system",
+  "source_file",
+  "source_record_key",
+  "ingestion_version",
+  "received_at",
+  "processed_at"
+ ],
+ "A_by_first_link": {
+  "ELIGIBLE_OMISSION_ON_ROSTER_NEVER_PROJECTED": {
+   "rows": 16,
+   "minutes": 191.0,
+   "games": 16,
+   "players": 13,
+   "first_appearance_for_team": 12,
+   "identity_status": {
+    "RESOLVED": 16
+   },
+   "universe": {
+    "DI_VS_DI": 16
+   }
+  },
+  "ELIGIBLE_OMISSION_PLAYER_PROJECTED_FOR_TEAM_IN_OTHER_GAMES": {
+   "rows": 410,
+   "minutes": 5954.0,
+   "games": 140,
+   "players": 409,
+   "first_appearance_for_team": 125,
+   "identity_status": {
+    "RESOLVED": 410
+   },
+   "universe": {
+    "DI_VS_DI": 410
+   }
+  },
+  "EVAL_JOIN_TEAM_KEY_MISMATCH": {
+   "rows": 1,
+   "minutes": 25.0,
+   "games": 1,
+   "players": 1,
+   "first_appearance_for_team": 0,
+   "identity_status": {
+    "RESOLVED": 1
+   },
+   "universe": {
+    "DI_VS_DI": 1
+   }
+  },
+  "IDENTITY_UNRESOLVED_IN_BOX": {
+   "rows": 13,
+   "minutes": 118.0,
+   "games": 11,
+   "players": 0,
+   "first_appearance_for_team": 0,
+   "identity_status": {
+    "UNRESOLVED_NO_MATCH": 12,
+    "UNRESOLVED_AMBIGUOUS": 1
+   },
+   "universe": {
+    "DI_VS_DI": 13
+   }
+  },
+  "NOT_ON_PRETIP_ROSTER_OR_POOL": {
+   "rows": 1,
+   "minutes": 23.0,
+   "games": 1,
+   "players": 1,
+   "first_appearance_for_team": 1,
+   "identity_status": {
+    "RESOLVED": 1
+   },
+   "universe": {
+    "DI_VS_DI": 1
+   }
+  },
+  "PLAYER_ONLY_IN_NON_DAILY_OR_POST_CUTOFF_RUN": {
+   "rows": 126,
+   "minutes": 2568.0,
+   "games": 16,
+   "players": 126,
+   "first_appearance_for_team": 0,
+   "identity_status": {
+    "RESOLVED": 126
+   },
+   "universe": {
+    "DI_VS_DI": 126
+   }
+  },
+  "PLAYER_PROJECTED_FOR_OTHER_TEAM_ONLY": {
+   "rows": 1,
+   "minutes": 20.0,
+   "games": 1,
+   "players": 1,
+   "first_appearance_for_team": 1,
+   "identity_status": {
+    "RESOLVED": 1
+   },
+   "universe": {
+    "DI_VS_DI": 1
+   }
+  }
+ },
+ "A_stored_player_offers": {
+  "evaluation_rows": 0,
+  "player_games_with_offer": 0
+ },
+ "B_population": {
+  "settled_games_with_snapshot": 984,
+  "player_rows_scored": 45459,
+  "team_games_box_5_starters": 1966,
+  "games": 984,
+  "teams": 365,
+  "dates": 27,
+  "lineup_covered_team_games": 48,
+  "lineup_covered_rows": 1021,
+  "role_values": {
+   "NO_FIELD": 37720,
+   "NOT_ON_SLATE": 7465,
+   "PROJECTED_DEPTH_CHART": 228,
+   "INJURY_LIST": 46
+  },
+  "coverage_values": {
+   "NaN": 44982,
+   "COMPLETE": 272,
+   "null": 203,
+   "NO_DATA": 2
+  },
+  "complete_five_team_games": 44,
+  "news_status_rows": {
+   "NO_REPORT": 44546,
+   "UNKNOWN": 255,
+   "GTD": 251,
+   "OUT": 240,
+   "LONG_TERM_OUT": 118,
+   "ACTIVE": 18,
+   "QUESTIONABLE": 15,
+   "DOUBTFUL": 7,
+   "RETURN_DESIGNATION": 7,
+   "UNAVAILABLE": 2
+  },
+  "advanced_started_last_game_nonnull": 226,
+  "advanced_gs_nonnull": 226,
+  "role_rank_missing": 0
+ },
+ "B_lineup_card_vs_box": {
+  "covered_rw_projected": {
+   "n": 1021,
+   "pred_pos": 228,
+   "precision": 0.9123,
+   "recall": 0.8667,
+   "accuracy": 0.9491
+  },
+  "covered_rank5_proxy": {
+   "n": 1021,
+   "pred_pos": 238,
+   "precision": 0.7773,
+   "recall": 0.7708,
+   "accuracy": 0.8942
+  },
+  "uncovered_rank5_proxy (no-report baseline)": {
+   "n": 44438,
+   "pred_pos": 9578,
+   "precision": 0.7175,
+   "recall": 0.7301,
+   "accuracy": 0.8819
+  },
+  "covered_explicit_injury_list_started": 46,
+  "injury_list_and_started": 0,
+  "covered_silent_started": 32,
+  "disagree_rw_vs_rank5": 114,
+  "disagree_rw_right": 85
+ },
+ "B_by_lead_time_projected_slots": {
+  "1-3h": {
+   "slots": 178,
+   "correct": 164
+  },
+  "3-6h": {
+   "slots": 50,
+   "correct": 44
+  }
+ },
+ "B_by_date": {
+  "2026-11-30": 3,
+  "2026-12-01": 20,
+  "2026-12-02": 17,
+  "2026-12-03": 3,
+  "2026-12-04": 5
+ },
+ "B_s12_p1_monitor": {
+  "team_games": 44,
+  "slots": 220,
+  "correct": 201,
+  "r_hat": 0.9136363636363637,
+  "r_q05": 0.8772452273244845,
+  "min_team_games": 200,
+  "exact_five": 0.6363636363636364
+ }
+}
