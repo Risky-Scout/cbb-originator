@@ -1,0 +1,1111 @@
+{
+ "refresh_snapshots": 94,
+ "games_that_would_be_added": 188,
+ "of_which_in_45_cohort_exact_class": [
+  "G-38f7b735c6add5bb",
+  "G-58b2a02aea8c4274",
+  "G-58ed69314bcc08a5",
+  "G-87aec2cd7189835c",
+  "G-a1ae854ee21b7180",
+  "G-bba356a087789735",
+  "G-dd7517c874ace96a",
+  "G-fd87be36bd5b14f4"
+ ],
+ "cohort_exact_class_not_added": [
+  "G-5daa6edb55b31509",
+  "G-67935813d154b7ec",
+  "G-930f4adac5775ac8",
+  "G-eec3c696e1a933f3"
+ ],
+ "added_outside_cohort": [
+  {
+   "snapshot": "F20261109T235607Z-e4e53f",
+   "window": "ROTOWIRE_1800",
+   "executed_at": "2026-11-09 23:56:07.790436+00:00",
+   "game_id": "G-0d979a60f5c412b5"
+  },
+  {
+   "snapshot": "F20261109T235607Z-e4e53f",
+   "window": "ROTOWIRE_1800",
+   "executed_at": "2026-11-09 23:56:07.790436+00:00",
+   "game_id": "G-276712d4f3c03f37"
+  },
+  {
+   "snapshot": "F20261109T235607Z-e4e53f",
+   "window": "ROTOWIRE_1800",
+   "executed_at": "2026-11-09 23:56:07.790436+00:00",
+   "game_id": "G-378021ce61f18220"
+  },
+  {
+   "snapshot": "F20261109T235607Z-e4e53f",
+   "window": "ROTOWIRE_1800",
+   "executed_at": "2026-11-09 23:56:07.790436+00:00",
+   "game_id": "G-4dc3903b1b8c3adc"
+  },
+  {
+   "snapshot": "F20261109T235607Z-e4e53f",
+   "window": "ROTOWIRE_1800",
+   "executed_at": "2026-11-09 23:56:07.790436+00:00",
+   "game_id": "G-513d2a6631d94d2b"
+  },
+  {
+   "snapshot": "F20261109T235607Z-e4e53f",
+   "window": "ROTOWIRE_1800",
+   "executed_at": "2026-11-09 23:56:07.790436+00:00",
+   "game_id": "G-566bb55449cc837a"
+  },
+  {
+   "snapshot": "F20261109T235607Z-e4e53f",
+   "window": "ROTOWIRE_1800",
+   "executed_at": "2026-11-09 23:56:07.790436+00:00",
+   "game_id": "G-732e17e038ebaffa"
+  },
+  {
+   "snapshot": "F20261109T235607Z-e4e53f",
+   "window": "ROTOWIRE_1800",
+   "executed_at": "2026-11-09 23:56:07.790436+00:00",
+   "game_id": "G-84adfc809fef029d"
+  },
+  {
+   "snapshot": "F20261109T235607Z-e4e53f",
+   "window": "ROTOWIRE_1800",
+   "executed_at": "2026-11-09 23:56:07.790436+00:00",
+   "game_id": "G-91b3102cbec848e6"
+  },
+  {
+   "snapshot": "F20261109T235607Z-e4e53f",
+   "window": "ROTOWIRE_1800",
+   "executed_at": "2026-11-09 23:56:07.790436+00:00",
+   "game_id": "G-c8dbc90462d8e43f"
+  },
+  {
+   "snapshot": "F20261109T235607Z-e4e53f",
+   "window": "ROTOWIRE_1800",
+   "executed_at": "2026-11-09 23:56:07.790436+00:00",
+   "game_id": "G-f748eaf24af35c6a"
+  },
+  {
+   "snapshot": "F20261109T235607Z-e4e53f",
+   "window": "ROTOWIRE_1800",
+   "executed_at": "2026-11-09 23:56:07.790436+00:00",
+   "game_id": "G-fa299534d08ee631"
+  },
+  {
+   "snapshot": "F20261109T235607Z-e4e53f",
+   "window": "ROTOWIRE_1800",
+   "executed_at": "2026-11-09 23:56:07.790436+00:00",
+   "game_id": "G-fd275af12d662c2d"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-0afb64246d653800"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-0e8330643a3e6ca6"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-1544d69b5719d6be"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-1b16eaaa2fb21e3a"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-21005a89c78f5716"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-226e8feba3c2513b"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-2602c531519f1a8e"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-2953a1d5b256389d"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-2be201e1fa46645d"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-2c98dc3cfbc22fca"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-33cc2a3195fd24c5"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-394d1631dea3a806"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-3a770e237ad8298a"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-3b29b7ce043735cf"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-3f6b4ecfc25bcd42"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-43e8e9475eeb387e"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-4da4f85624935634"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-5730e670591906fb"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-58cfc5ec16ec65db"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-5bae7f1482c62680"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-61dc37bbe097ecf1"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-625764af1c688156"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-62854848456a8679"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-78af64899b76ebc9"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-7a26d77721290fa6"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-839421d9ba55165a"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-84283db4d7f6db75"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-86e738536ad3e83a"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-8c01b5a2c4bd7279"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-8c337d40deed1562"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-94e1d7c5d8601198"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-95496a7075ffe914"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-9739d88cd3d85489"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-9c90cab068a54bd9"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-a089ac77049c386a"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-a20d7d5e901323bb"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-b7e3df4f9e73d3ad"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-c04d47176fbd801d"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-c505439ed362ec50"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-c9f67e70be326b13"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-d1fa8d1148d9650e"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-dc8b17723718919c"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-ddbd314ef92b64ee"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-ee94fd09ae8dd5ea"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-f77d321041c2a425"
+  },
+  {
+   "snapshot": "F20261111T150011Z-a636b5",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-11 15:00:11.230751+00:00",
+   "game_id": "G-f933c5cf1979df2f"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-0246c92f82fcd743"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-0552077836a48aee"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-08015d7b01fee6de"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-08fb7bfff599aaed"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-13f8f9747b16dfd5"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-14a3afd83a43039e"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-1511ace540f5d600"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-1666aa30f6ceb3d9"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-188ceba3cb5928fc"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-1bae37fd3d2499da"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-1deed469a34c3b08"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-25a6f8809005da9d"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-2a5668850f938999"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-2d3818835b69b074"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-2f9e062db1dd4b07"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-3ac1a4e85760db99"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-3afe0ff71d49a3a2"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-3d565fd2ead7c4a8"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-450c5c43e2e730bb"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-4d9bb8e49a9a046d"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-4ff2b9b00583258d"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-51c6d46a19143586"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-5740b19dd19c02f1"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-579f4926349697ed"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-5e32fe8685cd5305"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-627303e7e35c9be0"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-632b9528aa7dc1bc"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-66fa445b3643a96f"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-6704be466fb995c0"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-696b5f1a70880585"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-6c83a46229980856"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-79b8df5c2ab5a818"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-80a60e24a646930c"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-8ed9a919eb0d5b95"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-9089651005fc1398"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-90c28ad3cdcafd65"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-90fa833c200192bb"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-9314225cc6459131"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-953badb1204e4735"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-983126fcbcf7e7b8"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-9a8dad532a4fda90"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-9d0260ecf59af652"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-9d6551c3c69e68cc"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-a127b53679993934"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-ad1f5c8e11203a5d"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-af70f95412a7f865"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-b0d89f4b9e386c32"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-cc3feb8c3ce466c3"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-d244950b8077e97f"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-e0832f564ea13c00"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-e956a57334fb5e46"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-f06f98759260ac91"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-f210c2721696bb3c"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-f28fb54c79f8c5b6"
+  },
+  {
+   "snapshot": "F20261113T150013Z-3ee2c9",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-13 15:00:13.796377+00:00",
+   "game_id": "G-f7dd7ca9eff2e9f3"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-05e59e8fd8c688a3"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-0818ec96b9026bcb"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-08820293cb9029e9"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-0f92d90c0e87b13f"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-11fcfa611943c786"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-1a366ee7bdde2c1b"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-206e768c31b83d7c"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-27efe7a8d523a8c5"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-2ecc0e79b40843d1"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-376ce7168a61d4b2"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-37e32796e0e48ea1"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-3efed8d897ca67c6"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-41bbdbd814edd4f8"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-44ee75bf566355a4"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-464f625ce6ff65b8"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-4917c802460f2b10"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-4dc538bca084569c"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-5591814a44f80c47"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-5651865185d46d13"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-5a2ebab0ffb31d6d"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-61e8c20950630b00"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-66d24af4b1489209"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-67c17ccddf44fd43"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-68a4780228119afb"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-69a1d0e83461d62d"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-6b33eaa9898ee137"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-6b714cb9ed56ae68"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-6dad36073c227447"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-6e64d92332dd91d1"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-723080aa59537f5b"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-79111d60df227629"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-799583e4ce78fd30"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-8d7308ae08ac7c77"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-8f656f1263bf4fab"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-967ac8af7a7208b0"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-976b63cd3d8f2958"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-a4a80e037f17a885"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-a7c019d567da04e0"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-b30788050dbfc9db"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-b33a58c9c90d349d"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-b33e59d18ec487f4"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-b79d02147098dab9"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-ba93eb595ac34aea"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-bcd2701d2435f0a9"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-c271dbc7b0e71a34"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-c66e463de5ffdbc5"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-cddddf839040082a"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-cfc41eda1802f415"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-d22455a28452346e"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-d3965c3bd39aab5f"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-d70b8760aad80861"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-da88cdadf11ad57c"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-dc16434518cf6a62"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-dc17b74e1fc17147"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-de3c2106c112538d"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-e629d2697dab04a2"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-e87b3524148592c3"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-ea5efa1c787a914c"
+  },
+  {
+   "snapshot": "F20261114T150013Z-6898cc",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-11-14 15:00:13.040866+00:00",
+   "game_id": "G-f1585c338a95ab28"
+  },
+  {
+   "snapshot": "F20261118T230242Z-979889",
+   "window": "ROTOWIRE_1800",
+   "executed_at": "2026-11-18 23:02:42.785742+00:00",
+   "game_id": "G-7244b8995fba317c"
+  },
+  {
+   "snapshot": "F20261118T230242Z-979889",
+   "window": "ROTOWIRE_1800",
+   "executed_at": "2026-11-18 23:02:42.785742+00:00",
+   "game_id": "G-fa7a127fc544b85b"
+  },
+  {
+   "snapshot": "F20261128T180508Z-8083e6",
+   "window": "ROTOWIRE_1300",
+   "executed_at": "2026-11-28 18:05:08.804518+00:00",
+   "game_id": "G-04f8eed25cc5703d"
+  },
+  {
+   "snapshot": "F20261128T180508Z-8083e6",
+   "window": "ROTOWIRE_1300",
+   "executed_at": "2026-11-28 18:05:08.804518+00:00",
+   "game_id": "G-49c7306553a0e751"
+  },
+  {
+   "snapshot": "F20261128T180508Z-8083e6",
+   "window": "ROTOWIRE_1300",
+   "executed_at": "2026-11-28 18:05:08.804518+00:00",
+   "game_id": "G-ba4805aa0f15257f"
+  },
+  {
+   "snapshot": "F20261128T180508Z-8083e6",
+   "window": "ROTOWIRE_1300",
+   "executed_at": "2026-11-28 18:05:08.804518+00:00",
+   "game_id": "G-ce5a333ff9f62e18"
+  },
+  {
+   "snapshot": "F20261201T150242Z-b1f74a",
+   "window": "ROTOWIRE_1000",
+   "executed_at": "2026-12-01 15:02:42.464899+00:00",
+   "game_id": "G-aefa2f61803e83b3"
+  }
+ ],
+ "by_date": {
+  "2026-11-09": 13,
+  "2026-11-11": 46,
+  "2026-11-13": 55,
+  "2026-11-14": 59,
+  "2026-11-18": 2,
+  "2026-11-28": 12,
+  "2026-12-01": 1
+ }
+}

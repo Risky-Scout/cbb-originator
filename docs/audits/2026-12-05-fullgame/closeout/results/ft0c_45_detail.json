@@ -1,0 +1,1582 @@
+[
+ {
+  "game_id":"G-67935813d154b7ec",
+  "tip":"2026-11-21 22:00:00+00:00",
+  "et_date":"2026-11-21",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-21 05:00:00+00:00",
+   "2026-11-21 22:00:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261121T041011Z-607c8b29",
+    [
+     "ODDS_EVENT_NOT_YET_LISTED"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-df3a3c13e3b41c92",
+  "tip":"2026-11-21 19:00:00+00:00",
+  "et_date":"2026-11-21",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-21 05:00:00+00:00",
+   "2026-11-21 19:00:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261121T041011Z-607c8b29",
+    [
+     "ODDS_EVENT_NOT_YET_LISTED"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-26d0b93d460aeb9a",
+  "tip":"2026-11-22 17:00:00+00:00",
+  "et_date":"2026-11-22",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-22 05:00:00+00:00",
+   "2026-11-22 17:00:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261122T041401Z-c289ff19",
+    [
+     "ODDS_EVENT_NOT_YET_LISTED"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-930f4adac5775ac8",
+  "tip":"2026-11-25 05:49:00+00:00",
+  "et_date":"2026-11-25",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-25 05:30:00+00:00",
+   "2026-11-25 05:49:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261125T034011Z-23ee1fc2",
+    [
+     "PLAYER_PROP_MARKET_NOT_YET_POSTED"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-1d009c718943ff15",
+  "tip":"2026-11-26 01:00:00+00:00",
+  "et_date":"2026-11-25",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-25 05:00:00+00:00",
+   "2026-11-26 01:00:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261125T041010Z-24a22bf9",
+    [
+     "ODDS_EVENT_NOT_YET_LISTED"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-cfc9f4f99904bb12",
+  "tip":"2026-11-25 23:00:00+00:00",
+  "et_date":"2026-11-25",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-25 05:00:00+00:00",
+   "2026-11-25 23:00:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261125T041010Z-24a22bf9",
+    [
+     "ODDS_EVENT_NOT_YET_LISTED",
+     "STALE_STATE"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-f27b251a5e7ea74a",
+  "tip":"2026-11-25 23:00:00+00:00",
+  "et_date":"2026-11-25",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-25 05:00:00+00:00",
+   "2026-11-25 23:00:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261125T041010Z-24a22bf9",
+    [
+     "ODDS_EVENT_NOT_YET_LISTED"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-d7516465199bfd4f",
+  "tip":"2026-11-27 01:00:00+00:00",
+  "et_date":"2026-11-26",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-26 05:00:00+00:00",
+   "2026-11-27 01:00:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261126T041008Z-193bde9b",
+    [
+     "ODDS_EVENT_NOT_YET_LISTED",
+     "STALE_STATE"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-85bdfbab55562564",
+  "tip":"2026-11-28 01:00:00+00:00",
+  "et_date":"2026-11-27",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-27 05:00:00+00:00",
+   "2026-11-28 01:00:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261127T041340Z-23c63ddd",
+    [
+     "AVAILABILITY_STALE",
+     "ODDS_EVENT_NOT_YET_LISTED",
+     "STALE_STATE"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-87aec2cd7189835c",
+  "tip":"2026-11-29 00:00:00+00:00",
+  "et_date":"2026-11-28",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-28 05:00:00+00:00",
+   "2026-11-29 00:00:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261128T041326Z-70a5a3e5",
+    [
+     "AVAILABILITY_STALE",
+     "ODDS_EVENT_NOT_YET_LISTED"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-58b2a02aea8c4274",
+  "tip":"2026-11-28 20:30:00+00:00",
+  "et_date":"2026-11-28",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-28 05:00:00+00:00",
+   "2026-11-28 20:30:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261128T041326Z-70a5a3e5",
+    [
+     "AVAILABILITY_STALE",
+     "ODDS_EVENT_NOT_YET_LISTED",
+     "STALE_STATE"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-52fbc65879f7c19f",
+  "tip":"2026-11-22 01:30:00+00:00",
+  "et_date":"2026-11-21",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-21 05:00:00+00:00",
+   "2026-11-22 01:30:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261121T041011Z-607c8b29",
+    [
+     "ODDS_EVENT_NOT_YET_LISTED"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-6198eaafd01b1795",
+  "tip":"2026-11-21 21:00:00+00:00",
+  "et_date":"2026-11-21",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-21 05:00:00+00:00",
+   "2026-11-21 21:00:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261121T041011Z-607c8b29",
+    [
+     "ODDS_EVENT_NOT_YET_LISTED"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-fe3a7f43f7d94047",
+  "tip":"2026-11-21 19:00:00+00:00",
+  "et_date":"2026-11-21",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-21 05:00:00+00:00",
+   "2026-11-21 19:00:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261121T041011Z-607c8b29",
+    [
+     "ODDS_EVENT_NOT_YET_LISTED"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-345173248f7c7cc5",
+  "tip":"2026-11-22 03:00:00+00:00",
+  "et_date":"2026-11-21",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-21 05:00:00+00:00",
+   "2026-11-22 03:00:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261121T041011Z-607c8b29",
+    [
+     "ODDS_EVENT_NOT_YET_LISTED"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-a763f64115c776f5",
+  "tip":"2026-11-22 21:30:00+00:00",
+  "et_date":"2026-11-22",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-22 05:00:00+00:00",
+   "2026-11-22 21:30:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261122T041401Z-c289ff19",
+    [
+     "ODDS_EVENT_NOT_YET_LISTED",
+     "STALE_STATE"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-7271b52043131146",
+  "tip":"2026-11-22 19:00:00+00:00",
+  "et_date":"2026-11-22",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-22 05:00:00+00:00",
+   "2026-11-22 19:00:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261122T041401Z-c289ff19",
+    [
+     "ODDS_EVENT_NOT_YET_LISTED"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-292a4fd718f557d8",
+  "tip":"2026-11-25 02:00:00+00:00",
+  "et_date":"2026-11-24",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-24 05:00:00+00:00",
+   "2026-11-25 02:00:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261124T041015Z-8bdacd27",
+    [
+     "ODDS_EVENT_NOT_YET_LISTED"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-50b06f4a96682b32",
+  "tip":"2026-11-25 02:00:00+00:00",
+  "et_date":"2026-11-24",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-24 05:00:00+00:00",
+   "2026-11-25 02:00:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261124T041015Z-8bdacd27",
+    [
+     "ODDS_EVENT_NOT_YET_LISTED"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-5f2be17993ae11c1",
+  "tip":"2026-11-25 22:00:00+00:00",
+  "et_date":"2026-11-25",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-25 05:00:00+00:00",
+   "2026-11-25 22:00:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261125T041010Z-24a22bf9",
+    [
+     "ODDS_EVENT_NOT_YET_LISTED",
+     "STALE_STATE"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-5e08c6eaca39039c",
+  "tip":"2026-11-26 00:00:00+00:00",
+  "et_date":"2026-11-25",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-25 05:00:00+00:00",
+   "2026-11-26 00:00:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261125T041010Z-24a22bf9",
+    [
+     "ODDS_EVENT_NOT_YET_LISTED"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-66d37a2786148bff",
+  "tip":"2026-11-25 23:00:00+00:00",
+  "et_date":"2026-11-25",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-25 05:00:00+00:00",
+   "2026-11-25 23:00:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261125T041010Z-24a22bf9",
+    [
+     "ODDS_EVENT_NOT_YET_LISTED"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-9e192c6897d83a7a",
+  "tip":"2026-11-26 00:00:00+00:00",
+  "et_date":"2026-11-25",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-25 05:00:00+00:00",
+   "2026-11-26 00:00:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261125T041010Z-24a22bf9",
+    [
+     "ODDS_EVENT_NOT_YET_LISTED"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-527ff3dcc50d1fab",
+  "tip":"2026-11-26 00:00:00+00:00",
+  "et_date":"2026-11-25",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-25 05:00:00+00:00",
+   "2026-11-26 00:00:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261125T041010Z-24a22bf9",
+    [
+     "ODDS_EVENT_NOT_YET_LISTED"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-316f8139afcca0bc",
+  "tip":"2026-11-26 00:00:00+00:00",
+  "et_date":"2026-11-25",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-25 05:00:00+00:00",
+   "2026-11-26 00:00:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261125T041010Z-24a22bf9",
+    [
+     "ODDS_EVENT_NOT_YET_LISTED"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-b80a66c2ded3f316",
+  "tip":"2026-11-26 00:00:00+00:00",
+  "et_date":"2026-11-25",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-25 05:00:00+00:00",
+   "2026-11-26 00:00:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261125T041010Z-24a22bf9",
+    [
+     "ODDS_EVENT_NOT_YET_LISTED"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-7fb1c889945c887e",
+  "tip":"2026-11-26 03:55:00+00:00",
+  "et_date":"2026-11-25",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-25 05:00:00+00:00",
+   "2026-11-26 03:55:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261125T041010Z-24a22bf9",
+    [
+     "ODDS_EVENT_NOT_YET_LISTED"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-eec3c696e1a933f3",
+  "tip":"2026-11-29 23:30:00+00:00",
+  "et_date":"2026-11-29",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-29 05:00:00+00:00",
+   "2026-11-29 23:30:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261129T041008Z-48dd0632",
+    [
+     "AVAILABILITY_STALE",
+     "ODDS_EVENT_NOT_YET_LISTED"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-58ed69314bcc08a5",
+  "tip":"2026-11-29 00:30:00+00:00",
+  "et_date":"2026-11-28",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-28 05:00:00+00:00",
+   "2026-11-29 00:30:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261128T041326Z-70a5a3e5",
+    [
+     "AVAILABILITY_STALE",
+     "ODDS_EVENT_NOT_YET_LISTED",
+     "STALE_STATE"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-a1ae854ee21b7180",
+  "tip":"2026-11-29 00:00:00+00:00",
+  "et_date":"2026-11-28",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-28 05:00:00+00:00",
+   "2026-11-29 00:00:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261128T041326Z-70a5a3e5",
+    [
+     "AVAILABILITY_STALE",
+     "ODDS_EVENT_NOT_YET_LISTED"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-dd7517c874ace96a",
+  "tip":"2026-11-29 00:00:00+00:00",
+  "et_date":"2026-11-28",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-28 05:00:00+00:00",
+   "2026-11-29 00:00:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261128T041326Z-70a5a3e5",
+    [
+     "AVAILABILITY_STALE",
+     "ODDS_EVENT_NOT_YET_LISTED"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-fd87be36bd5b14f4",
+  "tip":"2026-11-28 21:00:00+00:00",
+  "et_date":"2026-11-28",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-28 05:00:00+00:00",
+   "2026-11-28 21:00:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261128T041326Z-70a5a3e5",
+    [
+     "AVAILABILITY_STALE",
+     "ODDS_EVENT_NOT_YET_LISTED",
+     "STALE_STATE"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-bba356a087789735",
+  "tip":"2026-11-29 00:00:00+00:00",
+  "et_date":"2026-11-28",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-28 05:00:00+00:00",
+   "2026-11-29 00:00:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261128T041326Z-70a5a3e5",
+    [
+     "AVAILABILITY_STALE",
+     "ODDS_EVENT_NOT_YET_LISTED"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-38f7b735c6add5bb",
+  "tip":"2026-11-28 21:00:00+00:00",
+  "et_date":"2026-11-28",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-28 05:00:00+00:00",
+   "2026-11-28 21:00:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261128T041326Z-70a5a3e5",
+    [
+     "AVAILABILITY_STALE",
+     "ODDS_EVENT_NOT_YET_LISTED"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-eb68590c92511815",
+  "tip":"2026-11-29 21:00:00+00:00",
+  "et_date":"2026-11-29",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-29 05:00:00+00:00",
+   "2026-11-29 21:00:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261129T041008Z-48dd0632",
+    [
+     "AVAILABILITY_STALE",
+     "ODDS_EVENT_NOT_YET_LISTED"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-071e8dc595330165",
+  "tip":"2026-11-29 22:00:00+00:00",
+  "et_date":"2026-11-29",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-29 05:00:00+00:00",
+   "2026-11-29 22:00:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261129T041008Z-48dd0632",
+    [
+     "AVAILABILITY_STALE",
+     "ODDS_EVENT_NOT_YET_LISTED"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-77084884917dc165",
+  "tip":"2026-11-29 21:00:00+00:00",
+  "et_date":"2026-11-29",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-29 05:00:00+00:00",
+   "2026-11-29 21:00:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261129T041008Z-48dd0632",
+    [
+     "AVAILABILITY_STALE",
+     "AVAILABILITY_UNCERTAIN_ROTATION",
+     "ODDS_EVENT_NOT_YET_LISTED"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-75b4ab11a97b9d88",
+  "tip":"2026-11-29 22:00:00+00:00",
+  "et_date":"2026-11-29",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-29 05:00:00+00:00",
+   "2026-11-29 22:00:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261129T041008Z-48dd0632",
+    [
+     "AVAILABILITY_STALE",
+     "ODDS_EVENT_NOT_YET_LISTED"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-253468bc1031c6e3",
+  "tip":"2026-11-29 21:00:00+00:00",
+  "et_date":"2026-11-29",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-29 05:00:00+00:00",
+   "2026-11-29 21:00:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261129T041008Z-48dd0632",
+    [
+     "AVAILABILITY_STALE",
+     "ODDS_EVENT_NOT_YET_LISTED",
+     "STALE_STATE"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-d9349ee32659ac44",
+  "tip":"2026-11-25 02:00:00+00:00",
+  "et_date":"2026-11-24",
+  "first_version_seen":"S20261112T221253Z-cf595a9e9252",
+  "tips_seen":[
+   "2026-11-24 05:00:00+00:00",
+   "2026-11-25 02:00:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261124T041015Z-8bdacd27",
+    [
+     "ODDS_EVENT_NOT_YET_LISTED"
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-eceb30f8f64714f5",
+  "tip":"2026-11-23 23:00:00+00:00",
+  "et_date":"2026-11-23",
+  "first_version_seen":"S20261123T234412Z-6332aea7d618",
+  "tips_seen":[
+   "2026-11-23 22:30:00+00:00",
+   "2026-11-23 23:00:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI",
+   "DI_VS_NON_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-25f4fee4c8ae3363",
+  "tip":"2026-11-24 01:00:00+00:00",
+  "et_date":"2026-11-23",
+  "first_version_seen":"S20261123T234412Z-6332aea7d618",
+  "tips_seen":[
+   "2026-11-24 01:00:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI",
+   "DI_VS_NON_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-5daa6edb55b31509",
+  "tip":"2026-11-26 05:30:00+00:00",
+  "et_date":"2026-11-26",
+  "first_version_seen":"S20261125T230420Z-a9a565474883",
+  "tips_seen":[
+   "2026-11-26 05:30:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+   [
+    "R20261126T034008Z-ee132bc7",
+    [
+
+    ]
+   ]
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-dbf08a67511c2311",
+  "tip":"2026-11-27 19:30:00+00:00",
+  "et_date":"2026-11-27",
+  "first_version_seen":"S20261127T234335Z-dbd04d89b986",
+  "tips_seen":[
+   "2026-11-27 19:30:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI",
+   "DI_VS_NON_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+
+  ],
+  "in_TR_missing":false
+ },
+ {
+  "game_id":"G-c82bdcaba38d9a83",
+  "tip":"2026-11-27 22:00:00+00:00",
+  "et_date":"2026-11-27",
+  "first_version_seen":"S20261127T234335Z-dbd04d89b986",
+  "tips_seen":[
+   "2026-11-27 22:00:00+00:00"
+  ],
+  "universes_seen":[
+   "DI_VS_DI",
+   "DI_VS_NON_DI"
+  ],
+  "n_snapshots_naming":0,
+  "snapshots":[
+
+  ],
+  "not_scored":[
+
+  ],
+  "game_forecast_failed":[
+
+  ],
+  "index_records":[
+
+  ],
+  "run_game_reasons":[
+
+  ],
+  "in_TR_missing":false
+ }
+]

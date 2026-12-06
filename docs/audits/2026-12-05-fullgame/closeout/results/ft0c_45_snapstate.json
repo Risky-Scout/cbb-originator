@@ -1,0 +1,4322 @@
+[
+ {
+  "game_id": "G-67935813d154b7ec",
+  "tip": "2026-11-21 22:00:00+00:00",
+  "et_date": "2026-11-21",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-20",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-20 12:25:29.630651+00:00",
+    "state_version": "S20261120T094357Z-d9457eef3e59",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-20",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-20 15:02:10.107762+00:00",
+    "state_version": "S20261120T094357Z-d9457eef3e59",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-20",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-20 18:02:19.733582+00:00",
+    "state_version": "S20261120T163321Z-282c59dc2835",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-20",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-20 21:02:38.750811+00:00",
+    "state_version": "S20261120T163321Z-282c59dc2835",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-20",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-20 23:02:48.051848+00:00",
+    "state_version": "S20261120T224400Z-69f0b75bacaa",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-21",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-21 12:53:40.987311+00:00",
+    "state_version": "S20261121T092326Z-eac3b436b51a",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-21",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-21 15:02:44.833987+00:00",
+    "state_version": "S20261121T092326Z-eac3b436b51a",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-21",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-21 18:02:27.672130+00:00",
+    "state_version": "S20261121T174336Z-390f7e1386ce",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-21",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-21 21:02:29.238863+00:00",
+    "state_version": "S20261121T201400Z-320d77f04c6a",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 22:00:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   }
+  ],
+  "class": "EXACT_FUTURE_TIP_IN_SOME_SNAPSHOT_BUT_NOT_FORECAST"
+ },
+ {
+  "game_id": "G-df3a3c13e3b41c92",
+  "tip": "2026-11-21 19:00:00+00:00",
+  "et_date": "2026-11-21",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-20",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-20 12:25:29.630651+00:00",
+    "state_version": "S20261120T094357Z-d9457eef3e59",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-20",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-20 15:02:10.107762+00:00",
+    "state_version": "S20261120T094357Z-d9457eef3e59",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-20",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-20 18:02:19.733582+00:00",
+    "state_version": "S20261120T163321Z-282c59dc2835",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-20",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-20 21:02:38.750811+00:00",
+    "state_version": "S20261120T163321Z-282c59dc2835",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-20",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-20 23:02:48.051848+00:00",
+    "state_version": "S20261120T224400Z-69f0b75bacaa",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-21",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-21 12:53:40.987311+00:00",
+    "state_version": "S20261121T092326Z-eac3b436b51a",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-21",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-21 15:02:44.833987+00:00",
+    "state_version": "S20261121T092326Z-eac3b436b51a",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-21",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-21 18:02:27.672130+00:00",
+    "state_version": "S20261121T174336Z-390f7e1386ce",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   }
+  ],
+  "class": "PLACEHOLDER_OR_PAST_TIP_AT_EVERY_SNAPSHOT"
+ },
+ {
+  "game_id": "G-26d0b93d460aeb9a",
+  "tip": "2026-11-22 17:00:00+00:00",
+  "et_date": "2026-11-22",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-21",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-21 12:53:40.987311+00:00",
+    "state_version": "S20261121T092326Z-eac3b436b51a",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-22 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-21",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-21 15:02:44.833987+00:00",
+    "state_version": "S20261121T092326Z-eac3b436b51a",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-22 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-21",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-21 18:02:27.672130+00:00",
+    "state_version": "S20261121T174336Z-390f7e1386ce",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-22 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-21",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-21 21:02:29.238863+00:00",
+    "state_version": "S20261121T201400Z-320d77f04c6a",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-22 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-21",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-21 23:02:39.556840+00:00",
+    "state_version": "S20261121T221353Z-b30edb89800c",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-22 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-22",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-22 12:57:47.071130+00:00",
+    "state_version": "S20261122T102354Z-0866467dc531",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-22 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-22",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-22 15:02:14.755442+00:00",
+    "state_version": "S20261122T135408Z-c1d598ef388a",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-22 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   }
+  ],
+  "class": "PLACEHOLDER_OR_PAST_TIP_AT_EVERY_SNAPSHOT"
+ },
+ {
+  "game_id": "G-930f4adac5775ac8",
+  "tip": "2026-11-25 05:49:00+00:00",
+  "et_date": "2026-11-25",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-24",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-24 13:11:11.450144+00:00",
+    "state_version": "S20261124T130844Z-792705ffd3cd",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:30:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-24",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-24 23:02:29.232990+00:00",
+    "state_version": "S20261124T225606Z-436376060f67",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:30:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   }
+  ],
+  "class": "EXACT_FUTURE_TIP_IN_SOME_SNAPSHOT_BUT_NOT_FORECAST"
+ },
+ {
+  "game_id": "G-1d009c718943ff15",
+  "tip": "2026-11-26 01:00:00+00:00",
+  "et_date": "2026-11-25",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-24",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-24 13:11:11.450144+00:00",
+    "state_version": "S20261124T130844Z-792705ffd3cd",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-24",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-24 23:02:29.232990+00:00",
+    "state_version": "S20261124T225606Z-436376060f67",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-25 13:56:09.345510+00:00",
+    "state_version": "S20261125T102415Z-aeaa9df1aeba",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-25 15:04:43.636399+00:00",
+    "state_version": "S20261125T102415Z-aeaa9df1aeba",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-25 18:04:12.623687+00:00",
+    "state_version": "S20261125T152533Z-fbba09a7a326",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-25 21:04:25.137973+00:00",
+    "state_version": "S20261125T152533Z-fbba09a7a326",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-25 23:10:23.795305+00:00",
+    "state_version": "S20261125T230420Z-a9a565474883",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   }
+  ],
+  "class": "PLACEHOLDER_OR_PAST_TIP_AT_EVERY_SNAPSHOT"
+ },
+ {
+  "game_id": "G-cfc9f4f99904bb12",
+  "tip": "2026-11-25 23:00:00+00:00",
+  "et_date": "2026-11-25",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-24",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-24 13:11:11.450144+00:00",
+    "state_version": "S20261124T130844Z-792705ffd3cd",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-24",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-24 23:02:29.232990+00:00",
+    "state_version": "S20261124T225606Z-436376060f67",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-25 13:56:09.345510+00:00",
+    "state_version": "S20261125T102415Z-aeaa9df1aeba",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-25 15:04:43.636399+00:00",
+    "state_version": "S20261125T102415Z-aeaa9df1aeba",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-25 18:04:12.623687+00:00",
+    "state_version": "S20261125T152533Z-fbba09a7a326",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-25 21:04:25.137973+00:00",
+    "state_version": "S20261125T152533Z-fbba09a7a326",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   }
+  ],
+  "class": "PLACEHOLDER_OR_PAST_TIP_AT_EVERY_SNAPSHOT"
+ },
+ {
+  "game_id": "G-f27b251a5e7ea74a",
+  "tip": "2026-11-25 23:00:00+00:00",
+  "et_date": "2026-11-25",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-24",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-24 13:11:11.450144+00:00",
+    "state_version": "S20261124T130844Z-792705ffd3cd",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-24",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-24 23:02:29.232990+00:00",
+    "state_version": "S20261124T225606Z-436376060f67",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-25 13:56:09.345510+00:00",
+    "state_version": "S20261125T102415Z-aeaa9df1aeba",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-25 15:04:43.636399+00:00",
+    "state_version": "S20261125T102415Z-aeaa9df1aeba",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-25 18:04:12.623687+00:00",
+    "state_version": "S20261125T152533Z-fbba09a7a326",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-25 21:04:25.137973+00:00",
+    "state_version": "S20261125T152533Z-fbba09a7a326",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   }
+  ],
+  "class": "PLACEHOLDER_OR_PAST_TIP_AT_EVERY_SNAPSHOT"
+ },
+ {
+  "game_id": "G-d7516465199bfd4f",
+  "tip": "2026-11-27 01:00:00+00:00",
+  "et_date": "2026-11-26",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-25",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-25 13:56:09.345510+00:00",
+    "state_version": "S20261125T102415Z-aeaa9df1aeba",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-26 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-25 15:04:43.636399+00:00",
+    "state_version": "S20261125T102415Z-aeaa9df1aeba",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-26 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-25 18:04:12.623687+00:00",
+    "state_version": "S20261125T152533Z-fbba09a7a326",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-26 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-25 21:04:25.137973+00:00",
+    "state_version": "S20261125T152533Z-fbba09a7a326",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-26 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-25 23:10:23.795305+00:00",
+    "state_version": "S20261125T230420Z-a9a565474883",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-26 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-26",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-26 14:06:51.625451+00:00",
+    "state_version": "S20261126T122412Z-9a0a514efa19",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-26 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-26",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-26 15:03:52.724413+00:00",
+    "state_version": "S20261126T122412Z-9a0a514efa19",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-26 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-26",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-26 18:03:52.672730+00:00",
+    "state_version": "S20261126T122412Z-9a0a514efa19",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-26 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-26",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-26 21:03:48.760544+00:00",
+    "state_version": "S20261126T201403Z-b7aba5950ba7",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-26 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-26",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-26 23:03:40.714157+00:00",
+    "state_version": "S20261126T224400Z-30cba3905d36",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-26 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   }
+  ],
+  "class": "PLACEHOLDER_OR_PAST_TIP_AT_EVERY_SNAPSHOT"
+ },
+ {
+  "game_id": "G-85bdfbab55562564",
+  "tip": "2026-11-28 01:00:00+00:00",
+  "et_date": "2026-11-27",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-26",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-26 14:06:51.625451+00:00",
+    "state_version": "S20261126T122412Z-9a0a514efa19",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-27 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-26",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-26 15:03:52.724413+00:00",
+    "state_version": "S20261126T122412Z-9a0a514efa19",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-27 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-26",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-26 18:03:52.672730+00:00",
+    "state_version": "S20261126T122412Z-9a0a514efa19",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-27 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-26",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-26 21:03:48.760544+00:00",
+    "state_version": "S20261126T201403Z-b7aba5950ba7",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-27 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-26",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-26 23:03:40.714157+00:00",
+    "state_version": "S20261126T224400Z-30cba3905d36",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-27 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-27 12:27:51.046737+00:00",
+    "state_version": "S20261127T122358Z-0f552e7d77ec",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-27 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-27 15:04:45.550961+00:00",
+    "state_version": "S20261127T122358Z-0f552e7d77ec",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-27 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-27 18:03:46.674684+00:00",
+    "state_version": "S20261127T171335Z-24b7c0812882",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-27 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-27 21:05:13.757153+00:00",
+    "state_version": "S20261127T204338Z-45b3bb384477",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-27 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-27 23:04:44.097695+00:00",
+    "state_version": "S20261127T225402Z-5abca5a50a36",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-27 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   }
+  ],
+  "class": "PLACEHOLDER_OR_PAST_TIP_AT_EVERY_SNAPSHOT"
+ },
+ {
+  "game_id": "G-87aec2cd7189835c",
+  "tip": "2026-11-29 00:00:00+00:00",
+  "et_date": "2026-11-28",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-27",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-27 12:27:51.046737+00:00",
+    "state_version": "S20261127T122358Z-0f552e7d77ec",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-27 15:04:45.550961+00:00",
+    "state_version": "S20261127T122358Z-0f552e7d77ec",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-27 18:03:46.674684+00:00",
+    "state_version": "S20261127T171335Z-24b7c0812882",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-27 21:05:13.757153+00:00",
+    "state_version": "S20261127T204338Z-45b3bb384477",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-27 23:04:44.097695+00:00",
+    "state_version": "S20261127T225402Z-5abca5a50a36",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-28 12:48:17.133536+00:00",
+    "state_version": "S20261128T094332Z-525f4312112e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-28 15:04:29.502104+00:00",
+    "state_version": "S20261128T094332Z-525f4312112e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-28 18:05:08.804518+00:00",
+    "state_version": "S20261128T171343Z-9b3cea62c5da",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 00:00:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-28 21:04:53.696262+00:00",
+    "state_version": "S20261128T201341Z-8d5779df104e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 00:00:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-28 23:00:31.581064+00:00",
+    "state_version": "S20261128T225402Z-4f98291028a3",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 00:00:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   }
+  ],
+  "class": "EXACT_FUTURE_TIP_IN_SOME_SNAPSHOT_BUT_NOT_FORECAST"
+ },
+ {
+  "game_id": "G-58b2a02aea8c4274",
+  "tip": "2026-11-28 20:30:00+00:00",
+  "et_date": "2026-11-28",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-27",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-27 12:27:51.046737+00:00",
+    "state_version": "S20261127T122358Z-0f552e7d77ec",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-27 15:04:45.550961+00:00",
+    "state_version": "S20261127T122358Z-0f552e7d77ec",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-27 18:03:46.674684+00:00",
+    "state_version": "S20261127T171335Z-24b7c0812882",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-27 21:05:13.757153+00:00",
+    "state_version": "S20261127T204338Z-45b3bb384477",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-27 23:04:44.097695+00:00",
+    "state_version": "S20261127T225402Z-5abca5a50a36",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-28 12:48:17.133536+00:00",
+    "state_version": "S20261128T094332Z-525f4312112e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-28 15:04:29.502104+00:00",
+    "state_version": "S20261128T094332Z-525f4312112e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-28 18:05:08.804518+00:00",
+    "state_version": "S20261128T171343Z-9b3cea62c5da",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 20:30:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   }
+  ],
+  "class": "EXACT_FUTURE_TIP_IN_SOME_SNAPSHOT_BUT_NOT_FORECAST"
+ },
+ {
+  "game_id": "G-52fbc65879f7c19f",
+  "tip": "2026-11-22 01:30:00+00:00",
+  "et_date": "2026-11-21",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-20",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-20 12:25:29.630651+00:00",
+    "state_version": "S20261120T094357Z-d9457eef3e59",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-20",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-20 15:02:10.107762+00:00",
+    "state_version": "S20261120T094357Z-d9457eef3e59",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-20",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-20 18:02:19.733582+00:00",
+    "state_version": "S20261120T163321Z-282c59dc2835",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-20",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-20 21:02:38.750811+00:00",
+    "state_version": "S20261120T163321Z-282c59dc2835",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-20",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-20 23:02:48.051848+00:00",
+    "state_version": "S20261120T224400Z-69f0b75bacaa",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-21",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-21 12:53:40.987311+00:00",
+    "state_version": "S20261121T092326Z-eac3b436b51a",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-21",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-21 15:02:44.833987+00:00",
+    "state_version": "S20261121T092326Z-eac3b436b51a",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-21",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-21 18:02:27.672130+00:00",
+    "state_version": "S20261121T174336Z-390f7e1386ce",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-21",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-21 21:02:29.238863+00:00",
+    "state_version": "S20261121T201400Z-320d77f04c6a",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-21",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-21 23:02:39.556840+00:00",
+    "state_version": "S20261121T221353Z-b30edb89800c",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   }
+  ],
+  "class": "PLACEHOLDER_OR_PAST_TIP_AT_EVERY_SNAPSHOT"
+ },
+ {
+  "game_id": "G-6198eaafd01b1795",
+  "tip": "2026-11-21 21:00:00+00:00",
+  "et_date": "2026-11-21",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-20",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-20 12:25:29.630651+00:00",
+    "state_version": "S20261120T094357Z-d9457eef3e59",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-20",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-20 15:02:10.107762+00:00",
+    "state_version": "S20261120T094357Z-d9457eef3e59",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-20",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-20 18:02:19.733582+00:00",
+    "state_version": "S20261120T163321Z-282c59dc2835",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-20",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-20 21:02:38.750811+00:00",
+    "state_version": "S20261120T163321Z-282c59dc2835",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-20",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-20 23:02:48.051848+00:00",
+    "state_version": "S20261120T224400Z-69f0b75bacaa",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-21",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-21 12:53:40.987311+00:00",
+    "state_version": "S20261121T092326Z-eac3b436b51a",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-21",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-21 15:02:44.833987+00:00",
+    "state_version": "S20261121T092326Z-eac3b436b51a",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-21",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-21 18:02:27.672130+00:00",
+    "state_version": "S20261121T174336Z-390f7e1386ce",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   }
+  ],
+  "class": "PLACEHOLDER_OR_PAST_TIP_AT_EVERY_SNAPSHOT"
+ },
+ {
+  "game_id": "G-fe3a7f43f7d94047",
+  "tip": "2026-11-21 19:00:00+00:00",
+  "et_date": "2026-11-21",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-20",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-20 12:25:29.630651+00:00",
+    "state_version": "S20261120T094357Z-d9457eef3e59",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-20",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-20 15:02:10.107762+00:00",
+    "state_version": "S20261120T094357Z-d9457eef3e59",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-20",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-20 18:02:19.733582+00:00",
+    "state_version": "S20261120T163321Z-282c59dc2835",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-20",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-20 21:02:38.750811+00:00",
+    "state_version": "S20261120T163321Z-282c59dc2835",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-20",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-20 23:02:48.051848+00:00",
+    "state_version": "S20261120T224400Z-69f0b75bacaa",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-21",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-21 12:53:40.987311+00:00",
+    "state_version": "S20261121T092326Z-eac3b436b51a",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-21",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-21 15:02:44.833987+00:00",
+    "state_version": "S20261121T092326Z-eac3b436b51a",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-21",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-21 18:02:27.672130+00:00",
+    "state_version": "S20261121T174336Z-390f7e1386ce",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   }
+  ],
+  "class": "PLACEHOLDER_OR_PAST_TIP_AT_EVERY_SNAPSHOT"
+ },
+ {
+  "game_id": "G-345173248f7c7cc5",
+  "tip": "2026-11-22 03:00:00+00:00",
+  "et_date": "2026-11-21",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-20",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-20 12:25:29.630651+00:00",
+    "state_version": "S20261120T094357Z-d9457eef3e59",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-20",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-20 15:02:10.107762+00:00",
+    "state_version": "S20261120T094357Z-d9457eef3e59",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-20",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-20 18:02:19.733582+00:00",
+    "state_version": "S20261120T163321Z-282c59dc2835",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-20",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-20 21:02:38.750811+00:00",
+    "state_version": "S20261120T163321Z-282c59dc2835",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-20",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-20 23:02:48.051848+00:00",
+    "state_version": "S20261120T224400Z-69f0b75bacaa",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-21",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-21 12:53:40.987311+00:00",
+    "state_version": "S20261121T092326Z-eac3b436b51a",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-21",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-21 15:02:44.833987+00:00",
+    "state_version": "S20261121T092326Z-eac3b436b51a",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-21",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-21 18:02:27.672130+00:00",
+    "state_version": "S20261121T174336Z-390f7e1386ce",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-21",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-21 21:02:29.238863+00:00",
+    "state_version": "S20261121T201400Z-320d77f04c6a",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-21",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-21 23:02:39.556840+00:00",
+    "state_version": "S20261121T221353Z-b30edb89800c",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-21 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   }
+  ],
+  "class": "PLACEHOLDER_OR_PAST_TIP_AT_EVERY_SNAPSHOT"
+ },
+ {
+  "game_id": "G-a763f64115c776f5",
+  "tip": "2026-11-22 21:30:00+00:00",
+  "et_date": "2026-11-22",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-21",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-21 12:53:40.987311+00:00",
+    "state_version": "S20261121T092326Z-eac3b436b51a",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-22 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-21",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-21 15:02:44.833987+00:00",
+    "state_version": "S20261121T092326Z-eac3b436b51a",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-22 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-21",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-21 18:02:27.672130+00:00",
+    "state_version": "S20261121T174336Z-390f7e1386ce",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-22 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-21",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-21 21:02:29.238863+00:00",
+    "state_version": "S20261121T201400Z-320d77f04c6a",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-22 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-21",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-21 23:02:39.556840+00:00",
+    "state_version": "S20261121T221353Z-b30edb89800c",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-22 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-22",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-22 12:57:47.071130+00:00",
+    "state_version": "S20261122T102354Z-0866467dc531",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-22 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-22",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-22 15:02:14.755442+00:00",
+    "state_version": "S20261122T135408Z-c1d598ef388a",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-22 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-22",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-22 18:02:17.710805+00:00",
+    "state_version": "S20261122T161352Z-0be7c4ea82e9",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-22 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-22",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-22 21:02:19.602687+00:00",
+    "state_version": "S20261122T161352Z-0be7c4ea82e9",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-22 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   }
+  ],
+  "class": "PLACEHOLDER_OR_PAST_TIP_AT_EVERY_SNAPSHOT"
+ },
+ {
+  "game_id": "G-7271b52043131146",
+  "tip": "2026-11-22 19:00:00+00:00",
+  "et_date": "2026-11-22",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-21",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-21 12:53:40.987311+00:00",
+    "state_version": "S20261121T092326Z-eac3b436b51a",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-22 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-21",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-21 15:02:44.833987+00:00",
+    "state_version": "S20261121T092326Z-eac3b436b51a",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-22 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-21",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-21 18:02:27.672130+00:00",
+    "state_version": "S20261121T174336Z-390f7e1386ce",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-22 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-21",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-21 21:02:29.238863+00:00",
+    "state_version": "S20261121T201400Z-320d77f04c6a",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-22 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-21",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-21 23:02:39.556840+00:00",
+    "state_version": "S20261121T221353Z-b30edb89800c",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-22 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-22",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-22 12:57:47.071130+00:00",
+    "state_version": "S20261122T102354Z-0866467dc531",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-22 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-22",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-22 15:02:14.755442+00:00",
+    "state_version": "S20261122T135408Z-c1d598ef388a",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-22 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-22",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-22 18:02:17.710805+00:00",
+    "state_version": "S20261122T161352Z-0be7c4ea82e9",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-22 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   }
+  ],
+  "class": "PLACEHOLDER_OR_PAST_TIP_AT_EVERY_SNAPSHOT"
+ },
+ {
+  "game_id": "G-292a4fd718f557d8",
+  "tip": "2026-11-25 02:00:00+00:00",
+  "et_date": "2026-11-24",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-23",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-23 12:46:17.850972+00:00",
+    "state_version": "S20261123T124420Z-11e53b4731b0",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-24 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-23",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-23 15:02:41.558388+00:00",
+    "state_version": "S20261123T124420Z-11e53b4731b0",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-24 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-23",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-23 18:02:33.693673+00:00",
+    "state_version": "S20261123T174335Z-d14623736f63",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-24 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-23",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-23 21:02:50.742723+00:00",
+    "state_version": "S20261123T201351Z-5f1b27307a39",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-24 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-23",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-23 23:02:51.465182+00:00",
+    "state_version": "S20261123T224348Z-cf40b13686d5",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-24 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-24",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-24 13:11:11.450144+00:00",
+    "state_version": "S20261124T130844Z-792705ffd3cd",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-24 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-24",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-24 23:02:29.232990+00:00",
+    "state_version": "S20261124T225606Z-436376060f67",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-24 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   }
+  ],
+  "class": "PLACEHOLDER_OR_PAST_TIP_AT_EVERY_SNAPSHOT"
+ },
+ {
+  "game_id": "G-50b06f4a96682b32",
+  "tip": "2026-11-25 02:00:00+00:00",
+  "et_date": "2026-11-24",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-23",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-23 12:46:17.850972+00:00",
+    "state_version": "S20261123T124420Z-11e53b4731b0",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-24 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-23",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-23 15:02:41.558388+00:00",
+    "state_version": "S20261123T124420Z-11e53b4731b0",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-24 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-23",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-23 18:02:33.693673+00:00",
+    "state_version": "S20261123T174335Z-d14623736f63",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-24 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-23",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-23 21:02:50.742723+00:00",
+    "state_version": "S20261123T201351Z-5f1b27307a39",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-24 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-23",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-23 23:02:51.465182+00:00",
+    "state_version": "S20261123T224348Z-cf40b13686d5",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-24 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-24",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-24 13:11:11.450144+00:00",
+    "state_version": "S20261124T130844Z-792705ffd3cd",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-24 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-24",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-24 23:02:29.232990+00:00",
+    "state_version": "S20261124T225606Z-436376060f67",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-24 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   }
+  ],
+  "class": "PLACEHOLDER_OR_PAST_TIP_AT_EVERY_SNAPSHOT"
+ },
+ {
+  "game_id": "G-5f2be17993ae11c1",
+  "tip": "2026-11-25 22:00:00+00:00",
+  "et_date": "2026-11-25",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-24",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-24 13:11:11.450144+00:00",
+    "state_version": "S20261124T130844Z-792705ffd3cd",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-24",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-24 23:02:29.232990+00:00",
+    "state_version": "S20261124T225606Z-436376060f67",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-25 13:56:09.345510+00:00",
+    "state_version": "S20261125T102415Z-aeaa9df1aeba",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-25 15:04:43.636399+00:00",
+    "state_version": "S20261125T102415Z-aeaa9df1aeba",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-25 18:04:12.623687+00:00",
+    "state_version": "S20261125T152533Z-fbba09a7a326",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-25 21:04:25.137973+00:00",
+    "state_version": "S20261125T152533Z-fbba09a7a326",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   }
+  ],
+  "class": "PLACEHOLDER_OR_PAST_TIP_AT_EVERY_SNAPSHOT"
+ },
+ {
+  "game_id": "G-5e08c6eaca39039c",
+  "tip": "2026-11-26 00:00:00+00:00",
+  "et_date": "2026-11-25",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-24",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-24 13:11:11.450144+00:00",
+    "state_version": "S20261124T130844Z-792705ffd3cd",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-24",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-24 23:02:29.232990+00:00",
+    "state_version": "S20261124T225606Z-436376060f67",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-25 13:56:09.345510+00:00",
+    "state_version": "S20261125T102415Z-aeaa9df1aeba",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-25 15:04:43.636399+00:00",
+    "state_version": "S20261125T102415Z-aeaa9df1aeba",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-25 18:04:12.623687+00:00",
+    "state_version": "S20261125T152533Z-fbba09a7a326",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-25 21:04:25.137973+00:00",
+    "state_version": "S20261125T152533Z-fbba09a7a326",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-25 23:10:23.795305+00:00",
+    "state_version": "S20261125T230420Z-a9a565474883",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   }
+  ],
+  "class": "PLACEHOLDER_OR_PAST_TIP_AT_EVERY_SNAPSHOT"
+ },
+ {
+  "game_id": "G-66d37a2786148bff",
+  "tip": "2026-11-25 23:00:00+00:00",
+  "et_date": "2026-11-25",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-24",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-24 13:11:11.450144+00:00",
+    "state_version": "S20261124T130844Z-792705ffd3cd",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-24",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-24 23:02:29.232990+00:00",
+    "state_version": "S20261124T225606Z-436376060f67",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-25 13:56:09.345510+00:00",
+    "state_version": "S20261125T102415Z-aeaa9df1aeba",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-25 15:04:43.636399+00:00",
+    "state_version": "S20261125T102415Z-aeaa9df1aeba",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-25 18:04:12.623687+00:00",
+    "state_version": "S20261125T152533Z-fbba09a7a326",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-25 21:04:25.137973+00:00",
+    "state_version": "S20261125T152533Z-fbba09a7a326",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   }
+  ],
+  "class": "PLACEHOLDER_OR_PAST_TIP_AT_EVERY_SNAPSHOT"
+ },
+ {
+  "game_id": "G-9e192c6897d83a7a",
+  "tip": "2026-11-26 00:00:00+00:00",
+  "et_date": "2026-11-25",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-24",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-24 13:11:11.450144+00:00",
+    "state_version": "S20261124T130844Z-792705ffd3cd",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-24",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-24 23:02:29.232990+00:00",
+    "state_version": "S20261124T225606Z-436376060f67",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-25 13:56:09.345510+00:00",
+    "state_version": "S20261125T102415Z-aeaa9df1aeba",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-25 15:04:43.636399+00:00",
+    "state_version": "S20261125T102415Z-aeaa9df1aeba",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-25 18:04:12.623687+00:00",
+    "state_version": "S20261125T152533Z-fbba09a7a326",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-25 21:04:25.137973+00:00",
+    "state_version": "S20261125T152533Z-fbba09a7a326",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-25 23:10:23.795305+00:00",
+    "state_version": "S20261125T230420Z-a9a565474883",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   }
+  ],
+  "class": "PLACEHOLDER_OR_PAST_TIP_AT_EVERY_SNAPSHOT"
+ },
+ {
+  "game_id": "G-527ff3dcc50d1fab",
+  "tip": "2026-11-26 00:00:00+00:00",
+  "et_date": "2026-11-25",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-24",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-24 13:11:11.450144+00:00",
+    "state_version": "S20261124T130844Z-792705ffd3cd",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-24",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-24 23:02:29.232990+00:00",
+    "state_version": "S20261124T225606Z-436376060f67",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-25 13:56:09.345510+00:00",
+    "state_version": "S20261125T102415Z-aeaa9df1aeba",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-25 15:04:43.636399+00:00",
+    "state_version": "S20261125T102415Z-aeaa9df1aeba",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-25 18:04:12.623687+00:00",
+    "state_version": "S20261125T152533Z-fbba09a7a326",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-25 21:04:25.137973+00:00",
+    "state_version": "S20261125T152533Z-fbba09a7a326",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-25 23:10:23.795305+00:00",
+    "state_version": "S20261125T230420Z-a9a565474883",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   }
+  ],
+  "class": "PLACEHOLDER_OR_PAST_TIP_AT_EVERY_SNAPSHOT"
+ },
+ {
+  "game_id": "G-316f8139afcca0bc",
+  "tip": "2026-11-26 00:00:00+00:00",
+  "et_date": "2026-11-25",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-24",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-24 13:11:11.450144+00:00",
+    "state_version": "S20261124T130844Z-792705ffd3cd",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-24",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-24 23:02:29.232990+00:00",
+    "state_version": "S20261124T225606Z-436376060f67",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-25 13:56:09.345510+00:00",
+    "state_version": "S20261125T102415Z-aeaa9df1aeba",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-25 15:04:43.636399+00:00",
+    "state_version": "S20261125T102415Z-aeaa9df1aeba",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-25 18:04:12.623687+00:00",
+    "state_version": "S20261125T152533Z-fbba09a7a326",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-25 21:04:25.137973+00:00",
+    "state_version": "S20261125T152533Z-fbba09a7a326",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-25 23:10:23.795305+00:00",
+    "state_version": "S20261125T230420Z-a9a565474883",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   }
+  ],
+  "class": "PLACEHOLDER_OR_PAST_TIP_AT_EVERY_SNAPSHOT"
+ },
+ {
+  "game_id": "G-b80a66c2ded3f316",
+  "tip": "2026-11-26 00:00:00+00:00",
+  "et_date": "2026-11-25",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-24",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-24 13:11:11.450144+00:00",
+    "state_version": "S20261124T130844Z-792705ffd3cd",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-24",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-24 23:02:29.232990+00:00",
+    "state_version": "S20261124T225606Z-436376060f67",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-25 13:56:09.345510+00:00",
+    "state_version": "S20261125T102415Z-aeaa9df1aeba",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-25 15:04:43.636399+00:00",
+    "state_version": "S20261125T102415Z-aeaa9df1aeba",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-25 18:04:12.623687+00:00",
+    "state_version": "S20261125T152533Z-fbba09a7a326",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-25 21:04:25.137973+00:00",
+    "state_version": "S20261125T152533Z-fbba09a7a326",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-25 23:10:23.795305+00:00",
+    "state_version": "S20261125T230420Z-a9a565474883",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   }
+  ],
+  "class": "PLACEHOLDER_OR_PAST_TIP_AT_EVERY_SNAPSHOT"
+ },
+ {
+  "game_id": "G-7fb1c889945c887e",
+  "tip": "2026-11-26 03:55:00+00:00",
+  "et_date": "2026-11-25",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-24",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-24 13:11:11.450144+00:00",
+    "state_version": "S20261124T130844Z-792705ffd3cd",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-24",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-24 23:02:29.232990+00:00",
+    "state_version": "S20261124T225606Z-436376060f67",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-25 13:56:09.345510+00:00",
+    "state_version": "S20261125T102415Z-aeaa9df1aeba",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-25 15:04:43.636399+00:00",
+    "state_version": "S20261125T102415Z-aeaa9df1aeba",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-25 18:04:12.623687+00:00",
+    "state_version": "S20261125T152533Z-fbba09a7a326",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-25 21:04:25.137973+00:00",
+    "state_version": "S20261125T152533Z-fbba09a7a326",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-25 23:10:23.795305+00:00",
+    "state_version": "S20261125T230420Z-a9a565474883",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-25 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   }
+  ],
+  "class": "PLACEHOLDER_OR_PAST_TIP_AT_EVERY_SNAPSHOT"
+ },
+ {
+  "game_id": "G-eec3c696e1a933f3",
+  "tip": "2026-11-29 23:30:00+00:00",
+  "et_date": "2026-11-29",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-28",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-28 12:48:17.133536+00:00",
+    "state_version": "S20261128T094332Z-525f4312112e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-28 15:04:29.502104+00:00",
+    "state_version": "S20261128T094332Z-525f4312112e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-28 18:05:08.804518+00:00",
+    "state_version": "S20261128T171343Z-9b3cea62c5da",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-28 21:04:53.696262+00:00",
+    "state_version": "S20261128T201341Z-8d5779df104e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-28 23:00:31.581064+00:00",
+    "state_version": "S20261128T225402Z-4f98291028a3",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-29",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-29 12:15:08.490131+00:00",
+    "state_version": "S20261129T102426Z-8e102d1f25f5",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-29",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-29 15:01:17.613214+00:00",
+    "state_version": "S20261129T102426Z-8e102d1f25f5",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-29",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-29 18:01:00.747229+00:00",
+    "state_version": "S20261129T175423Z-aa33e68d665f",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-29",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-29 21:04:06.720259+00:00",
+    "state_version": "S20261129T191337Z-69913278e459",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-29",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-29 23:01:50.344123+00:00",
+    "state_version": "S20261129T224505Z-ea122b55b2c1",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 23:30:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   }
+  ],
+  "class": "EXACT_FUTURE_TIP_IN_SOME_SNAPSHOT_BUT_NOT_FORECAST"
+ },
+ {
+  "game_id": "G-58ed69314bcc08a5",
+  "tip": "2026-11-29 00:30:00+00:00",
+  "et_date": "2026-11-28",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-27",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-27 12:27:51.046737+00:00",
+    "state_version": "S20261127T122358Z-0f552e7d77ec",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-27 15:04:45.550961+00:00",
+    "state_version": "S20261127T122358Z-0f552e7d77ec",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-27 18:03:46.674684+00:00",
+    "state_version": "S20261127T171335Z-24b7c0812882",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-27 21:05:13.757153+00:00",
+    "state_version": "S20261127T204338Z-45b3bb384477",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-27 23:04:44.097695+00:00",
+    "state_version": "S20261127T225402Z-5abca5a50a36",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-28 12:48:17.133536+00:00",
+    "state_version": "S20261128T094332Z-525f4312112e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-28 15:04:29.502104+00:00",
+    "state_version": "S20261128T094332Z-525f4312112e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-28 18:05:08.804518+00:00",
+    "state_version": "S20261128T171343Z-9b3cea62c5da",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 00:30:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-28 21:04:53.696262+00:00",
+    "state_version": "S20261128T201341Z-8d5779df104e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 00:30:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-28 23:00:31.581064+00:00",
+    "state_version": "S20261128T225402Z-4f98291028a3",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 00:30:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   }
+  ],
+  "class": "EXACT_FUTURE_TIP_IN_SOME_SNAPSHOT_BUT_NOT_FORECAST"
+ },
+ {
+  "game_id": "G-a1ae854ee21b7180",
+  "tip": "2026-11-29 00:00:00+00:00",
+  "et_date": "2026-11-28",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-27",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-27 12:27:51.046737+00:00",
+    "state_version": "S20261127T122358Z-0f552e7d77ec",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-27 15:04:45.550961+00:00",
+    "state_version": "S20261127T122358Z-0f552e7d77ec",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-27 18:03:46.674684+00:00",
+    "state_version": "S20261127T171335Z-24b7c0812882",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-27 21:05:13.757153+00:00",
+    "state_version": "S20261127T204338Z-45b3bb384477",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-27 23:04:44.097695+00:00",
+    "state_version": "S20261127T225402Z-5abca5a50a36",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-28 12:48:17.133536+00:00",
+    "state_version": "S20261128T094332Z-525f4312112e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-28 15:04:29.502104+00:00",
+    "state_version": "S20261128T094332Z-525f4312112e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-28 18:05:08.804518+00:00",
+    "state_version": "S20261128T171343Z-9b3cea62c5da",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 00:00:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-28 21:04:53.696262+00:00",
+    "state_version": "S20261128T201341Z-8d5779df104e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 00:00:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-28 23:00:31.581064+00:00",
+    "state_version": "S20261128T225402Z-4f98291028a3",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 00:00:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   }
+  ],
+  "class": "EXACT_FUTURE_TIP_IN_SOME_SNAPSHOT_BUT_NOT_FORECAST"
+ },
+ {
+  "game_id": "G-dd7517c874ace96a",
+  "tip": "2026-11-29 00:00:00+00:00",
+  "et_date": "2026-11-28",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-27",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-27 12:27:51.046737+00:00",
+    "state_version": "S20261127T122358Z-0f552e7d77ec",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-27 15:04:45.550961+00:00",
+    "state_version": "S20261127T122358Z-0f552e7d77ec",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-27 18:03:46.674684+00:00",
+    "state_version": "S20261127T171335Z-24b7c0812882",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-27 21:05:13.757153+00:00",
+    "state_version": "S20261127T204338Z-45b3bb384477",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-27 23:04:44.097695+00:00",
+    "state_version": "S20261127T225402Z-5abca5a50a36",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-28 12:48:17.133536+00:00",
+    "state_version": "S20261128T094332Z-525f4312112e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-28 15:04:29.502104+00:00",
+    "state_version": "S20261128T094332Z-525f4312112e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-28 18:05:08.804518+00:00",
+    "state_version": "S20261128T171343Z-9b3cea62c5da",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 00:00:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-28 21:04:53.696262+00:00",
+    "state_version": "S20261128T201341Z-8d5779df104e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 00:00:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-28 23:00:31.581064+00:00",
+    "state_version": "S20261128T225402Z-4f98291028a3",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 00:00:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   }
+  ],
+  "class": "EXACT_FUTURE_TIP_IN_SOME_SNAPSHOT_BUT_NOT_FORECAST"
+ },
+ {
+  "game_id": "G-fd87be36bd5b14f4",
+  "tip": "2026-11-28 21:00:00+00:00",
+  "et_date": "2026-11-28",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-27",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-27 12:27:51.046737+00:00",
+    "state_version": "S20261127T122358Z-0f552e7d77ec",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-27 15:04:45.550961+00:00",
+    "state_version": "S20261127T122358Z-0f552e7d77ec",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-27 18:03:46.674684+00:00",
+    "state_version": "S20261127T171335Z-24b7c0812882",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-27 21:05:13.757153+00:00",
+    "state_version": "S20261127T204338Z-45b3bb384477",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-27 23:04:44.097695+00:00",
+    "state_version": "S20261127T225402Z-5abca5a50a36",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-28 12:48:17.133536+00:00",
+    "state_version": "S20261128T094332Z-525f4312112e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-28 15:04:29.502104+00:00",
+    "state_version": "S20261128T094332Z-525f4312112e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-28 18:05:08.804518+00:00",
+    "state_version": "S20261128T171343Z-9b3cea62c5da",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 21:00:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   }
+  ],
+  "class": "EXACT_FUTURE_TIP_IN_SOME_SNAPSHOT_BUT_NOT_FORECAST"
+ },
+ {
+  "game_id": "G-bba356a087789735",
+  "tip": "2026-11-29 00:00:00+00:00",
+  "et_date": "2026-11-28",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-27",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-27 12:27:51.046737+00:00",
+    "state_version": "S20261127T122358Z-0f552e7d77ec",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-27 15:04:45.550961+00:00",
+    "state_version": "S20261127T122358Z-0f552e7d77ec",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-27 18:03:46.674684+00:00",
+    "state_version": "S20261127T171335Z-24b7c0812882",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-27 21:05:13.757153+00:00",
+    "state_version": "S20261127T204338Z-45b3bb384477",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-27 23:04:44.097695+00:00",
+    "state_version": "S20261127T225402Z-5abca5a50a36",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-28 12:48:17.133536+00:00",
+    "state_version": "S20261128T094332Z-525f4312112e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-28 15:04:29.502104+00:00",
+    "state_version": "S20261128T094332Z-525f4312112e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-28 18:05:08.804518+00:00",
+    "state_version": "S20261128T171343Z-9b3cea62c5da",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 00:00:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-28 21:04:53.696262+00:00",
+    "state_version": "S20261128T201341Z-8d5779df104e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 00:00:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-28 23:00:31.581064+00:00",
+    "state_version": "S20261128T225402Z-4f98291028a3",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 00:00:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   }
+  ],
+  "class": "EXACT_FUTURE_TIP_IN_SOME_SNAPSHOT_BUT_NOT_FORECAST"
+ },
+ {
+  "game_id": "G-38f7b735c6add5bb",
+  "tip": "2026-11-28 21:00:00+00:00",
+  "et_date": "2026-11-28",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-27",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-27 12:27:51.046737+00:00",
+    "state_version": "S20261127T122358Z-0f552e7d77ec",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-27 15:04:45.550961+00:00",
+    "state_version": "S20261127T122358Z-0f552e7d77ec",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-27 18:03:46.674684+00:00",
+    "state_version": "S20261127T171335Z-24b7c0812882",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-27 21:05:13.757153+00:00",
+    "state_version": "S20261127T204338Z-45b3bb384477",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-27 23:04:44.097695+00:00",
+    "state_version": "S20261127T225402Z-5abca5a50a36",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-28 12:48:17.133536+00:00",
+    "state_version": "S20261128T094332Z-525f4312112e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-28 15:04:29.502104+00:00",
+    "state_version": "S20261128T094332Z-525f4312112e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-28 18:05:08.804518+00:00",
+    "state_version": "S20261128T171343Z-9b3cea62c5da",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-28 21:00:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   }
+  ],
+  "class": "EXACT_FUTURE_TIP_IN_SOME_SNAPSHOT_BUT_NOT_FORECAST"
+ },
+ {
+  "game_id": "G-eb68590c92511815",
+  "tip": "2026-11-29 21:00:00+00:00",
+  "et_date": "2026-11-29",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-28",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-28 12:48:17.133536+00:00",
+    "state_version": "S20261128T094332Z-525f4312112e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-28 15:04:29.502104+00:00",
+    "state_version": "S20261128T094332Z-525f4312112e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-28 18:05:08.804518+00:00",
+    "state_version": "S20261128T171343Z-9b3cea62c5da",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-28 21:04:53.696262+00:00",
+    "state_version": "S20261128T201341Z-8d5779df104e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-28 23:00:31.581064+00:00",
+    "state_version": "S20261128T225402Z-4f98291028a3",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-29",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-29 12:15:08.490131+00:00",
+    "state_version": "S20261129T102426Z-8e102d1f25f5",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-29",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-29 15:01:17.613214+00:00",
+    "state_version": "S20261129T102426Z-8e102d1f25f5",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-29",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-29 18:01:00.747229+00:00",
+    "state_version": "S20261129T175423Z-aa33e68d665f",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   }
+  ],
+  "class": "PLACEHOLDER_OR_PAST_TIP_AT_EVERY_SNAPSHOT"
+ },
+ {
+  "game_id": "G-071e8dc595330165",
+  "tip": "2026-11-29 22:00:00+00:00",
+  "et_date": "2026-11-29",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-28",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-28 12:48:17.133536+00:00",
+    "state_version": "S20261128T094332Z-525f4312112e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-28 15:04:29.502104+00:00",
+    "state_version": "S20261128T094332Z-525f4312112e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-28 18:05:08.804518+00:00",
+    "state_version": "S20261128T171343Z-9b3cea62c5da",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-28 21:04:53.696262+00:00",
+    "state_version": "S20261128T201341Z-8d5779df104e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-28 23:00:31.581064+00:00",
+    "state_version": "S20261128T225402Z-4f98291028a3",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-29",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-29 12:15:08.490131+00:00",
+    "state_version": "S20261129T102426Z-8e102d1f25f5",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-29",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-29 15:01:17.613214+00:00",
+    "state_version": "S20261129T102426Z-8e102d1f25f5",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-29",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-29 18:01:00.747229+00:00",
+    "state_version": "S20261129T175423Z-aa33e68d665f",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-29",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-29 21:04:06.720259+00:00",
+    "state_version": "S20261129T191337Z-69913278e459",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   }
+  ],
+  "class": "PLACEHOLDER_OR_PAST_TIP_AT_EVERY_SNAPSHOT"
+ },
+ {
+  "game_id": "G-77084884917dc165",
+  "tip": "2026-11-29 21:00:00+00:00",
+  "et_date": "2026-11-29",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-28",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-28 12:48:17.133536+00:00",
+    "state_version": "S20261128T094332Z-525f4312112e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-28 15:04:29.502104+00:00",
+    "state_version": "S20261128T094332Z-525f4312112e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-28 18:05:08.804518+00:00",
+    "state_version": "S20261128T171343Z-9b3cea62c5da",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-28 21:04:53.696262+00:00",
+    "state_version": "S20261128T201341Z-8d5779df104e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-28 23:00:31.581064+00:00",
+    "state_version": "S20261128T225402Z-4f98291028a3",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-29",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-29 12:15:08.490131+00:00",
+    "state_version": "S20261129T102426Z-8e102d1f25f5",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-29",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-29 15:01:17.613214+00:00",
+    "state_version": "S20261129T102426Z-8e102d1f25f5",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-29",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-29 18:01:00.747229+00:00",
+    "state_version": "S20261129T175423Z-aa33e68d665f",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   }
+  ],
+  "class": "PLACEHOLDER_OR_PAST_TIP_AT_EVERY_SNAPSHOT"
+ },
+ {
+  "game_id": "G-75b4ab11a97b9d88",
+  "tip": "2026-11-29 22:00:00+00:00",
+  "et_date": "2026-11-29",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-28",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-28 12:48:17.133536+00:00",
+    "state_version": "S20261128T094332Z-525f4312112e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-28 15:04:29.502104+00:00",
+    "state_version": "S20261128T094332Z-525f4312112e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-28 18:05:08.804518+00:00",
+    "state_version": "S20261128T171343Z-9b3cea62c5da",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-28 21:04:53.696262+00:00",
+    "state_version": "S20261128T201341Z-8d5779df104e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-28 23:00:31.581064+00:00",
+    "state_version": "S20261128T225402Z-4f98291028a3",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-29",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-29 12:15:08.490131+00:00",
+    "state_version": "S20261129T102426Z-8e102d1f25f5",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-29",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-29 15:01:17.613214+00:00",
+    "state_version": "S20261129T102426Z-8e102d1f25f5",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-29",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-29 18:01:00.747229+00:00",
+    "state_version": "S20261129T175423Z-aa33e68d665f",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-29",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-29 21:04:06.720259+00:00",
+    "state_version": "S20261129T191337Z-69913278e459",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   }
+  ],
+  "class": "PLACEHOLDER_OR_PAST_TIP_AT_EVERY_SNAPSHOT"
+ },
+ {
+  "game_id": "G-253468bc1031c6e3",
+  "tip": "2026-11-29 21:00:00+00:00",
+  "et_date": "2026-11-29",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-28",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-28 12:48:17.133536+00:00",
+    "state_version": "S20261128T094332Z-525f4312112e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-28 15:04:29.502104+00:00",
+    "state_version": "S20261128T094332Z-525f4312112e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-28 18:05:08.804518+00:00",
+    "state_version": "S20261128T171343Z-9b3cea62c5da",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-28 21:04:53.696262+00:00",
+    "state_version": "S20261128T201341Z-8d5779df104e",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-28",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-28 23:00:31.581064+00:00",
+    "state_version": "S20261128T225402Z-4f98291028a3",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-29",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-29 12:15:08.490131+00:00",
+    "state_version": "S20261129T102426Z-8e102d1f25f5",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-29",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-29 15:01:17.613214+00:00",
+    "state_version": "S20261129T102426Z-8e102d1f25f5",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-29",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-29 18:01:00.747229+00:00",
+    "state_version": "S20261129T175423Z-aa33e68d665f",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-29 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   }
+  ],
+  "class": "PLACEHOLDER_OR_PAST_TIP_AT_EVERY_SNAPSHOT"
+ },
+ {
+  "game_id": "G-d9349ee32659ac44",
+  "tip": "2026-11-25 02:00:00+00:00",
+  "et_date": "2026-11-24",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-23",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-23 12:46:17.850972+00:00",
+    "state_version": "S20261123T124420Z-11e53b4731b0",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-24 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-23",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-23 15:02:41.558388+00:00",
+    "state_version": "S20261123T124420Z-11e53b4731b0",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-24 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-23",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-23 18:02:33.693673+00:00",
+    "state_version": "S20261123T174335Z-d14623736f63",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-24 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-23",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-23 21:02:50.742723+00:00",
+    "state_version": "S20261123T201351Z-5f1b27307a39",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-24 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-23",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-23 23:02:51.465182+00:00",
+    "state_version": "S20261123T224348Z-cf40b13686d5",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-24 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-24",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-24 13:11:11.450144+00:00",
+    "state_version": "S20261124T130844Z-792705ffd3cd",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-24 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   },
+   {
+    "slate": "2026-11-24",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-24 23:02:29.232990+00:00",
+    "state_version": "S20261124T225606Z-436376060f67",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-24 05:00:00+00:00",
+    "quality": "TBD_FLAG",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": true
+   }
+  ],
+  "class": "PLACEHOLDER_OR_PAST_TIP_AT_EVERY_SNAPSHOT"
+ },
+ {
+  "game_id": "G-eceb30f8f64714f5",
+  "tip": "2026-11-23 23:00:00+00:00",
+  "et_date": "2026-11-23",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-22",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-22 12:57:47.071130+00:00",
+    "state_version": "S20261122T102354Z-0866467dc531",
+    "game_in_state": false,
+    "tip_in_state": null,
+    "quality": null,
+    "universe": null,
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-22",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-22 15:02:14.755442+00:00",
+    "state_version": "S20261122T135408Z-c1d598ef388a",
+    "game_in_state": false,
+    "tip_in_state": null,
+    "quality": null,
+    "universe": null,
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-22",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-22 18:02:17.710805+00:00",
+    "state_version": "S20261122T161352Z-0be7c4ea82e9",
+    "game_in_state": false,
+    "tip_in_state": null,
+    "quality": null,
+    "universe": null,
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-22",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-22 21:02:19.602687+00:00",
+    "state_version": "S20261122T161352Z-0be7c4ea82e9",
+    "game_in_state": false,
+    "tip_in_state": null,
+    "quality": null,
+    "universe": null,
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-22",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-22 23:02:04.690647+00:00",
+    "state_version": "S20261122T222336Z-cfbae7920a00",
+    "game_in_state": false,
+    "tip_in_state": null,
+    "quality": null,
+    "universe": null,
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-23",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-23 12:46:17.850972+00:00",
+    "state_version": "S20261123T124420Z-11e53b4731b0",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-23 22:30:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_NON_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-23",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-23 15:02:41.558388+00:00",
+    "state_version": "S20261123T124420Z-11e53b4731b0",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-23 22:30:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_NON_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-23",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-23 18:02:33.693673+00:00",
+    "state_version": "S20261123T174335Z-d14623736f63",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-23 22:30:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_NON_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-23",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-23 21:02:50.742723+00:00",
+    "state_version": "S20261123T201351Z-5f1b27307a39",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-23 22:30:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_NON_DI",
+    "tip_before_exec": false
+   }
+  ],
+  "class": "NOT_DI_VS_DI_AT_EVERY_SNAPSHOT"
+ },
+ {
+  "game_id": "G-25f4fee4c8ae3363",
+  "tip": "2026-11-24 01:00:00+00:00",
+  "et_date": "2026-11-23",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-22",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-22 12:57:47.071130+00:00",
+    "state_version": "S20261122T102354Z-0866467dc531",
+    "game_in_state": false,
+    "tip_in_state": null,
+    "quality": null,
+    "universe": null,
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-22",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-22 15:02:14.755442+00:00",
+    "state_version": "S20261122T135408Z-c1d598ef388a",
+    "game_in_state": false,
+    "tip_in_state": null,
+    "quality": null,
+    "universe": null,
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-22",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-22 18:02:17.710805+00:00",
+    "state_version": "S20261122T161352Z-0be7c4ea82e9",
+    "game_in_state": false,
+    "tip_in_state": null,
+    "quality": null,
+    "universe": null,
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-22",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-22 21:02:19.602687+00:00",
+    "state_version": "S20261122T161352Z-0be7c4ea82e9",
+    "game_in_state": false,
+    "tip_in_state": null,
+    "quality": null,
+    "universe": null,
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-22",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-22 23:02:04.690647+00:00",
+    "state_version": "S20261122T222336Z-cfbae7920a00",
+    "game_in_state": false,
+    "tip_in_state": null,
+    "quality": null,
+    "universe": null,
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-23",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-23 12:46:17.850972+00:00",
+    "state_version": "S20261123T124420Z-11e53b4731b0",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-24 01:00:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_NON_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-23",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-23 15:02:41.558388+00:00",
+    "state_version": "S20261123T124420Z-11e53b4731b0",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-24 01:00:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_NON_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-23",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-23 18:02:33.693673+00:00",
+    "state_version": "S20261123T174335Z-d14623736f63",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-24 01:00:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_NON_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-23",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-23 21:02:50.742723+00:00",
+    "state_version": "S20261123T201351Z-5f1b27307a39",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-24 01:00:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_NON_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-23",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-23 23:02:51.465182+00:00",
+    "state_version": "S20261123T224348Z-cf40b13686d5",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-24 01:00:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_NON_DI",
+    "tip_before_exec": false
+   }
+  ],
+  "class": "NOT_DI_VS_DI_AT_EVERY_SNAPSHOT"
+ },
+ {
+  "game_id": "G-5daa6edb55b31509",
+  "tip": "2026-11-26 05:30:00+00:00",
+  "et_date": "2026-11-26",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-25",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-25 13:56:09.345510+00:00",
+    "state_version": "S20261125T102415Z-aeaa9df1aeba",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-26 05:30:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-25 15:04:43.636399+00:00",
+    "state_version": "S20261125T102415Z-aeaa9df1aeba",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-26 05:30:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-25 18:04:12.623687+00:00",
+    "state_version": "S20261125T152533Z-fbba09a7a326",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-26 05:30:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-25 21:04:25.137973+00:00",
+    "state_version": "S20261125T152533Z-fbba09a7a326",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-26 05:30:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-25",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-25 23:10:23.795305+00:00",
+    "state_version": "S20261125T230420Z-a9a565474883",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-26 05:30:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_DI",
+    "tip_before_exec": false
+   }
+  ],
+  "class": "EXACT_FUTURE_TIP_IN_SOME_SNAPSHOT_BUT_NOT_FORECAST"
+ },
+ {
+  "game_id": "G-dbf08a67511c2311",
+  "tip": "2026-11-27 19:30:00+00:00",
+  "et_date": "2026-11-27",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-26",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-26 14:06:51.625451+00:00",
+    "state_version": "S20261126T122412Z-9a0a514efa19",
+    "game_in_state": false,
+    "tip_in_state": null,
+    "quality": null,
+    "universe": null,
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-26",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-26 15:03:52.724413+00:00",
+    "state_version": "S20261126T122412Z-9a0a514efa19",
+    "game_in_state": false,
+    "tip_in_state": null,
+    "quality": null,
+    "universe": null,
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-26",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-26 18:03:52.672730+00:00",
+    "state_version": "S20261126T122412Z-9a0a514efa19",
+    "game_in_state": false,
+    "tip_in_state": null,
+    "quality": null,
+    "universe": null,
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-26",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-26 21:03:48.760544+00:00",
+    "state_version": "S20261126T201403Z-b7aba5950ba7",
+    "game_in_state": false,
+    "tip_in_state": null,
+    "quality": null,
+    "universe": null,
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-26",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-26 23:03:40.714157+00:00",
+    "state_version": "S20261126T224400Z-30cba3905d36",
+    "game_in_state": false,
+    "tip_in_state": null,
+    "quality": null,
+    "universe": null,
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-27 12:27:51.046737+00:00",
+    "state_version": "S20261127T122358Z-0f552e7d77ec",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-27 19:30:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_NON_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-27 15:04:45.550961+00:00",
+    "state_version": "S20261127T122358Z-0f552e7d77ec",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-27 19:30:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_NON_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-27 18:03:46.674684+00:00",
+    "state_version": "S20261127T171335Z-24b7c0812882",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-27 19:30:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_NON_DI",
+    "tip_before_exec": false
+   }
+  ],
+  "class": "NOT_DI_VS_DI_AT_EVERY_SNAPSHOT"
+ },
+ {
+  "game_id": "G-c82bdcaba38d9a83",
+  "tip": "2026-11-27 22:00:00+00:00",
+  "et_date": "2026-11-27",
+  "snapshots_before_tip": [
+   {
+    "slate": "2026-11-26",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-26 14:06:51.625451+00:00",
+    "state_version": "S20261126T122412Z-9a0a514efa19",
+    "game_in_state": false,
+    "tip_in_state": null,
+    "quality": null,
+    "universe": null,
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-26",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-26 15:03:52.724413+00:00",
+    "state_version": "S20261126T122412Z-9a0a514efa19",
+    "game_in_state": false,
+    "tip_in_state": null,
+    "quality": null,
+    "universe": null,
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-26",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-26 18:03:52.672730+00:00",
+    "state_version": "S20261126T122412Z-9a0a514efa19",
+    "game_in_state": false,
+    "tip_in_state": null,
+    "quality": null,
+    "universe": null,
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-26",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-26 21:03:48.760544+00:00",
+    "state_version": "S20261126T201403Z-b7aba5950ba7",
+    "game_in_state": false,
+    "tip_in_state": null,
+    "quality": null,
+    "universe": null,
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-26",
+    "window": "ROTOWIRE_1800",
+    "executed_at": "2026-11-26 23:03:40.714157+00:00",
+    "state_version": "S20261126T224400Z-30cba3905d36",
+    "game_in_state": false,
+    "tip_in_state": null,
+    "quality": null,
+    "universe": null,
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "INITIAL_0700",
+    "executed_at": "2026-11-27 12:27:51.046737+00:00",
+    "state_version": "S20261127T122358Z-0f552e7d77ec",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-27 22:00:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_NON_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1000",
+    "executed_at": "2026-11-27 15:04:45.550961+00:00",
+    "state_version": "S20261127T122358Z-0f552e7d77ec",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-27 22:00:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_NON_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1300",
+    "executed_at": "2026-11-27 18:03:46.674684+00:00",
+    "state_version": "S20261127T171335Z-24b7c0812882",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-27 22:00:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_NON_DI",
+    "tip_before_exec": false
+   },
+   {
+    "slate": "2026-11-27",
+    "window": "ROTOWIRE_1600",
+    "executed_at": "2026-11-27 21:05:13.757153+00:00",
+    "state_version": "S20261127T204338Z-45b3bb384477",
+    "game_in_state": true,
+    "tip_in_state": "2026-11-27 22:00:00+00:00",
+    "quality": "EXACT",
+    "universe": "DI_VS_NON_DI",
+    "tip_before_exec": false
+   }
+  ],
+  "class": "NOT_DI_VS_DI_AT_EVERY_SNAPSHOT"
+ }
+]

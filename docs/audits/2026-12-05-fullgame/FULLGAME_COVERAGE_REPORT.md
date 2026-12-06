@@ -261,3 +261,33 @@ All four collector units' last runs on 12-04 (23:30–23:43Z) exited successfull
 **Scratch:** the Mac scratch copies (roster pull, recruit pull, parquet duplicates) were removed after the private tables were placed on the Droplet.
 
 **This pass is closed. No further hypothesis was started.**
+
+---
+
+## Correction, 2026-12-06 01:3xZ (FT-0 closeout; details in `FT0_CLOSEOUT.md`)
+
+The original text above is left unchanged. Where it conflicts with this section, this section governs.
+
+1. **§2.2, primary population.** "Games with at most 7 games completed before tip" means: the team with fewer games had completed at most 7 D-I-vs-D-I games before the game day. The count is the minimum over the two teams, so **at least one team** (not both) had played at most seven. The protocol (`games_before_tip`: "bins by the game's minimum over the two teams") and the implementation agree:
+   - 2027 frame: `ft_diag.py:42` uses `ngp = min(ngp_h, ngp_a)`;
+   - historical folds: the walk file's `ngp`, from `g1_backtest.ngp`, is the minimum over the two teams of games knowable before the refit cutoff.
+   - Nothing was rerun.
+2. **§4, TR row.** The snapshot counts were correct: 108 eligible finals, 87 settled pairs, 21 missing pre-tip. "Remaining 513" was wrong. Missing games stay in the first-600 population, which is `fin.head(600)` in `s14_tr_shadow.py`, so **492** finals remained at that snapshot.
+   - Recomputed 2026-12-06 ~01:13Z (state S20261206T010227Z): 192 eligible finals in the population, 138 settled pairs, 33 predicted but not yet settled in the ledger, 21 missing pre-tip, **408 remaining**.
+3. **§4, "Settled vs registered."** The statement that only predicted games count is wrong for TR and T1C. Their registered populations are the first N eligible finals after T0, and a missing pre-tip prediction stays in the population and is reported. The statement holds only for P4R and P4R5C, whose registered population is captured games.
+4. **§4, TR health flag.** The 21 missing finals are all startup misses: eligible games that tipped between T0 (12-02 00:55:54Z) and the collector install (06:58:56Z).
+   - There has been no miss since the first prediction run (12-02 12:30Z); 189 of 189 later eligible tips were predicted.
+   - The 22nd missing id has not reached final status.
+5. **§4 deadline column and the summary bullet "The four frozen collectors decide automatically ... (deadline 2027-02-15)."** This is wrong for TR.
+   - TR has no registered deadline. S13 says "first 600 such games with final scores (expected ~late December)".
+   - TR has no automatic terminal evaluator. The collector only records data.
+   - Its terminal treatment of missing games is unspecified or contradictory: see PROTOCOL_GAP in `FT0_CLOSEOUT.md` §2.
+   - T1C, P4R and P4R5C do decide automatically. Each writes decision.json once.
+6. **§1, coverage gap: the 45 settled games of 11-21..11-29 without a production game forecast.** These are now reconciled into four mutually exclusive causes:
+   - 31: tip was TBD until after the production cutoff;
+   - 8: tip became EXACT after INITIAL, and the refresh windows re-forecast only games whose availability changed;
+   - 4: not DI_VS_DI (or not yet scheduled) before tip;
+   - 2: tip after midnight ET, which no slate reaches before the cutoff.
+   - None of the 45 is a TR missing id.
+   - All 233 settled D-I games with tips from 11-30 05:00Z to 12-06 01:02Z have a production game forecast.
+7. The 568 / 11 / 557 player-row distinction and the newcomer-membership policy limitation (§3.3) are unchanged.

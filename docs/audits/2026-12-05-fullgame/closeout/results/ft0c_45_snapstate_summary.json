@@ -1,0 +1,19 @@
+{
+ "classes": {
+  "PLACEHOLDER_OR_PAST_TIP_AT_EVERY_SNAPSHOT": 29,
+  "EXACT_FUTURE_TIP_IN_SOME_SNAPSHOT_BUT_NOT_FORECAST": 12,
+  "NOT_DI_VS_DI_AT_EVERY_SNAPSHOT": 4
+ },
+ "quality_seen": {
+  "TBD_FLAG": 297,
+  "EXACT": 43
+ },
+ "recurrence_after_cohort": {
+  "current_state": "S20261206T010227Z-f9a75e71225d",
+  "settled_di_games_tip_after_11-30T05Z": 233,
+  "without_game_pmfs": 0,
+  "missing_ids": [],
+  "missing_tips": []
+ },
+ "state_versions_read": 35
+}
