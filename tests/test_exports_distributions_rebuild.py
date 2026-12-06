@@ -74,7 +74,8 @@ def test_each_pmf_file_is_read_once_and_rows_are_unchanged(tmp_path, monkeypatch
     games2 = pd.DataFrame([{**_game(g, TIP), "tip_utc": pd.Timestamp(TIP), "cutoff_utc": pd.Timestamp("2026-11-04T23:30:00Z"),
                             "prediction_as_of": "2026-11-04T23:00:00+00:00"} for g in ("G1", "G2")])
     reads = []
-    monkeypatch.setattr(PE, "read", lambda path: reads.append(str(path)) or "DF")
+    monkeypatch.setattr(PE, "read", lambda path, game_ids=None: reads.append(str(path)) or "DF")
+    monkeypatch.setattr(PE, "game_ids", lambda path: ["G1", "G2"])
     monkeypatch.setattr(PE, "distributions", lambda df: ev)
     for g in ("G1", "G2"):
         (tree["ops_root"] / "ticks" / "K1").mkdir(parents=True, exist_ok=True)
@@ -82,7 +83,7 @@ def test_each_pmf_file_is_read_once_and_rows_are_unchanged(tmp_path, monkeypatch
     rows, missing = EX.distribution_rows(tree["ops_root"], tree["runs_root"], games2, {}, None)
     assert missing == [] and len(reads) == 1                        # one file, two games: parsed once
     nocache = []
-    monkeypatch.setattr(EX, "_dists_of", lambda path, gid, cache: (nocache.append(1), [x for x in ev if x["game_id"] == gid])[1])
+    monkeypatch.setattr(EX, "_dists_of", lambda path, gid, cache, only=None: (nocache.append(1), [x for x in ev if x["game_id"] == gid])[1])
     rows2, _ = EX.distribution_rows(tree["ops_root"], tree["runs_root"], games2, {}, None)
     assert rows2 == rows and len(nocache) == 2
     assert base                                                     # the legacy (run-directory) path still exports
@@ -108,3 +109,50 @@ def test_mass_check_still_fails_a_bad_distribution():
             ["g", "t", "p", "PTS", 1.0, 0, 0.5], ["g", "t", "p", "PTS", 1.0, 1, 0.5]]
     m = EX.pmf_mass_check(rows)
     assert m["distributions"] == 2 and m["PMF_RECONCILIATION"] == "FAIL" and abs(m["max_abs_mass_error"] - 0.1) < 1e-12
+
+
+def test_freeze_day_chunks_read_only_their_games_and_match_single_pass(tmp_path, monkeypatch):
+    """2026-12-06 incident: _freeze_day of a late 112-game day exceeded the export cap. It now freezes in chunks and
+    reads only each chunk's games from the evidence; the written evaluations must equal the single-pass freeze."""
+    from cbb_platform.prod import market_exports as MX
+    calls, reads = [], []
+    games = pd.DataFrame([{"game_id": g, "tip_utc": pd.Timestamp("2026-11-04T23:00:00Z"),
+                           "cutoff_utc": pd.Timestamp("2026-11-04T22:00:00Z")} for g in ("G1", "G2", "G3")])
+    monkeypatch.setattr(EX, "slate_games", lambda ops, day: games)
+    monkeypatch.setattr(EX, "forecast_sources", lambda ops, day: {})
+    monkeypatch.setattr(MX, "load_evaluations", lambda p: (set(), set()))
+    monkeypatch.setattr(MX, "eval_path", lambda ops, day: tmp_path / "e.jsonl")
+
+    def fake_records(ops, runs, g, names, day, audit=None, pmf_out=None, only=None):
+        reads.append(sorted(only))
+        for gid in sorted(only):
+            pmf_out.append({"game_id": gid, "cutoff": None, "tip": None})
+        return [], []
+    monkeypatch.setattr(EX, "distribution_records", fake_records)
+    monkeypatch.setattr(EX, "_cutoffs", lambda pmfs, g, ops, day: {})
+    monkeypatch.setattr(MX, "freeze", lambda ops, day, pmfs, names, ctx, cut, at: (
+        calls.append((sorted({r["game_id"] for r in pmfs}), sorted(cut))),
+        {"path": "e", "written": len(pmfs), "games_frozen_now": len(cut), "games_frozen_total": len(cut),
+         "evaluations_total": len(pmfs)})[1])
+    monkeypatch.setenv(EX.FREEZE_DAY_CHUNK_ENV, "2")
+    out = EX._freeze_day("2026-11-04", tmp_path, tmp_path, {}, pd.Timestamp("2026-11-05T00:00:00Z"))
+    assert reads == [["G1", "G2"], ["G3"]]                           # each chunk reads only its own games
+    assert calls == [(["G1", "G2"], ["G1", "G2"]), (["G3"], ["G3"])]
+    assert out["games_frozen_now"] == 3 and out["written"] == 3 and out["chunks"] == 2
+
+
+def test_pmf_evidence_read_game_filter_equals_full_read_filtered(tmp_path):
+    rows = []
+    for g in ("G1", "G2"):
+        for i in range(2):
+            for o, pr in enumerate(_pmf(1.5 + i, 20)):
+                rows.append({"prediction_receipt_id": f"{g}-{i}", "game_id": g, "player_id": f"P{i}", "team_id": "T1",
+                             "stat": "PTS", "prediction_as_of": "2026-11-04T23:00:00+00:00", "model_version": "TEST",
+                             "engine_id": "E", "outcome": o, "probability": float(pr), "mean": 1.5 + i, "run_id": "R1",
+                             "method": "X", "game_label": f"{g} label", "player_label": f"P{i}"})
+    p = tmp_path / PE.FILE
+    PE.write(p, pd.DataFrame(rows))
+    full = PE.read(p)
+    part = PE.read(p, game_ids={"G2"})
+    exp = full[full["game_id"] == "G2"].reset_index(drop=True)
+    pd.testing.assert_frame_equal(part.reset_index(drop=True), exp)

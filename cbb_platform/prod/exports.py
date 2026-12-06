@@ -280,21 +280,27 @@ def _check_pmf(pmf: np.ndarray, what: str) -> None:
         raise ExportIntegrityError(f"PMF mass {pmf.sum()} {what}")
 
 
-def _dists_of(path: Path, gid: str, cache: dict | None) -> list[dict]:
+def _dists_of(path: Path, gid: str, cache: dict | None, only: set | None = None) -> list[dict]:
     """PE.distributions of one durable PMF file restricted to one game. cache (one export run): path -> {game_id: [...]}
-    so each evidence file is read and parsed once, not once per game it covers (same rows, same order)."""
+    so each evidence file is read and parsed once, not once per game it covers (same rows, same order). only: read just
+    those games' rows from the file (bounded memory for a chunked freeze; each PMF belongs to one game)."""
     if cache is None:
         return [x for x in PE.distributions(PE.read(path)) if x["game_id"] == gid]
     k = str(path)
     if k not in cache:
         by: dict = {}
-        for x in PE.distributions(PE.read(path)):
+        # parse the file in game chunks: the long (one row per outcome) expansion of a whole 112-game snapshot was the
+        # export peak of 2026-12-05/06; per-game rows and their order are unchanged (receipts never span games)
+        ids = PE.game_ids(path) if only is None else sorted(only)
+        n = max(1, int(os.environ.get(FREEZE_DAY_CHUNK_ENV) or FREEZE_DAY_CHUNK))
+        for x in (y for i in range(0, len(ids), n) for y in PE.distributions(PE.read(path, game_ids=set(ids[i:i + n])))):
             by.setdefault(x["game_id"], []).append(x)
         cache[k] = by
     return list(cache[k].get(gid, []))
 
 
-def _official_pmfs(ops_root: Path, runs_root: Path, g, cache: dict | None = None) -> tuple[pd.DataFrame | None, str | None, list]:
+def _official_pmfs(ops_root: Path, runs_root: Path, g, cache: dict | None = None,
+                   only: set | None = None) -> tuple[pd.DataFrame | None, str | None, list]:
     """The PMFs of one official (shadow-tick) prediction: the durable tick evidence ticks/<tick>/pmfs.parquet
     (prod.pmf_evidence), else the legacy run-directory market_pmfs.parquet. Returns (frame with game_label / player_label
     / team_id / stat / mean / pmf, source path, paths looked in)."""
@@ -302,7 +308,7 @@ def _official_pmfs(ops_root: Path, runs_root: Path, g, cache: dict | None = None
     durable = tick / PE.FILE
     cand = [durable, tick / "market_pmfs.parquet", Path(runs_root) / str(g.run_id) / "market_pmfs.parquet"]
     if durable.exists():
-        return pd.DataFrame(_dists_of(durable, g.game_id, cache)), str(durable), cand
+        return pd.DataFrame(_dists_of(durable, g.game_id, cache, only)), str(durable), cand
     src = next((p for p in cand[1:] if p.exists()), None)
     if src is None:
         return None, None, cand
@@ -356,23 +362,25 @@ def long_rows(recs: list) -> list:
 
 
 def distribution_records(ops_root: Path, runs_root: Path, games: pd.DataFrame, names: dict,
-                         date: str | None = None, audit: dict | None = None, pmf_out: list | None = None) -> tuple[list, list]:
+                         date: str | None = None, audit: dict | None = None, pmf_out: list | None = None,
+                         only: set | None = None) -> tuple[list, list]:
     """(records, missing): the complete PMFs of every eligible (game, player, stat) prediction of the slate. Per game the
     LATEST valid pre-cutoff prediction is used (directive §8): the official shadow-tick prediction when it exists (it
     is made inside [cutoff - lead, cutoff)), else the latest forecast snapshot made before the game's cutoff. PMFs are
     read from the durable evidence exactly as persisted (never recomputed). games: the PREDICTED registry rows.
-    One record per (game, player, stat), in export order (tip, game, player, prop)."""
+    One record per (game, player, stat), in export order (tip, game, player, prop). only: restrict to these game ids
+    (None = every game; used by _freeze_day to bound memory by freezing a late day in chunks)."""
     missing, recs = [], []
     cache: dict = {}
     fsrc = forecast_sources(ops_root, date) if date else {}
     official = {g.game_id: g for g in games.itertuples(index=False)}
     order = {g.game_id: g.tip_utc for g in games.itertuples(index=False)}
-    for gid in sorted(set(official) | set(fsrc)):
+    for gid in sorted((set(official) | set(fsrc)) if only is None else (set(official) | set(fsrc)) & set(only)):
         best = None
         best_src = None
         if gid in official:
             g = official[gid]
-            df, src, looked = _official_pmfs(ops_root, runs_root, g, cache)
+            df, src, looked = _official_pmfs(ops_root, runs_root, g, cache, only)
             aso = _utc(getattr(g, "prediction_as_of", None))
             cut = _utc(getattr(g, "cutoff_utc", None))
             if df is not None and aso is not None and cut is not None and aso > cut:
@@ -388,7 +396,7 @@ def distribution_records(ops_root: Path, runs_root: Path, games: pd.DataFrame, n
                 continue
         for aso, cut, p in fsrc.get(gid, []):
             if best is None or (aso > best[0] and aso <= cut):
-                best = (aso, pd.DataFrame(_dists_of(p, gid, cache)), str(p))
+                best = (aso, pd.DataFrame(_dists_of(p, gid, cache, only)), str(p))
                 best_src = ("FORECAST_SNAPSHOT", Path(p).parent.name, cut, str(p))
         if best is None or not len(best[1]):
             continue
@@ -1311,12 +1319,30 @@ def _freeze_day(day: str, ops_root: Path, runs_root: Path, names: dict, at) -> d
     todo = sorted(g for g, c in cut.items() if g not in frozen and _utc(c) is not None and _utc(at) >= _utc(c))
     if not todo:
         return {"day": day, "games_frozen_now": 0}
-    pmfs: list = []
-    recs, _ = distribution_records(ops_root, runs_root, games, names, day, audit={}, pmf_out=pmfs)
-    pmfs = [r for r in pmfs if r["game_id"] in set(todo)]
-    cut = {**{g: cut[g] for g in todo}, **_cutoffs(pmfs, games, ops_root, day)}
-    return {"day": day, **MX.freeze(ops_root, day, pmfs, names, player_context(ops_root, day, recs) if recs else {},
-                                    {g: cut[g] for g in todo}, at)}
+    # 2026-12-06 incident: the 112-game 12-05 slate never froze on its own day, and loading every game's PMFs at once
+    # (distribution_records over the whole slate) exceeded the 3.2 GB unit cap in every export of 12-06 (ticks, refresh
+    # Phase B, morning PREP / EXPORTS), so nothing was ever frozen and the OOM repeated. Freeze in bounded chunks: each
+    # game's evaluation depends only on its own PMFs, context and cutoff, freeze() appends per game in sorted order with
+    # the same `at`, so the written rows are identical to the single-pass freeze; peak memory is per chunk.
+    n = max(1, int(os.environ.get(FREEZE_DAY_CHUNK_ENV) or FREEZE_DAY_CHUNK))
+    out: dict = {"day": day}
+    for i in range(0, len(todo), n):
+        part = todo[i:i + n]
+        pmfs: list = []
+        recs, _ = distribution_records(ops_root, runs_root, games, names, day, audit={}, pmf_out=pmfs, only=set(part))
+        pmfs = [r for r in pmfs if r["game_id"] in set(part)]
+        cut_p = {**{g: cut[g] for g in part}, **_cutoffs(pmfs, games, ops_root, day)}
+        res = MX.freeze(ops_root, day, pmfs, names, player_context(ops_root, day, recs) if recs else {},
+                        {g: cut_p[g] for g in part}, at)
+        del pmfs, recs
+        out.update(path=res["path"], games_frozen_total=res["games_frozen_total"], evaluations_total=res["evaluations_total"],
+                   written=out.get("written", 0) + res["written"],
+                   games_frozen_now=out.get("games_frozen_now", 0) + res["games_frozen_now"])
+    out["chunks"] = -(-len(todo) // n)
+    return out
+
+
+FREEZE_DAY_CHUNK, FREEZE_DAY_CHUNK_ENV = 16, "CBB_FREEZE_DAY_CHUNK"
 
 
 def _performance(date: str, ops_root: Path, out_dir: Path, at) -> dict:

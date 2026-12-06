@@ -253,11 +253,14 @@ def write(path: Path, df: pd.DataFrame) -> dict:
             "pmfs": int(df["prediction_receipt_id"].nunique()) if len(df) else 0, "format": "COMPACT"}
 
 
-def read_compact(path: Path, run_id: str | None = None) -> pd.DataFrame:
+def read_compact(path: Path, run_id: str | None = None, game_ids=None) -> pd.DataFrame:
     """The compact canonical rows (a legacy long-schema file is compacted on read). run_id: only that run's rows (a
     parquet row filter -- every row of one receipt carries the receipt's run_id, so whole PMFs are kept), so verifying
-    one run never materializes a whole multi-run evidence file (retention runs at MemoryHigh=500M)."""
-    df = pd.read_parquet(path, filters=[("run_id", "==", run_id)]) if run_id is not None else pd.read_parquet(path)
+    one run never materializes a whole multi-run evidence file (retention runs at MemoryHigh=500M). game_ids: only
+    those games' rows (same reasoning: a receipt is one game x player x stat)."""
+    flt = ([("run_id", "==", run_id)] if run_id is not None else []) + \
+          ([("game_id", "in", sorted(game_ids))] if game_ids is not None else [])
+    df = pd.read_parquet(path, filters=flt) if flt else pd.read_parquet(path)
     df = _with_engine(df)
     if "probabilities" in df.columns:
         miss = [c for c in PCX.PMF_COLUMNS if c not in df.columns]
@@ -284,11 +287,23 @@ def _long(df: pd.DataFrame, path) -> pd.DataFrame:
     return df[COLUMNS].reset_index(drop=True)
 
 
-def read(path: Path) -> pd.DataFrame:
-    """The long frame (one row per outcome): the exact expansion of the compact file, or a legacy long file as stored."""
-    df = pd.read_parquet(path)
+def game_ids(path: Path) -> list:
+    """The sorted distinct game ids of one evidence file (game_id column only)."""
+    return sorted(set(pd.read_parquet(path, columns=["game_id"])["game_id"].tolist()))
+
+
+def read(path: Path, game_ids=None) -> pd.DataFrame:
+    """The long frame (one row per outcome): the exact expansion of the compact file, or a legacy long file as stored.
+    game_ids: only those games (parquet row filter before expansion; 2026-12-06 incident: expanding a whole 112-game
+    snapshot to one row per outcome exceeded the 3.2 GB export cap)."""
+    if game_ids is None:
+        df = pd.read_parquet(path)
+        if "probabilities" in df.columns:
+            return read_compact(path).pipe(PCX.expand)[COLUMNS].reset_index(drop=True)
+        return _long(df, path)
+    df = pd.read_parquet(path, filters=[("game_id", "in", sorted(game_ids))])
     if "probabilities" in df.columns:
-        return read_compact(path).pipe(PCX.expand)[COLUMNS].reset_index(drop=True)
+        return read_compact(path, game_ids=game_ids).pipe(PCX.expand)[COLUMNS].reset_index(drop=True)
     return _long(df, path)
 
 
