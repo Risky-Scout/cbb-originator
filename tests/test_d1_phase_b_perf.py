@@ -94,6 +94,17 @@ def test_closing_identical_to_reference():
     pd.testing.assert_frame_equal(GQ.closing(q, tips), _closing_reference(q, tips))
 
 
+def test_closing_when_no_quoted_game_has_a_tip():
+    """INC-20261206: Grades of 2026-12-05 had quotes but no frozen game evaluation (tips = {}); closing raised TypeError
+    (datetime64 vs float NaN) and aborted the whole export. No tip -> no closing quote, nothing raised."""
+    t0 = pd.Timestamp("2026-12-05T23:00:00Z")
+    q = pd.DataFrame({"game_id": ["G-1", "G-2"], "book": ["b1", "b1"], "market_type": ["SPREAD", "SPREAD"],
+                      "side": ["HOME", "AWAY"], "point": [-3.5, 3.5], "collector_received_at": [t0, t0]})
+    for tips in ({}, {"G-9": t0.isoformat()}):
+        out = GQ.closing(q, tips)
+        assert len(out) == 0 and list(out.columns) == list(q.columns)   # (the per-row reference raises here too)
+
+
 def _actuals_reference(ops_root, game_ids):
     want = set(game_ids)
     out = {}

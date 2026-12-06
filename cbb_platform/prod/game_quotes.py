@@ -325,7 +325,9 @@ def closing(q: pd.DataFrame, tips: dict) -> pd.DataFrame:
     if not len(q):
         return q
     # D-1 (2026-12-03): one Timestamp per game, not per quote row (the per-row lambda cost ~9 s on ~1M rows).
-    tip = q["game_id"].map({g: pd.Timestamp(t) for g, t in tips.items()})
+    # INC-20261206: games without a tip (no game evaluation) map to NaT -- never a float NaN column, which made the
+    # comparison raise when NO quoted game had an evaluation (2026-12-05: no game evaluation was ever frozen).
+    tip = pd.to_datetime(q["game_id"].map({g: pd.Timestamp(t) for g, t in tips.items()}), utc=True)
     x = q[(q["collector_received_at"] < tip) & (tip - q["collector_received_at"] <= pd.Timedelta(minutes=CLOSE_WINDOW_MIN))]
     x = x.assign(_pt=x["point"].fillna(-9999.0)).sort_values("collector_received_at")
     return x.drop_duplicates(["game_id", "book", "market_type", "side", "_pt"], keep="last").drop(columns="_pt")
