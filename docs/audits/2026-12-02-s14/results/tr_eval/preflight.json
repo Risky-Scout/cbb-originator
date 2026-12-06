@@ -1,0 +1,23 @@
+{
+ "at": "2026-12-06T18:36:40.366912+00:00",
+ "state_version": "S20261206T170606Z-756cd4c27016",
+ "startup_finals": 21,
+ "reconstructed": 21,
+ "snapshots": [
+  "F20261201T114307Z-5e30e0"
+ ],
+ "state_versions": [
+  "S20261201T075109Z-74ede06cfd1d"
+ ],
+ "all_pretip": true,
+ "verification": {
+  "state_sha_ok": {
+   "S20261201T075109Z-74ede06cfd1d": true
+  },
+  "no_snapshot": [],
+  "snapshot_not_pretip": [],
+  "all_reproduced": true,
+  "verified": true
+ },
+ "note": "no prediction values, outcomes or metrics recorded"
+}

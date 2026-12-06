@@ -1,0 +1,5 @@
+db963447c13ba15789f41a962838243adcf377d5d37ebb4dfba45998f50fe046  /var/lib/sports-models/cbb-originator/qa/s14-20261202/scripts/s14_tr_evaluate.py
+d8c3bbac663eb06ae4bb3b016418386dda7fab1d52dba0961749ab0b10253952  /var/lib/sports-models/cbb-originator/qa/s14-20261202/scripts/s14_tr_shadow.py
+6eb40c9a7aa13dc1b8e64af52b62ca0268b20cba3bec25cf9fb1bd12e6a92145  /var/lib/sports-models/cbb-originator/qa/s12-20261201/gsp/s12_t.py
+519764420fd7698894b0a2fdbef93e2c33d0f2968326574189012c95b55ad4f5  /etc/systemd/system/cbb-s14-tr-eval.service
+10bc6c127b75c2714202e5f1064ef24aea1ed505fcb4a50c1b38cb5e10feef6d  /etc/systemd/system/cbb-s14-tr-eval.timer
