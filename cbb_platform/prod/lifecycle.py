@@ -247,6 +247,150 @@ def availability_changes(life: Life, games: pd.DataFrame, now: pd.Timestamp) -> 
     return affected, changed
 
 
+# ============================================================================ refresh catch-up (INC-20261206)
+# A refresh forecasts (1) every eligible pre-cutoff game WITHOUT an actually saved forecast -- no indexed FORECAST snapshot
+# whose saved files hold the game (a missed / failed / partial morning, a TBD tip that became EXACT, a universe
+# reclassification) -- and then (2) the already-forecast games whose availability changed; each list nearest cutoff first.
+# The work runs in passes of at most CBB_REFRESH_BATCH_GAMES games; every pass is its own snapshot (PMFs -> players ->
+# snapshot.json -> index LAST), so a watchdog abort or OOM loses only the pass in flight. A further pass takes only as many
+# games as its conservative cost estimate still fits in CBB_REFRESH_FORECAST_BUDGET_SEC (the Phase B watchdog is 1800 s
+# and the exports + health follow the forecasts). Measured production pass cost 2026-11-25..12-06 (55 snapshots):
+# 234 s + 15.9 s/game; the estimate is 300 s + 18 s/game, scaled up when a pass of this refresh ran slower than estimated.
+REFRESH_BATCH_ENV, REFRESH_BATCH_GAMES = "CBB_REFRESH_BATCH_GAMES", 24
+REFRESH_BUDGET_ENV, REFRESH_BUDGET_SEC = "CBB_REFRESH_FORECAST_BUDGET_SEC", 1200.0
+PASS_FIXED_SEC, PASS_PER_GAME_SEC = 300.0, 18.0
+
+
+def _env_num(name: str, default: float) -> float:
+    v = os.environ.get(name)
+    try:
+        return float(v) if v not in (None, "") else float(default)
+    except ValueError:
+        return float(default)
+
+
+def saved_forecast_games(life: Life, day: date) -> set:
+    """Games of ET slate `day` with an actually saved forecast: an indexed FORECAST snapshot that requested the game AND
+    whose saved player PMFs (pmfs.parquet) -- and, with the game layer on (CBB_GAME_MODEL=SHADOW), whose saved game
+    PMFs (game_pmfs.parquet) -- contain it. A partial snapshot never reaches the index; a requested game missing from
+    the saved files (not scored, game-layer failure) is not saved."""
+    from cbb_platform.game import forecast as GF
+    need_game = GF.mode() == "SHADOW"
+    out: set = set()
+    for s in snapshots(life, day):
+        if s.get("status") != "FORECAST" or not s.get("snapshot_id"):
+            continue
+        sdir = life.forecasts(day.isoformat(), s["snapshot_id"])
+        try:
+            have = set(pd.read_parquet(sdir / PE.FILE, columns=["game_id"])["game_id"])
+            if need_game:
+                have &= set(pd.read_parquet(sdir / GF.FILE, columns=["game_id"])["game_id"])
+        except (OSError, ValueError, KeyError):
+            continue
+        out |= have & set(s.get("games") or [])
+    return out
+
+
+def missing_forecasts(life: Life, games: pd.DataFrame, day: date) -> list:
+    """Slate games (already ordered by cutoff, game id) without an actually saved forecast, nearest cutoff first."""
+    saved = saved_forecast_games(life, day)
+    return [g for g in games["canonical_game_id"] if g not in saved]
+
+
+def refresh_plan(life: Life, now: pd.Timestamp) -> dict:
+    """The refresh work queue at `now`: games missing a saved forecast, then saved games whose availability changed;
+    each nearest cutoff first. Without an enabled availability source only the missing games are queued."""
+    day = et_date(now)
+    st = ST.current(life.state_root)
+    if st is None:
+        return {"queue": [], "missing": [], "reforecast": [], "changed": {}, "rotowire": None, "cutoffs": {}}
+    games = slate(st, day, now)
+    miss = missing_forecasts(life, games, day)
+    rw = rotowire_state(life)
+    changed: dict = {}
+    if rw == "ENABLED" and len(games):
+        affected, changed = availability_changes(life, games, now)
+        redo = [g for g in games["canonical_game_id"] if g in set(affected) and g not in set(miss)]
+    else:
+        redo = []
+    return {"queue": miss + redo, "missing": miss, "reforecast": redo, "changed": changed, "rotowire": rw,
+            "cutoffs": {g: c.isoformat() for g, c in zip(games["canonical_game_id"], games["cutoff"])}}
+
+
+def pass_estimate_sec(n: int) -> float:
+    return PASS_FIXED_SEC + PASS_PER_GAME_SEC * n
+
+
+def refresh_forecasts(life: Life, window: str, clock=time.monotonic) -> dict:
+    """The refresh forecast: refresh_plan() worked off in bounded, individually saved passes (see the section note)."""
+    import gc
+    batch = max(1, int(_env_num(REFRESH_BATCH_ENV, REFRESH_BATCH_GAMES)))
+    budget = _env_num(REFRESH_BUDGET_ENV, REFRESH_BUDGET_SEC)
+    plan = refresh_plan(life, life.now())
+    queue = list(plan["queue"])
+    info = {"missing_saved": len(plan["missing"]), "reforecast_changed": len(plan["reforecast"]), "batch_games": batch,
+            "budget_sec": budget, "missing_ids": plan["missing"]}
+    t0, passes, durs = clock(), [], []
+    if not queue:
+        passes.append(forecast(life, window, planned=[], plan_info={**info, "pass": 1, "changed": {}}))
+    slow = 1.0                                             # observed / estimated cost of the passes run so far (>= 1)
+    while queue:
+        take = queue[:batch]
+        if passes:                                         # a further pass: as many games as still fit the budget
+            n = int(((budget - (clock() - t0)) / slow - PASS_FIXED_SEC) // PASS_PER_GAME_SEC)
+            if n < 1:
+                break
+            take = queue[:min(batch, n)]
+        ts = clock()
+        rec = forecast(life, window, planned=take,
+                       plan_info={**info, "pass": len(passes) + 1, "queued_after": len(queue) - len(take),
+                                  "changed": {g: plan["changed"][g] for g in take if g in plan["changed"]}})
+        durs.append(clock() - ts)
+        slow = max(slow, durs[-1] / pass_estimate_sec(len(take)))
+        passes.append(rec)
+        queue = queue[len(take):]
+        gc.collect()
+        if rec.get("status") not in ("FORECAST", "NO_FORECAST_DUE"):
+            break                                          # BLOCKED: later passes would block the same way
+    return {"passes": passes, "deferred": queue, "plan": {**info, "missing_ids": plan["missing"]},
+            "pass_sec": [round(d, 1) for d in durs], "elapsed_sec": round(clock() - t0, 1)}
+
+
+def _merge_game_forecast(gfs: list) -> dict:
+    """The passes' game_forecast sections as one (health reads status / games_due / game_pmfs / failed)."""
+    if len(gfs) <= 1:
+        return gfs[0] if gfs else {}
+    st = [g.get("status") for g in gfs]
+    worst = next((x for x in ("FAILED", "PARTIAL") if x in st), None) or next((x for x in st if x != "COMPLETE"), st[-1])
+    out = {**gfs[-1], "status": worst, "passes": gfs}
+    for k in ("games_due", "game_pmfs", "failed"):
+        out[k] = int(sum(int(g.get(k) or 0) for g in gfs))
+    return out
+
+
+def merge_passes(rr: dict) -> dict:
+    """One refresh-level forecast record from the passes (health / publication summary; each pass keeps its snapshot)."""
+    ps = rr["passes"]
+    fc = [p for p in ps if p.get("status") == "FORECAST"]
+    first = (fc or ps)[0]
+    out = {k: first.get(k) for k in ("window", "slate_date", "executed_at", "model_version", "engine_id", "rotowire_refresh",
+                                     "note", "availability_source")}
+    out["status"] = "FORECAST" if fc else first.get("status")
+    out["snapshot_id"] = fc[-1]["snapshot_id"] if fc else first.get("snapshot_id")
+    out["snapshot_ids"] = [p.get("snapshot_id") for p in ps]
+    out["games"] = [g for p in ps for g in (p.get("games") or [])]
+    for k in ("games_forecast", "players_forecast", "stat_predictions", "pmfs_persisted"):
+        out[k] = int(sum(int(p.get(k) or 0) for p in fc))
+    out["games_not_scored"] = {g: r for p in fc for g, r in (p.get("games_not_scored") or {}).items()}
+    out["availability_changes"] = {g: c for p in ps for g, c in (p.get("availability_changes") or {}).items()}
+    out["game_forecast"] = _merge_game_forecast([p.get("game_forecast") or {} for p in fc])
+    out["catchup"] = {**rr["plan"], "passes": len(ps), "pass_sec": rr["pass_sec"], "deferred": rr["deferred"],
+                      "elapsed_sec": rr["elapsed_sec"]}
+    if first.get("reason"):
+        out["reason"] = first["reason"]
+    return out
+
+
 def latest_players(life: Life, gid: str) -> pd.DataFrame | None:
     for s in reversed(snapshots(life)):
         if gid in s.get("games", []):
@@ -258,7 +402,8 @@ def latest_players(life: Life, gid: str) -> pd.DataFrame | None:
 
 
 # ============================================================================ one forecast snapshot
-def forecast(life: Life, window: str = INITIAL, now=None, game_ids=None) -> dict:
+def forecast(life: Life, window: str = INITIAL, now=None, game_ids=None, planned=None, plan_info=None) -> dict:
+    """planned: a refresh pass's games (refresh_forecasts); None keeps the window's own selection."""
     now = SH._utc(now) if now is not None else life.now()
     day = et_date(now)
     sid = "F" + now.strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:6]
@@ -284,7 +429,11 @@ def forecast(life: Life, window: str = INITIAL, now=None, game_ids=None) -> dict
     else:
         rw = rotowire_state(life)
         rec["rotowire_refresh"] = rec["availability_source"] = rw
-        if rw != "ENABLED":
+        if planned is not None:                            # a bounded refresh pass (missing saved forecasts first)
+            rec["catchup"] = {k: v for k, v in (plan_info or {}).items() if k != "changed"}
+            rec["availability_changes"] = (plan_info or {}).get("changed", {})
+            games = games[games["canonical_game_id"].isin(set(planned))]
+        elif rw != "ENABLED":
             games = games.iloc[0:0]
             rec["note"] = "no availability source refreshed: no forecast changed (prior snapshots stand)"
         else:
@@ -1087,9 +1236,10 @@ def refresh(life: Life, window: str) -> dict:
     acq = None
     if PC.rotowire_source() == "WEB" and rotowire_state(life) == "ENABLED":
         acq = web_acquire(life)
-    rec = forecast(life, window)
+    rec = merge_passes(refresh_forecasts(life, window))
     out = {"lifecycle": "REFRESH", "window": window, "forecast": rec, "exports": _brief(exports_for(life, et_date(life.now())))}
     sec = {"rotowire_refresh": rec.get("rotowire_refresh"), "status": rec.get("status"), "note": rec.get("note"),
+           "catchup": rec.get("catchup"),
            **({k: rec.get(k) for k in FORECAST_SUMMARY} if rec.get("status") == "FORECAST" else {})}
     if acq is not None:
         out["rotowire_web_acquisition"] = sec["rotowire_web_acquisition"] = acq
@@ -1219,11 +1369,12 @@ def availability_publish(life: Life, window: str, receipt_path: Path, lock_meta:
         n = len(RW.EventStore(PC.ROTOWIRE_ROOT).load())
         if n < int(rcpt["EVENT_STORE_EVENTS_AFTER"]):
             raise ReceiptRejected(f"EVENT_STORE_BEHIND_RECEIPT ({n} < {rcpt['EVENT_STORE_EVENTS_AFTER']})")
-    rec = forecast(life, window)
+    rec = merge_passes(refresh_forecasts(life, window))
     mark("FORECAST_COMPLETE")
     out = {"lifecycle": "REFRESH", "window": window, "forecast": rec, "exports": _brief(exports_for(life, et_date(life.now())))}
     mark("EXPORTS_COMPLETE")
     sec = {"rotowire_refresh": rec.get("rotowire_refresh"), "status": rec.get("status"), "note": rec.get("note"),
+           "catchup": rec.get("catchup"),
            **({k: rec.get(k) for k in FORECAST_SUMMARY} if rec.get("status") == "FORECAST" else {})}
     if rcpt.get("ACQUISITION_REPORT") is not None:
         out["rotowire_web_acquisition"] = sec["rotowire_web_acquisition"] = rcpt["ACQUISITION_REPORT"]
