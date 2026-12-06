@@ -247,6 +247,14 @@ def availability_changes(life: Life, games: pd.DataFrame, now: pd.Timestamp) -> 
     return affected, changed
 
 
+def never_forecast(life: Life, games: pd.DataFrame) -> list:
+    """Pre-cutoff slate games that no earlier FORECAST snapshot contains. A refresh window forecasts them once (FT-0 closeout
+    2026-12-05: 10 settled D-I games of 11-21..11-29 became eligible -- TBD tip -> EXACT -- after INITIAL and were never
+    forecast because a refresh only re-forecast games whose availability changed). Earlier snapshots are never rewritten."""
+    seen = {g for s in snapshots(life) if s.get("status") == "FORECAST" for g in (s.get("games") or [])}
+    return [g for g in games["canonical_game_id"] if g not in seen]
+
+
 def latest_players(life: Life, gid: str) -> pd.DataFrame | None:
     for s in reversed(snapshots(life)):
         if gid in s.get("games", []):
@@ -290,7 +298,10 @@ def forecast(life: Life, window: str = INITIAL, now=None, game_ids=None) -> dict
         else:
             affected, changed = availability_changes(life, games, now)
             rec["availability_changes"] = changed
-            games = games[games["canonical_game_id"].isin(affected)]
+            newly = never_forecast(life, games)          # FT-0C: e.g. a TBD tip that became EXACT after INITIAL
+            if newly:
+                rec["newly_eligible"] = newly
+            games = games[games["canonical_game_id"].isin(set(affected) | set(newly))]
     rec["games"] = games["canonical_game_id"].tolist()
     rec["cutoffs"] = {g: c.isoformat() for g, c in zip(games["canonical_game_id"], games["cutoff"])}
     rec["scheduled_tips"] = {g: t.isoformat() for g, t in zip(games["canonical_game_id"], games["scheduled_tip_utc"])}
