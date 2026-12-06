@@ -1,0 +1,8 @@
+[Unit]
+Description=S14 WU0 TR terminal evaluator trigger (NOT_READY no-op until the first-600 cohort is fixed and settled; decides once)
+[Timer]
+OnCalendar=*-*-* 00:05:00 UTC
+OnCalendar=*-*-* 14:05:00 UTC
+Persistent=false
+[Install]
+WantedBy=timers.target

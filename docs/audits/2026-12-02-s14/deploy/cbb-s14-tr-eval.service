@@ -1,0 +1,19 @@
+[Unit]
+Description=S14 WU0 TR terminal evaluator (AMENDMENT_TR_TERMINAL_20261206; evaluates once; read-only on CBB production; writes only qa/s14-20261202/tr_eval)
+[Service]
+Type=oneshot
+User=cbb-originator
+Group=cbb-originator
+WorkingDirectory=/var/lib/sports-models/cbb-originator/qa/s14-20261202/tr_eval
+Environment=PYTHONPATH=/opt/sports-models/cbb-originator/releases/0f82c512b682568e71f6d63411d1c81bd3501ec8 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/sports-models/cbb-originator/venv/bin/python -B /var/lib/sports-models/cbb-originator/qa/s14-20261202/scripts/s14_tr_evaluate.py run
+MemoryMax=1000M
+MemorySwapMax=0
+CPUQuota=100%
+Nice=15
+IOSchedulingClass=idle
+RuntimeMaxSec=1800
+ReadOnlyPaths=/var/lib/sports-models
+ReadWritePaths=/var/lib/sports-models/cbb-originator/qa/s14-20261202/tr_eval
+StandardOutput=append:/var/lib/sports-models/cbb-originator/qa/s14-20261202/tr_eval/evaluator.log
+StandardError=append:/var/lib/sports-models/cbb-originator/qa/s14-20261202/tr_eval/evaluator.log
