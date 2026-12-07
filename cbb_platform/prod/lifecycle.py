@@ -522,10 +522,11 @@ def _index(rec: dict) -> dict:
 
 
 # ============================================================================ the scheduled jobs
-def exports_for(life: Life, day: date) -> dict:
+def exports_for(life: Life, day: date, historical: str = "always") -> dict:
     from cbb_platform.prod import exports as EX
     return EX.daily(day.isoformat(), ops_root=Path(life.ops_root), runs_root=life.runs, out_root=life.exports,
-                    history_db=life.history_db or HX.resolve(), state_root=life.state_root, now=life.now())
+                    history_db=life.history_db or HX.resolve(), state_root=life.state_root, now=life.now(),
+                    historical=historical)
 
 
 # ============================================================================ walk-forward under the shared heavy lock
@@ -1415,7 +1416,7 @@ def quotes(life: Life, dry_run: bool = False) -> dict:
         out["exports_deferred"] = {"status": EXPORTS_DEFERRED, "refresh_id": waiter.get("refresh_id"),
                                    "window": waiter.get("window"), "at": life.now().isoformat()}
     elif not dry_run:
-        out["exports"] = _brief(exports_for(life, day))
+        out["exports"] = _brief(exports_for(life, day, historical="when_due"))   # cumulative reports at most hourly
     h = OS.read_json(health_path(life, day), {}) or {}
     tot = h.get("quote_refresh_totals") or {"wakes": 0, "requests": 0, "credits": 0, "receipts": 0}
     tot = {"wakes": tot["wakes"] + 1, "requests": tot["requests"] + int(rep.get("requests", 0)),
@@ -1585,11 +1586,11 @@ def _brief(rep: dict) -> dict:
                                          "GRADE_STATUS", "PERFORMANCE_STATUS", "verification", "graded_slate_date",
                                          "written", "games_frozen_now", "games", "games_with_market",
                                          "rows_with_market", "model_only_games", "quote_rows", "lineage", "results",
-                                         "evaluations", "days") if kk in v}
+                                         "evaluations", "days", "reused", "recomputed_at", "reason") if kk in v}
             if isinstance(v, dict) else v
             for k, v in rep.items() if k in ("date", "boards", "distributions", "grades", "performance", "predicted_games",
                                              "raw_quote_rows", "evaluations", "prior_day_evaluations", "game_lines",
-                                             "game_grades", "game_performance")}
+                                             "game_grades", "game_performance", "historical")}
 
 
 def new_refresh_id(now) -> str:

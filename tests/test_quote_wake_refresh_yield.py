@@ -35,7 +35,7 @@ def world(tmp_path, monkeypatch):
     monkeypatch.setattr(LC, "game_quotes_capture", lambda life, day: calls.__setitem__("gq", calls["gq"] + 1) or
                         {"capture_id": "GQ1", "status": "COMPLETE"})
 
-    def exports(life, day):
+    def exports(life, day, historical="always"):
         calls["exports"] += 1
         return {"boards": {"status": "WRITTEN", "rewritten": False}}
     monkeypatch.setattr(LC, "exports_for", exports)
@@ -134,7 +134,7 @@ note = lambda ev: open(log, "a").write(json.dumps({"who": "QUOTE_WAKE", "ev": ev
 note("ENTER")
 QR.run = lambda ctx, dry_run=False: time.sleep(pre_sec) or {"status": "RAN", "requests": 1, "credits": 0}
 LC.game_quotes_capture = lambda life, day: None
-LC.exports_for = lambda life, day: time.sleep(export_sec) or {"boards": {"status": "WRITTEN", "rewritten": False}}
+LC.exports_for = lambda life, day, historical="always": time.sleep(export_sec) or {"boards": {"status": "WRITTEN", "rewritten": False}}
 if not yield_on:
     LC.writer_priority_waiter = lambda life: None                # the pre-Stage-3 behaviour (control)
 (prod / "ops").mkdir(parents=True, exist_ok=True)

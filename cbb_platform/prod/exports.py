@@ -1041,7 +1041,7 @@ def distributions_workbook(rows: list, path: Path) -> Path:
 
 def daily(date: str, *, ops_root: Path = PC.OPS_ROOT, runs_root: Path = RUNS_ROOT, out_root: Path = EXPORT_ROOT,
           history_db: Path | None = PC.HISTORY_CANONICAL, state_root: Path | None = PC.STATE_ROOT,
-          labels=LIVE_LABELS, now=None) -> dict:
+          labels=LIVE_LABELS, now=None, historical: str = "always") -> dict:
     """Generate the three workbooks of slate date `date` (America/New_York) from persisted evidence only; nothing is
     fetched, fitted or simulated. Each workbook is rewritten only when its effective content changed (receipts).
 
@@ -1049,7 +1049,10 @@ def daily(date: str, *, ops_root: Path = PC.OPS_ROOT, runs_root: Path = RUNS_ROO
                   exports), market consensus from the latest pre-cutoff quote observation (blank when none is valid)
     Distributions the persisted PMFs
     Grades        the official (frozen) best-offer selections and results; GRADE_STATUS NOTHING_SETTLED_YET until one
-                  settles"""
+                  settles
+    historical    "always" (default: morning EXPORTS, refreshes, CLI) rebuilds the cumulative Performance and Game
+                  Performance workbooks; "when_due" (10-minute quote wakes) rebuilds them only when historical_due()
+                  says so and otherwise reports the last rebuild (FINAL-PUB 2026-12-07: forecasts before reporting)"""
     from cbb_platform.prod import consensus as CN, quote_obs as QO
     date = str(pd.Timestamp(date).date())
     out_dir = Path(out_root) / date
@@ -1159,6 +1162,16 @@ def daily(date: str, *, ops_root: Path = PC.OPS_ROOT, runs_root: Path = RUNS_ROO
                          "file": p.name, **({"retired_legacy_file": legacy} if legacy else {})}
     except MX.MarketExportIntegrityError as e:
         rep["grades"] = {"status": "ABORTED_INTEGRITY", "missing": str(e)[:400]}
+    if historical == "when_due":
+        due, why, prior = historical_due(out_dir, date, state_root, at)
+    else:
+        due, why, prior = True, "ALWAYS", None
+    if not due:
+        for k in HIST_KEYS:
+            if k in prior:
+                rep[k] = {**prior[k], "reused": True, "recomputed_at": prior["at"]}
+        rep["historical"] = {"status": "REUSED", "reason": why, "recomputed_at": prior["at"]}
+        return rep
     rep["performance"] = _performance(date, ops_root, out_dir, at)        # after Grades (same graded rows)
     if _game_mode():                                                       # Release B: separate game population
         from cbb_platform.prod import game_exports as GX
@@ -1168,7 +1181,64 @@ def daily(date: str, *, ops_root: Path = PC.OPS_ROOT, runs_root: Path = RUNS_ROO
                                                           conf_of=lambda ids: _conference_flags(state_root, ids))
         except Exception as e:                                             # noqa: BLE001 - never breaks player exports
             rep["game_performance"] = {"status": "FAILED", "missing": f"{type(e).__name__}: {str(e)[:300]}"}
+    rep["historical"] = {"status": "RECOMPUTED", "reason": why}
+    _write_historical_receipt(out_dir, at, state_root, rep)
     return rep
+
+
+# ============================================================================ historical reporting cadence (FINAL-PUB)
+# Performance and Game Performance are cumulative over every frozen evaluation of the season; Game Performance reloads
+# every day's evaluations, game quotes and game PMFs, so its cost grows all season (> 1.4 GB alone in QA, 2026-12-06).
+# A 10-minute quote wake rebuilt both every time while holding the writer lock the forecasts need. Under
+# historical="when_due" they are rebuilt only when a dated workbook is missing, the promoted state (finals) changed or
+# the last rebuild is older than CBB_HISTORICAL_REFRESH_SEC (default 3600 s); otherwise the last rebuild's summary is
+# reported (reused=True). The morning EXPORTS stage and every refresh still rebuild unconditionally.
+HIST_ENV = "CBB_HISTORICAL_REFRESH_SEC"
+HIST_REFRESH_SEC = 3600
+HIST_RECEIPT = "historical_receipt.json"
+HIST_KEYS = ("performance", "game_performance")
+
+
+def _state_version(state_root) -> str | None:
+    if not state_root:
+        return None
+    from cbb_platform.prod import state as ST
+    ptr = ST.current_pointer(Path(state_root))
+    return (ptr or {}).get("state_version")
+
+
+def historical_due(out_dir: Path, date: str, state_root, at) -> tuple[bool, str, dict | None]:
+    """(due, reason, last receipt). Due when there is no receipt, a dated workbook is missing, the promoted state
+    changed since the last rebuild, the last rebuild failed or it is older than the refresh interval."""
+    try:
+        rc = json.loads((Path(out_dir) / HIST_RECEIPT).read_text())
+    except (OSError, ValueError):
+        return True, "NO_RECEIPT", None
+    if (rc.get("performance") or {}).get("status") != "WRITTEN" or not (Path(out_dir) / file_names(date)["performance"]).exists():
+        return True, "PERFORMANCE_MISSING", rc
+    if _game_mode():
+        from cbb_platform.prod import game_exports as GX
+        if (rc.get("game_performance") or {}).get("status") != "WRITTEN" or not (Path(out_dir) / GX.perf_name(date)).exists():
+            return True, "GAME_PERFORMANCE_MISSING", rc
+    if rc.get("state_version") != _state_version(state_root):
+        return True, "STATE_CHANGED", rc
+    try:
+        interval = float(os.environ.get(HIST_ENV) or HIST_REFRESH_SEC)
+    except ValueError:
+        interval = HIST_REFRESH_SEC
+    age = (_utc(at) - _utc(rc.get("at"))).total_seconds() if _utc(rc.get("at")) is not None else float("inf")
+    if not 0 <= age < interval:
+        return True, "INTERVAL_ELAPSED", rc
+    return False, "UNCHANGED_WITHIN_INTERVAL", rc
+
+
+def _write_historical_receipt(out_dir: Path, at, state_root, rep: dict) -> None:
+    rc = {"at": _utc(at).isoformat(), "state_version": _state_version(state_root),
+          **{k: rep[k] for k in HIST_KEYS if isinstance(rep.get(k), dict)}}
+    Path(out_dir).mkdir(parents=True, exist_ok=True)
+    tmp = Path(out_dir) / (HIST_RECEIPT + ".tmp")
+    tmp.write_text(json.dumps(rc, indent=1, sort_keys=True, default=str))
+    os.replace(tmp, Path(out_dir) / HIST_RECEIPT)
 
 
 # ============================================================================ Release B game markets (SHADOW)
@@ -1245,16 +1315,86 @@ def public_contract(out_dir: Path, date: str, at, brows: list, glines: dict | No
         pay = PUB.payload(PUB.game_records(lines, GXP.LINE_COLS), PUB.prop_records(brows, MXP.BOARD_COLS),
                           pd.Timestamp(at).isoformat(), date)
         qa = PUB.qa_rows(pay, lines, GXP.LINE_COLS, brows, MXP.BOARD_COLS)
-        d = out_dir / "public"
-        d.mkdir(parents=True, exist_ok=True)
-        for name, body in (("cbb_public_v1.json", json.dumps(pay, sort_keys=True, default=str)), ("index.html", PUB.render_html(pay)),
-                           ("qa_receipt.json", json.dumps({**qa, "generated_at": pay["generated_at"]}, default=str))):
-            tmp = d / (name + ".tmp")
-            tmp.write_text(body)
-            os.replace(tmp, d / name)
-        return {"status": "WRITTEN", "contract": PUB.CONTRACT_ID, "dir": str(d), **qa}
+        files = {"cbb_public_v1.json": json.dumps(pay, sort_keys=True, default=str), "index.html": PUB.render_html(pay),
+                 "qa_receipt.json": json.dumps({**qa, "generated_at": pay["generated_at"]}, default=str)}
+        if qa.get("WIZARDOFODDS_ROW_QA") != "PASS":
+            # never activate a set that fails row-for-row QA: the last good set stays live; the rejection is recorded
+            tmp = out_dir / (PUBLIC_REJECTED + ".tmp")
+            tmp.write_text(files["qa_receipt.json"])
+            os.replace(tmp, out_dir / PUBLIC_REJECTED)
+            return {"status": "REJECTED_QA", "contract": PUB.CONTRACT_ID, "dir": str(out_dir / PUBLIC_DIR), **qa}
+        act = activate_public(out_dir, files, pay["generated_at"])
+        return {"status": "WRITTEN", "contract": PUB.CONTRACT_ID, "dir": str(out_dir / PUBLIC_DIR), **act, **qa}
     except Exception as e:                                       # noqa: BLE001 -- publication artifact only
         return {"status": "FAILED", "error": f"{type(e).__name__}: {str(e)[:300]}", "WIZARDOFODDS_ROW_QA": "FAIL"}
+
+
+# ============================================================================ public set activation (FINAL-PUB)
+# The three public files are one set: they are written to a fresh version directory and made live by one atomic
+# symlink replacement (<export day>/public -> public.v<stamp>), so a reader never sees a JSON from one build with the
+# page or QA receipt of another. Only a set passing row-for-row QA is activated. The previous version is kept for
+# rollback (rollback_public); older versions are removed. A pre-existing real `public` directory (written before this
+# change) is moved to a version directory once.
+PUBLIC_DIR = "public"
+PUBLIC_REJECTED = "public_rejected_qa.json"
+PUBLIC_KEEP = 2                                                   # live + previous
+
+
+def _public_versions(out_dir: Path) -> list[Path]:
+    return sorted(p for p in Path(out_dir).glob(PUBLIC_DIR + ".v*") if p.is_dir() and not p.name.endswith(".tmp"))
+
+
+def activate_public(out_dir: Path, files: dict, generated_at: str) -> dict:
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    link = out_dir / PUBLIC_DIR
+    if link.is_dir() and not link.is_symlink():                  # legacy real directory: adopt it as a version once
+        legacy = out_dir / f"{PUBLIC_DIR}.v00000000T000000Z-legacy"
+        os.replace(link, legacy)
+        os.symlink(legacy.name, link)
+    body = hashlib.sha256("".join(files[k] for k in sorted(files)).encode()).hexdigest()[:12]
+    stamp = pd.Timestamp(generated_at).tz_convert("UTC").strftime("%Y%m%dT%H%M%S%fZ")
+    ver = out_dir / f"{PUBLIC_DIR}.v{stamp}-{body}"
+    cur = os.readlink(link) if link.is_symlink() else None
+    if cur is not None and cur.endswith("-" + body):              # identical content already live: nothing to do
+        return {"active_version": cur, "activated": False}
+    tmpd = Path(str(ver) + ".tmp")
+    if tmpd.exists():
+        import shutil
+        shutil.rmtree(tmpd)
+    tmpd.mkdir(mode=0o750)
+    for name, text in files.items():
+        (tmpd / name).write_text(text)
+        os.chmod(tmpd / name, 0o640)
+    os.replace(tmpd, ver)
+    tl = out_dir / (PUBLIC_DIR + ".link.tmp")
+    if tl.is_symlink() or tl.exists():
+        tl.unlink()
+    os.symlink(ver.name, tl)
+    os.replace(tl, link)                                          # the activation: one atomic rename
+    keep = {ver.name, *([cur] if cur else [])}
+    vs = _public_versions(out_dir)
+    for old in vs[:-PUBLIC_KEEP] if len(vs) > PUBLIC_KEEP else []:
+        if old.name not in keep:
+            import shutil
+            shutil.rmtree(old)
+    return {"active_version": ver.name, "previous_version": cur, "activated": True}
+
+
+def rollback_public(out_dir: Path) -> dict:
+    """Make the previous public version live again (atomic); the current one is kept, so a rollback is reversible."""
+    out_dir = Path(out_dir)
+    link = out_dir / PUBLIC_DIR
+    cur = os.readlink(link) if link.is_symlink() else None
+    prev = [v.name for v in _public_versions(out_dir) if v.name != cur]
+    if not prev:
+        return {"status": "NO_PREVIOUS_VERSION", "active_version": cur}
+    tl = out_dir / (PUBLIC_DIR + ".link.tmp")
+    if tl.is_symlink() or tl.exists():
+        tl.unlink()
+    os.symlink(prev[-1], tl)
+    os.replace(tl, link)
+    return {"status": "ROLLED_BACK", "active_version": prev[-1], "from_version": cur}
 
 
 def boards_shadow_workbook(brows: list, glines: list, path: Path) -> Path:
