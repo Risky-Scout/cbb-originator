@@ -1041,7 +1041,7 @@ def distributions_workbook(rows: list, path: Path) -> Path:
 
 def daily(date: str, *, ops_root: Path = PC.OPS_ROOT, runs_root: Path = RUNS_ROOT, out_root: Path = EXPORT_ROOT,
           history_db: Path | None = PC.HISTORY_CANONICAL, state_root: Path | None = PC.STATE_ROOT,
-          labels=LIVE_LABELS, now=None, historical: str = "always") -> dict:
+          labels=LIVE_LABELS, now=None, historical: str = "always", morning_done: bool = False) -> dict:
     """Generate the three workbooks of slate date `date` (America/New_York) from persisted evidence only; nothing is
     fetched, fitted or simulated. Each workbook is rewritten only when its effective content changed (receipts).
 
@@ -1050,9 +1050,10 @@ def daily(date: str, *, ops_root: Path = PC.OPS_ROOT, runs_root: Path = RUNS_ROO
     Distributions the persisted PMFs
     Grades        the official (frozen) best-offer selections and results; GRADE_STATUS NOTHING_SETTLED_YET until one
                   settles
-    historical    "always" (default: morning EXPORTS, refreshes, CLI) rebuilds the cumulative Performance and Game
-                  Performance workbooks; "when_due" (10-minute quote wakes) rebuilds them only when historical_due()
-                  says so and otherwise reports the last rebuild (FINAL-PUB 2026-12-07: forecasts before reporting)"""
+    historical    "always" (default: morning PREP / EXPORTS, CLI `lifecycle exports`) rebuilds the cumulative
+                  Performance and Game Performance workbooks; "recovery" (quote wakes, availability refreshes, day
+                  rollover) rebuilds only a missing / failed one, once per day and reason, after today's morning
+                  EXPORTS passed (morning_done), and otherwise reports the last build (historical_recovery)"""
     from cbb_platform.prod import consensus as CN, quote_obs as QO
     date = str(pd.Timestamp(date).date())
     out_dir = Path(out_root) / date
@@ -1162,18 +1163,29 @@ def daily(date: str, *, ops_root: Path = PC.OPS_ROOT, runs_root: Path = RUNS_ROO
                          "file": p.name, **({"retired_legacy_file": legacy} if legacy else {})}
     except MX.MarketExportIntegrityError as e:
         rep["grades"] = {"status": "ABORTED_INTEGRITY", "missing": str(e)[:400]}
-    if historical == "when_due":
-        due, why, prior = historical_due(out_dir, date, state_root, at)
+    if historical == "recovery":
+        keys, why, prior = historical_recovery(out_dir, date, morning_done)
+        if keys:
+            prior = _record_recovery_attempt(out_dir, at, why, prior)
+    elif historical == "always":
+        keys, why, prior = HIST_KEYS, "ALWAYS", None
     else:
-        due, why, prior = True, "ALWAYS", None
-    if not due:
-        for k in HIST_KEYS:
-            if k in prior:
-                rep[k] = {**prior[k], "reused": True, "recomputed_at": prior["at"]}
-        rep["historical"] = {"status": "REUSED", "reason": why, "recomputed_at": prior["at"]}
+        raise ValueError(f"historical must be 'always' or 'recovery', not {historical!r}")
+    reuse = {k: v for k, v in (prior or {}).items() if k in HIST_KEYS and k not in keys and isinstance(v, dict)}
+    for k, v in reuse.items():
+        rep[k] = {**v, "reused": True, "recomputed_at": prior.get("at")}
+    if why == "RECOVERY_EXHAUSTED":                                       # visible: the failure is not hidden
+        for k in historical_missing(out_dir, date, prior):
+            rep[k] = {**rep.get(k, {}), "status": "RECOVERY_EXHAUSTED", "last_status": rep.get(k, {}).get("status")}
+    if not keys:
+        rep["historical"] = {"status": why, "reason": why,
+                             "recomputed_at": (prior or {}).get("at"),
+                             **({"recovery_attempts": prior["recovery_attempts"]}
+                                if (prior or {}).get("recovery_attempts") else {})}
         return rep
-    rep["performance"] = _performance(date, ops_root, out_dir, at)        # after Grades (same graded rows)
-    if _game_mode():                                                       # Release B: separate game population
+    if "performance" in keys:
+        rep["performance"] = _performance(date, ops_root, out_dir, at)    # after Grades (same graded rows)
+    if "game_performance" in keys and _game_mode():                       # Release B: separate game population
         from cbb_platform.prod import game_exports as GX
         try:
             rep["game_performance"] = GX.game_performance(date, ops_root, out_dir,
@@ -1181,20 +1193,28 @@ def daily(date: str, *, ops_root: Path = PC.OPS_ROOT, runs_root: Path = RUNS_ROO
                                                           conf_of=lambda ids: _conference_flags(state_root, ids))
         except Exception as e:                                             # noqa: BLE001 - never breaks player exports
             rep["game_performance"] = {"status": "FAILED", "missing": f"{type(e).__name__}: {str(e)[:300]}"}
-    rep["historical"] = {"status": "RECOMPUTED", "reason": why}
-    _write_historical_receipt(out_dir, at, state_root, rep)
+    attempts = dict(((prior if historical == "recovery" else _read_receipt(out_dir)) or {}).get("recovery_attempts") or {})
+    if historical == "recovery":
+        attempts[why] = {**attempts.get(why, {}), "finished_at": _utc(at).isoformat(),
+                         "result": {k: (rep.get(k) or {}).get("status") for k in keys}}
+    rep["historical"] = {"status": "RECOVERED" if historical == "recovery" else "RECOMPUTED", "reason": why,
+                         **({"recovery_attempts": attempts} if attempts else {})}
+    _write_historical_receipt(out_dir, at, state_root, rep, attempts)
     return rep
 
 
 # ============================================================================ historical reporting cadence (FINAL-PUB)
 # Performance and Game Performance are cumulative over every frozen evaluation of the season; Game Performance reloads
 # every day's evaluations, game quotes and game PMFs, so its cost grows all season (> 1.4 GB alone in QA, 2026-12-06).
-# A 10-minute quote wake rebuilt both every time while holding the writer lock the forecasts need. Under
-# historical="when_due" they are rebuilt only when a dated workbook is missing, the promoted state (finals) changed or
-# the last rebuild is older than CBB_HISTORICAL_REFRESH_SEC (default 3600 s); otherwise the last rebuild's summary is
-# reported (reused=True). The morning EXPORTS stage and every refresh still rebuild unconditionally.
-HIST_ENV = "CBB_HISTORICAL_REFRESH_SEC"
-HIST_REFRESH_SEC = 3600
+# They are built by the morning chain only: PREP rebuilds the previous day's, EXPORTS today's (historical="always").
+# Every other caller (10-minute quote wakes, availability refreshes, the ET-day rollover) passes historical="recovery":
+#   before today's morning EXPORTS passed  -> DEFERRED_TO_MORNING (no build; the morning builds today's workbooks)
+#   after it, both dated workbooks WRITTEN -> REUSED (the receipt's summary is reported, nothing is rebuilt)
+#   after it, one missing / failed         -> ONE recovery rebuild of the missing one(s) per day and reason; the attempt
+#                                             is recorded in historical_receipt.json BEFORE the build, so a crash does
+#                                             not retry; later wakes report RECOVERY_EXHAUSTED (visible, no retry)
+# An operator forces a rebuild with `lifecycle exports` (historical="always"). Late results reach Grades on every wake
+# and the cumulative workbooks at the next morning's PREP / EXPORTS.
 HIST_RECEIPT = "historical_receipt.json"
 HIST_KEYS = ("performance", "game_performance")
 
@@ -1207,38 +1227,64 @@ def _state_version(state_root) -> str | None:
     return (ptr or {}).get("state_version")
 
 
-def historical_due(out_dir: Path, date: str, state_root, at) -> tuple[bool, str, dict | None]:
-    """(due, reason, last receipt). Due when there is no receipt, a dated workbook is missing, the promoted state
-    changed since the last rebuild, the last rebuild failed or it is older than the refresh interval."""
+def _read_receipt(out_dir: Path) -> dict | None:
     try:
         rc = json.loads((Path(out_dir) / HIST_RECEIPT).read_text())
     except (OSError, ValueError):
-        return True, "NO_RECEIPT", None
-    if (rc.get("performance") or {}).get("status") != "WRITTEN" or not (Path(out_dir) / file_names(date)["performance"]).exists():
-        return True, "PERFORMANCE_MISSING", rc
+        return None
+    return rc if isinstance(rc, dict) else None
+
+
+def historical_missing(out_dir: Path, date: str, rc: dict | None) -> tuple[str, ...]:
+    """The cumulative workbooks of `date` whose last build is not WRITTEN or whose dated file is absent."""
+    miss = []
+    if ((rc or {}).get("performance") or {}).get("status") != "WRITTEN" \
+            or not (Path(out_dir) / file_names(date)["performance"]).exists():
+        miss.append("performance")
     if _game_mode():
         from cbb_platform.prod import game_exports as GX
-        if (rc.get("game_performance") or {}).get("status") != "WRITTEN" or not (Path(out_dir) / GX.perf_name(date)).exists():
-            return True, "GAME_PERFORMANCE_MISSING", rc
-    if rc.get("state_version") != _state_version(state_root):
-        return True, "STATE_CHANGED", rc
-    try:
-        interval = float(os.environ.get(HIST_ENV) or HIST_REFRESH_SEC)
-    except ValueError:
-        interval = HIST_REFRESH_SEC
-    age = (_utc(at) - _utc(rc.get("at"))).total_seconds() if _utc(rc.get("at")) is not None else float("inf")
-    if not 0 <= age < interval:
-        return True, "INTERVAL_ELAPSED", rc
-    return False, "UNCHANGED_WITHIN_INTERVAL", rc
+        if ((rc or {}).get("game_performance") or {}).get("status") != "WRITTEN" \
+                or not (Path(out_dir) / GX.perf_name(date)).exists():
+            miss.append("game_performance")
+    return tuple(miss)
 
 
-def _write_historical_receipt(out_dir: Path, at, state_root, rep: dict) -> None:
+def historical_recovery(out_dir: Path, date: str, morning_done: bool) -> tuple[tuple[str, ...], str, dict | None]:
+    """(workbooks to rebuild now, reason, last receipt) for a non-morning caller (historical="recovery")."""
+    rc = _read_receipt(out_dir)
+    if not morning_done:
+        return (), "DEFERRED_TO_MORNING", rc
+    miss = historical_missing(out_dir, date, rc)
+    if not miss:
+        return (), "REUSED", rc
+    why = ("NO_RECEIPT" if rc is None else "_AND_".join(m.upper() for m in miss) + "_MISSING")
+    if why in ((rc or {}).get("recovery_attempts") or {}):
+        return (), "RECOVERY_EXHAUSTED", rc                            # one attempt per day per reason
+    return miss, why, rc
+
+
+def _record_recovery_attempt(out_dir: Path, at, why: str, rc: dict | None) -> dict:
+    """Durably record the attempt BEFORE the rebuild (a crash mid-build must not cause a retry on every wake)."""
+    rc = dict(rc or {})
+    attempts = dict(rc.get("recovery_attempts") or {})
+    attempts[why] = {"started_at": _utc(at).isoformat()}
+    rc["recovery_attempts"] = attempts
+    _atomic_json(Path(out_dir) / HIST_RECEIPT, rc)
+    return rc
+
+
+def _atomic_json(path: Path, obj: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(obj, indent=1, sort_keys=True, default=str))
+    os.replace(tmp, path)
+
+
+def _write_historical_receipt(out_dir: Path, at, state_root, rep: dict, attempts: dict | None = None) -> None:
     rc = {"at": _utc(at).isoformat(), "state_version": _state_version(state_root),
-          **{k: rep[k] for k in HIST_KEYS if isinstance(rep.get(k), dict)}}
-    Path(out_dir).mkdir(parents=True, exist_ok=True)
-    tmp = Path(out_dir) / (HIST_RECEIPT + ".tmp")
-    tmp.write_text(json.dumps(rc, indent=1, sort_keys=True, default=str))
-    os.replace(tmp, Path(out_dir) / HIST_RECEIPT)
+          **{k: rep[k] for k in HIST_KEYS if isinstance(rep.get(k), dict)},
+          **({"recovery_attempts": attempts} if attempts else {})}
+    _atomic_json(Path(out_dir) / HIST_RECEIPT, rc)
 
 
 # ============================================================================ Release B game markets (SHADOW)

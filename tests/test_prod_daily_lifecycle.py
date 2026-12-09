@@ -412,7 +412,7 @@ def test_deferred_backlog_holds_initial_and_the_recovery_forecasts_once_on_the_f
     life = _wf_life(tmp_path)
     day = L.et_date(life.now())
     fc = []
-    monkeypatch.setattr(L, "exports_for", lambda lf, d: {})
+    monkeypatch.setattr(L, "exports_for", lambda lf, d, historical="always": {})
     monkeypatch.setattr(L, "forecast", lambda lf, w=L.INITIAL, **k: fc.append(w) or {
         "status": "FORECAST", "window": w, "snapshot_id": f"S-{w}", "model_version": "v-new"})
     with MS.locked(life.ops_root, day) as p:                # PREP already PASS (its own unit; not under test here)
@@ -449,7 +449,7 @@ def test_refit_retry_remains_the_recovery_path_when_initial_already_ran_on_the_i
                   clock=Clock(pd.Timestamp("2026-11-10T15:00Z")))          # 10:00 ET: past INITIAL_HOLD_UNTIL_ET
     day = L.et_date(life.now())
     fc = []
-    monkeypatch.setattr(L, "exports_for", lambda lf, d: {})
+    monkeypatch.setattr(L, "exports_for", lambda lf, d, historical="always": {})
     monkeypatch.setattr(L, "forecast", lambda lf, w=L.INITIAL, **k: fc.append(w) or {
         "status": "FORECAST", "window": w, "snapshot_id": f"S-{w}", "model_version": "v-old" if len(fc) == 1 else "v-new"})
     with MS.locked(life.ops_root, day) as p:

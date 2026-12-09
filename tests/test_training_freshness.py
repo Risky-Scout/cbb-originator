@@ -275,7 +275,7 @@ def test_intraday_availability_refresh_never_refits(w, monkeypatch):
     monkeypatch.setattr(L, "forecast", lambda life, window, **k: seen.append(window) or {
         "status": "FORECAST", "snapshot_id": "F3", "window": L.window_label(window),
         "model_version": SO.active(life.model_root)["ACTIVE_MODEL_VERSION"], "pmfs_persisted": 5})
-    monkeypatch.setattr(L, "exports_for", lambda life, d: {"date": d.isoformat()})
+    monkeypatch.setattr(L, "exports_for", lambda life, d, historical="always": {"date": d.isoformat()})
     monkeypatch.setattr(L, "rotowire_state", lambda life: "DISABLED")
     for window in L.ROTOWIRE_REFRESH_TIMES_ET:
         out = L.refresh(w["life"], window)
@@ -297,7 +297,7 @@ def test_restart_after_promotion_loads_the_same_active_and_never_refits(w, monke
 
     _version(w["root"], PRIOR, _el([_row("G-old", PRIOR - timedelta(days=1))]))
     monkeypatch.setattr(L.SH, "tick", lambda ctx: {"tick_id": "K1", "status": "OK", "did_work": True})
-    monkeypatch.setattr(L, "exports_for", lambda life, d: {"date": d.isoformat(), "grades": {"status": "WRITTEN"},
+    monkeypatch.setattr(L, "exports_for", lambda life, d, historical="always": {"date": d.isoformat(), "grades": {"status": "WRITTEN"},
                                                            "boards": {"status": "WRITTEN"}, "distributions": {"status": "WRITTEN"}})
     monkeypatch.setattr(L, "forecast", lambda life, window=L.INITIAL, **k: {
         "status": "FORECAST", "snapshot_id": "F1", "window": L.window_label(window), "games_forecast": 2,

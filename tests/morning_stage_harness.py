@@ -31,7 +31,7 @@ def _fakes(alloc_mb: int, fail: str | None) -> dict:
         calls["tick"] = calls.get("tick", 0) + 1
         return {"tick_id": "K-fake", "status": "OK", "did_work": False}
 
-    def exports_for(life, day):
+    def exports_for(life, day, historical="always"):
         if fail == "exports":
             raise RuntimeError("synthetic export failure")
         return {"date": day.isoformat(), "boards": {"status": "WRITTEN", "rows": 1},

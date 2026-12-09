@@ -51,7 +51,7 @@ def env(tmp_path, monkeypatch):
         calls["tick"] += 1
         return {"tick_id": "K1", "status": "OK", "did_work": True}
 
-    def exports_for(lf, d):
+    def exports_for(lf, d, historical="always"):
         if d != D:                                       # the prep stage's prior-day (Grades D-1) export
             calls["prior_exports"] = calls.get("prior_exports", 0) + 1
             return {"date": d.isoformat(), "grades": {"status": "WRITTEN"}, "performance": {"status": "WRITTEN", "PERFORMANCE_STATUS": "NO_MARKET_EVIDENCE_YET"}}

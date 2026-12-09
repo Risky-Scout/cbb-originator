@@ -523,10 +523,24 @@ def _index(rec: dict) -> dict:
 
 # ============================================================================ the scheduled jobs
 def exports_for(life: Life, day: date, historical: str = "always") -> dict:
+    """historical="always": the morning PREP / EXPORTS stages and the CLI `lifecycle exports` (explicit request)
+    rebuild the cumulative Performance / Game Performance workbooks. historical="recovery": quote wakes and
+    availability refreshes rebuild them only to recover a missing / failed one after today's morning EXPORTS passed
+    (exports.historical_recovery; at most once per day and reason)."""
     from cbb_platform.prod import exports as EX
     return EX.daily(day.isoformat(), ops_root=Path(life.ops_root), runs_root=life.runs, out_root=life.exports,
                     history_db=life.history_db or HX.resolve(), state_root=life.state_root, now=life.now(),
-                    historical=historical)
+                    historical=historical,
+                    morning_done=historical == "recovery" and morning_exports_passed(life, day))
+
+
+def morning_exports_passed(life: Life, day: date) -> bool:
+    """True when the durable morning record of ET day `day` has its EXPORTS stage PASS."""
+    from cbb_platform.prod import morning_stages as MS
+    try:
+        return (MS.load(Path(life.ops_root), day).get("EXPORTS") or {}).get("STATUS") == MS.PASS
+    except Exception:                                   # noqa: BLE001 - unreadable record: defer to the morning chain
+        return False
 
 
 # ============================================================================ walk-forward under the shared heavy lock
@@ -1238,7 +1252,8 @@ def refresh(life: Life, window: str) -> dict:
     if PC.rotowire_source() == "WEB" and rotowire_state(life) == "ENABLED":
         acq = web_acquire(life)
     rec = merge_passes(refresh_forecasts(life, window))
-    out = {"lifecycle": "REFRESH", "window": window, "forecast": rec, "exports": _brief(exports_for(life, et_date(life.now())))}
+    out = {"lifecycle": "REFRESH", "window": window, "forecast": rec,
+           "exports": _brief(exports_for(life, et_date(life.now()), historical="recovery"))}
     sec = {"rotowire_refresh": rec.get("rotowire_refresh"), "status": rec.get("status"), "note": rec.get("note"),
            "catchup": rec.get("catchup"),
            **({k: rec.get(k) for k in FORECAST_SUMMARY} if rec.get("status") == "FORECAST" else {})}
@@ -1372,7 +1387,8 @@ def availability_publish(life: Life, window: str, receipt_path: Path, lock_meta:
             raise ReceiptRejected(f"EVENT_STORE_BEHIND_RECEIPT ({n} < {rcpt['EVENT_STORE_EVENTS_AFTER']})")
     rec = merge_passes(refresh_forecasts(life, window))
     mark("FORECAST_COMPLETE")
-    out = {"lifecycle": "REFRESH", "window": window, "forecast": rec, "exports": _brief(exports_for(life, et_date(life.now())))}
+    out = {"lifecycle": "REFRESH", "window": window, "forecast": rec,
+           "exports": _brief(exports_for(life, et_date(life.now()), historical="recovery"))}
     mark("EXPORTS_COMPLETE")
     sec = {"rotowire_refresh": rec.get("rotowire_refresh"), "status": rec.get("status"), "note": rec.get("note"),
            "catchup": rec.get("catchup"),
@@ -1416,7 +1432,7 @@ def quotes(life: Life, dry_run: bool = False) -> dict:
         out["exports_deferred"] = {"status": EXPORTS_DEFERRED, "refresh_id": waiter.get("refresh_id"),
                                    "window": waiter.get("window"), "at": life.now().isoformat()}
     elif not dry_run:
-        out["exports"] = _brief(exports_for(life, day, historical="when_due"))   # cumulative reports at most hourly
+        out["exports"] = _brief(exports_for(life, day, historical="recovery"))   # cumulative reports: morning only
     h = OS.read_json(health_path(life, day), {}) or {}
     tot = h.get("quote_refresh_totals") or {"wakes": 0, "requests": 0, "credits": 0, "receipts": 0}
     tot = {"wakes": tot["wakes"] + 1, "requests": tot["requests"] + int(rep.get("requests", 0)),
@@ -1586,7 +1602,8 @@ def _brief(rep: dict) -> dict:
                                          "GRADE_STATUS", "PERFORMANCE_STATUS", "verification", "graded_slate_date",
                                          "written", "games_frozen_now", "games", "games_with_market",
                                          "rows_with_market", "model_only_games", "quote_rows", "lineage", "results",
-                                         "evaluations", "days", "reused", "recomputed_at", "reason") if kk in v}
+                                         "evaluations", "days", "reused", "recomputed_at", "reason", "last_status",
+                                         "recovery_attempts") if kk in v}
             if isinstance(v, dict) else v
             for k, v in rep.items() if k in ("date", "boards", "distributions", "grades", "performance", "predicted_games",
                                              "raw_quote_rows", "evaluations", "prior_day_evaluations", "game_lines",

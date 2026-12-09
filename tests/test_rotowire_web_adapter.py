@@ -552,7 +552,7 @@ def test_rotowire_source_selection(monkeypatch, tmp_path):
 def test_refresh_runs_web_acquisition_only_when_web_enabled(monkeypatch, tmp_path, ctx):
     calls = []
     monkeypatch.setattr(L, "forecast", lambda life, window, **kw: {"status": "NO_FORECAST_DUE", "rotowire_refresh": L.rotowire_state(life)})
-    monkeypatch.setattr(L, "exports_for", lambda life, day: {})
+    monkeypatch.setattr(L, "exports_for", lambda life, day, historical="always": {})
     monkeypatch.setattr(L, "web_acquire", lambda life: calls.append(1) or {"auth": "PASS"})
     life = L.Life(ops_root=tmp_path / "ops", prod_root=tmp_path / "prod", clock=lambda: T0)
     for src in (None, "DISABLED", "API"):

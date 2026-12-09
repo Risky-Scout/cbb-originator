@@ -160,7 +160,7 @@ def test_a_held_initial_blocks_exports_and_is_resumed_by_recovery(life, monkeypa
     monkeypatch.setattr(L, "forecast", lambda lf, w=L.INITIAL, **k: fc.append(w) or {
         "status": "FORECAST", "window": w, "snapshot_id": "F1", "model_version": "v-new", "games_forecast": 3,
         "players_forecast": 30, "pmfs_persisted": 300})
-    monkeypatch.setattr(L, "exports_for", lambda lf, d: {})
+    monkeypatch.setattr(L, "exports_for", lambda lf, d, historical="always": {})
     _prep_pass(life)
     with MS.locked(life.ops_root, D) as p:
         p["WALK_FORWARD"].update(STATUS=MS.DEFERRED, RETRYABLE=True, MODEL_DECISION="INCUMBENT_RETAINED", ATTEMPTS=1,

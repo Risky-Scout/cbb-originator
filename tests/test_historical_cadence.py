@@ -1,7 +1,8 @@
-"""FINAL-PUB 2026-12-07: forecasts before historical reporting. A 10-minute quote wake (historical="when_due") rebuilds
-the cumulative Performance / Game Performance workbooks only when a dated workbook is missing, the promoted state
-changed or the last rebuild is older than the interval; the morning EXPORTS stage / refreshes (historical="always")
-always rebuild."""
+"""FINAL-READINESS 2026-12-09 (owner-approved reporting-efficiency correction): the cumulative Performance / Game
+Performance workbooks are built by the morning chain only (PREP: previous day, EXPORTS: today; historical="always",
+also the CLI `lifecycle exports`). Quote wakes, both availability-refresh paths and the ET-day rollover pass
+historical="recovery": DEFERRED_TO_MORNING before today's morning EXPORTS passed, REUSED after it, and exactly ONE
+recovery rebuild per day and reason when a dated workbook is missing or its last build failed."""
 from __future__ import annotations
 
 import json
@@ -10,17 +11,17 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from cbb_platform.prod import exports as EX, lifecycle as L
+from cbb_platform.prod import exports as EX, lifecycle as L, morning_stages as MS
 from tests.test_prod_best_offer import CUT, _forecast
 from tests.test_prod_exports import build_tree
 
 DAY = "2026-11-04"
+T0 = pd.Timestamp("2026-11-05T06:00Z")
 
 
 @pytest.fixture(autouse=True)
 def _game_off(monkeypatch):
     monkeypatch.setenv("CBB_GAME_MODEL", "OFF")
-    monkeypatch.delenv(EX.HIST_ENV, raising=False)
 
 
 def _tree(tmp_path):
@@ -29,82 +30,135 @@ def _tree(tmp_path):
     return tree
 
 
-def _daily(tree, now, historical, state_root=None):
+def _daily(tree, now, historical, morning_done=False):
     return EX.daily(DAY, ops_root=tree["ops_root"], runs_root=tree["runs_root"], out_root=tree["out_root"],
-                    history_db=None, state_root=state_root, labels=("TEST",), now=now, historical=historical)
+                    history_db=None, state_root=None, labels=("TEST",), now=pd.Timestamp(now).isoformat(),
+                    historical=historical, morning_done=morning_done)
 
 
-def _count_perf(monkeypatch):
+def _count(monkeypatch, name="_performance"):
     calls = []
-    real = EX._performance
+    real = getattr(EX, name)
 
     def spy(*a, **k):
         calls.append(a[0])
         return real(*a, **k)
-    monkeypatch.setattr(EX, "_performance", spy)
+    monkeypatch.setattr(EX, name, spy)
     return calls
 
 
-def test_quote_wake_reuses_the_last_rebuild_within_the_interval(tmp_path, monkeypatch):
-    tree, calls = _tree(tmp_path), _count_perf(monkeypatch)
-    t0 = pd.Timestamp("2026-11-05T06:00Z")
-    r1 = _daily(tree, t0.isoformat(), "when_due")
-    assert r1["historical"] == {"status": "RECOMPUTED", "reason": "NO_RECEIPT"} and r1["performance"]["status"] == "WRITTEN"
-    rc = json.loads((Path(tree["out_root"]) / DAY / EX.HIST_RECEIPT).read_text())
-    assert rc["at"] == t0.isoformat() and rc["performance"]["status"] == "WRITTEN"
-    r2 = _daily(tree, (t0 + pd.Timedelta(minutes=10)).isoformat(), "when_due")
-    assert len(calls) == 1                                                # not rebuilt
-    assert r2["historical"]["status"] == "REUSED" and r2["historical"]["reason"] == "UNCHANGED_WITHIN_INTERVAL"
-    assert r2["performance"]["status"] == "WRITTEN" and r2["performance"]["reused"] is True
-    assert r2["performance"]["recomputed_at"] == t0.isoformat()
-    assert r2["boards"]["status"] == r1["boards"]["status"] and r2["grades"]["status"] == "WRITTEN"   # rest unchanged
-    r3 = _daily(tree, (t0 + pd.Timedelta(minutes=61)).isoformat(), "when_due")
-    assert len(calls) == 2 and r3["historical"] == {"status": "RECOMPUTED", "reason": "INTERVAL_ELAPSED"}
+def _out(tree) -> Path:
+    return Path(tree["out_root"]) / DAY
 
 
-def test_always_rebuilds_and_interval_is_configurable(tmp_path, monkeypatch):
-    tree, calls = _tree(tmp_path), _count_perf(monkeypatch)
-    t0 = pd.Timestamp("2026-11-05T06:00Z")
-    _daily(tree, t0.isoformat(), "always")
-    assert _daily(tree, (t0 + pd.Timedelta(minutes=1)).isoformat(), "always")["historical"]["reason"] == "ALWAYS"
-    assert len(calls) == 2
-    monkeypatch.setenv(EX.HIST_ENV, "120")
-    assert _daily(tree, (t0 + pd.Timedelta(minutes=2)).isoformat(), "when_due")["historical"]["status"] == "REUSED"
-    assert _daily(tree, (t0 + pd.Timedelta(minutes=4)).isoformat(), "when_due")["historical"]["status"] == "RECOMPUTED"
+def _receipt(tree) -> dict:
+    return json.loads((_out(tree) / EX.HIST_RECEIPT).read_text())
 
 
-def test_missing_workbook_or_new_state_forces_a_rebuild(tmp_path, monkeypatch):
-    tree, calls = _tree(tmp_path), _count_perf(monkeypatch)
-    sr = tmp_path / "state"
-    sr.mkdir()
-    (sr / "CURRENT.json").write_text(json.dumps({"state_version": "S1"}))
-    t0 = pd.Timestamp("2026-11-05T06:00Z")
-    _daily(tree, t0.isoformat(), "when_due", state_root=sr)
-    (sr / "CURRENT.json").write_text(json.dumps({"state_version": "S2"}))     # new finals promoted
-    r = _daily(tree, (t0 + pd.Timedelta(minutes=10)).isoformat(), "when_due", state_root=sr)
-    assert r["historical"]["reason"] == "STATE_CHANGED" and len(calls) == 2
-    (Path(tree["out_root"]) / DAY / EX.file_names(DAY)["performance"]).unlink()
-    r = _daily(tree, (t0 + pd.Timedelta(minutes=20)).isoformat(), "when_due", state_root=sr)
-    assert r["historical"]["reason"] == "PERFORMANCE_MISSING" and len(calls) == 3
+# 1 before the morning EXPORTS: nothing is rebuilt, no Performance file appears ------------------------------------
+def test_before_morning_exports_defers_and_writes_no_performance(tmp_path, monkeypatch):
+    tree, calls = _tree(tmp_path), _count(monkeypatch)
+    r = _daily(tree, T0, "recovery", morning_done=False)
+    assert calls == [] and r["historical"]["status"] == "DEFERRED_TO_MORNING"
+    assert "performance" not in r and not (_out(tree) / EX.file_names(DAY)["performance"]).exists()
+    assert not (_out(tree) / EX.HIST_RECEIPT).exists()
+    assert r["grades"]["status"] == "WRITTEN" and "boards" in r                      # the rest of the wake still runs
 
 
-def test_failed_last_rebuild_or_game_workbook_missing_is_due(tmp_path, monkeypatch):
-    out = tmp_path / "x"
-    out.mkdir()
-    at = pd.Timestamp("2026-11-05T06:00Z")
-    (out / EX.file_names(DAY)["performance"]).write_bytes(b"x")
-    rc = {"at": at.isoformat(), "state_version": None, "performance": {"status": "ABORTED_INTEGRITY"}}
-    (out / EX.HIST_RECEIPT).write_text(json.dumps(rc))
-    assert EX.historical_due(out, DAY, None, at)[:2] == (True, "PERFORMANCE_MISSING")
-    rc["performance"] = {"status": "WRITTEN"}
-    (out / EX.HIST_RECEIPT).write_text(json.dumps(rc))
-    assert EX.historical_due(out, DAY, None, at + pd.Timedelta(minutes=5))[:2] == (False, "UNCHANGED_WITHIN_INTERVAL")
-    assert EX.historical_due(out, DAY, None, at - pd.Timedelta(minutes=5))[:2] == (True, "INTERVAL_ELAPSED")   # clock skew
-    monkeypatch.setenv("CBB_GAME_MODEL", "SHADOW")
-    assert EX.historical_due(out, DAY, None, at + pd.Timedelta(minutes=5))[:2] == (True, "GAME_PERFORMANCE_MISSING")
+# 2 after the morning EXPORTS: state changes / hours elapsed never trigger a rebuild ----------------------------------
+def test_after_morning_exports_reuses_regardless_of_time_or_state(tmp_path, monkeypatch):
+    tree, calls = _tree(tmp_path), _count(monkeypatch)
+    m = _daily(tree, T0, "always")                                                   # the morning EXPORTS build
+    assert m["historical"] == {"status": "RECOMPUTED", "reason": "ALWAYS"} and len(calls) == 1
+    assert _receipt(tree)["performance"]["status"] == "WRITTEN"
+    for dt in (10, 61, 600):                                                         # minutes; former INTERVAL_ELAPSED
+        r = _daily(tree, T0 + pd.Timedelta(minutes=dt), "recovery", morning_done=True)
+        assert r["historical"]["status"] == "REUSED" and r["historical"]["recomputed_at"] == T0.isoformat()
+        assert r["performance"]["status"] == "WRITTEN" and r["performance"]["reused"] is True
+        assert r["grades"]["status"] == "WRITTEN"
+        hist = {"historical", "performance", "game_performance"}                     # 6: every other output unchanged
+        assert set(r) - hist == set(m) - hist and {"boards", "distributions", "grades"} <= set(r)
+        assert {k: (r[k] or {}).get("status") for k in set(r) - hist if isinstance(r[k], dict)} == \
+               {k: (m[k] or {}).get("status") for k in set(m) - hist if isinstance(m[k], dict)}
+    assert len(calls) == 1
+    assert not hasattr(EX, "HIST_ENV") and not hasattr(EX, "historical_due")         # interval / state triggers gone
 
 
-def test_only_the_quote_wake_uses_when_due(tmp_path, monkeypatch):
+# 3 a missing / failed workbook: exactly one recovery rebuild per day and reason, never retried -----------------------
+def test_missing_performance_recovers_once_and_is_not_retried(tmp_path, monkeypatch):
+    tree, calls = _tree(tmp_path), _count(monkeypatch)
+    _daily(tree, T0, "always")
+    (_out(tree) / EX.file_names(DAY)["performance"]).unlink()
+    r = _daily(tree, T0 + pd.Timedelta(minutes=10), "recovery", morning_done=True)
+    assert len(calls) == 2 and r["historical"]["status"] == "RECOVERED"
+    assert r["historical"]["reason"] == "PERFORMANCE_MISSING" and r["performance"]["status"] == "WRITTEN"
+    att = _receipt(tree)["recovery_attempts"]["PERFORMANCE_MISSING"]
+    assert att["started_at"] == att["finished_at"] and att["result"] == {"performance": "WRITTEN"}
+    (_out(tree) / EX.file_names(DAY)["performance"]).unlink()                        # fails again the same day
+    r = _daily(tree, T0 + pd.Timedelta(minutes=20), "recovery", morning_done=True)
+    assert len(calls) == 2 and r["historical"]["status"] == "RECOVERY_EXHAUSTED"     # no second attempt
+    assert r["performance"]["status"] == "RECOVERY_EXHAUSTED" and r["performance"]["last_status"] == "WRITTEN"
+    assert "PERFORMANCE_MISSING" in r["historical"]["recovery_attempts"]
+    _daily(tree, T0 + pd.Timedelta(minutes=30), "always")                            # operator `lifecycle exports`
+    assert len(calls) == 3 and "PERFORMANCE_MISSING" in _receipt(tree)["recovery_attempts"]   # bound kept for the day
+
+
+def test_failed_game_performance_rebuilds_only_it_once(tmp_path, monkeypatch):
+    from cbb_platform.prod import game_exports as GX
+    tree, perf = _tree(tmp_path), _count(monkeypatch)
+    monkeypatch.setattr(EX, "_game_mode", lambda: True)
+    games = []
+
+    def gp(date, ops_root, out_dir, *a, **k):
+        games.append(date)
+        raise RuntimeError("synthetic game performance failure")
+    monkeypatch.setattr(GX, "game_performance", gp)
+    m = _daily(tree, T0, "always")
+    assert m["game_performance"]["status"] == "FAILED" and len(perf) == 1 and len(games) == 1
+    r = _daily(tree, T0 + pd.Timedelta(minutes=10), "recovery", morning_done=True)
+    assert r["historical"]["reason"] == "GAME_PERFORMANCE_MISSING" and r["historical"]["status"] == "RECOVERED"
+    assert len(games) == 2 and len(perf) == 1                                        # player Performance not rebuilt
+    assert r["performance"]["reused"] is True and r["game_performance"]["status"] == "FAILED"
+    r = _daily(tree, T0 + pd.Timedelta(minutes=20), "recovery", morning_done=True)
+    assert len(games) == 2 and r["historical"]["status"] == "RECOVERY_EXHAUSTED"
+    assert r["game_performance"]["status"] == "RECOVERY_EXHAUSTED" and r["game_performance"]["last_status"] == "FAILED"
+
+
+def test_attempt_is_recorded_before_the_build_so_a_crash_is_not_retried(tmp_path, monkeypatch):
+    tree = _tree(tmp_path)
+    _daily(tree, T0, "always")
+    (_out(tree) / EX.file_names(DAY)["performance"]).unlink()
+
+    def boom(*a, **k):
+        raise MemoryError("synthetic crash mid-build")
+    monkeypatch.setattr(EX, "_performance", boom)
+    with pytest.raises(MemoryError):
+        _daily(tree, T0 + pd.Timedelta(minutes=10), "recovery", morning_done=True)
+    assert "started_at" in _receipt(tree)["recovery_attempts"]["PERFORMANCE_MISSING"]
+    r = _daily(tree, T0 + pd.Timedelta(minutes=20), "recovery", morning_done=True)  # boom would raise if called
+    assert r["historical"]["status"] == "RECOVERY_EXHAUSTED"
+
+
+def test_no_receipt_after_morning_is_one_bounded_recovery(tmp_path, monkeypatch):
+    tree, calls = _tree(tmp_path), _count(monkeypatch)
+    r = _daily(tree, T0, "recovery", morning_done=True)
+    assert r["historical"] == {"status": "RECOVERED", "reason": "NO_RECEIPT",
+                               "recovery_attempts": _receipt(tree)["recovery_attempts"]} and len(calls) == 1
+    assert _daily(tree, T0 + pd.Timedelta(minutes=10), "recovery", morning_done=True)["historical"]["status"] == "REUSED"
+
+
+def test_unknown_mode_is_rejected(tmp_path):
+    with pytest.raises(ValueError):
+        _daily(_tree(tmp_path), T0, "when_due")
+
+
+# 4-6 lifecycle wiring ------------------------------------------------------------------------------------------------
+def _life(tmp_path, now="2026-11-05T18:00Z"):
+    return L.Life(ops_root=tmp_path / "ops", prod_root=tmp_path, clock=lambda: pd.Timestamp(now),
+                  history_db=Path("/nonexistent"))
+
+
+def test_quote_wake_and_both_refresh_paths_use_recovery(tmp_path, monkeypatch):
     from cbb_platform.prod import quote_refresh as QR
     seen = []
     monkeypatch.setattr(QR, "run", lambda ctx, dry_run=False: {"requests": 0, "credits": 0, "receipts": 0})
@@ -112,7 +166,41 @@ def test_only_the_quote_wake_uses_when_due(tmp_path, monkeypatch):
     monkeypatch.setattr(L, "writer_priority_waiter", lambda life: None)
     monkeypatch.setattr(L, "health", lambda *a, **k: None)
     monkeypatch.setattr(L, "exports_for", lambda life, day, historical="always": seen.append(historical) or {})
-    life = L.Life(ops_root=tmp_path / "ops", prod_root=tmp_path, clock=lambda: pd.Timestamp("2026-11-05T18:00Z"),
-                  history_db=Path("/nonexistent"))
+    monkeypatch.setattr(L, "refresh_forecasts", lambda life, window: {"status": "NOTHING_TO_DO"})
+    monkeypatch.setattr(L, "merge_passes", lambda rec: rec)
+    monkeypatch.setattr(L.PC, "rotowire_source", lambda: "API")
+    monkeypatch.setattr(L, "check_receipt", lambda rcpt, window, now: 1.0)
+    life = _life(tmp_path)
     L.quotes(life)
-    assert seen == ["when_due"]
+    L.refresh(life, "10:00")
+    rc = tmp_path / "rcpt.json"
+    rc.write_text(json.dumps({"WINDOW": "13:00", "STATUS": "COMPLETE", "FINISHED_AT": "2026-11-05T17:59:00Z"}))
+    L.availability_publish(life, "13:00", rc)
+    L.exports_now(life)                                                              # CLI: explicit request
+    assert seen == ["recovery", "recovery", "recovery", "always"]
+
+
+def test_exports_for_passes_todays_morning_exports_status(tmp_path, monkeypatch):
+    seen = []
+    monkeypatch.setattr(EX, "daily", lambda date, **k: seen.append((date, k["historical"], k["morning_done"])) or {})
+    life = _life(tmp_path)
+    day = L.et_date(life.now())
+    L.exports_for(life, day, historical="recovery")
+    with MS.locked(life.ops_root, day) as p:
+        p["EXPORTS"]["STATUS"] = MS.PASS
+    L.exports_for(life, day, historical="recovery")
+    L.exports_for(life, day)                                                          # morning / CLI: always
+    assert seen == [(day.isoformat(), "recovery", False), (day.isoformat(), "recovery", True),
+                    (day.isoformat(), "always", False)]
+
+
+def test_morning_prep_and_exports_still_rebuild_unconditionally():
+    import inspect
+    src = inspect.getsource(MS)
+    assert "L._brief(L.exports_for(life, day - timedelta(days=1)))" in src            # PREP: previous day, always
+    assert "out = L._brief(L.exports_for(life, day))" in src                          # EXPORTS: today, always
+    ok, why = MS._export_ok({"boards": {"status": "WRITTEN"}, "grades": {"status": "WRITTEN"},
+                             "performance": {"status": "WRITTEN"}})
+    assert ok and why is None
+    ok, why = MS._export_ok({"boards": {"status": "WRITTEN"}, "grades": {"status": "WRITTEN"}})
+    assert not ok and "performance=PERFORMANCE_MISSING" in why                         # _export_ok unchanged
