@@ -1,0 +1,13 @@
+# INACTIVE TEMPLATE -- NOT INSTALLED (see cbb-originator-publish.service). Runs 5 minutes after each quote wake, so it
+# publishes the set the wake just activated; an unchanged set is a no-op (UNCHANGED, no receipt line).
+[Unit]
+Description=CBB Originator website publisher timer (5 min after each quote wake)
+
+[Timer]
+OnCalendar=*-*-* *:05/10:00
+AccuracySec=1s
+Persistent=false
+Unit=cbb-originator-publish.service
+
+[Install]
+WantedBy=timers.target

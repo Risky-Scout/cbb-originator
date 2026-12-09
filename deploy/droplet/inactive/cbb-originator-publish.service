@@ -1,0 +1,37 @@
+# INACTIVE TEMPLATE -- NOT INSTALLED. CBB website publisher (cbb_platform/prod/web_publish.py). Install ONLY after the
+# owner authorizes public activation, Miro has created the target directory (PUBLICATION_MANIFEST_FOR_MIRO.md section 2)
+# and an activation release sets WIZARDOFODDS_PUBLICATION=enabled (cbb-originator-run currently refuses that value, so
+# the activation release must also relax that guard). Until then web_publish exits DISABLED without reading or writing.
+# Writes ONLY the CBB website directory and <prod>/ops/publish/publish_receipts.jsonl; reads the exports tree.
+# No CBB writer lock, no heavy lock: it copies an already QA-activated set (two small files) and swaps one symlink.
+[Unit]
+Description=CBB Originator website publisher (QA-passed public set -> predictions/cbb, atomic)
+ConditionPathExists=/etc/sports-models/cbb-originator.env
+ConditionPathIsDirectory=/var/www/sportsodds/tools/odds-scanner/predictions/cbb
+
+[Service]
+Type=oneshot
+User=cbb-originator
+Group=cbb-originator
+WorkingDirectory=/opt/sports-models/cbb-originator/current
+EnvironmentFile=/etc/sports-models/cbb-originator.env
+Environment=TZ=America/New_York PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+Environment=CBB_PROD_ROOT=/var/lib/sports-models/cbb-originator/prod
+Environment=CBB_EXPORT_ROOT=/var/lib/sports-models/cbb-originator/exports
+ExecStart=/opt/sports-models/cbb-originator/venv/bin/python -B -m cbb_platform.prod.web_publish publish
+Restart=no
+TimeoutStartSec=2min
+SyslogIdentifier=cbb-originator-publish
+MemoryMax=300M
+MemorySwapMax=0
+Nice=10
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+RestrictSUIDSGID=yes
+UMask=0022
+ReadOnlyPaths=/opt/sports-models/cbb-originator /var/lib/sports-models/cbb-originator
+ReadWritePaths=/var/www/sportsodds/tools/odds-scanner/predictions/cbb /var/lib/sports-models/cbb-originator/prod/ops/publish
+InaccessiblePaths=-/opt/nba-prop-runtime -/srv/nba-production -/var/lib/nba-prop -/etc/nba-prop-quant
