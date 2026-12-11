@@ -59,7 +59,7 @@ The build took 503 MB and 15 s.
 
 | Check | Result |
 |---|---|
-| Reviewed registry | `/srv/nba-production/nba-prop-quant/ops/wizardofodds_affiliates.json` (sha256 `157ad762…`): Bovada, BetOnline (`betonlineag` → redirect `betonline`), BetAnything (`betanysports`), BetUS; redirect `/tools/odds-scanner/predictions/api/go.php?book=` |
+| Reviewed registry | `wizardofodds_affiliates.json`, the WoO registry reviewed for the NBA pages (sha256 `157ad762…`): Bovada, BetOnline (`betonlineag` → redirect `betonline`), BetAnything (`betanysports`), BetUS; redirect `/tools/odds-scanner/predictions/api/go.php?book=` |
 | `go.php` on the Droplet docroot | **absent**; `https://sportsodds.wizardofodds.com/tools/odds-scanner/predictions/api/go.php` returns **404** |
 | `wizardofodds.com` | timed out from the operator workstation; the host could not be checked |
 | Registry warning | an unknown key on `go.php` silently redirects to Bovada |

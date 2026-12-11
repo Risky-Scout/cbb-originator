@@ -132,3 +132,9 @@ def test_8_unverified_destination_gives_no_link_verified_gives_redirect_only():
     assert st == OS.VERIFIED and url == "https://example.test/tools/odds-scanner/predictions/api/go.php?book=betonline"
     assert OS.link(rv, "draftkings") == (None, "NO_APPROVED_DESTINATION")          # non-affiliates never get a link
     assert _sel([_o("draftkings", -110)], reg=rv)["featured"]["link"] is None
+    bad = _reg(verified=True)
+    bad["affiliates"][0]["redirect_book"] = "bovada&x=<script>"
+    assert OS.link(bad, "bovada") == (None, "DESTINATION_MALFORMED")
+    bad = _reg(verified=True)
+    bad["redirect"]["base_url"] = "http://example.test"
+    assert OS.link(bad, "bovada") == (None, "DESTINATION_MALFORMED")

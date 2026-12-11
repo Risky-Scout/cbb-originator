@@ -2,7 +2,7 @@
   "schema": "cbb-sportsbooks-1",
   "note": "Reviewed sportsbook identities for the CBB public pages (prod.offer_select). Affiliate entries, their Odds API keys and the site's redirect keys are taken from the WizardOfOdds affiliate registry reviewed for the NBA pages (source below); nothing is inferred from a name. No tracking link, affiliate id, campaign id or destination URL is stored here: a click goes to the site's own redirect, which holds the destinations. A link is built ONLY when redirect.status, redirect.base_url and the book's link_status all say it is verified.",
   "source": {
-    "registry": "/srv/nba-production/nba-prop-quant/ops/wizardofodds_affiliates.json",
+    "registry": "wizardofodds_affiliates.json (the WizardOfOdds affiliate registry reviewed for the site's NBA pages; read-only copy of its facts, identified by checksum)",
     "registry_contract_version": 2,
     "registry_sha256": "157ad7626348a320b75285252af1d3d77ef5349aee50d78d85ea91f943a97f6d",
     "read_at": "2026-12-11"

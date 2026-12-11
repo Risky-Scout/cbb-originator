@@ -26,9 +26,9 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from functools import lru_cache
 from pathlib import Path
-from urllib.parse import urlencode
 
 import pandas as pd
 
@@ -37,6 +37,7 @@ PERIOD_FULL_GAME = "FULL_GAME"                 # every CBB market the feed suppl
 VERIFIED = "VERIFIED"
 AFFILIATE, NON_AFFILIATE, NONE = "AFFILIATE", "NON_AFFILIATE", "NONE"
 EV_TOL = 1e-9
+SAFE_KEY = re.compile(r"[a-z0-9_]+")           # redirect parameter / book keys: no encoding needed, nothing injectable
 
 
 class SelectorIntegrityError(RuntimeError):
@@ -92,7 +93,10 @@ def link(reg: dict, key: str) -> tuple[str | None, str]:
         return None, "REDIRECT_BASE_UNCONFIRMED"
     if a.get("link_status") != VERIFIED:
         return None, "BOOK_LINK_UNVERIFIED"
-    return f"{str(r['base_url']).rstrip('/')}{r['path']}?{urlencode({r['parameter']: a['redirect_book']})}", VERIFIED
+    if not (SAFE_KEY.fullmatch(str(r["parameter"])) and SAFE_KEY.fullmatch(str(a["redirect_book"]))) \
+            or not str(r["base_url"]).startswith("https://"):
+        return None, "DESTINATION_MALFORMED"
+    return f"{str(r['base_url']).rstrip('/')}{r['path']}?{r['parameter']}={a['redirect_book']}", VERIFIED
 
 
 def ev(p_win: float, p_lose: float, decimal: float) -> float:
