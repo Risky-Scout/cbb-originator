@@ -18,7 +18,12 @@ exists; a file outside the allow-list or over MAX_FILE_BYTES. Rows at or past th
 freeze) are removed before publication, so a frozen sportsbook price is never shown as current; every published row is
 verified to be an unchanged row of the QA-passed set. If the live version is older than WITHDRAW_SEC while its slate
 still has pregame rows, the kill switch replaces it. Versions kept: live + previous (rollback); older ones are removed.
-Private model databases, PMFs, workbooks, receipts and research never enter the target (allow-list of two files)."""
+Private model databases, PMFs, workbooks, receipts and research never enter the target (allow-list of five files).
+
+P0 2026-12-11: the set also carries the CBB_PUBLIC_PAGES_V2 pages (games.html, props.html, cbb_public_v2.json;
+prod.public_pages). They are validated, made pregame (a game at or past its cutoff keeps its projections and loses
+every price) and verified record-for-record against the QA-passed source like V1; a set missing any of the five files
+is refused, so a mixed V1 / V2 publication cannot happen."""
 from __future__ import annotations
 
 import argparse
@@ -31,14 +36,14 @@ from pathlib import Path
 
 import pandas as pd
 
-from cbb_platform.prod import config as PC, public_contract as PUB
+from cbb_platform.prod import config as PC, public_contract as PUB, public_pages as PG
 
 TZ = "America/New_York"
 FLAG = "WIZARDOFODDS_PUBLICATION"
 WEB_ROOT = Path("/var/www/sportsodds/tools/odds-scanner/predictions/cbb")
 EXPORT_ROOT = Path(os.environ.get("CBB_EXPORT_ROOT") or (PC.PROD_ROOT / "exports"))
 RECEIPTS = "publish_receipts.jsonl"                      # in the CBB ops tree, never in the website directory
-FILES = ("index.html", "cbb_public_v1.json")              # the complete public set (qa_receipt.json stays private)
+FILES = ("index.html", "cbb_public_v1.json") + PG.FILES   # the complete public set (qa_receipt.json stays private)
 MAX_FILE_BYTES = 5 * 1024 * 1024
 STALE_SOURCE_SEC = 30 * 60
 WITHDRAW_SEC = 3 * 3600
@@ -109,16 +114,21 @@ def contract_order(pay: dict) -> dict:
 
 
 def load_source(export_root: Path, day: str) -> tuple[Path, dict, dict]:
-    """(version dir, payload, QA receipt) of today's QA-activated public set, or PublishRefused."""
+    """(version dir, payload, QA receipt) of today's QA-activated public set, or PublishRefused. The V2 pages payload
+    is returned under payload["_pages_v2"] (removed before anything is written)."""
     link = Path(export_root) / day / "public"
     if not link.is_symlink():
         raise PublishRefused(f"NO_QA_ACTIVATED_SET {link}")
     src = link.parent / os.readlink(link)
     if src.parent != link.parent or not src.name.startswith("public.v") or not src.is_dir():
         raise PublishRefused(f"SOURCE_LINK_INVALID {os.readlink(link)}")
+    missing = [f for f in FILES if not (src / f).is_file()]
+    if missing:
+        raise PublishRefused(f"SOURCE_SET_INCOMPLETE {missing}")
     try:
         qa = json.loads((src / "qa_receipt.json").read_text())
         pay = json.loads((src / "cbb_public_v1.json").read_text())
+        pay2 = json.loads((src / PG.DATA_FILE).read_text())
     except (OSError, ValueError) as e:
         raise PublishRefused(f"SOURCE_UNREADABLE {type(e).__name__}") from e
     if qa.get("WIZARDOFODDS_ROW_QA") != "PASS":
@@ -132,24 +142,44 @@ def load_source(export_root: Path, day: str) -> tuple[Path, dict, dict]:
         raise PublishRefused(f"NOT_TODAYS_SLATE {pay.get('slate_date')} != {day}")
     if qa.get("generated_at") != pay.get("generated_at"):
         raise PublishRefused("QA_RECEIPT_IS_FOR_ANOTHER_BUILD")
-    return src, pay, qa
+    if (qa.get("pages_v2") or {}).get("PAGES_ROW_QA") != "PASS":
+        raise PublishRefused("SOURCE_PAGES_QA_NOT_PASS")
+    try:
+        PG.validate(pay2)
+    except (ValueError, KeyError, TypeError) as e:
+        raise PublishRefused(f"PAGES_CONTRACT_INVALID {str(e)[:200]}") from e
+    if pay2.get("slate_date") != day or pay2.get("generated_at") != pay.get("generated_at"):
+        raise PublishRefused("PAGES_PAYLOAD_IS_FOR_ANOTHER_BUILD")
+    return src, {**pay, "_pages_v2": pay2}, qa
 
 
 def build_files(pay: dict, now) -> tuple[dict, dict]:
     """(files to publish, counts). Removes rows past their cutoff, re-validates and verifies the subset property."""
+    pay = dict(pay)
+    src2 = pay.pop("_pages_v2", None)
+    if src2 is None:
+        raise PublishRefused("PAGES_V2_MISSING")
+    pub2 = PG.pregame(src2, now)
+    try:
+        PG.verify_published(src2, pub2)
+        PG.validate(pub2)
+    except (ValueError, KeyError, TypeError) as e:
+        raise PublishRefused(f"PAGES_PUBLISHED_ROW_NOT_IN_QA_SET {str(e)[:200]}") from e
     pub = pregame(pay, now)
     for t, rows in pub["tabs"].items():
         src = [json.dumps(r, sort_keys=True, default=str) for r in pay["tabs"][t]]
         if any(json.dumps(r, sort_keys=True, default=str) not in src for r in rows):
             raise PublishRefused("PUBLISHED_ROW_NOT_IN_QA_SET")
     PUB.validate(pub)
-    files = {"cbb_public_v1.json": json.dumps(pub, sort_keys=True, default=str), "index.html": PUB.render_html(pub)}
+    files = {"cbb_public_v1.json": json.dumps(pub, sort_keys=True, default=str), "index.html": PUB.render_html(pub),
+             **PG.files(pub2)}
     assert tuple(sorted(files)) == tuple(sorted(FILES))
     for name, text in files.items():
         if len(text.encode()) > MAX_FILE_BYTES:
             raise PublishRefused(f"FILE_TOO_LARGE {name}")
     counts = {t: {"published": len(pub["tabs"][t]), "removed_past_cutoff": len(pay["tabs"][t]) - len(pub["tabs"][t])}
               for t in pay["tabs"]}
+    counts["pages_v2"] = {"published": PG.open_rows(pub2), "removed_past_cutoff": PG.open_rows(src2) - PG.open_rows(pub2)}
     return files, counts
 
 
@@ -212,8 +242,12 @@ def _activate(web_root: Path, name: str) -> str | None:
 def withdraw(web_root: Path = WEB_ROOT) -> dict:
     """Kill switch: the live page becomes the no-data 'temporarily unavailable' page (versions are kept)."""
     check_target(web_root)
-    _write_version(web_root, UNAVAILABLE, {"index.html": UNAVAILABLE_HTML,
-                                           "cbb_public_v1.json": json.dumps({"available": False})})
+    off = json.dumps({"available": False})
+    files = {f: (UNAVAILABLE_HTML if f.endswith(".html") else off) for f in FILES}
+    ver = web_root / "releases" / UNAVAILABLE
+    if ver.is_dir() and sorted(p.name for p in ver.iterdir()) != sorted(FILES):     # written by an older file set
+        shutil.rmtree(ver)
+    _write_version(web_root, UNAVAILABLE, files)
     prev = _live(web_root)
     _swap(web_root, "current", f"releases/{UNAVAILABLE}")
     _entry_links(web_root)

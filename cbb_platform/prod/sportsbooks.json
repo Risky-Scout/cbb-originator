@@ -1,0 +1,33 @@
+{
+  "schema": "cbb-sportsbooks-1",
+  "note": "Reviewed sportsbook identities for the CBB public pages (prod.offer_select). Affiliate entries, their Odds API keys and the site's redirect keys are taken from the WizardOfOdds affiliate registry reviewed for the NBA pages (source below); nothing is inferred from a name. No tracking link, affiliate id, campaign id or destination URL is stored here: a click goes to the site's own redirect, which holds the destinations. A link is built ONLY when redirect.status, redirect.base_url and the book's link_status all say it is verified.",
+  "source": {
+    "registry": "/srv/nba-production/nba-prop-quant/ops/wizardofodds_affiliates.json",
+    "registry_contract_version": 2,
+    "registry_sha256": "157ad7626348a320b75285252af1d3d77ef5349aee50d78d85ea91f943a97f6d",
+    "read_at": "2026-12-11"
+  },
+  "redirect": {
+    "path": "/tools/odds-scanner/predictions/api/go.php",
+    "parameter": "book",
+    "base_url": null,
+    "status": "UNVERIFIED",
+    "evidence": "2026-12-11: go.php is not present in the Droplet docroot (/var/www/sportsodds/tools/odds-scanner/predictions/api/) and https://sportsodds.wizardofodds.com/tools/odds-scanner/predictions/api/go.php answers 404; wizardofodds.com timed out from the operator workstation. The NBA registry records explicit HTTP 302 entries for bovada, betonline, betus and betanysports, and records that an unknown key silently redirects to Bovada. Miro must confirm the live redirect host/path (base_url) and each key before any link is enabled."
+  },
+  "affiliates": [
+    {"provider_key": "bovada", "name": "Bovada", "priority": 1, "redirect_book": "bovada", "link_status": "UNVERIFIED"},
+    {"provider_key": "betonlineag", "name": "BetOnline", "priority": 2, "redirect_book": "betonline", "link_status": "UNVERIFIED"},
+    {"provider_key": "betanysports", "name": "BetAnything", "priority": 3, "redirect_book": "betanysports", "link_status": "UNVERIFIED"},
+    {"provider_key": "betus", "name": "BetUS", "priority": 4, "redirect_book": "betus", "link_status": "UNVERIFIED"}
+  ],
+  "non_affiliate_names": {
+    "betmgm": "BetMGM", "betrivers": "BetRivers", "draftkings": "DraftKings", "espnbet": "theScore Bet",
+    "fanduel": "FanDuel", "fliff": "Fliff", "hardrockbet": "Hard Rock", "williamhill_us": "Caesars",
+    "fanatics": "Fanatics", "lowvig": "LowVig", "mybookieag": "MyBookie"
+  },
+  "disclosures": {
+    "affiliate": "Featured sportsbook: when an affiliate partner offers the identical bet (same line and side), the best-priced partner is featured, and this site may be compensated for referrals. The best available market price is always shown separately.",
+    "jurisdiction": "Sportsbook availability and legality vary by jurisdiction. Bet only where legal and only if you are of legal age.",
+    "redistribution_status": "PENDING_WRITTEN_CONFIRMATION"
+  }
+}

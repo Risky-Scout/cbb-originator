@@ -1095,7 +1095,8 @@ def daily(date: str, *, ops_root: Path = PC.OPS_ROOT, runs_root: Path = RUNS_ROO
     rep["quote_observations"] = {"games": len(obs), "rows": int(sum(len(q) for _, q in obs.values()))}
     rep["raw_quote_rows"] = rep["quote_observations"]["rows"]
     if pmfs:
-        brows, evals, baudit, cnt = MX.board(pmfs, obs, names, pctx, at)
+        boffers: dict = {}                                       # presentation only (public pages' offer selector)
+        brows, evals, baudit, cnt = MX.board(pmfs, obs, names, pctx, at, offers_out=boffers)
         rep["board_keys"] = cnt
         try:
             MX.assert_unique(brows)
@@ -1112,7 +1113,8 @@ def daily(date: str, *, ops_root: Path = PC.OPS_ROOT, runs_root: Path = RUNS_ROO
                            "min_model_probability": ME.ACTION_MIN_MODEL_PROBABILITY,
                            "reliable_min_books": ME.RELIABLE_MIN_BOOKS}, "best_offer_order": list(ME.ORDER)}
             glines = game_lines(date, ops_root, state_root, names, at)    # Release B (SHADOW); None when off
-            rep["game_lines"] = {k: v for k, v in (glines or {"status": "NOT_ENABLED"}).items() if k != "rows"}
+            rep["game_lines"] = {k: v for k, v in (glines or {"status": "NOT_ENABLED"}).items()
+                                 if k not in ("rows", "offers")}
             if glines is not None:
                 receipt["game_lines"] = rep["game_lines"]
             content = brows if glines is None else [brows, glines["rows"]]
@@ -1134,7 +1136,7 @@ def daily(date: str, *, ops_root: Path = PC.OPS_ROOT, runs_root: Path = RUNS_ROO
                              "audit": str(out_dir / BOARD_AUDIT), "audit_rows": cnt["audit_rows"],
                              "receipt": receipt, **{sname: len(sh[sname]) for sname in MX.BOARD_SHEETS}}
             rep["evaluations"] = MX.freeze(ops_root, date, pmfs, names, pctx, cutoffs_all, at)
-            rep["public_contract"] = public_contract(out_dir, date, at, brows, glines)
+            rep["public_contract"] = public_contract(out_dir, date, at, brows, glines, boffers)
     else:
         rep["boards"] = {"status": "MISSING_EVIDENCE",
                          "missing": f"no persisted PMF (forecast snapshot / official tick) for ET slate date {date}"}
@@ -1333,11 +1335,12 @@ def game_lines(date: str, ops_root: Path, state_root, names: dict, at) -> dict |
     from cbb_platform.prod import game_exports as GX, game_quotes as GQ
     pm = GX.game_pmfs(ops_root, date, at)
     q = GQ.load(Path(ops_root) / "game_quotes", date)
-    rows, st = GX.board_rows(pm, q, names, at) if len(pm) else ([], {"games": 0})
+    goffers: dict = {}                                           # presentation only (public pages' offer selector)
+    rows, st = GX.board_rows(pm, q, names, at, offers_out=goffers) if len(pm) else ([], {"games": 0})
     fr = GX.freeze(ops_root, date, q, names, at)
     lin = GX.lineage(ops_root, date)
     return {"status": "WRITTEN" if len(pm) else "NO_GAME_PMFS", "rows": rows, **st, "quote_rows": int(len(q)),
-            "frozen": fr, "lineage": lin}
+            "frozen": fr, "lineage": lin, "offers": goffers}
 
 
 def game_grades(day: str, ops_root: Path, state_root, names: dict) -> dict | None:
@@ -1352,17 +1355,30 @@ def game_grades(day: str, ops_root: Path, state_root, names: dict) -> dict | Non
             "results": pd.Series([r["RESULT"] for r in rows]).value_counts().to_dict() if rows else {}}
 
 
-def public_contract(out_dir: Path, date: str, at, brows: list, glines: dict | None) -> dict:
-    """CBB_PUBLIC_DATA_CONTRACT_V1 (prod.public_contract): the publishable payload + mobile page built from the SAME
-    internal rows as the boards workbook, with row-for-row QA. Written to <export day>/public/; never raises."""
+def public_contract(out_dir: Path, date: str, at, brows: list, glines: dict | None, boffers: dict | None = None) -> dict:
+    """CBB_PUBLIC_DATA_CONTRACT_V1 (prod.public_contract) + CBB_PUBLIC_PAGES_V2 (prod.public_pages: the game and player
+    pages with the affiliate-first featured offer): built from the SAME internal rows as the boards workbook, each with
+    row-for-row QA. ONE set: it is activated only if BOTH pass (WIZARDOFODDS_ROW_QA = PASS requires PAGES_ROW_QA =
+    PASS). Written to <export day>/public/; never raises."""
     try:
-        from cbb_platform.prod import game_exports as GXP, market_exports as MXP, public_contract as PUB
+        from cbb_platform.prod import (game_exports as GXP, market_exports as MXP, public_contract as PUB,
+                                       public_pages as PG)
         lines = (glines or {}).get("rows") or []
         pay = PUB.payload(PUB.game_records(lines, GXP.LINE_COLS), PUB.prop_records(brows, MXP.BOARD_COLS),
                           pd.Timestamp(at).isoformat(), date)
         qa = PUB.qa_rows(pay, lines, GXP.LINE_COLS, brows, MXP.BOARD_COLS)
+        goffers = (glines or {}).get("offers") or {}
+        try:
+            pay2 = PG.payload(lines, GXP.LINE_COLS, goffers, brows, MXP.BOARD_COLS, boffers or {}, at, date)
+            qa2 = PG.qa(pay2, lines, GXP.LINE_COLS, goffers, brows, MXP.BOARD_COLS, boffers or {}, at)
+            files2 = PG.files(pay2)
+        except Exception as e:                                   # noqa: BLE001 -- the whole set is then rejected
+            qa2, files2 = {"PAGES_ROW_QA": "FAIL", "failures": [f"{type(e).__name__}: {str(e)[:300]}"]}, {}
+        qa = {**qa, "pages_v2": qa2, "V1_ROW_QA": qa["WIZARDOFODDS_ROW_QA"],
+              "WIZARDOFODDS_ROW_QA": "PASS" if qa["WIZARDOFODDS_ROW_QA"] == "PASS" and qa2["PAGES_ROW_QA"] == "PASS"
+              else "FAIL"}
         files = {"cbb_public_v1.json": json.dumps(pay, sort_keys=True, default=str), "index.html": PUB.render_html(pay),
-                 "qa_receipt.json": json.dumps({**qa, "generated_at": pay["generated_at"]}, default=str)}
+                 **files2, "qa_receipt.json": json.dumps({**qa, "generated_at": pay["generated_at"]}, default=str)}
         if qa.get("WIZARDOFODDS_ROW_QA") != "PASS":
             # never activate a set that fails row-for-row QA: the last good set stays live; the rejection is recorded
             tmp = out_dir / (PUBLIC_REJECTED + ".tmp")

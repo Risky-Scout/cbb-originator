@@ -106,7 +106,11 @@ def _stale_only(qg: pd.DataFrame, t, best: dict, alternates: bool) -> dict:
 
 
 # ============================================================================ Board: Game Lines
-def board_rows(pmfs: pd.DataFrame, quotes: pd.DataFrame, names: dict, now, alternates: bool = False) -> tuple[list, dict]:
+def board_rows(pmfs: pd.DataFrame, quotes: pd.DataFrame, names: dict, now, alternates: bool = False,
+               offers_out: dict | None = None) -> tuple[list, dict]:
+    """offers_out (optional, presentation only): filled with game_id -> {win probabilities, tip, cutoff, the priced
+    candidates of every core market}, for the public pages' featured-offer selector (prod.offer_select). It changes no
+    row or count."""
     now = pd.Timestamp(now)
     rows, stats = [], {"games": 0, "games_with_market": 0, "rows_with_market": 0, "model_only_games": 0}
     for r in pmfs.to_dict(orient="records"):
@@ -118,6 +122,10 @@ def board_rows(pmfs: pd.DataFrame, quotes: pd.DataFrame, names: dict, now, alter
         cands = GM.candidates(g, _offers(q, r["game_id"]) if len(q) else None)
         best = GM.best_by_market(cands, alternates)
         stale = _stale_only(qg, min(now, cut), best, alternates)
+        if offers_out is not None:
+            offers_out[r["game_id"]] = {"p_home_win": r.get("p_home_win"), "p_away_win": r.get("p_away_win"),
+                                        "tip_utc": r.get("scheduled_tip_utc"), "cutoff_utc": r.get("cutoff_utc"),
+                                        "cands": [c for c in cands if c["market_type"] in GM.CORE]}
         h, a = names.get(r["home_team_id"], r["home_team_id"]), names.get(r["away_team_id"], r["away_team_id"])
         base = {"GAME": f"{a} @ {h}", "GAME_ID": r["game_id"], "TIP_ET": _et(r["scheduled_tip_utc"]), "HOME_TEAM": h,
                 "AWAY_TEAM": a, "MODEL_HOME_SCORE": r["model_home_score"], "MODEL_AWAY_SCORE": r["model_away_score"],

@@ -204,9 +204,12 @@ def _quote_ts(b: dict):
     return _utc(b.get("market_last_update")) or _utc(b.get("collector_received_at"))
 
 
-def board(pmfs: list, obs: dict, names: dict, ctx: dict, at) -> tuple[list[list], list[dict], list[dict], dict]:
+def board(pmfs: list, obs: dict, names: dict, ctx: dict, at, offers_out: dict | None = None) -> tuple[list[list], list[dict], list[dict], dict]:
     """(rows in BOARD_COLS order, market evaluation bodies, audit rows, counts). One row per persisted (game, player,
-    stat) PMF; market fields from the game's latest pre-cutoff observation (obs: prod.quote_obs.latest)."""
+    stat) PMF; market fields from the game's latest pre-cutoff observation (obs: prod.quote_obs.latest).
+    offers_out (optional, presentation only): filled with (game, player, stat) -> the ELIGIBLE priced candidates of the
+    row (market_eval.OFFER_COLS dicts), for the public pages' featured-offer selector (prod.offer_select). It changes no
+    row, evaluation or count."""
     at = _utc(at)
     teams: dict = {}
     for r in pmfs:
@@ -229,6 +232,8 @@ def board(pmfs: list, obs: dict, names: dict, ctx: dict, at) -> tuple[list[list]
         g = grouped.get(k)
         ev = ME.evaluate(r["pmf"], g if g is not None else pd.DataFrame())
         audit += ev["audit"]
+        if offers_out is not None and ev["market"]:
+            offers_out[k] = [dict(zip(ME.OFFER_COLS, o)) for o in ev["offer_set"] if o[-1] == ME.ELIGIBLE]
         meta = obs.get(r["game_id"], (None, None))[0]
         status = VALID_MARKET if ev["market"] else ("NO_QUOTE_OBSERVATION" if meta is None else
                                                     "NO_SUPPORTED_PROP_MARKETS_POSTED" if not meta.get("rows") else

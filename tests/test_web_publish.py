@@ -8,7 +8,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from cbb_platform.prod import exports as EX, public_contract as PUB, web_publish as WP
+from cbb_platform.prod import exports as EX, public_contract as PUB, public_pages as PG, web_publish as WP
 
 DAY = "2026-12-09"
 NOW = pd.Timestamp("2026-12-09T20:00Z")                     # 15:00 ET
@@ -31,12 +31,53 @@ def _prop(game, tip):
     return r
 
 
-def _stage(tmp_path, generated_at=NOW - pd.Timedelta(minutes=5), qa="PASS", day=DAY, games=None, props=None):
+def _pages(generated_at, day, tips):
+    """A minimal valid V2 payload: one game per tip (ET), each with one featured spread offer."""
+    games, pgames, quoted = [], [], []
+    gen = pd.Timestamp(generated_at)
+    for i, tip in enumerate(tips):
+        cut = None if tip is None else (pd.Timestamp(tip).tz_localize("America/New_York") - pd.Timedelta(hours=1)
+                                        ).tz_convert("UTC")
+        open_ = cut is not None and gen < cut
+        feat = {"book": "Bovada", "affiliate": True, "side": "HOME", "line": -2.5, "odds": -115,
+                "devigged_probability": 0.51, "edge": 0.01, "ev": -0.007,
+                "valid_until": (cut or gen).strftime("%Y-%m-%dT%H:%M:%SZ"), "link": None,
+                "link_status": "REDIRECT_UNVERIFIED"} if open_ else None
+        m = {"market": "Spread", "bet": "H -2.5", "side": "HOME", "line": -2.5, "model_line": -2.2, "model_side": None,
+             "model_probability": 0.52, "push_probability": 0.0, "devigged_probability": 0.5, "edge": 0.02, "ev": 0.01,
+             "market_best": {"book": "DraftKings", "odds": -105}, "books_quoted": 2, "featured": feat,
+             "featured_status": "AFFILIATE" if feat else "NONE", "featured_is_market_best": False if feat else None}
+        games.append({"matchup": f"A{i} @ H{i}", "away": f"A{i}", "home": f"H{i}", "tip_et": tip,
+                      "cutoff_utc": None if cut is None else cut.isoformat(), "status": PG.OPEN, "proj_away": 70.1,
+                      "proj_home": 72.3, "model_spread_home": -2.2, "model_total": 142.4, "p_home_win": 0.58,
+                      "p_away_win": 0.42, "fair_ml_home": -138, "fair_ml_away": 138, "markets": [m]})
+        pgames.append([f"A{i} @ H{i}", tip, None if cut is None else cut.isoformat()])
+        quoted.append({"g": i, "player": "P", "team": f"H{i}", "opponent": f"A{i}", "stat": "PTS", "projection": 12.3,
+                       "market": {**{k: m[k] for k in ("side", "model_side", "model_probability", "push_probability",
+                                                       "devigged_probability", "edge", "ev", "market_best",
+                                                       "featured_status", "featured_is_market_best")},
+                                  "side": "OVER", "line": 11.5, "model_fair_odds": -120, "books_at_line": 2,
+                                  "featured": None if feat is None else {**feat, "side": "OVER", "line": 11.5},
+                                  }})
+    p = {"contract": PG.CONTRACT_ID, "slate_date": day, "generated_at": gen.isoformat(), "disclaimer": PUB.DISCLAIMER,
+         "actionability_validated": False, "disclosures": {"affiliate": "a", "jurisdiction": "j"},
+         "page_stale_sec": PG.PAGE_STALE_SEC, "page_expire_sec": PG.PAGE_EXPIRE_SEC, "games": games,
+         "props": {"games": pgames, "quoted": quoted, "model_only": {"stats": ["REB"], "rows": [[0, "Q", "H0", [4.1]]]}}}
+    PG.validate(p)
+    return p
+
+
+def _stage(tmp_path, generated_at=NOW - pd.Timedelta(minutes=5), qa="PASS", day=DAY, games=None, props=None,
+           pages_qa="PASS", drop=None, pages_generated_at=None):
     games = games if games is not None else [_game("A @ H", "2026-12-09 19:00"), _game("B @ C", "2026-12-09 15:30")]
     props = props if props is not None else [_prop("A @ H", "2026-12-09 19:00"), _prop("B @ C", "2026-12-09 15:30")]
     pay = PUB.payload(games, props, pd.Timestamp(generated_at).isoformat(), day)
-    files = {"cbb_public_v1.json": json.dumps(pay, sort_keys=True), "index.html": PUB.render_html(pay),
-             "qa_receipt.json": json.dumps({"WIZARDOFODDS_ROW_QA": qa, "generated_at": pay["generated_at"]})}
+    p2 = _pages(pages_generated_at or generated_at, day, [g["tip_et"] for g in games])
+    files = {"cbb_public_v1.json": json.dumps(pay, sort_keys=True), "index.html": PUB.render_html(pay), **PG.files(p2),
+             "qa_receipt.json": json.dumps({"WIZARDOFODDS_ROW_QA": qa, "generated_at": pay["generated_at"],
+                                            "pages_v2": {"PAGES_ROW_QA": pages_qa}})}
+    if drop:
+        files.pop(drop)
     exp = tmp_path / "exports"
     EX.activate_public(exp / DAY, files, pay["generated_at"])
     return exp
@@ -99,6 +140,10 @@ def test_new_version_keeps_previous_for_rollback_and_prunes_older(tmp_path, web)
     ({"generated_at": NOW - pd.Timedelta(minutes=45)}, "SOURCE_STALE"),
     ({"games": [_game("B @ C", "2026-12-09 15:30")], "props": []}, "NO_PREGAME_ROWS"),
     ({"games": [_game("X @ Y", None)], "props": []}, "NO_PREGAME_ROWS"),             # unknown tip is not pregame
+    ({"pages_qa": "FAIL"}, "SOURCE_PAGES_QA_NOT_PASS"),
+    ({"drop": PG.PROPS_FILE}, "SOURCE_SET_INCOMPLETE"),                               # incomplete set: never mixed
+    ({"drop": PG.DATA_FILE}, "SOURCE_SET_INCOMPLETE"),
+    ({"pages_generated_at": NOW - pd.Timedelta(minutes=7)}, "PAGES_PAYLOAD_IS_FOR_ANOTHER_BUILD"),
 ])
 def test_fail_closed_keeps_the_live_version(tmp_path, web, kw, reason):
     good = _pub(_stage(tmp_path / "g"), web)["active_version"]
@@ -141,3 +186,43 @@ def test_overdue_live_version_is_withdrawn_by_the_kill_switch(tmp_path, web):
     assert "temporarily unavailable" in (web / "index.html").read_text()
     assert len(WP._versions(web)) == 1                                                # data version kept for rollback
     assert WP.rollback(web)["status"] == "ROLLED_BACK"
+
+
+def test_pages_v2_published_with_v1_and_closed_games_lose_every_price(tmp_path, web):
+    r = _pub(_stage(tmp_path), web)
+    assert r["status"] == "PUBLISHED" and r["rows"]["pages_v2"] == {"published": 2, "removed_past_cutoff": 2}
+    for f in PG.FILES:
+        assert os.readlink(web / f) == f"current/{f}"
+    p2 = json.loads((web / PG.DATA_FILE).read_text())
+    PG.validate(p2)
+    closed, open_ = p2["games"][1], p2["games"][0]                                    # 15:30 tip: cutoff passed
+    assert closed["status"] == PG.CLOSED and closed["markets"] == [] and closed["proj_home"] == 72.3
+    assert open_["status"] == PG.OPEN and open_["markets"][0]["featured"]["book"] == "Bovada"
+    assert p2["props"]["quoted"][1]["market"] is None and p2["props"]["quoted"][1]["projection"] == 12.3
+    v1 = json.loads((web / "cbb_public_v1.json").read_text())
+    assert v1["generated_at"] == p2["generated_at"]                                   # one build, one set
+    h = (web / PG.GAMES_FILE).read_text()
+    assert "B @ C" not in h or '"status":"CLOSED"' in h
+
+
+def test_missing_pages_file_is_never_published_and_kill_switch_covers_every_page(tmp_path, web):
+    exp = _stage(tmp_path, drop=PG.GAMES_FILE)
+    r = _pub(exp, web)
+    assert r["status"] == "REFUSED" and not (web / "current").exists()
+    WP.withdraw(web)
+    for f in WP.FILES:
+        t = (web / f).read_text()
+        assert "temporarily unavailable" in t or json.loads(t) == {"available": False}
+
+
+def test_rollback_restores_a_complete_consistent_set(tmp_path, web):
+    a = _pub(_stage(tmp_path / "a", generated_at=NOW - pd.Timedelta(minutes=8)), web)["active_version"]
+    _pub(_stage(tmp_path / "b", generated_at=NOW - pd.Timedelta(minutes=2)), web)
+    assert WP.rollback(web)["active_version"] == a
+    gen = {json.loads((web / f).read_text())["generated_at"] for f in ("cbb_public_v1.json", PG.DATA_FILE)}
+    assert gen == {(NOW - pd.Timedelta(minutes=8)).isoformat()}
+    assert sorted(p.name for p in (web / "current").iterdir()) == sorted(WP.FILES)
+
+
+def test_page_constants_match_the_publisher():
+    assert PG.PAGE_STALE_SEC == WP.STALE_SOURCE_SEC and PG.PAGE_EXPIRE_SEC == WP.WITHDRAW_SEC
