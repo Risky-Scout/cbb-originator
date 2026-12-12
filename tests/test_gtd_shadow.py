@@ -54,7 +54,8 @@ def _fixture(tmp_path, n_games, played_every, executed="2026-12-13T23:00:00Z", s
                                 "minutes": 0})
     pd.DataFrame(rows).to_parquet(fr / day / sid / "forecast_players.parquet")
     (fr / "index.jsonl").write_text(json.dumps({"status": "FORECAST", "slate_date": day, "snapshot_id": sid,
-                                                "executed_at": executed, "games": games}) + "\n")
+                                                "executed_at": executed, "games": games,
+                                                "cutoffs": {g: "2026-12-14T00:30:00Z" for g in games}}) + "\n")
     db = tmp_path / "inc.duckdb"
     con = duckdb.connect(str(db))
     con.execute("create schema flagship")
@@ -125,3 +126,22 @@ def test_daily_audit_monitors_are_isolated(tmp_path, monkeypatch):
     monkeypatch.setattr(GS, "evaluate", lambda *a, **k: 1 / 0)
     r = SA.monitors(ops, out, pd.Timestamp("2026-12-15T14:15Z"))
     assert r["gtd_shadow"]["status"] == "ERROR" and r["lineup_reliability"]["status"] == "SHADOW_NO_PASSING_RELIABILITY"
+
+
+def test_only_pre_cutoff_snapshots_count(tmp_path):
+    """A snapshot executed at/after a game's cutoff (or carrying no cutoff) is never prospective evidence; the game
+    falls back to its last pre-cutoff snapshot."""
+    fr = tmp_path / "f"
+    for sid in ("F1", "F2"):
+        (fr / "2026-12-13" / sid).mkdir(parents=True)
+        pd.DataFrame({"game_id": ["G1", "G2", "G3"], "team_id": "A", "player_id": ["a", "b", "c"], "p_play": 0.5,
+                      "p_play_base": 0.5, "availability_status": "GTD", "player_suppression": ""}
+                     ).to_parquet(fr / "2026-12-13" / sid / "forecast_players.parquet")
+    cut = {"G1": "2026-12-13T20:00:00Z", "G2": "2026-12-13T20:00:00Z"}          # G3 has no cutoff
+    idx = [{"status": "FORECAST", "slate_date": "2026-12-13", "snapshot_id": "F1", "executed_at": "2026-12-13T15:00:00Z",
+            "games": ["G1", "G2", "G3"], "cutoffs": cut},
+           {"status": "FORECAST", "slate_date": "2026-12-13", "snapshot_id": "F2", "executed_at": "2026-12-13T20:00:00Z",
+            "games": ["G1", "G2", "G3"], "cutoffs": cut}]
+    (fr / "index.jsonl").write_text("".join(json.dumps(r) + "\n" for r in idx))
+    got = GS.last_snapshot_rows(fr, t0="2026-12-13T00:00:00Z")
+    assert sorted(got.game_id) == ["G1", "G2"] and set(got.snapshot_id) == {"F1"}

@@ -43,7 +43,8 @@ def gate_definition() -> dict:
 
 
 def last_snapshot_rows(forecasts_root: Path, t0: str = T0) -> pd.DataFrame:
-    """The rows of each game's LAST FORECAST snapshot, for games whose last snapshot executed at or after t0."""
+    """The rows of each game's LAST pre-cutoff FORECAST snapshot, for games whose last such snapshot executed at or
+    after t0."""
     root = Path(forecasts_root)
     idx = root / "index.jsonl"
     if not idx.exists():
@@ -55,9 +56,14 @@ def last_snapshot_rows(forecasts_root: Path, t0: str = T0) -> pd.DataFrame:
         r = json.loads(line)
         if r.get("status") != "FORECAST":
             continue
+        at, cut = r.get("executed_at") or r.get("prediction_as_of"), r.get("cutoffs") or {}
         for g in r.get("games") or []:
+            # Fail closed: only a snapshot that executed strictly before the game's own prediction cutoff is evidence
+            # as priced before tip (a post-cutoff or cutoff-less row, e.g. a later reconstruction, never counts).
+            if not at or not cut.get(g) or pd.Timestamp(at) >= pd.Timestamp(cut[g]):
+                continue
             rows.append({"game_id": g, "slate_date": r.get("slate_date"), "snapshot_id": r.get("snapshot_id"),
-                         "executed_at": r.get("executed_at") or r.get("prediction_as_of")})
+                         "executed_at": at})
     if not rows:
         return pd.DataFrame(columns=COLS + ["snapshot_id", "executed_at"])
     s = pd.DataFrame(rows)

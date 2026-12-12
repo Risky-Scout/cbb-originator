@@ -15,7 +15,7 @@ provider call and no new timer.
 | Change | Where | Production effect |
 |---|---|---|
 | `GTD_SHADOW_GATE_V1` pre-declared (2026-12-12T05:30:00Z) | `docs/governance/GTD_SHADOW_GATE_V1.json` | none (protocol) |
-| Prospective GTD evaluator. It scores the frozen GTD shift (−0.86, already persisted as `p_play_shadow_s10`) against the priced `p_play`, with game-clustered SEs, and writes a single-look decision once. | `cbb_platform/prod/gtd_shadow.py` | read-only |
+| Prospective GTD evaluator. It scores the frozen GTD shift (−0.86, already persisted as `p_play_shadow_s10`) against the priced `p_play`, with game-clustered SEs, and writes a single-look decision once. It uses only snapshots executed strictly before the game's own cutoff, so no post-cutoff or reconstructed snapshot counts. | `cbb_platform/prod/gtd_shadow.py` | read-only |
 | The daily selection audit also runs the GTD evaluator and the S12 P1 lineup-reliability monitor. That monitor had no caller before, so it never ran. Each monitor is failure-isolated. | `selection_audit.monitors` → `audit/selection/{gtd_shadow/, lineup_reliability.json, monitors.json}` | read-only, within the existing unit's sandbox (writes only under `audit/`) |
 | Game-clustered (CR1) SEs are added beside the iid SEs in every selection-audit metric. They are reporting only. The pinned `PROPOSED_VALIDATION_GATE_V1` definition and hash are unchanged and still use the iid SEs. | `selection_replay._paired`, `cluster_se` | report fields only |
 | MCAL-1 frozen, dormant module, bit-identical to the running shadow evaluator. `ENABLED = False` and no module imports it. | `cbb_platform/prod/mcal1.py` | none |
