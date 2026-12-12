@@ -1,0 +1,16 @@
+{
+ "id": "MCAL-1 (owner authorization 2026-12-08: shadow only)",
+ "declared_at": "2026-12-08T07:15Z; coefficients frozen before any prospective (>= 2026-12-07) outcome is seen",
+ "candidate": "q' = sigmoid(a + b_model*logit(q_model_over) + c_market*logit(q_market_fair_over)) at a two-sided de-vigged market line; ridge lambda 10 toward the incumbent (a=0,b=1,c=0); one global fit, no per-stat terms",
+ "frozen_coefficients": "evidence/mcal_coef.json (fit on live engine +B1 market-matched rows, slates 2026-11-30..2026-12-06, n=1697, 68 games): a=-0.1299, b_model=0.4730, c_market=0.3139",
+ "consistency_mechanism": "the player PMF is exponentially tilted, p'(k) proportional to p(k)*exp(theta*k), with theta solved so that P'(X > line) = q' exactly; the Board, Grades and public probability are read from the tilted PMF, so PMF, Distributions, Boards and public prices stay one object. Rows without a two-sided market are unchanged.",
+ "evaluation": "PROSPECTIVE ONLY: settled live-engine evaluations of slates >= 2026-12-07 (never used in the fit); the read-only shadow evaluator recomputes daily",
+ "gate_all_required": [
+  ">= 600 market-matched settled rows from >= 30 games",
+  "line Brier: candidate better than incumbent, game-bootstrap (4000) 95% CI excluding 0",
+  "tilted-PMF log score at the realized value not worse than the incumbent PMF by more than 0.002 nats/row",
+  "consistency: |P'(X>line) - q'| p99 < 0.001 and no family's Brier worse than the incumbent by more than 0.002"
+ ],
+ "labeling": "if ever promoted, public probabilities are market-informed model estimates, not independent model output",
+ "decision": "promotion needs every gate AND explicit owner approval; until then shadow receipts only"
+}

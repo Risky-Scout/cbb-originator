@@ -1,0 +1,24 @@
+{
+ "gate_id": "GTD_SHADOW_GATE_V1",
+ "declared_at": "2026-12-12T05:30:00Z",
+ "t0": "2026-12-12T05:30:00Z",
+ "declared_by": "closeout 2026-12-12 (owner directive: complete engineering, do not wait for samples; no promotion without explicit approval)",
+ "candidate": "P(play | status GTD) = sigmoid(logit(p_play_base) + delta), delta = -0.86 FROZEN (S10 Gate 3, docs/audits/2026-11-28-s10; 211 GTD player-games, SE 0.28). Already computed and persisted by production as p_play_shadow_s10 (cbb_platform/prod/inputs.SHADOW_STATUS_LOGIT_DELTA); recomputed exactly from forecast_players.p_play_base.",
+ "incumbent": "the priced p_play (STATUS_LOGIT_DELTA = {}: no GTD shift)",
+ "population": "Completed games whose LAST FORECAST snapshot (ops/forecasts/index.jsonl, latest executed_at containing the game) executed at or after t0. Rows: availability_status == 'GTD', player_suppression == '', 0 < p_play_base < 1, priced p_play < 1 (not starter-clamped). A game is completed when both teams have >= 5 box rows in flagship.player_game_outcomes of the current state increment. No back-fill, no exclusion after outcomes are known.",
+ "outcome": "PLAYED = a box row for the player in that game with minutes > 0; otherwise NOT PLAYED (no box row, or 0 minutes).",
+ "metrics": "per-row Bernoulli log loss and Brier, shadow minus incumbent (negative = shadow better); mean and game-clustered CR1 SE; 95% interval = mean +- 1.959964 SE.",
+ "gate_all_required": [
+  "sample: >= 200 rows from >= 100 distinct games",
+  "log loss: upper 95% bound of (shadow - incumbent) < 0",
+  "Brier: mean (shadow - incumbent) < 0"
+ ],
+ "single_look": "The decision is made ONCE, at the first evaluation where the sample requirement is met, and written once to gtd_shadow/decision.json (never rewritten). Before that the status is ACCUMULATING. No repeated looks, no threshold changes, no re-estimation of delta.",
+ "outcomes": {
+  "ACCUMULATING": "sample not yet met",
+  "GATES_PASS_AWAITING_OWNER": "every gate passed; promotion (moving GTD -0.86 into STATUS_LOGIT_DELTA) still needs a release and explicit owner approval",
+  "FAIL_RETAIN_INCUMBENT": "sample met, a gate failed; the incumbent stays and delta is not re-fitted on this sample"
+ },
+ "reporting_only": "QUESTIONABLE / DOUBTFUL row counts and played rates are reported, never gated (insufficient identification at S10).",
+ "evaluator": "cbb_platform/prod/gtd_shadow.py, run read-only inside the existing daily selection audit (no new timer)."
+}

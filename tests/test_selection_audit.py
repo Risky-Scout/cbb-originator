@@ -236,3 +236,20 @@ def test_daily_is_incremental_pins_the_gate_and_never_counts_pre_start_records(t
            [sealed(**e), sealed(**{**e, "stat": "REB"})])
     SA.daily(ops, out, "2026-11-25T14:15:00+00:00")
     assert calls == ["2026-11-22"]                       # a slate whose evaluation file changed is recomputed
+
+
+def test_game_cluster_se_is_reporting_only_and_wider_for_correlated_games():
+    import math
+    # iid-like: every row its own game -> CR1 SE ~= iid SE (times sqrt(G/(G-1)) / sqrt((n-1)/n) ~ 1)
+    v = [0.1, -0.2, 0.3, -0.1, 0.05, 0.0, 0.2, -0.3]
+    se_iid = math.sqrt(sum((x - sum(v) / len(v)) ** 2 for x in v) / (len(v) - 1) / len(v))
+    assert abs(SR.cluster_se(v, list(range(len(v)))) - se_iid) < 1e-12
+    # perfectly correlated within 2 games: the clustered SE is much larger than the iid one
+    w = [1.0] * 10 + [-1.0] * 10
+    se_w = math.sqrt(sum(x * x for x in w) / 19 / 20)
+    assert SR.cluster_se(w, ["A"] * 10 + ["B"] * 10) > 3 * se_w
+    assert SR.cluster_se(w, ["A"] * 20) is None and SR.cluster_se([1.0], ["A"]) is None
+    m = SR.metrics(_rows(100, 0.70, 0.50))
+    assert {"brier_diff_se_game_cluster", "log_loss_diff_se_game_cluster", "market_games"} <= set(m)
+    # the pre-declared gate definition (and its pinned hash) is unchanged by the reporting fields
+    assert "cluster" not in json.dumps(SR.gate_definition())

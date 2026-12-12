@@ -563,7 +563,50 @@ def daily(ops: Path, out: Path, now=None) -> dict:
     with open(out / "history.jsonl", "a") as f:
         f.write(json.dumps(head, sort_keys=True, default=str) + "\n")
     rep["headline"] = head
+    rep["monitors"] = monitors(ops, out, now)
     return rep
+
+
+def monitors(ops: Path, out: Path, now) -> dict:
+    """Read-only prospective monitors that ride the daily audit (closeout 2026-12-12; no timer of their own):
+    GTD_SHADOW_GATE_V1 (prod.gtd_shadow -> <out>/gtd_shadow/) and the S12 P1 lineup reliability
+    (prod.lineup_reliability_s12 -> <out>/lineup_reliability.json). Each is isolated: a failure is recorded in
+    <out>/monitors.json and never fails or alters the selection audit."""
+    import traceback
+    from cbb_platform.prod import gtd_shadow as GS, lineup_reliability_s12 as LR, state as ST
+    res: dict = {"run_at": now.isoformat()}
+    try:
+        cur = ST.current(Path(ops).parent / "state")
+        inc = None if cur is None else cur["increment_db"]
+    except Exception as e:                                        # noqa: BLE001 - recorded, never raised
+        inc, res["state_error"] = None, f"{type(e).__name__}: {e}"
+    froot = Path(ops) / "forecasts"
+    for name, fn in (("gtd_shadow", lambda: GS.evaluate(froot, inc, out / "gtd_shadow", now)),
+                     ("lineup_reliability", lambda: _lineup(LR, froot, inc, out))):
+        if inc is None:
+            res[name] = {"status": "SKIPPED_NO_STATE"}
+            continue
+        try:
+            r = fn()
+            res[name] = {k: r.get(k) for k in ("status", "rows", "games", "team_games", "r_hat", "r_q05", "gates",
+                                                "log_loss_diff", "log_loss_diff_ci95") if k in r}
+        except Exception as e:                                    # noqa: BLE001 - recorded, never raised
+            res[name] = {"status": "ERROR", "error": f"{type(e).__name__}: {e}",
+                         "trace": traceback.format_exc(limit=3)[-1500:]}
+    try:
+        _write(out / "monitors.json", res)
+    except Exception:                                             # noqa: BLE001
+        pass
+    return res
+
+
+def _lineup(LR, froot: Path, inc: Path, out: Path) -> dict:
+    r = LR.measure(froot, inc)
+    # S12 P1 passed only with the oracle lineup (r = 1); the r = 0.90 arm failed, so no passing reliability exists
+    # (PROTOCOL_S12.json / results/cmp_F2026_P1_R90_vs_M1_RAW.json). P1 stays SHADOW; reliability is measured only.
+    r["status"] = LR.gate(r, None)
+    _write(out / "lineup_reliability.json", r)
+    return r
 
 
 def main(argv=None) -> int:

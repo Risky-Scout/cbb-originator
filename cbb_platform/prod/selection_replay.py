@@ -172,7 +172,33 @@ def _paired(g: list[dict], y: list[float]) -> dict:
         m = sum(v) / len(v)
         return m, math.sqrt(sum((x - m) ** 2 for x in v) / (len(v) - 1) / len(v))
     (bm, bs), (lm, ls) = ms(db), ms(dl)
-    return {"brier_diff_vs_market": bm, "brier_diff_se": bs, "log_loss_diff_vs_market": lm, "log_loss_diff_se": ls}
+    games = [_game_of(r) for r, _ in zip(g, y) if r.get("fair_p") is not None]
+    return {"brier_diff_vs_market": bm, "brier_diff_se": bs, "log_loss_diff_vs_market": lm, "log_loss_diff_se": ls,
+            # REPORTING ONLY (closeout 2026-12-12): game-clustered (CR1) SEs. Rows of one game share players, lines and
+            # outcomes, so the iid SEs above are anti-conservative. The pre-declared gate (validates / gate_definition)
+            # keeps using the iid SEs it was declared with; these fields never enter a gate.
+            "brier_diff_se_game_cluster": cluster_se(db, games), "log_loss_diff_se_game_cluster": cluster_se(dl, games),
+            "market_games": len(set(games))}
+
+
+def _game_of(r: dict) -> str:
+    return str(r.get("game_id") or str(r.get("eval_key", "")).split("|", 1)[0])
+
+
+def cluster_se(v: list[float], clusters: list) -> float | None:
+    """CR1 cluster-robust SE of the mean of v: sqrt(G/(G-1) * sum_g (sum_{i in g} (v_i - mean))^2) / n.
+    None with fewer than 2 clusters."""
+    n = len(v)
+    if n < 2 or len(clusters) != n:
+        return None
+    m = sum(v) / n
+    tot: dict = {}
+    for x, c in zip(v, clusters):
+        tot[c] = tot.get(c, 0.0) + (x - m)
+    k = len(tot)
+    if k < 2:
+        return None
+    return math.sqrt(k / (k - 1) * sum(s * s for s in tot.values())) / n
 
 
 def replay_hash(rows: list[dict]) -> str:
