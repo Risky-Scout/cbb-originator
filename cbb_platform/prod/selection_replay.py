@@ -173,16 +173,18 @@ def _paired(g: list[dict], y: list[float]) -> dict:
         return m, math.sqrt(sum((x - m) ** 2 for x in v) / (len(v) - 1) / len(v))
     (bm, bs), (lm, ls) = ms(db), ms(dl)
     games = [_game_of(r) for r, _ in zip(g, y) if r.get("fair_p") is not None]
+    if not all(games):                     # rows without a game key (slates cached before 2026-12-12): never lump them
+        games = []
     return {"brier_diff_vs_market": bm, "brier_diff_se": bs, "log_loss_diff_vs_market": lm, "log_loss_diff_se": ls,
             # REPORTING ONLY (closeout 2026-12-12): game-clustered (CR1) SEs. Rows of one game share players, lines and
             # outcomes, so the iid SEs above are anti-conservative. The pre-declared gate (validates / gate_definition)
             # keeps using the iid SEs it was declared with; these fields never enter a gate.
             "brier_diff_se_game_cluster": cluster_se(db, games), "log_loss_diff_se_game_cluster": cluster_se(dl, games),
-            "market_games": len(set(games))}
+            "market_games": len(set(games)) if games else None}
 
 
 def _game_of(r: dict) -> str:
-    return str(r.get("game_id") or str(r.get("eval_key", "")).split("|", 1)[0])
+    return str(r.get("game_id") or str(r.get("eval_key") or "").split("|", 1)[0])
 
 
 def cluster_se(v: list[float], clusters: list) -> float | None:

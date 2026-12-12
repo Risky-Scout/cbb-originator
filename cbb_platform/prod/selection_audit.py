@@ -346,7 +346,7 @@ def _day_rows(ops: Path, day: str, evals: dict, mode: str) -> dict:
             continue
         graded = True
         y = g["actual"]
-        base = {"slate_date": day, "stat": e["stat"], "source": src,
+        base = {"slate_date": day, "game_id": e.get("game_id"), "stat": e["stat"], "source": src,
                 "engine_id": MX.ENG.attribute(e.get("engine_id"), e.get("prediction_as_of")),
                 "roles": SR.role_tags(e.get("expected_minutes"), _context(ops, day, e, cache))}
         for r in SR.replay(e, cands, y):

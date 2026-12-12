@@ -252,4 +252,10 @@ def test_game_cluster_se_is_reporting_only_and_wider_for_correlated_games():
     m = SR.metrics(_rows(100, 0.70, 0.50))
     assert {"brier_diff_se_game_cluster", "log_loss_diff_se_game_cluster", "market_games"} <= set(m)
     # the pre-declared gate definition (and its pinned hash) is unchanged by the reporting fields
+    assert m["brier_diff_se_game_cluster"] is None and m["market_games"] is None     # unkeyed rows: no clustering
+    keyed = [{**r, "eval_key": f"G{i // 4}|P{i}|PTS|x"} for i, r in enumerate(_rows(100, 0.70, 0.50))]
+    mk = SR.metrics(keyed)
+    assert mk["market_games"] == 25 and mk["brier_diff_se_game_cluster"] is not None
+    mixed = keyed[:50] + _rows(50, 0.70, 0.50)
+    assert SR.metrics(mixed)["brier_diff_se_game_cluster"] is None                     # partial keys: never lumped
     assert "cluster" not in json.dumps(SR.gate_definition())
