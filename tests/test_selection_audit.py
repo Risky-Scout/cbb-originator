@@ -74,6 +74,11 @@ def test_verify_game_record_replays_the_stored_best_by_market():
     assert not SA.verify_game_record(rec, [{**stored, "book": "dk"}])["PASS"]
     assert not SA.verify_game_record(rec, [{**stored, "pmf_sha256": "zzz"}])["PASS"]
     assert not SA.verify_game_record({**rec, "pmf_sha256": "tampered"}, [stored])["PASS"]  # hash + pmf mismatch
+    # 2026-12-12 G-c548afb34902fd17: frozen at its cutoff with no quoted offer and no evaluation -> consistent (PASS)
+    empty = GX.candidate_record(r, "2026-11-20", [], pd.DataFrame(), t)
+    assert SA.verify_game_record(empty, [])["PASS"]
+    assert not SA.verify_game_record(empty, [stored])["PASS"]                              # evaluation without offers
+    assert not SA.verify_game_record({**empty, "content_hash": "x"}, [])["PASS"]           # tampered empty record
 
 
 def test_paired_differences_sign_and_se():

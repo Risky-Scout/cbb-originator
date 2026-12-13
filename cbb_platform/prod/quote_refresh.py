@@ -740,3 +740,17 @@ def receipts_for_game(ops_root: Path, game_id: str) -> pd.DataFrame:
         if len(d):
             parts.append(d[d["game_id"] == game_id])
     return pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
+
+
+def receipts_for_games(ops_root: Path, game_ids) -> dict:
+    """{game_id: receipts_for_game(ops_root, game_id)} for many games in ONE pass: every day's receipt file is read and
+    hash-chain verified once, not once per game. 2026-12-12: settling 16 games re-read ~1 GB of receipts 16 times
+    (~17 min under the CBB writer lock) and an availability refresh deferred. Same rows, same order per game."""
+    ids = list(dict.fromkeys(game_ids))
+    parts: dict = {g: [] for g in ids}
+    for p in sorted((Path(ops_root) / "quotes").glob(f"*/{REFRESH_FILE}")):
+        d = _bodies(p)
+        if len(d):
+            for g in ids:
+                parts[g].append(d[d["game_id"] == g])
+    return {g: (pd.concat(v, ignore_index=True) if v else pd.DataFrame()) for g, v in parts.items()}

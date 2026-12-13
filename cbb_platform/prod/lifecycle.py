@@ -1452,14 +1452,22 @@ EXPORTS_DEFERRED = "DEFERRED_TO_AVAILABILITY_REFRESH"
 
 
 def writer_priority_path(life: Life) -> Path:
+    return _priority_path(Path(life.prod_root))
+
+
+def _priority_path(prod_root: Path) -> Path:
     d = os.environ.get("CBB_LOCK_DIR")
-    return (Path(d) if d else Path(life.prod_root).parent / "locks") / WRITER_PRIORITY
+    return (Path(d) if d else Path(prod_root).parent / "locks") / WRITER_PRIORITY
 
 
 def writer_priority_waiter(life: Life) -> dict | None:
     """The waiting availability refresh ({pid, refresh_id, window, at}) when its priority marker is fresh and its
     process is alive (the same rule as the wrapper's tick yield); else None. Read-only; never touches the marker."""
-    p = writer_priority_path(life)
+    return priority_waiter_at(Path(life.prod_root))
+
+
+def priority_waiter_at(prod_root: Path) -> dict | None:
+    p = _priority_path(prod_root)
     try:
         txt, age = p.read_text(), time.time() - p.stat().st_mtime
     except OSError:

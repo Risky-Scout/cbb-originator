@@ -108,7 +108,9 @@ def verify_game_record(record: dict, stored: list[dict]) -> dict:
             == record.get("content_hash"),
             "pmf_hash_ok": all(e.get("pmf_sha256") == record.get("pmf_sha256") for e in stored),
             "replay_matches_stored": match,
-            "PASS": bool(rows) and bool(match) and all(match.values())
+            # a game frozen with no quoted offer (model-only at its cutoff) and no stored evaluation is consistent;
+            # zero offers with a stored evaluation, or offers whose replay differs, still fail
+            "PASS": ((bool(rows) and bool(match) and all(match.values())) or (not rows and not stored))
             and not [k for k in GAME_HEADER if not record.get(k)] and not missing_fields(rows, GAME_REQUIRED)
             and all(e.get("pmf_sha256") == record.get("pmf_sha256") for e in stored)
             and GE._hash({k: v for k, v in record.items() if k != "content_hash"}) == record.get("content_hash")}

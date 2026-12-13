@@ -918,6 +918,8 @@ def step_settle(ctx: Ctx, p: dict, st: dict, tick: dict, tdir: Path) -> None:
     now = ctx.now()
     chain, prev = [], LG.GENESIS
     side_rows, act_rows, summ = [], [], []
+    from cbb_platform.prod import quote_refresh as QR             # lazy: quote_refresh imports this module
+    refresh = QR.receipts_for_games(ctx.ops_root, [g for g, _ in p["settle"]])   # one pass over every receipt file
     for gid, kind in p["settle"]:
         src = ctx.ops("ticks", reg[gid]["tick_id"])
         act = _actuals(st, gid) if kind == "FINAL" else pd.DataFrame(columns=["player_id"])
@@ -966,8 +968,7 @@ def step_settle(ctx: Ctx, p: dict, st: dict, tick: dict, tdir: Path) -> None:
             n_pred += 1
         qs = pd.read_parquet(src / "quote_sides.parquet") if (src / "quote_sides.parquet").exists() else pd.DataFrame()
         qs = qs[qs["game_id"] == gid] if len(qs) else qs
-        from cbb_platform.prod import quote_refresh as QR         # lazy: quote_refresh imports this module
-        qr = QR.receipts_for_game(ctx.ops_root, gid)             # tiered-refresh repricings of this game's PMFs
+        qr = refresh[gid]                                        # tiered-refresh repricings of this game's PMFs
         n_refresh = int(len(qr))
         if n_refresh:
             qs = pd.concat([x for x in (qs, qr) if len(x)], ignore_index=True)
@@ -1003,6 +1004,26 @@ def step_settle(ctx: Ctx, p: dict, st: dict, tick: dict, tdir: Path) -> None:
     OS.append_jsonl(ctx.ops("registry", "settlements.jsonl"), summ)
     tick["settlement"] = {"games": len(summ), "quoted_predictions": len(chain), "quote_sides": len(side_rows),
                           "players": len(act_rows), "kinds": pd.Series([s["kind"] for s in summ]).value_counts().to_dict() if summ else {}}
+
+
+def availability_waiting(ctx: Ctx) -> dict | None:
+    """The availability refresh waiting for the CBB writer lock (fresh marker, live process), else None. Read-only."""
+    from cbb_platform.prod import lifecycle as LC                 # lazy: lifecycle imports this module
+    return LC.priority_waiter_at(Path(ctx.prod_root))
+
+
+def settle_or_defer(ctx: Ctx, p: dict, st: dict, tick: dict, tdir: Path) -> bool:
+    """Settle now (True), or defer (False) while a time-sensitive availability refresh waits for the writer lock.
+    Settlement is not urgent and plan() recomputes it from the unsettled registry every tick, so a deferred game is
+    settled exactly once by a later tick (the wrapper lets ticks run again once the refresh has finished)."""
+    waiter = availability_waiting(ctx)
+    if waiter:
+        tick["settlement_deferred"] = {"games": len(p["settle"]), "refresh_id": waiter.get("refresh_id"),
+                                       "window": waiter.get("window")}
+        return False
+    tdir.mkdir(parents=True, exist_ok=True)
+    step_settle(ctx, p, st, tick, tdir)
+    return True
 
 
 # ============================================================================ the tick
@@ -1109,9 +1130,7 @@ def _tick(ctx: Ctx) -> dict:
             step_missed(ctx, p, t)
             work = True
         # ------------------------------------------------------------ 4. settlement
-        if p["settle"]:
-            tdir.mkdir(parents=True, exist_ok=True)
-            step_settle(ctx, p, st, t, tdir)
+        if p["settle"] and settle_or_defer(ctx, p, st, t, tdir):
             work = True
     # ---------------------------------------------------------------- 5. monitoring reports (only when inputs changed)
     if work and tdir.exists() and any(tdir.iterdir()):
