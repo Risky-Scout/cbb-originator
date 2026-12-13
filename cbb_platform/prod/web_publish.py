@@ -36,10 +36,13 @@ from pathlib import Path
 
 import pandas as pd
 
-from cbb_platform.prod import config as PC, public_contract as PUB, public_pages as PG
+from cbb_platform.prod import config as PC, offer_select as OSEL, public_contract as PUB, public_pages as PG
 
 TZ = "America/New_York"
 FLAG = "WIZARDOFODDS_PUBLICATION"
+MODE_ENV = "CBB_PUBLICATION_MODE"       # PROJECTION_ONLY (default) | FULL (needs confirmed sportsbook redistribution)
+V1_WITHHELD = {"available": False, "mode": PG.PROJECTION_ONLY,
+               "reason": "sportsbook prices are not published; see games.html and props.html for model projections"}
 WEB_ROOT = Path("/var/www/sportsodds/tools/odds-scanner/predictions/cbb")
 EXPORT_ROOT = Path(os.environ.get("CBB_EXPORT_ROOT") or (PC.PROD_ROOT / "exports"))
 RECEIPTS = "publish_receipts.jsonl"                      # in the CBB ops tree, never in the website directory
@@ -60,6 +63,23 @@ class PublishRefused(RuntimeError):
 
 def enabled() -> bool:
     return os.environ.get(FLAG, "disabled") == "enabled"
+
+
+def publication_mode() -> str:
+    """PROJECTION_ONLY unless FULL is requested AND the sportsbook registry records confirmed public redistribution of
+    sportsbook prices and names (otherwise FULL is refused: nothing is published)."""
+    m = (os.environ.get(MODE_ENV) or PG.PROJECTION_ONLY).strip().upper()
+    if m == PG.PROJECTION_ONLY:
+        return m
+    if m != PG.FULL:
+        raise PublishRefused(f"UNKNOWN_PUBLICATION_MODE {m}")
+    if not redistribution_confirmed():
+        raise PublishRefused("FULL_MODE_REDISTRIBUTION_NOT_CONFIRMED")
+    return m
+
+
+def redistribution_confirmed() -> bool:
+    return (OSEL.registry().get("disclosures") or {}).get("redistribution_status") == "CONFIRMED"
 
 
 def _utc(t) -> pd.Timestamp:
@@ -165,6 +185,16 @@ def build_files(pay: dict, now) -> tuple[dict, dict]:
         PG.validate(pub2)
     except (ValueError, KeyError, TypeError) as e:
         raise PublishRefused(f"PAGES_PUBLISHED_ROW_NOT_IN_QA_SET {str(e)[:200]}") from e
+    if publication_mode() == PG.PROJECTION_ONLY:
+        po = PG.projection_only(pub2)
+        try:
+            PG.validate(po)
+        except (ValueError, KeyError, TypeError) as e:
+            raise PublishRefused(f"PROJECTION_ONLY_INVALID {str(e)[:200]}") from e
+        files = {"cbb_public_v1.json": json.dumps(V1_WITHHELD, sort_keys=True), "index.html": PG.render_index(po),
+                 **PG.files(po)}
+        return _sized(files), {"pages_v2": {"published": PG.open_games(po), "removed_past_cutoff": 0,
+                                            "mode": PG.PROJECTION_ONLY}}
     pub = pregame(pay, now)
     for t, rows in pub["tabs"].items():
         src = [json.dumps(r, sort_keys=True, default=str) for r in pay["tabs"][t]]
@@ -173,14 +203,19 @@ def build_files(pay: dict, now) -> tuple[dict, dict]:
     PUB.validate(pub)
     files = {"cbb_public_v1.json": json.dumps(pub, sort_keys=True, default=str), "index.html": PUB.render_html(pub),
              **PG.files(pub2)}
-    assert tuple(sorted(files)) == tuple(sorted(FILES))
-    for name, text in files.items():
-        if len(text.encode()) > MAX_FILE_BYTES:
-            raise PublishRefused(f"FILE_TOO_LARGE {name}")
+    _sized(files)
     counts = {t: {"published": len(pub["tabs"][t]), "removed_past_cutoff": len(pay["tabs"][t]) - len(pub["tabs"][t])}
               for t in pay["tabs"]}
     counts["pages_v2"] = {"published": PG.open_rows(pub2), "removed_past_cutoff": PG.open_rows(src2) - PG.open_rows(pub2)}
     return files, counts
+
+
+def _sized(files: dict) -> dict:
+    assert tuple(sorted(files)) == tuple(sorted(FILES))
+    for name, text in files.items():
+        if len(text.encode()) > MAX_FILE_BYTES:
+            raise PublishRefused(f"FILE_TOO_LARGE {name}")
+    return files
 
 
 def _swap(web_root: Path, name: str, target: str) -> None:
@@ -272,9 +307,13 @@ def _live_is_overdue(web_root: Path, now) -> bool:
         return False
     try:
         pay = json.loads((web_root / "releases" / cur / "cbb_public_v1.json").read_text())
-    except (OSError, ValueError):
+        if "tabs" not in pay:                                   # projection-only version: its pages payload decides
+            pay = json.loads((web_root / "releases" / cur / PG.DATA_FILE).read_text())
+            has_pregame = any(g.get("cutoff_utc") and _utc(now) < _utc(g["cutoff_utc"]) for g in pay["games"])
+        else:
+            has_pregame = any(pregame(pay, now)["tabs"].values())
+    except (OSError, ValueError, KeyError, TypeError):
         return True
-    has_pregame = any(pregame(pay, now)["tabs"].values())
     return has_pregame and (_utc(now) - _utc(pay["generated_at"])).total_seconds() > WITHDRAW_SEC
 
 

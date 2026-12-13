@@ -116,7 +116,9 @@ def test_game_page_fields_market_best_and_featured_kept_separate():
     assert (g["p_home_win"], g["fair_ml_home"], g["fair_ml_away"]) == (0.64, -178, 178)
     sp, tot, ml = g["markets"]
     # spread: market best DraftKings -105; featured = Bovada (affiliate) at the IDENTICAL bet HOME -3.5, its own EV
-    assert sp["market_best"] == {"book": "DraftKings", "odds": -105} and sp["featured_status"] == OS.AFFILIATE
+    assert {k: sp["market_best"][k] for k in ("book", "odds")} == {"book": "DraftKings", "odds": -105}
+    assert sp["featured_status"] == OS.AFFILIATE
+    assert pd.Timestamp(sp["market_best"]["exp"], unit="s", tz="UTC") <= pd.Timestamp(g["cutoff_utc"])   # by cutoff
     f = sp["featured"]
     assert (f["book"], f["line"], f["odds"], f["affiliate"]) == ("Bovada", -3.5, -115, True)
     assert f["ev"] == round(OS.ev(0.52, 0.48, _dec(-115)), 4) != sp["ev"] and sp["featured_is_market_best"] is False
@@ -132,7 +134,8 @@ def test_props_quoted_rows_featured_and_compact_model_only_table():
     pr = p["props"]
     assert qa["PAGES_ROW_QA"] == "PASS" and len(pr["quoted"]) == 6
     m = pr["quoted"][0]["market"]
-    assert m["market_best"] == {"book": "Fliff", "odds": 105} and m["featured"]["book"] == "BetOnline"
+    assert {k: m["market_best"][k] for k in ("book", "odds")} == {"book": "Fliff", "odds": 105}
+    assert m["featured"]["book"] == "BetOnline"
     assert m["featured"]["ev"] == round(OS.ev(0.53, 0.47, _dec(-110)), 4) and m["featured_is_market_best"] is False
     assert pr["model_only"]["stats"] == ["REB", "AST", "FG3M"] and len(pr["model_only"]["rows"]) == 6
     assert pr["model_only"]["rows"][0][3] == [10.0, 10.0, 10.0]                                # one row per player

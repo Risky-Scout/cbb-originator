@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 import os
 from pathlib import Path
 
@@ -45,7 +46,8 @@ def _pages(generated_at, day, tips):
                 "link_status": "REDIRECT_UNVERIFIED"} if open_ else None
         m = {"market": "Spread", "bet": "H -2.5", "side": "HOME", "line": -2.5, "model_line": -2.2, "model_side": None,
              "model_probability": 0.52, "push_probability": 0.0, "devigged_probability": 0.5, "edge": 0.02, "ev": 0.01,
-             "market_best": {"book": "DraftKings", "odds": -105}, "books_quoted": 2, "featured": feat,
+             "market_best": {"book": "DraftKings", "odds": -105,
+                             "exp": int((cut or gen).timestamp())}, "books_quoted": 2, "featured": feat,
              "featured_status": "AFFILIATE" if feat else "NONE", "featured_is_market_best": False if feat else None}
         games.append({"matchup": f"A{i} @ H{i}", "away": f"A{i}", "home": f"H{i}", "tip_et": tip,
                       "cutoff_utc": None if cut is None else cut.isoformat(), "status": PG.OPEN, "proj_away": 70.1,
@@ -86,6 +88,8 @@ def _stage(tmp_path, generated_at=NOW - pd.Timedelta(minutes=5), qa="PASS", day=
 @pytest.fixture()
 def web(tmp_path, monkeypatch):
     monkeypatch.setenv(WP.FLAG, "enabled")
+    monkeypatch.setenv(WP.MODE_ENV, "FULL")                         # the full (priced) set: redistribution confirmed
+    monkeypatch.setattr(WP, "redistribution_confirmed", lambda: True)
     w = tmp_path / "www" / "cbb"
     w.mkdir(parents=True)
     os.chmod(w, 0o755)
@@ -226,3 +230,43 @@ def test_rollback_restores_a_complete_consistent_set(tmp_path, web):
 
 def test_page_constants_match_the_publisher():
     assert PG.PAGE_STALE_SEC == WP.STALE_SOURCE_SEC and PG.PAGE_EXPIRE_SEC == WP.WITHDRAW_SEC
+
+
+# ============================================================================ projection-only publication (12-13)
+def test_full_mode_is_refused_until_redistribution_is_confirmed(tmp_path, web, monkeypatch):
+    monkeypatch.setattr(WP, "redistribution_confirmed", lambda: False)
+    rec = _pub(_stage(tmp_path), web)
+    assert rec["status"] == "REFUSED" and rec["reason"] == "FULL_MODE_REDISTRIBUTION_NOT_CONFIRMED"
+    assert not (web / "current").exists()
+    monkeypatch.setenv(WP.MODE_ENV, "SOMETHING")
+    assert _pub(_stage(tmp_path), web)["reason"].startswith("UNKNOWN_PUBLICATION_MODE")
+
+
+def test_projection_only_is_the_default_and_carries_no_sportsbook_data(tmp_path, web, monkeypatch):
+    monkeypatch.delenv(WP.MODE_ENV)
+    monkeypatch.setattr(WP, "redistribution_confirmed", lambda: False)
+    rec = _pub(_stage(tmp_path), web)
+    assert rec["status"] == "PUBLISHED", rec
+    assert rec["rows"]["pages_v2"]["mode"] == "PROJECTION_ONLY"
+    live = web / "current"
+    assert sorted(p.name for p in live.iterdir()) == sorted(WP.FILES)
+    assert json.loads((live / "cbb_public_v1.json").read_text())["available"] is False
+    p2 = json.loads((live / PG.DATA_FILE).read_text())
+    assert p2["mode"] == "PROJECTION_ONLY" and all(g["markets"] == [] for g in p2["games"])
+    assert all(q["market"] is None for q in p2["props"]["quoted"]) and not any(p2["disclosures"].values())
+    for f in WP.FILES:                                # no book name, price or affiliate wording in data or markup
+        t = re.sub(r"<script>.*?</script>", "", (live / f).read_text(), flags=re.S)   # page code itself is inert
+        for word in ("DraftKings", "Bovada", "-105", "-115", "Affiliate", "affiliate", "EV at this price"):
+            assert word not in t, (f, word)
+    games = (live / PG.GAMES_FILE).read_text()
+    assert "CBB Game Projections" in games and "70.1" in games       # projections are published
+    assert "games.html" in (live / "index.html").read_text()
+    assert (web / "games.html").resolve() == (live / PG.GAMES_FILE).resolve()
+
+
+def test_projection_only_version_is_withdrawn_when_overdue(tmp_path, web, monkeypatch):
+    monkeypatch.delenv(WP.MODE_ENV)
+    assert _pub(_stage(tmp_path), web)["status"] == "PUBLISHED"
+    late = NOW + pd.Timedelta(hours=2, minutes=56)               # live version > 3 h old; a 19:00 ET game still pregame
+    rec = WP.publish(late, export_root=_stage(tmp_path), web_root=web)
+    assert rec["status"] == "REFUSED" and rec["withdrawal"]["status"] == "WITHDRAWN"

@@ -39,6 +39,9 @@ PROP_MAX_QUOTE_AGE_SEC = CN.CONFIDENCE_MAX_AGE_SECONDS      # existing "stale qu
 PAGE_STALE_SEC = 30 * 60                                     # = web_publish.STALE_SOURCE_SEC (stale banner)
 PAGE_EXPIRE_SEC = 3 * 3600                                   # = web_publish.WITHDRAW_SEC (page hides every price)
 OPEN, CLOSED = "OPEN", "CLOSED"
+FULL, PROJECTION_ONLY = "FULL", "PROJECTION_ONLY"
+PROJECTION_DISCLAIMER = ("Model projections for information only. No sportsbook prices are shown; nothing here is a "
+                         "wagering recommendation.")
 VALID_MARKET = "VALID_MARKET"
 
 
@@ -81,6 +84,14 @@ def _et_to_utc(s):
         return None
     t = t.tz_localize(TZ) if t.tzinfo is None else t
     return t.tz_convert("UTC").isoformat()
+
+
+def _mb_exp(quote_ts, cutoff, max_age_sec, at) -> int:
+    """Until when (UTC epoch seconds) the market-best price may be shown as current: min(cutoff, quote time + the
+    existing max quote age). An unknown quote time fails closed (min(cutoff, generation)); an unknown cutoff too."""
+    q, c, g = OS._utc(quote_ts), OS._utc(cutoff), OS._utc(at)
+    t = min(c, g) if q is None and c is not None else g if c is None else min(c, q + pd.Timedelta(seconds=float(max_age_sec)))
+    return int(t.timestamp() // 1)
 
 
 def _feat(sel: dict) -> dict | None:
@@ -137,7 +148,9 @@ def games(line_rows: list[list], line_cols: tuple, goffers: dict, at, reg: dict)
             "model_probability": _r(r.get("MODEL%"), 4), "push_probability": _r(r.get("PUSH%"), 4),
             "devigged_probability": _r(r.get("MARKET%"), 4), "edge": _r(r.get("PROBABILITY_EDGE"), 4),
             "ev": _r(r.get("EV_NET"), 4),
-            "market_best": {"book": OS.book(reg, r["BOOK"])["name"], "odds": _int(r["ODDS"])},
+            "market_best": {"book": OS.book(reg, r["BOOK"])["name"], "odds": _int(r["ODDS"]),
+                            "exp": _mb_exp(r.get("CAPTURE_UTC"), meta.get("cutoff_utc"),
+                                           GQ.max_offer_age(mt).total_seconds(), at)},
             "books_quoted": _int(r.get("BOOKS_QUOTED")),
             "featured": _feat(sel), "featured_status": sel["status"],
             "featured_is_market_best": sel["featured_is_market_best"]})
@@ -188,7 +201,9 @@ def props(board_rows: list[list], board_cols: tuple, boffers: dict, at, reg: dic
                            "devigged_probability": _r(r.get("Fair Market Probability"), 4),
                            "edge": _r(r.get("Probability Edge"), 4), "ev": _r(r.get("Preferred EV"), 4),
                            "market_best": {"book": OS.book(reg, r["Best Book"])["name"],
-                                           "odds": _int(r.get("Best American Odds"))},
+                                           "odds": _int(r.get("Best American Odds")),
+                                           "exp": _mb_exp(r.get("Quote Timestamp"), pgames[gi][2],
+                                                          PROP_MAX_QUOTE_AGE_SEC, at)},
                            "books_at_line": _int(r.get("Books At Line")),
                            "featured": _feat(sel), "featured_status": sel["status"],
                            "featured_is_market_best": sel["featured_is_market_best"]}})
@@ -240,7 +255,16 @@ def validate(p: dict) -> None:
     if "validated wager" in txt or "actionable" in txt:
         raise PagesQAError("validated-wager wording in public rows")
     gen = OS._utc(p["generated_at"])
+    mode = p.get("mode", FULL)
+    if mode not in (FULL, PROJECTION_ONLY):
+        raise PagesQAError(f"unknown mode {mode}")
+    if mode == PROJECTION_ONLY and (any(_offers_of(p)) or any((p.get("disclosures") or {}).values())):
+        raise PagesQAError("projection-only payload carries a sportsbook price, book or affiliate disclosure")
     for cutoff, m in _offers_of(p):
+        e, c = m["market_best"].get("exp"), OS._utc(cutoff)
+        vu = pd.Timestamp(e, unit="s", tz="UTC") if isinstance(e, int) else None
+        if vu is None or vu > (c if c is not None else gen):        # unknown cutoff: only an already-expired price
+            raise PagesQAError("market-best price valid past its cutoff (or without an expiry)")
         f = m["featured"]
         if f is None:
             if m["featured_status"] != OS.NONE:
@@ -331,6 +355,20 @@ def pregame(p: dict, now) -> dict:
     return {**p, "games": gs, "props": {**p["props"], "quoted": qs}}
 
 
+def projection_only(p: dict) -> dict:
+    """The payload with every sportsbook element removed (prices, book names, market comparison, featured offers,
+    links, affiliate disclosures): games keep matchup, tip, status and model projections / win probabilities; every
+    player row keeps its projection. Used while public redistribution of sportsbook data is not confirmed."""
+    return {**p, "mode": PROJECTION_ONLY, "disclaimer": PROJECTION_DISCLAIMER,
+            "disclosures": {},
+            "games": [{**g, "markets": []} for g in p["games"]],
+            "props": {**p["props"], "quoted": [{**q, "market": None} for q in p["props"]["quoted"]]}}
+
+
+def open_games(p: dict) -> int:
+    return sum(g["status"] == OPEN for g in p["games"])
+
+
 def open_rows(p: dict) -> int:
     return sum(len(g["markets"]) for g in p["games"]) + sum(q["market"] is not None for q in p["props"]["quoted"])
 
@@ -360,7 +398,7 @@ _CSS = (
     "background:var(--chip);color:var(--warn);font-weight:600}.banner[hidden]{display:none}"
     ".bar{display:flex;flex-wrap:wrap;gap:8px;padding:8px 16px}.bar input,.bar select,.bar label{font:inherit;"
     "padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}"
-    ".bar input[type=search]{flex:1 1 180px}.bar label{display:flex;gap:6px;align-items:center}"
+    ".bar input,.bar select{max-width:100%;min-width:0}.bar input[type=search]{flex:1 1 180px}.bar label{display:flex;gap:6px;align-items:center}"
     "main{padding:4px 16px 16px}table{width:100%;border-collapse:collapse}th,td{padding:6px 8px;text-align:left;"
     "border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;color:var(--mut);font-weight:600;"
     "white-space:nowrap}td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}"
@@ -395,9 +433,13 @@ function banner(){const b=document.getElementById('stale');const a=pageAge();
  if(a>D.page_expire_sec){b.hidden=false;b.textContent='Prices are out of date and have been hidden. Model projections are shown for reference only.';}
  else if(a>D.page_stale_sec){b.hidden=false;b.textContent='Prices last updated '+new Date(gen).toLocaleTimeString()+'; they may have changed.';}
  else b.hidden=true;}
+const PO=D.mode==='PROJECTION_ONLY';
+function shut(cut){return !cut||NOW()>=Date.parse(cut);}
+function mopen(m,cut){return !shut(cut)&&pageAge()<=D.page_expire_sec&&NOW()<m.market_best.exp*1000;}
+function gone(cut){return '<span class="mut small">'+(shut(cut)?'Betting closed':'Price expired')+'</span>';}
 function live(f){return f&&pageAge()<=D.page_expire_sec&&NOW()<Date.parse(f.valid_until);}
 function featured(m){const f=m.featured;
- if(!f)return '<span class="mut small">No sportsbook offers this exact bet</span>';
+ if(!f)return '<span class="mut small">No current offer for this exact bet</span>';
  const ok=live(f);const tag=f.affiliate?'<span class="chip aff">Affiliate</span>':'<span class="chip">Non-affiliate</span>';
  const price=esc(f.book)+' '+esc(am(f.odds));
  const btn=(ok&&f.link)?'<a class="odds" rel="sponsored nofollow noopener" target="_blank" href="'+esc(f.link)+'">'+price+'</a>'
@@ -411,24 +453,29 @@ document.getElementById('upd').textContent=new Date(gen).toLocaleString();
 
 _JS_GAMES = r"""
 const sel={q:document.getElementById('q'),mk:document.getElementById('mk'),pos:document.getElementById('pos'),so:document.getElementById('so')};
-function render(){banner();const q=sel.q.value.toLowerCase(),mk=sel.mk.value,pos=sel.pos.checked;
- let gs=D.games.filter(g=>!q||(g.away+' '+g.home).toLowerCase().includes(q));
- if(sel.so.value==='ev')gs=[...gs].sort((a,b)=>Math.max(-9,...b.markets.map(m=>m.ev??-9))-Math.max(-9,...a.markets.map(m=>m.ev??-9)));
- const out=gs.map(g=>{const ms=g.markets.filter(m=>(!mk||m.market===mk)&&(!pos||m.ev>0));
-  const head='<div class="game"><h2>'+esc(g.matchup)+'</h2><div class="mut small">Tip '+esc(g.tip_et)+' ET'+(g.status==='CLOSED'?' · betting closed':'')+'</div>'
+function render(){banner();const q=sel.q.value.toLowerCase(),mk=PO?'':sel.mk.value,pos=!PO&&sel.pos.checked;
+ const ev=(m,g)=>mopen(m,g.cutoff_utc)?(m.ev??-9):-9;
+ const shutG=g=>g.status==='CLOSED'||shut(g.cutoff_utc);
+ let gs=D.games.filter(g=>!q||(g.away+' '+g.home).toLowerCase().includes(q))
+  .sort((a,b)=>(shutG(a)-shutG(b))||String(a.tip_et).localeCompare(String(b.tip_et))||a.matchup.localeCompare(b.matchup));
+ if(!PO&&sel.so.value==='ev')gs=[...gs].sort((a,b)=>Math.max(-9,...b.markets.map(m=>ev(m,b)))-Math.max(-9,...a.markets.map(m=>ev(m,a))));
+ const out=gs.map(g=>{const ms=g.markets.filter(m=>(!mk||m.market===mk)&&(!pos||ev(m,g)>0));
+  const closed=g.status==='CLOSED'||shut(g.cutoff_utc);
+  const head='<div class="game"><h2>'+esc(g.matchup)+'</h2><div class="mut small">Tip '+esc(g.tip_et)+' ET'+(closed?' · betting closed':'')+'</div>'
   +'<div class="kpis"><span>Projected <b>'+esc(g.away)+' '+esc(g.proj_away)+' – '+esc(g.home)+' '+esc(g.proj_home)+'</b></span>'
   +'<span>Model spread <b>'+esc(g.home)+' '+esc(ln(g.model_spread_home))+'</b></span><span>Model total <b>'+esc(g.model_total)+'</b></span>'
   +'<span>Win % <b>'+esc(g.home)+' '+pct(g.p_home_win)+' ('+am(g.fair_ml_home)+')</b> · <b>'+esc(g.away)+' '+pct(g.p_away_win)+' ('+am(g.fair_ml_away)+')</b></span></div>';
-  if(!ms.length)return head+'<div class="mut small">'+(g.markets.length?'No markets match the filters.':'No current sportsbook market.')+'</div></div>';
+  if(PO)return head+'</div>';
+  if(!ms.length)return head+'<div class="mut small">'+(g.markets.length?'No markets match the filters.':(closed?'Betting closed.':'No current sportsbook market.'))+'</div></div>';
   return head+'<table><thead><tr><th>Market</th><th>Bet</th><th>Model line</th><th>Model %</th><th>Push %</th><th>No-vig market %</th><th>Edge</th><th>EV (best)</th><th>Market best</th><th>Featured sportsbook</th></tr></thead><tbody>'
-  +ms.map(m=>'<tr><td data-l="Market">'+esc(m.market)+'</td><td data-l="Bet"><b>'+esc(m.bet)+'</b>'+(m.model_side?' <span class="chip aff">Model side</span>':'')+'</td>'
+  +ms.map(m=>{const o=mopen(m,g.cutoff_utc);return '<tr><td data-l="Market">'+esc(m.market)+'</td><td data-l="Bet"><b>'+esc(m.bet)+'</b>'+(o&&m.model_side?' <span class="chip aff">Model side</span>':'')+'</td>'
    +'<td class="n" data-l="Model line">'+esc(m.market==='Moneyline'?am(m.model_line):m.model_line??'—')+'</td><td class="n" data-l="Model %">'+pct(m.model_probability)+'</td>'
-   +'<td class="n" data-l="Push %">'+pct(m.push_probability)+'</td><td class="n" data-l="No-vig market %">'+pct(m.devigged_probability)+'</td>'
-   +'<td class="n" data-l="Edge">'+sgn(m.edge)+'</td><td class="n" data-l="EV (best)"><span class="'+(m.ev>0?'pos':'')+'">'+sgn(m.ev)+'</span></td>'
-   +'<td class="n" data-l="Market best">'+esc(m.market_best.book)+' '+esc(am(m.market_best.odds))+'</td><td data-l="Featured sportsbook">'+featured(m)+'</td></tr>').join('')
+   +'<td class="n" data-l="Push %">'+pct(m.push_probability)+'</td><td class="n" data-l="No-vig market %">'+(o?pct(m.devigged_probability):'—')+'</td>'
+   +'<td class="n" data-l="Edge">'+(o?sgn(m.edge):'—')+'</td><td class="n" data-l="EV (best)">'+(o?'<span class="'+(m.ev>0?'pos':'')+'">'+sgn(m.ev)+'</span>':'—')+'</td>'
+   +'<td class="n" data-l="Market best">'+(o?esc(m.market_best.book)+' '+esc(am(m.market_best.odds)):gone(g.cutoff_utc))+'</td><td data-l="Featured sportsbook">'+(o?featured(m):gone(g.cutoff_utc))+'</td></tr>';}).join('')
   +'</tbody></table></div>';});
  document.getElementById('list').innerHTML=out.join('')||'<p class="mut">No games match the filters.</p>';fit();}
-for(const k in sel)sel[k].addEventListener('input',render);render();setInterval(render,60000);
+for(const k in sel)if(sel[k])sel[k].addEventListener('input',render);render();setInterval(render,60000);
 """
 
 _JS_PROPS = r"""
@@ -439,26 +486,29 @@ G.forEach((g,i)=>sel.g.insertAdjacentHTML('beforeend','<option value="'+i+'">'+e
 function rows(){const gi=sel.g.value,q=sel.q.value.toLowerCase(),st=sel.st.value;
  const keep=(g,p,t,s)=>(gi===''||+gi===g)&&(!st||st===s)&&(!q||(p+' '+t).toLowerCase().includes(q));
  let r=P.quoted.filter(x=>keep(x.g,x.player,x.team,x.stat));
- if(sel.mo.checked||q)P.model_only.rows.forEach(([g,p,t,v])=>v.forEach((pr,j)=>{const s=P.model_only.stats[j];
+ if(PO||sel.mo.checked||q)P.model_only.rows.forEach(([g,p,t,v])=>v.forEach((pr,j)=>{const s=P.model_only.stats[j];
   if(pr!=null&&keep(g,p,t,s))r.push({g,player:p,team:t,stat:s,projection:pr,market:null});}));
- const k=sel.so.value,mv=(x,f)=>x.market&&x.market[f]!=null?x.market[f]:-9;
- const byTip=(a,b)=>(G[a.g][1]||'').localeCompare(G[b.g][1]||'')||a.g-b.g||a.player.localeCompare(b.player)||a.stat.localeCompare(b.stat);
+ const k=PO?'tip':sel.so.value,mv=(x,f)=>x.market&&x.market[f]!=null&&(f==='model_probability'||mopen(x.market,G[x.g][2]))?x.market[f]:-9;
+ const byTip=(a,b)=>(shut(G[a.g][2])-shut(G[b.g][2]))||(G[a.g][1]||'').localeCompare(G[b.g][1]||'')||a.g-b.g||a.player.localeCompare(b.player)||a.stat.localeCompare(b.stat);
  return r.sort(k==='tip'?byTip:(a,b)=>mv(b,k)-mv(a,k)||byTip(a,b));}
 function render(){banner();const r=rows();const sh=r.slice(0,lim);
  document.getElementById('cnt').textContent=r.length+' rows';
- document.getElementById('list').innerHTML=sh.length?'<table><thead><tr><th>Player</th><th>Stat</th><th>Projection</th><th>Line</th><th>Model %</th><th>Push %</th><th>Fair odds</th><th>No-vig market %</th><th>Edge</th><th>EV (best)</th><th>Market best</th><th>Featured sportsbook</th></tr></thead><tbody>'
+ const hd=PO?'<table><thead><tr><th>Player</th><th>Stat</th><th>Projection</th><th>Game</th></tr></thead><tbody>':null;
+ document.getElementById('list').innerHTML=sh.length&&PO?hd+sh.map(x=>{const g=G[x.g];return '<tr><td data-l="Player"><b>'+esc(x.player)+'</b> <span class="mut small">'+esc(x.team)+'</span></td><td data-l="Stat">'+esc(x.stat)+'</td><td class="n" data-l="Projection">'+esc(x.projection)+'</td><td class="mut small" data-l="Game">'+esc(g[0])+' · '+esc(g[1])+' ET'+(shut(g[2])?' · closed':'')+'</td></tr>';}).join('')+'</tbody></table>'
+ :sh.length?'<table><thead><tr><th>Player</th><th>Stat</th><th>Projection</th><th>Line</th><th>Model %</th><th>Push %</th><th>Fair odds</th><th>No-vig market %</th><th>Edge</th><th>EV (best)</th><th>Market best</th><th>Featured sportsbook</th></tr></thead><tbody>'
  +sh.map(x=>{const m=x.market,g=G[x.g];const who='<b>'+esc(x.player)+'</b> <span class="mut small">'+esc(x.team)+' · '+esc(g[0])+' · '+esc(g[1])+'</span>';
-  if(!m)return '<tr><td data-l="Player">'+who+'</td><td data-l="Stat">'+esc(x.stat)+'</td><td class="n" data-l="Projection">'+esc(x.projection)+'</td><td colspan="9" class="mut small" data-l="Market">Model only · no sportsbook line</td></tr>';
+  if(!m)return '<tr><td data-l="Player">'+who+'</td><td data-l="Stat">'+esc(x.stat)+'</td><td class="n" data-l="Projection">'+esc(x.projection)+'</td><td colspan="9" class="mut small" data-l="Market">'+(shut(g[2])?'Betting closed':'Model only · no sportsbook line')+'</td></tr>';
+  const o=mopen(m,g[2]);
   return '<tr><td data-l="Player">'+who+'</td><td data-l="Stat">'+esc(x.stat)+'</td><td class="n" data-l="Projection">'+esc(x.projection)+'</td>'
-  +'<td class="n" data-l="Line"><b>'+esc(m.side==='OVER'?'Over':'Under')+' '+esc(m.line)+'</b>'+(m.model_side?' <span class="chip aff">Model side</span>':'')+'</td>'
+  +'<td class="n" data-l="Line"><b>'+esc(m.side==='OVER'?'Over':'Under')+' '+esc(m.line)+'</b>'+(o&&m.model_side?' <span class="chip aff">Model side</span>':'')+'</td>'
   +'<td class="n" data-l="Model %">'+pct(m.model_probability)+'</td><td class="n" data-l="Push %">'+pct(m.push_probability)+'</td>'
-  +'<td class="n" data-l="Fair odds">'+am(m.model_fair_odds)+'</td><td class="n" data-l="No-vig market %">'+pct(m.devigged_probability)+'</td>'
-  +'<td class="n" data-l="Edge">'+sgn(m.edge)+'</td><td class="n" data-l="EV (best)"><span class="'+(m.ev>0?'pos':'')+'">'+sgn(m.ev)+'</span></td>'
-  +'<td class="n" data-l="Market best">'+esc(m.market_best.book)+' '+esc(am(m.market_best.odds))+'</td><td data-l="Featured sportsbook">'+featured(m)+'</td></tr>';}).join('')+'</tbody></table>'
+  +'<td class="n" data-l="Fair odds">'+am(m.model_fair_odds)+'</td><td class="n" data-l="No-vig market %">'+(o?pct(m.devigged_probability):'—')+'</td>'
+  +'<td class="n" data-l="Edge">'+(o?sgn(m.edge):'—')+'</td><td class="n" data-l="EV (best)">'+(o?'<span class="'+(m.ev>0?'pos':'')+'">'+sgn(m.ev)+'</span>':'—')+'</td>'
+  +'<td class="n" data-l="Market best">'+(o?esc(m.market_best.book)+' '+esc(am(m.market_best.odds)):gone(g[2]))+'</td><td data-l="Featured sportsbook">'+(o?featured(m):gone(g[2]))+'</td></tr>';}).join('')+'</tbody></table>'
   :'<p class="mut">No rows match the filters.</p>';
  const b=document.getElementById('more');b.hidden=r.length<=lim;fit();}
 document.getElementById('more').onclick=()=>{lim+=150;render();};
-for(const k in sel)sel[k].addEventListener('input',()=>{lim=150;render();});render();setInterval(render,60000);
+for(const k in sel)if(sel[k])sel[k].addEventListener('input',()=>{lim=150;render();});render();setInterval(render,60000);
 """
 
 
@@ -471,18 +521,25 @@ def _page(title: str, p: dict, data: dict, bar: str, js: str) -> str:
             f"</head><body><header><h1>{html.escape(title)} · {html.escape(p['slate_date'])}</h1><div class='mut small'>"
             f"Updated <span id='upd'></span>. {html.escape(p['disclaimer'])}</div></header>"
             f"<div id='stale' class='banner' hidden></div><div class='bar'>{bar}</div><main id='list'></main>"
-            f"<footer class='mut small'><p>{html.escape(d['affiliate'])}</p><p>{html.escape(d['jurisdiction'])}</p>"
-            "<p>Model % is the model's probability of the bet winning given no push; EV is per unit staked at the quoted "
-            "price, with a push refunding the stake. The featured sportsbook's EV is computed at its own price.</p>"
-            f"</footer><script type='application/json' id='d'>{blob}</script><script>{_JS_CORE}{js}</script></body></html>")
+            + (f"<footer class='mut small'><p>{html.escape(d['affiliate'])}</p><p>{html.escape(d['jurisdiction'])}</p>"
+               "<p>Model % is the model's probability of the bet winning given no push; EV is per unit staked at the quoted "
+               "price, with a push refunding the stake. The featured sportsbook's EV is computed at its own price. "
+               "Prices are shown only until their quote expires or betting closes.</p></footer>"
+               if p.get("mode", FULL) == FULL else
+               "<footer class='mut small'><p>Projections are the model's expected values; player projections assume the "
+               "player plays.</p></footer>")
+            + f"<script type='application/json' id='d'>{blob}</script><script>{_JS_CORE}{js}</script></body></html>")
 
 
 def _data(p: dict, part: str) -> dict:
     keep = ("slate_date", "generated_at", "page_stale_sec", "page_expire_sec")
-    return {**{k: p[k] for k in keep}, part: p[part]}
+    return {**{k: p[k] for k in keep}, "mode": p.get("mode", FULL), part: p[part]}
 
 
 def render_games(p: dict) -> str:
+    if p.get("mode") == PROJECTION_ONLY:
+        bar = "<input id='q' type='search' placeholder='Search team' aria-label='Search team'>"
+        return _page("CBB Game Projections", p, _data(p, "games"), bar, _JS_GAMES)
     opts = "".join(f"<option>{html.escape(v)}</option>" for v in (PUB.MARKET_LABEL[k] for k in CORE))
     bar = ("<input id='q' type='search' placeholder='Search team' aria-label='Search team'>"
            f"<select id='mk' aria-label='Market'><option value=''>All markets</option>{opts}</select>"
@@ -492,6 +549,13 @@ def render_games(p: dict) -> str:
 
 
 def render_props(p: dict) -> str:
+    if p.get("mode") == PROJECTION_ONLY:
+        bar = ("<select id='g' aria-label='Matchup'><option value=''>All matchups</option></select>"
+               "<input id='q' type='search' placeholder='Search player or team' aria-label='Search player or team'>"
+               "<select id='st' aria-label='Stat'><option value=''>All stats</option></select>"
+               "<span id='cnt' class='mut small' style='align-self:center'></span>")
+        return _page("CBB Player Projections", p, _data(p, "props"), bar, _JS_PROPS) \
+            .replace("</main>", "</main><div style='padding:0 16px'><button id='more' class='more' hidden>Show more</button></div>")
     bar = ("<select id='g' aria-label='Matchup'><option value=''>All matchups</option></select>"
            "<input id='q' type='search' placeholder='Search player or team' aria-label='Search player or team'>"
            "<select id='st' aria-label='Stat'><option value=''>All stats</option></select>"
@@ -501,6 +565,16 @@ def render_props(p: dict) -> str:
            "<span id='cnt' class='mut small' style='align-self:center'></span>")
     return _page("CBB Player Prop Predictions", p, _data(p, "props"), bar, _JS_PROPS) \
         .replace("</main>", "</main><div style='padding:0 16px'><button id='more' class='more' hidden>Show more</button></div>")
+
+
+def render_index(p: dict) -> str:
+    """The landing page of a projection-only publication: links to the two pages, no data of its own."""
+    t = html.escape(p["slate_date"])
+    return ("<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,"
+            f"initial-scale=1'><meta name='robots' content='noindex'><title>CBB Model Projections · {t}</title>"
+            f"<style>{_CSS}</style></head><body><header><h1>CBB Model Projections · {t}</h1><div class='mut small'>"
+            f"{html.escape(p['disclaimer'])}</div></header><main style='padding:8px 16px'><p><a href='games.html'>Game "
+            "projections</a></p><p><a href='props.html'>Player projections</a></p></main></body></html>")
 
 
 def files(p: dict) -> dict:
