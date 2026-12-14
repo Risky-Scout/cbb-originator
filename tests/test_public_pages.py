@@ -297,3 +297,12 @@ def test_end_to_end_real_board_pricing_offers_out_pages_and_qa():
     bc = next(c for c in boffers[("G-1", "P-1", "PTS")] if c["book"] == "bovada" and c["side"] == m["side"])
     assert m["featured"]["ev"] == round(bc["ev_net"], 4) and m["featured"]["devigged_probability"] == round(bc["fair_p"], 4)
     assert len(pp["props"]["model_only"]["rows"]) == 2                              # P-2 and P-9: no quote
+
+
+def test_embed_height_message_matches_the_wizardofodds_host_listener():
+    """The WoO page template resizes an iframe only from origin sportsodds.wizardofodds.com with event.data.frameHeight
+    (the football pages' contract); the CBB pages send frameHeight in the same message as the cbb-embed-height type."""
+    p = PG.payload([], GXP.LINE_COLS, {}, [], MXP.BOARD_COLS, {}, pd.Timestamp("2026-12-09T15:00Z"), "2026-12-09")
+    for page in PG.files(p).values():
+        if page.lstrip().startswith("<!doctype"):
+            assert "frameHeight:h" in page and "type:'cbb-embed-height'" in page
