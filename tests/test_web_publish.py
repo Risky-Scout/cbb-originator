@@ -270,3 +270,17 @@ def test_projection_only_version_is_withdrawn_when_overdue(tmp_path, web, monkey
     late = NOW + pd.Timedelta(hours=2, minutes=56)               # live version > 3 h old; a 19:00 ET game still pregame
     rec = WP.publish(late, export_root=_stage(tmp_path), web_root=web)
     assert rec["status"] == "REFUSED" and rec["withdrawal"]["status"] == "WITHDRAWN"
+
+
+def test_registry_records_owner_confirmation_and_full_mode_needs_explicit_request(monkeypatch):
+    """2026-12-15: the owner confirmed public display of Odds API prices/names and CBBD names/schedules. The registry
+    records it (not rendered publicly); FULL is still chosen only when the publisher env asks for it, and links stay off
+    until every redirect is verified."""
+    reg = WP.OSEL.registry()
+    assert WP.redistribution_confirmed() is True
+    assert reg["redistribution_confirmation"]["status"] == "CONFIRMED"
+    assert reg["redirect"]["status"] == "UNVERIFIED" and all(a["link_status"] == "UNVERIFIED" for a in reg["affiliates"])
+    monkeypatch.delenv(WP.MODE_ENV, raising=False)
+    assert WP.publication_mode() == WP.PG.PROJECTION_ONLY
+    monkeypatch.setenv(WP.MODE_ENV, "FULL")
+    assert WP.publication_mode() == WP.PG.FULL
