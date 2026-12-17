@@ -306,3 +306,13 @@ def test_embed_height_message_matches_the_wizardofodds_host_listener():
     for page in PG.files(p).values():
         if page.lstrip().startswith("<!doctype"):
             assert "frameHeight:h" in page and "type:'cbb-embed-height'" in page
+
+
+def test_pages_are_light_only_in_the_football_visual_system():
+    """2026-12-17: the CBB pages use the WizardOfOdds football (Massey) light design in every browser color scheme:
+    no prefers-color-scheme switch, color-scheme light, cream page, white cards, dark-green table headers."""
+    p = PG.payload([], GXP.LINE_COLS, {}, [], MXP.BOARD_COLS, {}, pd.Timestamp("2026-12-09T15:00Z"), "2026-12-09")
+    for page in [*PG.files(p).values(), PG.render_index(p)]:
+        if page.lstrip().startswith("<!doctype"):
+            assert "prefers-color-scheme" not in page and "<meta name='color-scheme' content='light'>" in page
+    assert "color-scheme:light" in PG._CSS and "#faf6ec" in PG._CSS and "#0f4d2a" in PG._CSS and "--card:#fff" in PG._CSS

@@ -65,6 +65,7 @@ def test_mobile_page_has_two_tabs_default_game_lines_and_no_external_requests():
     assert "width=device-width" in h and "Game Lines &amp; Totals" in h or "Game Lines & Totals" in h
     assert "<section id='p' class='grid' hidden>" in h and "<section id='g' class='grid'>" in h
     assert "http://" not in h and "https://" not in h and "<script src" not in h
+    assert "prefers-color-scheme" not in h and "color-scheme:light" in h and "<meta name='color-scheme' content='light'>" in h
 
 
 def test_model_only_prop_rows_are_not_published():

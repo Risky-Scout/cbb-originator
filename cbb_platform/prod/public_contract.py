@@ -181,20 +181,22 @@ def render_html(p: dict) -> str:
     g = "".join(card(r, r["game"], f"{r['market']} · {r['tip_et'] or ''}", gl) for r in p["tabs"][TABS[0]])
     q = "".join(card(r, f"{r['player']} — {r['stat']}", f"{r['team']} vs {r['opponent']} · {r['tip_et'] or ''}", pl)
                 for r in p["tabs"][TABS[1]])
-    css = (":root{--bg:#fff;--fg:#111;--mut:#666;--card:#f5f6f8;--acc:#0b5}"
-           "@media (prefers-color-scheme:dark){:root{--bg:#111;--fg:#eee;--mut:#aaa;--card:#1c1e22;--acc:#3d8}}"
-           "body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,sans-serif}"
-           "header{padding:16px}h1{font-size:20px;margin:0 0 4px}.note{color:var(--mut);font-size:13px}"
-           ".tabs{display:flex;gap:8px;padding:0 16px}.tabs button{flex:1;padding:10px;border:0;border-radius:8px;"
-           "background:var(--card);color:var(--fg);font-weight:600}.tabs button[aria-selected=true]{background:var(--acc);color:#fff}"
+    css = (":root{color-scheme:light;--bg:#faf6ec;--fg:#1f2421;--mut:#5f665f;--card:#fff;--acc:#0f4d2a;--line:#e2dac6}"
+           "body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,'Segoe UI',Roboto,"
+           "Helvetica,Arial,sans-serif}header{margin:12px 16px;padding:10px 14px;background:var(--acc);color:#fff;"
+           "border-radius:8px;border-bottom:3px solid #b8891a}h1{font-size:20px;margin:0 0 4px}.note{color:#d6e6da;font-size:13px}"
+           ".tabs{display:flex;gap:8px;padding:0 16px}.tabs button{flex:1;padding:10px;border:1px solid var(--line);"
+           "border-radius:6px;background:var(--card);color:var(--fg);font-weight:600}.tabs button[aria-selected=true]"
+           "{background:var(--acc);border-color:var(--acc);color:#fff}"
            ".grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;padding:16px}"
-           ".card{background:var(--card);border-radius:12px;padding:12px}.card h3{margin:0;font-size:16px}"
+           ".card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;"
+           "box-shadow:0 1px 2px rgba(31,36,33,.05)}.card h3{margin:0;font-size:16px;color:var(--acc)}"
            ".sub{margin:2px 0 8px;color:var(--mut);font-size:13px}.kv{display:flex;justify-content:space-between;"
-           "padding:3px 0;border-top:1px solid rgba(127,127,127,.15)}.kv span{color:var(--mut)}[hidden]{display:none}")
+           "padding:3px 0;border-top:1px solid #eee8da}.kv span{color:var(--mut)}[hidden]{display:none}")
     js = ("for(const b of document.querySelectorAll('.tabs button'))b.onclick=()=>{for(const x of document.querySelectorAll"
           "('.tabs button'))x.setAttribute('aria-selected',x===b);for(const s of document.querySelectorAll('section'))"
           "s.hidden=s.id!==b.dataset.t};")
-    return ("<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,"
+    return ("<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='color-scheme' content='light'><meta name='viewport' content='width=device-width,"
             f"initial-scale=1'><title>CBB Model Board</title><style>{css}</style></head><body><header><h1>CBB Model Board "
             f"{html.escape(p['slate_date'])}</h1><p class='note'>{html.escape(p['disclaimer'])} Updated "
             f"{html.escape(p['generated_at'])}.</p></header><nav class='tabs'>"
