@@ -391,7 +391,7 @@ def verify_published(src: dict, pub: dict) -> None:
 _CSS = (   # light only: the WizardOfOdds football (Massey) visual system, predictions/football/assets/woo-football.css
     ":root{color-scheme:light;--bg:#fff;--bg2:#f8f4ea;--fg:#1f2421;--mut:#5f665f;--line:#eee8da;--border:#e2dac6;"
     "--card:#fff;--cream:#faf6ec;--acc:#0f4d2a;--acc2:#1a6b3c;--acc-soft:#e6f1e9;--gold:#b8891a;--win:#1e7a3c;"
-    "--warn:#6b4d00;--warn-bg:#fff6dd;--chip:#f8f4ea}"
+    "--warn:#6b4d00;--warn-bg:#fff6dd;--chip:#f8f4ea;--gold-soft:#fbf4df;--away:#c49a32}"
     "*{box-sizing:border-box}html{background:var(--cream)}body{margin:0 auto;max-width:1180px;background:var(--cream);"
     "color:var(--fg);font:14px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}"
     "a{color:#14532d;text-underline-offset:2px}a:hover{color:var(--fg)}:focus-visible{outline:2px solid var(--gold);"
@@ -406,18 +406,48 @@ _CSS = (   # light only: the WizardOfOdds football (Massey) visual system, predi
     "main{padding:4px 16px 16px;overflow-x:auto}table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--border);"
     "border-radius:8px;font-size:12.5px}th,td{padding:6px 6px;text-align:left;border-bottom:1px solid var(--line);"
     "vertical-align:top}th{background:var(--acc);color:#fff;font-size:11px;font-weight:700;text-transform:uppercase;"
-    "letter-spacing:.03em;white-space:nowrap;border-bottom:2px solid var(--gold)}tbody tr:last-child>*{border-bottom:0}"
+    "letter-spacing:.03em;line-height:1.25;vertical-align:bottom;border-bottom:2px solid var(--gold)}tbody tr:last-child>*{border-bottom:0}"
     "tbody tr:hover{background:#fcfaf3}td:first-child{min-width:112px}td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}"
     ".pos{color:var(--win);font-weight:600}.chip{display:inline-block;padding:0 6px;border:1px solid var(--border);"
     "border-radius:3px;background:var(--chip);font-size:10.5px;font-weight:600;color:var(--mut)}"
     ".chip.aff{color:var(--acc);border-color:var(--acc-soft);background:var(--acc-soft)}a.odds{display:inline-block;"
     "padding:3px 9px;border-radius:6px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700}"
-    "a.odds:hover{background:#0a3a1f}.odds.off{display:inline-block;padding:3px 9px;border-radius:6px;"
+    "a.odds,.odds.off{white-space:nowrap}a.odds:hover{background:#0a3a1f}.odds.off{display:inline-block;padding:3px 9px;border-radius:6px;"
     "background:var(--bg2);border:1px solid var(--border);color:var(--fg);font-weight:600}.exp{text-decoration:line-through;"
-    "color:var(--mut)}.game{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;"
-    "margin:0 0 12px;box-shadow:0 1px 2px rgba(31,36,33,.05)}.game h2{font-size:17px;margin:0 0 2px;color:var(--acc);"
-    "letter-spacing:-.005em}.kpis{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0 8px;padding-bottom:8px;"
-    "border-bottom:2px solid var(--acc-soft)}.kpis b{font-variant-numeric:tabular-nums}.more{margin:12px 0;"
+    "color:var(--mut)}"
+    # matchup card (woo-football .wf-sb scoreboard / .wf-kpis): green card header with a gold rule and a betting-status
+    # pill, a white scoreboard (projected score, win %, fair price, win-probability bar) and a cream KPI grid
+    ".game{background:var(--card);border:1px solid var(--border);border-radius:10px;margin:0 0 14px;overflow:hidden;"
+    "box-shadow:0 1px 3px rgba(31,36,33,.08)}.gh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;"
+    "gap:6px 12px;padding:10px 14px;background:var(--acc);color:#fff;border-bottom:3px solid var(--gold)}"
+    ".gh h2{font-size:17px;line-height:1.3;margin:0;color:#fff;letter-spacing:-.005em}.gh .tip{font-size:12px;color:#d6e6da}"
+    ".st{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.04em;"
+    "text-transform:uppercase;white-space:nowrap;background:var(--bg2);color:var(--mut);border:1px solid var(--border)}"
+    ".st.open{background:var(--acc-soft);color:var(--acc);border-color:#bfd9c7}.st.closed{background:var(--warn-bg);"
+    "color:var(--warn);border-color:#efd999}.gb{padding:12px 14px 14px}"
+    ".sb{border:1px solid var(--border);border-radius:8px;background:#fff;margin:0 0 10px;padding:0 0 9px}"
+    ".sbh,.sbt{display:grid;grid-template-columns:minmax(0,1fr) 110px 120px;gap:8px;align-items:baseline;padding:0 14px}"
+    ".sbh{padding-top:7px;padding-bottom:5px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;"
+    "color:var(--mut);border-bottom:1px solid var(--line)}.sbh span+span,.sbt .sc,.sbt .wp{text-align:right}"
+    ".sbt{padding-top:7px;padding-bottom:7px;border-bottom:1px solid var(--line)}.sbt .tn{font-size:15.5px;line-height:1.3;"
+    "overflow-wrap:anywhere}.sbt .tn i{font-style:normal;font-weight:500;color:var(--mut);font-size:12px;margin-right:4px}"
+    ".sbt .sc{font-size:26px;line-height:1.1;font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums}"
+    ".sbt .wp{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}.sbt .wp small{display:block;font-size:11.5px;"
+    "font-weight:500;color:var(--mut)}.wpbar{display:flex;height:10px;margin:9px 14px 0;border-radius:5px;overflow:hidden;"
+    "background:#e4ddcb}.wpbar i{display:block;height:100%}.wpbar i.a{background:var(--away)}.wpbar i.h{background:var(--acc2)}"
+    ".wpk{display:flex;justify-content:space-between;gap:8px;margin:3px 14px 0;font-size:11px;color:var(--mut)}"
+    ".kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:0 0 12px}"
+    ".kg>div{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:8px 10px}.kg>div:first-child{"
+    "background:var(--gold-soft);border-color:#ecd9a2}.kg dt{font-size:11px;font-weight:700;text-transform:uppercase;"
+    "letter-spacing:.04em;color:var(--mut)}.kg dd{margin:2px 0 0;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}"
+    ".kg dd.sm{font-size:13px}.sec{margin:0 0 6px;font-size:11.5px;font-weight:700;letter-spacing:.06em;"
+    "text-transform:uppercase;color:var(--acc)}.empty{padding:10px 12px;border:1px dashed var(--border);border-radius:6px;"
+    "background:var(--bg2);color:var(--mut)}.empty b{color:var(--fg)}"
+    # props page: one gold-tinted matchup band per game (tip-time order) carrying the same betting-status pill
+    "tr.grp>td{background:var(--gold-soft);color:var(--acc);border-top:2px solid var(--acc);border-bottom:1px solid #ecd9a2;"
+    "padding:7px 8px}tr.grp b{font-size:13.5px}tr.grp .tip{margin:0 8px;color:var(--mut);font-size:12px}"
+    "tbody tr.grp:hover{background:transparent}.kick{display:none;font-size:11.5px;font-weight:700;letter-spacing:.06em;"
+    "text-transform:uppercase;color:#f3e3b5}.more{margin:12px 0;"
     "padding:9px 16px;border-radius:6px;border:0;background:var(--acc);color:#fff;font:inherit;font-weight:600;"
     "cursor:pointer}.more:hover{background:#0a3a1f}footer{margin:16px 16px 0;padding:10px 0 18px;"
     "border-top:1px solid var(--border)}"
@@ -427,9 +457,14 @@ _CSS = (   # light only: the WizardOfOdds football (Massey) visual system, predi
     "td{border:0;padding:3px 10px;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;"
     "gap:2px 8px;text-align:right}"
     "td.n{text-align:right}td:first-child{min-width:0}td::before{content:attr(data-l);color:var(--mut);font-size:12px;text-align:left;margin-right:auto}"
-    "tbody tr:hover{background:#fff}}"
-    "body.embed header{background:none;border:0;padding:0;margin:8px 16px 0;color:var(--fg)}"
-    "body.embed header h1{display:none}body.embed header .mut{color:var(--mut)}")
+    "tbody tr:hover{background:#fff}.sbh,.sbt{grid-template-columns:minmax(0,1fr) 64px 86px;padding-left:10px;"
+    "padding-right:10px}.sbt .sc{font-size:22px}.sbt .tn{font-size:14px}.wpbar,.wpk{margin-left:10px;margin-right:10px}"
+    ".gh,.gb{padding-left:12px;padding-right:12px}.kg{grid-template-columns:repeat(2,minmax(0,1fr))}"
+    "tr.grp{background:var(--gold-soft);border-color:#ecd9a2;border-top:3px solid var(--acc)}tr.grp>td{display:block;"
+    "border:0;text-align:left;background:transparent}tr.grp>td::before{content:none}tr.grp .tip{display:block;margin:0}}"
+    # embedded in the CMS page (which carries the page title): keep the green band and gold rule, show a short label
+    # in place of the repeated h1
+    "body.embed header{margin:8px 16px}body.embed header h1{display:none}body.embed .kick{display:block}")
 
 _JS_CORE = r"""
 const D=JSON.parse(document.getElementById('d').textContent);
@@ -468,6 +503,15 @@ document.getElementById('upd').textContent=new Date(gen).toLocaleString();
 
 _JS_GAMES = r"""
 const sel={q:document.getElementById('q'),mk:document.getElementById('mk'),pos:document.getElementById('pos'),so:document.getElementById('so')};
+function card(g,closed){const pa=g.p_away_win,ph=g.p_home_win;
+ const st=closed?'<span class="st closed">Betting closed</span>':PO?'':g.markets.length?'<span class="st open">Betting open</span>':'<span class="st">No sportsbook market</span>';
+ const team=(nm,sc,p,ml,at)=>'<div class="sbt"><b class="tn">'+(at?'<i>@</i>':'')+esc(nm)+'</b><span class="sc">'+esc(sc??'—')+'</span><span class="wp">'+pct(p)+'<small>fair '+esc(am(ml))+'</small></span></div>';
+ const bar=(pa!=null&&ph!=null)?'<div class="wpbar" role="img" aria-label="Model win probability: '+esc(g.away)+' '+pct(pa)+', '+esc(g.home)+' '+pct(ph)+'"><i class="a" style="width:'+(pa*100).toFixed(1)+'%"></i><i class="h" style="width:'+(ph*100).toFixed(1)+'%"></i></div>'
+  +'<div class="wpk"><span>'+esc(g.away)+' '+pct(pa)+'</span><span>'+esc(g.home)+' '+pct(ph)+'</span></div>':'';
+ return '<div class="game"><div class="gh"><div><h2>'+esc(g.matchup)+'</h2><div class="tip">Tip '+esc(g.tip_et)+' ET</div></div>'+st+'</div><div class="gb">'
+  +'<div class="sb"><div class="sbh"><span>Team</span><span>Projected</span><span>Win %</span></div>'+team(g.away,g.proj_away,pa,g.fair_ml_away,0)+team(g.home,g.proj_home,ph,g.fair_ml_home,1)+bar+'</div>'
+  +'<dl class="kg"><div><dt>Model spread</dt><dd>'+esc(g.home)+' '+esc(ln(g.model_spread_home))+'</dd></div><div><dt>Model total</dt><dd>'+esc(g.model_total??'—')+'</dd></div>'
+  +'<div><dt>Fair moneyline</dt><dd class="sm">'+esc(g.away)+' '+esc(am(g.fair_ml_away))+' · '+esc(g.home)+' '+esc(am(g.fair_ml_home))+'</dd></div></dl>';}
 function render(){banner();const q=sel.q.value.toLowerCase(),mk=PO?'':sel.mk.value,pos=!PO&&sel.pos.checked;
  const ev=(m,g)=>mopen(m,g.cutoff_utc)?(m.ev??-9):-9;
  const shutG=g=>g.status==='CLOSED'||shut(g.cutoff_utc);
@@ -476,19 +520,16 @@ function render(){banner();const q=sel.q.value.toLowerCase(),mk=PO?'':sel.mk.val
  if(!PO&&sel.so.value==='ev')gs=[...gs].sort((a,b)=>Math.max(-9,...b.markets.map(m=>ev(m,b)))-Math.max(-9,...a.markets.map(m=>ev(m,a))));
  const out=gs.map(g=>{const ms=g.markets.filter(m=>(!mk||m.market===mk)&&(!pos||ev(m,g)>0));
   const closed=g.status==='CLOSED'||shut(g.cutoff_utc);
-  const head='<div class="game"><h2>'+esc(g.matchup)+'</h2><div class="mut small">Tip '+esc(g.tip_et)+' ET'+(closed?' · betting closed':'')+'</div>'
-  +'<div class="kpis"><span>Projected <b>'+esc(g.away)+' '+esc(g.proj_away)+' – '+esc(g.home)+' '+esc(g.proj_home)+'</b></span>'
-  +'<span>Model spread <b>'+esc(g.home)+' '+esc(ln(g.model_spread_home))+'</b></span><span>Model total <b>'+esc(g.model_total)+'</b></span>'
-  +'<span>Win % <b>'+esc(g.home)+' '+pct(g.p_home_win)+' ('+am(g.fair_ml_home)+')</b> · <b>'+esc(g.away)+' '+pct(g.p_away_win)+' ('+am(g.fair_ml_away)+')</b></span></div>';
-  if(PO)return head+'</div>';
-  if(!ms.length)return head+'<div class="mut small">'+(g.markets.length?'No markets match the filters.':(closed?'Betting closed.':'No current sportsbook market.'))+'</div></div>';
-  return head+'<table><thead><tr><th>Market</th><th>Bet</th><th>Model line</th><th>Model %</th><th>Push %</th><th>No-vig market %</th><th>Edge</th><th>EV (best)</th><th>Market best</th><th>Featured sportsbook</th></tr></thead><tbody>'
+  const head=card(g,closed);
+  if(PO)return head+'</div></div>';
+  if(!ms.length)return head+'<div class="empty">'+(g.markets.length?'No markets match the filters.':(closed?'<b>Betting closed.</b> Sportsbook prices are no longer shown for this game.':'No current sportsbook market for this game.'))+'</div></div></div>';
+  return head+'<div class="sec">Sportsbook comparison'+(closed?' · betting closed, prices withdrawn':'')+'</div><table><thead><tr><th>Market</th><th>Bet</th><th>Model line</th><th>Model %</th><th>Push %</th><th>No-vig market %</th><th>Edge</th><th>EV (best)</th><th>Market best</th><th>Featured sportsbook</th></tr></thead><tbody>'
   +ms.map(m=>{const o=mopen(m,g.cutoff_utc);return '<tr><td data-l="Market">'+esc(m.market)+'</td><td data-l="Bet"><b>'+esc(m.bet)+'</b>'+(o&&m.model_side?' <span class="chip aff">Model side</span>':'')+'</td>'
    +'<td class="n" data-l="Model line">'+esc(m.market==='Moneyline'?am(m.model_line):m.model_line??'—')+'</td><td class="n" data-l="Model %">'+pct(m.model_probability)+'</td>'
    +'<td class="n" data-l="Push %">'+pct(m.push_probability)+'</td><td class="n" data-l="No-vig market %">'+(o?pct(m.devigged_probability):'—')+'</td>'
    +'<td class="n" data-l="Edge">'+(o?sgn(m.edge):'—')+'</td><td class="n" data-l="EV (best)">'+(o?'<span class="'+(m.ev>0?'pos':'')+'">'+sgn(m.ev)+'</span>':'—')+'</td>'
    +'<td class="n" data-l="Market best">'+(o?esc(m.market_best.book)+' '+esc(am(m.market_best.odds)):gone(g.cutoff_utc))+'</td><td data-l="Featured sportsbook">'+(o?featured(m):gone(g.cutoff_utc))+'</td></tr>';}).join('')
-  +'</tbody></table></div>';});
+  +'</tbody></table></div></div>';});
  document.getElementById('list').innerHTML=out.join('')||'<p class="mut">No games match the filters.</p>';fit();}
 for(const k in sel)if(sel[k])sel[k].addEventListener('input',render);render();setInterval(render,60000);
 """
@@ -506,21 +547,24 @@ function rows(){const gi=sel.g.value,q=sel.q.value.toLowerCase(),st=sel.st.value
  const k=PO?'tip':sel.so.value,mv=(x,f)=>x.market&&x.market[f]!=null&&(f==='model_probability'||mopen(x.market,G[x.g][2]))?x.market[f]:-9;
  const byTip=(a,b)=>(shut(G[a.g][2])-shut(G[b.g][2]))||(G[a.g][1]||'').localeCompare(G[b.g][1]||'')||a.g-b.g||a.player.localeCompare(b.player)||a.stat.localeCompare(b.stat);
  return r.sort(k==='tip'?byTip:(a,b)=>mv(b,k)-mv(a,k)||byTip(a,b));}
-function render(){banner();const r=rows();const sh=r.slice(0,lim);
+function band(g){return '<tr class="grp"><td colspan="12"><b>'+esc(g[0])+'</b><span class="tip">Tip '+esc(g[1])+' ET</span>'
+ +(shut(g[2])?'<span class="st closed">Betting closed</span>':'<span class="st open">Betting open</span>')+'</td></tr>';}
+function render(){banner();const r=rows();const sh=r.slice(0,lim);const grp=!PO&&sel.so.value==='tip';let last=-1;
  document.getElementById('cnt').textContent=r.length+' rows';
  const hd=PO?'<table><thead><tr><th>Player</th><th>Stat</th><th>Projection</th><th>Game</th></tr></thead><tbody>':null;
  document.getElementById('list').innerHTML=sh.length&&PO?hd+sh.map(x=>{const g=G[x.g];return '<tr><td data-l="Player"><b>'+esc(x.player)+'</b> <span class="mut small">'+esc(x.team)+'</span></td><td data-l="Stat">'+esc(x.stat)+'</td><td class="n" data-l="Projection">'+esc(x.projection)+'</td><td class="mut small" data-l="Game">'+esc(g[0])+' · '+esc(g[1])+' ET'+(shut(g[2])?' · closed':'')+'</td></tr>';}).join('')+'</tbody></table>'
  :sh.length?'<table><thead><tr><th>Player</th><th>Stat</th><th>Projection</th><th>Line</th><th>Model %</th><th>Push %</th><th>Fair odds</th><th>No-vig market %</th><th>Edge</th><th>EV (best)</th><th>Market best</th><th>Featured sportsbook</th></tr></thead><tbody>'
- +sh.map(x=>{const m=x.market,g=G[x.g];const who='<b>'+esc(x.player)+'</b> <span class="mut small">'+esc(x.team)+' · '+esc(g[0])+' · '+esc(g[1])+'</span>';
-  if(!m)return '<tr><td data-l="Player">'+who+'</td><td data-l="Stat">'+esc(x.stat)+'</td><td class="n" data-l="Projection">'+esc(x.projection)+'</td><td colspan="9" class="mut small" data-l="Market">'+(shut(g[2])?'Betting closed':'Model only · no sportsbook line')+'</td></tr>';
+ +sh.map(x=>{const m=x.market,g=G[x.g];const pre=grp&&x.g!==last?band(g):'';last=x.g;
+  const who='<b>'+esc(x.player)+'</b> <span class="mut small">'+esc(x.team)+(grp?'':' · '+esc(g[0])+' · '+esc(g[1]))+'</span>';
+  if(!m)return pre+'<tr><td data-l="Player">'+who+'</td><td data-l="Stat">'+esc(x.stat)+'</td><td class="n" data-l="Projection">'+esc(x.projection)+'</td><td colspan="9" class="mut small" data-l="Market">'+(shut(g[2])?'Betting closed':'Model only · no sportsbook line')+'</td></tr>';
   const o=mopen(m,g[2]);
-  return '<tr><td data-l="Player">'+who+'</td><td data-l="Stat">'+esc(x.stat)+'</td><td class="n" data-l="Projection">'+esc(x.projection)+'</td>'
+  return pre+'<tr><td data-l="Player">'+who+'</td><td data-l="Stat">'+esc(x.stat)+'</td><td class="n" data-l="Projection">'+esc(x.projection)+'</td>'
   +'<td class="n" data-l="Line"><b>'+esc(m.side==='OVER'?'Over':'Under')+' '+esc(m.line)+'</b>'+(o&&m.model_side?' <span class="chip aff">Model side</span>':'')+'</td>'
   +'<td class="n" data-l="Model %">'+pct(m.model_probability)+'</td><td class="n" data-l="Push %">'+pct(m.push_probability)+'</td>'
   +'<td class="n" data-l="Fair odds">'+am(m.model_fair_odds)+'</td><td class="n" data-l="No-vig market %">'+(o?pct(m.devigged_probability):'—')+'</td>'
   +'<td class="n" data-l="Edge">'+(o?sgn(m.edge):'—')+'</td><td class="n" data-l="EV (best)">'+(o?'<span class="'+(m.ev>0?'pos':'')+'">'+sgn(m.ev)+'</span>':'—')+'</td>'
   +'<td class="n" data-l="Market best">'+(o?esc(m.market_best.book)+' '+esc(am(m.market_best.odds)):gone(g[2]))+'</td><td data-l="Featured sportsbook">'+(o?featured(m):gone(g[2]))+'</td></tr>';}).join('')+'</tbody></table>'
-  :'<p class="mut">No rows match the filters.</p>';
+  :'<div class="empty">'+(!PO&&!P.quoted.length?'<b>No open player-prop prices.</b> Betting has closed or no sportsbook has posted a line for this slate. Tick “Include model-only projections” to see the model’s player projections.':'No rows match the filters.')+'</div>';
  const b=document.getElementById('more');b.hidden=r.length<=lim;fit();}
 document.getElementById('more').onclick=()=>{lim+=150;render();};
 for(const k in sel)if(sel[k])sel[k].addEventListener('input',()=>{lim=150;render();});render();setInterval(render,60000);
@@ -533,7 +577,8 @@ def _page(title: str, p: dict, data: dict, bar: str, js: str) -> str:
     d = p["disclosures"]
     return ("<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='color-scheme' content='light'><meta name='viewport' content='width=device-width,"
             f"initial-scale=1'><meta name='robots' content='noindex'><title>{html.escape(title)}</title><style>{_CSS}</style>"
-            f"</head><body><header><h1>{html.escape(title)} · {html.escape(p['slate_date'])}</h1><div class='mut small'>"
+            f"</head><body><header><div class='kick'>{html.escape(title.replace('CBB ', 'College basketball · ', 1))} · "
+            f"{html.escape(p['slate_date'])}</div><h1>{html.escape(title)} · {html.escape(p['slate_date'])}</h1><div class='mut small'>"
             f"Updated <span id='upd'></span>. {html.escape(p['disclaimer'])}</div></header>"
             f"<div id='stale' class='banner' hidden></div><div class='bar'>{bar}</div><main id='list'></main>"
             + (f"<footer class='mut small'><p>{html.escape(d['affiliate'])}</p><p>{html.escape(d['jurisdiction'])}</p>"

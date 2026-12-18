@@ -316,3 +316,25 @@ def test_pages_are_light_only_in_the_football_visual_system():
         if page.lstrip().startswith("<!doctype"):
             assert "prefers-color-scheme" not in page and "<meta name='color-scheme' content='light'>" in page
     assert "color-scheme:light" in PG._CSS and "#faf6ec" in PG._CSS and "#0f4d2a" in PG._CSS and "--card:#fff" in PG._CSS
+
+
+def test_football_identity_survives_embedding_and_closed_markets():
+    """2026-12-18: the green band with its gold rule stays in the CMS iframe (only the repeated h1 is hidden, a short
+    label replaces it); every matchup card and every props matchup band carries the green/gold identity and a betting
+    status pill whether or not any sportsbook market is open; closed games render no price."""
+    p = PG.payload([], GXP.LINE_COLS, {}, [], MXP.BOARD_COLS, {}, pd.Timestamp("2026-12-09T15:00Z"), "2026-12-09")
+    f = PG.files(p)
+    css = PG._CSS
+    assert "body.embed header{background:none" not in css and "body.embed .kick{display:block}" in css
+    assert ".gh{" in css and "border-bottom:3px solid var(--gold)}" in css and ".gh h2{" in css
+    assert ".st.closed{" in css and "tr.grp>td{" in css and ".wpbar{" in css and ".kg{" in css
+    assert "--gold-soft:#fbf4df" in css and "--away:#c49a32" in css            # woo-football.css tokens
+    for name in (PG.GAMES_FILE, PG.PROPS_FILE):
+        assert "<div class='kick'>College basketball · " in f[name] and "<h1>CBB " in f[name]
+    g = f[PG.GAMES_FILE]
+    assert "function card(g,closed)" in g and "const head=card(g,closed);" in g      # card for open, closed, PO
+    assert "'<span class=\"st closed\">Betting closed</span>'" in g
+    assert "Sportsbook prices are no longer shown for this game." in g
+    pr = f[PG.PROPS_FILE]
+    assert "function band(g)" in pr and "const grp=!PO&&sel.so.value==='tip'" in pr
+    assert "No open player-prop prices." in pr
