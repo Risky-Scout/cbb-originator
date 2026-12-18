@@ -308,6 +308,20 @@ def test_embed_height_message_matches_the_wizardofodds_host_listener():
             assert "frameHeight:h" in page and "type:'cbb-embed-height'" in page
 
 
+def test_embed_height_tracks_content_so_the_frame_contracts_and_follows_width_changes():
+    """2026-12-18: the height is the content's (body bottom), not documentElement.scrollHeight, which inside an iframe is
+    never below the frame's own height (the frame could grow but never shrink). A ResizeObserver re-sends on any
+    content size change (filters, Show more, width/orientation, fonts); identical heights are not re-sent."""
+    p = PG.payload([], GXP.LINE_COLS, {}, [], MXP.BOARD_COLS, {}, pd.Timestamp("2026-12-09T15:00Z"), "2026-12-09")
+    for page in PG.files(p).values():
+        if page.lstrip().startswith("<!doctype"):
+            assert "document.documentElement.scrollHeight" not in page
+            assert "document.body.getBoundingClientRect().bottom" in page
+            assert "new ResizeObserver(fit).observe(document.body)" in page
+            assert "if(h===fitH)return" in page
+            assert not re.search(r"\d+vh", page)                    # no viewport-height styling: no resize feedback loop
+
+
 def test_pages_are_light_only_in_the_football_visual_system():
     """2026-12-17: the CBB pages use the WizardOfOdds football (Massey) light design in every browser color scheme:
     no prefers-color-scheme switch, color-scheme light, cream page, white cards, dark-green table headers."""

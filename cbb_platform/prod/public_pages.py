@@ -497,7 +497,10 @@ function featured(m){const f=m.featured;
  let s=btn+' '+tag+'<div class="small">EV at this price <span class="'+(f.ev>0?'pos':'')+'">'+sgn(f.ev)+'</span>'+(ok?'':' · expired')+'</div>';
  if(!m.featured_is_market_best)s+='<div class="small mut">Market best: '+esc(m.market_best.book)+' '+esc(am(m.market_best.odds))+' (EV '+sgn(m.ev)+')</div>';
  return s;}
-function fit(){try{const h=document.documentElement.scrollHeight;parent.postMessage({type:'cbb-embed-height',height:h,frameHeight:h},'*')}catch(e){}}
+let fitH=0;
+function fit(){try{const h=Math.ceil(document.body.getBoundingClientRect().bottom+scrollY);if(h===fitH)return;fitH=h;
+ parent.postMessage({type:'cbb-embed-height',height:h,frameHeight:h},'*')}catch(e){}}
+if(window.ResizeObserver)new ResizeObserver(fit).observe(document.body);addEventListener('load',fit);
 document.getElementById('upd').textContent=new Date(gen).toLocaleString();
 """
 
