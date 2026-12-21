@@ -40,8 +40,38 @@ def _names(canonical_db: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
                                   any_value(mascot) AS mascot FROM core.teams GROUP BY 1""").df()
     players = con.execute("""SELECT canonical_player_id, any_value(display_name) AS display_name FROM core.players
                              GROUP BY 1""").df()
+    roster = _roster_names(con)
     con.close()
+    if len(roster):                       # label = the latest roster name (the name the books quote), else core.players
+        latest = roster.sort_values(["season", "player_name"]).drop_duplicates("canonical_player_id", keep="last")
+        players = players.merge(latest[["canonical_player_id", "player_name"]], on="canonical_player_id", how="outer")
+        players["display_name"] = players["player_name"].where(players["player_name"].notna(), players["display_name"])
+        players = players[["canonical_player_id", "display_name"]]
     return teams, players
+
+
+def _roster_names(con) -> pd.DataFrame:
+    """Every roster name of every canonical player (flagship.rosters, all seasons); empty when the relation is absent."""
+    try:
+        return con.execute("""SELECT DISTINCT canonical_player_id, season, player_name FROM flagship.rosters
+                              WHERE canonical_player_id IS NOT NULL AND player_name IS NOT NULL""").df()
+    except duckdb.Error:
+        return pd.DataFrame(columns=["canonical_player_id", "season", "player_name"])
+
+
+def name_aliases(canonical_db: Path) -> dict:
+    """canonical player id -> every exact name it is known by (core.players display name + every roster name).
+    Identity-preserving: each alias belongs to ONE canonical id; the strict matcher still rejects a name that two players
+    of the same game share (AMBIGUOUS_PLAYER). Never fuzzy (perf-cert 2026-12-21: 'Mo Dioubate' was quoted under the
+    2026-27 roster name while core.players kept the first historical name 'Mouhamed Dioubate', so every quote failed)."""
+    con = duckdb.connect(str(canonical_db), read_only=True)
+    core = con.execute("SELECT DISTINCT canonical_player_id, display_name AS n FROM core.players WHERE display_name IS NOT NULL").df()
+    ros = _roster_names(con).rename(columns={"player_name": "n"})[["canonical_player_id", "n"]]
+    con.close()
+    out: dict = {}
+    for pid, n in pd.concat([core, ros], ignore_index=True).drop_duplicates().itertuples(index=False):
+        out.setdefault(pid, set()).add(n)
+    return out
 
 
 def _last_failure_after(state_root: Path, promoted_at) -> bool:
@@ -217,11 +247,13 @@ def daily(as_of, quotes_paths=(), availability: pd.DataFrame | None = None, stat
     conflicts = IC.load(identity_conflicts)
     rows, tgames = pd.DataFrame(), None
     teams = players = pd.DataFrame()
+    aliases: dict = {}
     if score_ids:
         fr = PF.build(run_dir / "features", score_ids, PC.PRODUCTION_SEASON, aso, model.marginal_cfg, history_db,
                       st["increment_db"], allow_later_state=bool(stl["post_cutoff_data"]))   # already BLOCKING
         summary["feature_provenance"] = fr["provenance"]
         teams, players = _names(run_dir / "features" / "canonical_asof.duckdb")
+        aliases = name_aliases(run_dir / "features" / "canonical_asof.duckdb")
         universe = UV.build(fr["features_db"], run_dir / "features" / "canonical_asof.duckdb", man.get("roster_as_of"),
                             "FIXTURE" if fixture else "CBBD_API_PRODUCTION",
                             omissions=None if fixture else RO.load(), as_of=aso)
@@ -330,8 +362,9 @@ def daily(as_of, quotes_paths=(), availability: pd.DataFrame | None = None, stat
                                             "player_suppression": r.player_suppression,
                                             "availability_status": r.availability_status,
                                             "availability_received_at": r.availability_received_at} for m in PC.MARKETS]))
-            cand_names.append(gp[["game_id", "team_id", "player_id"]].assign(
-                display_name=gp["player_id"].map(lambda p: pname.get(p))))
+            cn = gp[["game_id", "team_id", "player_id"]].assign(
+                display_name=gp["player_id"].map(lambda p: sorted(aliases.get(p) or {pname.get(p)} - {None}) or [None]))
+            cand_names.append(cn.explode("display_name", ignore_index=True))   # one row per exact alias
         bank = md = None
         summary["scored_games"] = len(banks)
     dist = pd.concat(dists, ignore_index=True) if dists else pd.DataFrame(
