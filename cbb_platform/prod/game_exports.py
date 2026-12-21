@@ -318,7 +318,10 @@ def graded(ops_root: Path, day: str, finals: dict, close: pd.DataFrame, names: d
         h, a = names.get(e["home_team_id"], e["home_team_id"]), names.get(e["away_team_id"], e["away_team_id"])
         cv = clv(e, close)
         out.append({"GAME": f"{a} @ {h}", "GAME_ID": e["game_id"], "MARKET_TYPE": e["market_type"], "HOME_TEAM": h,
-                    "AWAY_TEAM": a, "LINE": e.get("point"), "PICK": pick_label(e, h, a), "SIDE": e["side"],
+                    "AWAY_TEAM": a, "LINE": e.get("point"),
+                    # a pick only where the frozen decision had a positive-EV model side (perf-cert 2026-12-21)
+                    "PICK": GM.NO_POSITIVE_EV if e.get("PICK_SIDE") == GM.NO_POSITIVE_EV else pick_label(e, h, a),
+                    "SIDE": e["side"],
                     "MODEL%": e["model_p"], "MARKET%": e.get("fair_p"), "PUSH%": e["p_push"], "EDGE": e.get("edge"),
                     "EV": e["ev"], "BOOK": e["book"], "ODDS": american(e["decimal"]), "HOME_FINAL": hp,
                     "AWAY_FINAL": ap, "REALIZED_MARGIN": None if hp is None else hp - ap,
@@ -427,7 +430,9 @@ def performance_tables(rows: list[dict]) -> dict:
     tot = lambda r: ("NA" if r.get("_total") is None else "<135" if r["_total"] < 135 else "135-145"   # noqa: E731
                      if r["_total"] < 145 else "145-155" if r["_total"] < 155 else "155+")
     cal = lambda r: f"{min(int(r['_p'] * 10), 9) * 10}-{min(int(r['_p'] * 10), 9) * 10 + 10}%"           # noqa: E731
-    t = {"Game Overall": {"columns": ("POPULATION",) + PERF_COLS, "rows": [["GAME MARKETS (SHADOW)"] + _pm(rows)]},
+    picks = [r for r in rows if r.get("PICK") != GM.NO_POSITIVE_EV]
+    t = {"Game Overall": {"columns": ("POPULATION",) + PERF_COLS, "rows": [["GAME MARKETS (SHADOW)"] + _pm(rows),
+                                                                          ["POSITIVE-EV PICKS (SHADOW)"] + _pm(picks)]},
          "Game Daily": _by(rows, lambda r: r["_slate"], "SLATE_DATE"),
          "By Market Type": _by(rows, lambda r: r["MARKET_TYPE"], "MARKET_TYPE"),
          "By Side": _by(rows, lambda r: r["SIDE"], "SIDE"),

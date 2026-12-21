@@ -71,6 +71,7 @@ import gzip
 import hashlib
 import json
 import os
+import re
 import shutil
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -267,11 +268,29 @@ def plan_staging(P: Paths, now: datetime) -> list[dict]:
     return out
 
 
+UNIT_DIRS = (Path("/etc/systemd/system"),)           # installed units whose paths pin a QA tree (never deleted)
+
+
+def unit_referenced(d: Path) -> bool:
+    """True when an installed .service / .timer names d (exactly, or a path below it). 2026-12-16 01:45Z the QA rule
+    deleted qa/s12-20261201 while four enabled research collectors still read code from it (perf-cert 2026-12-21)."""
+    pat = re.compile(re.escape(str(d)) + r"(?=[/\s:\"']|$)", re.M)
+    for u in UNIT_DIRS:
+        for f in (sorted(Path(u).glob("*.service")) + sorted(Path(u).glob("*.timer"))) if Path(u).exists() else []:
+            try:
+                if pat.search(f.read_text(errors="replace")):
+                    return True
+            except OSError:
+                return True                               # unreadable unit: fail safe, keep the tree
+    return False
+
+
 def plan_qa(P: Paths, now: datetime) -> list[dict]:
     qa = P.base / "qa"
     return [_item("QA", d, "DELETE_TREE", f"QA tree without {QA_RETAIN_MARKER}, untouched > {QA_DAYS} d")
             for d in (sorted(qa.iterdir()) if qa.exists() else [])
-            if d.is_dir() and not (d / QA_RETAIN_MARKER).exists() and _newest(d) < now - timedelta(days=QA_DAYS)]
+            if d.is_dir() and not (d / QA_RETAIN_MARKER).exists() and _newest(d) < now - timedelta(days=QA_DAYS)
+            and not unit_referenced(d)]
 
 
 def plan_export_temp(P: Paths, now: datetime) -> list[dict]:

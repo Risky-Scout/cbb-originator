@@ -351,6 +351,17 @@ def publish(now=None, *, export_root: Path = EXPORT_ROOT, web_root: Path = WEB_R
         return out
 
 
+def ledger(rec: dict, ops_root: Path, web_root: Path = WEB_ROOT) -> dict:
+    """Private public-selection ledger (prod.public_ledger) of a successful publication. Isolated: any failure is
+    reported in the receipt and never changes the publication, its exit code or the live version."""
+    try:
+        from cbb_platform.prod import public_ledger as PL
+        return PL.record(ops_root, Path(web_root) / "releases" / rec["active_version"], rec["active_version"],
+                         rec["at"])
+    except Exception as e:                                        # noqa: BLE001 -- analytics never block publication
+        return {"status": "ERROR", "error": f"{type(e).__name__}: {str(e)[:200]}"}
+
+
 def _receipt(rec: dict, ops_root: Path) -> None:
     d = Path(ops_root) / "publish"
     d.mkdir(parents=True, exist_ok=True)
@@ -370,6 +381,8 @@ def main(argv=None) -> int:
         except PublishRefused as e:
             rec = {"status": "REFUSED", "reason": str(e)}
         rec["cmd"] = a.cmd
+    if rec["status"] == "PUBLISHED":
+        rec["public_ledger"] = ledger(rec, PC.OPS_ROOT)
     if rec["status"] not in ("DISABLED", "UNCHANGED"):            # state changes and refusals only
         _receipt(rec, PC.OPS_ROOT)
     print(json.dumps(rec, sort_keys=True, default=str))

@@ -520,6 +520,18 @@ def _bool(v):
         return None
 
 
+def _read(p: Path, cols: list[str]):
+    """Columns that exist in this (possibly older) snapshot file; absent columns are filled with None."""
+    import pandas as pd
+    import pyarrow.parquet as pq
+    have = set(pq.read_schema(p).names)
+    df = pd.read_parquet(p, columns=[c for c in cols if c in have])
+    for c in cols:
+        if c not in have:
+            df[c] = None
+    return df
+
+
 def decision_snapshots(ops: Path, day: str) -> dict:
     """game_id -> the forecast snapshot dir of the latest snapshot whose prediction_as_of <= the game's cutoff."""
     import pandas as pd
@@ -548,18 +560,19 @@ def forecast_day(ops: Path, day: str, finals: dict, act: dict) -> dict:
         gp = gp[gp.game_id.isin(gids)]
         for x in gp.itertuples():
             hp, ap = finals.get(x.game_id, (None, None))
-            r = {"slate_date": day, "game_id": x.game_id, "snapshot_id": x.snapshot_id, "model_version": x.model_version,
-                 "neutral_site": _bool(x.neutral_site),
-                 "model_margin": float(x.model_margin), "model_total": float(x.model_total),
+            g_ = lambda k: getattr(x, k, None)                                      # noqa: E731 (older schemas)
+            r = {"slate_date": day, "game_id": x.game_id, "snapshot_id": g_("snapshot_id"), "model_version": g_("model_version"),
+                 "neutral_site": _bool(g_("neutral_site")), "joint_version": g_("joint_version"),
+                 "model_margin": g_("model_margin"), "model_total": g_("model_total"),
                  "final": hp is not None, "home_pts": hp, "away_pts": ap}
-            if hp is not None:
+            if hp is not None and g_("pmf_zlib") is not None:
                 r.update(game_dist(decode_joint(x.pmf_zlib, int(x.rows), int(x.cols)), int(x.h_min), int(x.a_min), hp, ap))
             grow.append(r)
-        fp = pd.read_parquet(sd / "forecast_players.parquet", columns=["game_id", "player_id", "min_mu", "p_play",
-                                                                        "availability_status", "cold_start_class"])
+        fp = _read(sd / "forecast_players.parquet", ["game_id", "player_id", "min_mu", "p_play", "availability_status",
+                                                     "cold_start_class"])
         fp = fp[fp.game_id.isin(gids)].drop_duplicates(["game_id", "player_id"]).set_index(["game_id", "player_id"])
-        pm = pd.read_parquet(sd / "pmfs.parquet", columns=["game_id", "player_id", "stat", "mean", "support_min",
-                                                            "probabilities", "engine_id"])
+        pm = _read(sd / "pmfs.parquet", ["game_id", "player_id", "stat", "mean", "support_min", "probabilities",
+                                         "engine_id", "model_version"])
         pm = pm[pm.game_id.isin(gids)]
         for x in pm.itertuples():
             a = act.get((x.game_id, x.player_id))
@@ -567,10 +580,11 @@ def forecast_day(ops: Path, day: str, finals: dict, act: dict) -> dict:
             f = fp.loc[k] if k in fp.index else None
             part = None if a is None else a.get("participation")
             r = {"slate_date": day, "game_id": x.game_id, "player_id": x.player_id, "stat": x.stat,
-                 "engine_id": x.engine_id, "mean": float(x.mean), "min_mu": None if f is None else float(f.min_mu),
+                 "engine_id": getattr(x, "engine_id", None), "model_version": getattr(x, "model_version", None),
+                 "mean": float(x.mean), "min_mu": None if f is None else float(f.min_mu),
                  "p_play": None if f is None else float(f.p_play),
-                 "availability_status": None if f is None else f.availability_status,
-                 "cold_start_class": None if f is None else f.cold_start_class, "participation": part,
+                 "availability_status": None if f is None else f.get("availability_status"),
+                 "cold_start_class": None if f is None else f.get("cold_start_class"), "participation": part,
                  "minutes": None if a is None else a.get("minutes")}
             if part == "PLAYED" and a.get("minutes"):
                 y = a.get(f"act_{x.stat}")
@@ -639,6 +653,168 @@ def run(ops: Path, state_root: Path, out: Path, days: list[str], forecasts: bool
     return manifest
 
 
+# ============================================================================ report (aggregation of the scored rows)
+def _load(out: Path, name: str, days=None) -> list[dict]:
+    rows = []
+    for d in sorted(x for x in out.iterdir() if x.is_dir() and (days is None or x.name in days)):
+        rows += _jl(d / f"{name}.jsonl")
+    return rows
+
+
+def _band(v, edges, labels):
+    if v is None:
+        return "NA"
+    for e, lab in zip(edges, labels):
+        if v < e:
+            return lab
+    return labels[-1]
+
+
+def disagreement(edge):
+    return _band(edge, (-0.10, -0.05, 0.0, 0.05, 0.10), ("<=-10pp", "-10..-5pp", "-5..0pp", "0..+5pp", "+5..+10pp",
+                                                         ">+10pp")) if edge is not None else "NO_PAIR"
+
+
+def minutes_band(m):
+    return _band(m, (10, 20, 30), ("<10", "10-20", "20-30", "30+"))
+
+
+def by(rows, key) -> dict:
+    g = collections.defaultdict(list)
+    for r in rows:
+        g[key(r)].append(r)
+    return {str(k): summarize(v) for k, v in sorted(g.items(), key=lambda x: str(x[0]))}
+
+
+def integrity(rows: list[dict]) -> dict:
+    """Independent repricing versus the stored values, probability sums and the American / decimal payout gap."""
+    ev_d = [abs(r["ev_pred"] - r["ev_stored"]) for r in rows if r.get("ev_pred") is not None and r.get("ev_stored") is not None]
+    q_d = [abs(r["q"] - r["q_stored"]) for r in rows if r.get("q") is not None and r.get("q_stored") is not None]
+    am = [abs(r["decimal"] - r["decimal_from_american"]) for r in rows if r.get("decimal") and r.get("decimal_from_american")]
+    ud = [abs(r["units"] - r["units_american"]) for r in rows if r.get("units") is not None and r.get("units_american") is not None]
+    keys = collections.Counter((r["slate_date"], r["game_id"], r.get("player_id"), r.get("stat") or r.get("market_type"),
+                                r["book"], r["line"], r["side"]) for r in rows)
+    return {"rows": len(rows), "probs_not_summing_to_1": sum(1 for r in rows if r.get("probs_ok") is False),
+            "ev_independent_vs_stored_max_abs": max(ev_d, default=None), "ev_compared": len(ev_d),
+            "no_vig_independent_vs_stored_max_abs": max(q_d, default=None), "no_vig_compared": len(q_d),
+            "american_decimal_max_abs_diff": max(am, default=None), "american_decimal_rows_differing_gt_1e-9":
+            sum(1 for x in am if x > 1e-9), "units_american_vs_decimal_total_abs": sum(ud),
+            "duplicate_settlement_keys": sum(c - 1 for c in keys.values() if c > 1),
+            "positive_probability_edge_negative_ev": sum(1 for r in rows if (r.get("edge") or 0) > 0
+                                                          and (r.get("ev_pred") or 0) <= 0)}
+
+
+def report(out: Path, launch_day: str = "2026-12-17") -> dict:
+    ps, pr, pa = _load(out, "player_selected"), _load(out, "player_reference"), _load(out, "player_all_priced")
+    gs, gr, ga = _load(out, "game_selected"), _load(out, "game_reference"), _load(out, "game_all_priced")
+    fp, fg = _load(out, "forecast_players"), _load(out, "forecast_games")
+    gmeta = {r["game_id"]: r for r in fg}
+    era = lambda r: "SINCE_PUBLIC_LAUNCH" if r["slate_date"] >= launch_day else "BEFORE_PUBLIC_LAUNCH"   # noqa: E731
+    persisted = lambda r: r.get("offers") not in (None, 0) or r.get("q_source") is not None                # noqa: E731
+    pos = [r for r in ps if r.get("pos_ev")]
+    gpos = [r for r in gs if r.get("pos_ev")]
+    for r in gs + gr + ga:
+        m = gmeta.get(r["game_id"], {})
+        r["_fav"] = _band(abs(m["model_margin"]) if m.get("model_margin") is not None else None, (3, 7, 12),
+                          ("<3", "3-7", "7-12", "12+"))
+        r["_tot"] = _band(m.get("model_total"), (135, 145, 155), ("<135", "135-145", "145-155", "155+"))
+        r["_venue"] = {True: "NEUTRAL", False: "HOME_AWAY"}.get(m.get("neutral_site"), "NA")
+    rep = {"version": VERSION, "launch_day": launch_day,
+           "integrity": {"player_selected": integrity(ps), "player_reference": integrity(pr), "game_selected": integrity(gs),
+                         "game_reference": integrity(gr)},
+           "player": {"selected_all": summarize(ps), "selected_pos_ev": summarize(pos),
+                      "officially_actionable": summarize([r for r in ps if r.get("actionable")]),
+                      "reference_over_modal_line": summarize(pr), "all_priced_over": summarize(pa),
+                      "selected_pos_ev_by_era": by(pos, era), "reference_by_era": by(pr, era),
+                      "selected_pos_ev_by_stat": by(pos, lambda r: r["stat"]),
+                      "reference_by_stat": by(pr, lambda r: r["stat"]),
+                      "selected_pos_ev_by_side": by(pos, lambda r: r["side"]),
+                      "selected_pos_ev_by_role": by(pos, lambda r: r.get("player_role")),
+                      "selected_pos_ev_by_tier": by(pos, lambda r: r.get("tier")),
+                      "selected_pos_ev_by_minutes": by(pos, lambda r: minutes_band(r.get("expected_minutes"))),
+                      "selected_pos_ev_by_disagreement": by(pos, lambda r: disagreement(r.get("edge"))),
+                      "reference_by_disagreement": by(pr, lambda r: disagreement(r.get("edge"))),
+                      "reference_by_role": by(pr, lambda r: r.get("player_role")),
+                      "selected_pos_ev_by_engine": by(pos, lambda r: r.get("engine_id")),
+                      "selected_pos_ev_by_books": by(pos, lambda r: min(int(r.get("consensus_books") or 0) + 1, 4)),
+                      "selected_all_by_persisted_offer_set": by(ps, lambda r: "PERSISTED" if persisted(r) else "RECORD_ONLY")},
+           "game": {"selected_all": summarize(gs), "selected_pos_ev": summarize(gpos),
+                    "labeled_pick_rows": sum(1 for r in gs if r.get("stored_pick_side") == r["side"]),
+                    "labeled_pick_without_positive_ev": sum(1 for r in gs if r.get("stored_pick_side") == r["side"]
+                                                            and not r.get("pos_ev")),
+                    "no_positive_ev_rows_graded": sum(1 for r in gs if r.get("stored_pick_side") == "NO_POSITIVE_EV"),
+                    "reference_by_market": by(gr, lambda r: r["market_type"]),
+                    "selected_pos_ev_by_market": by(gpos, lambda r: r.get("base_market") or r["market_type"]),
+                    "selected_pos_ev_by_era": by(gpos, era), "reference_by_era": by(gr, era),
+                    "selected_pos_ev_by_side": by(gpos, lambda r: r["side"]),
+                    "reference_by_market_fav": by(gr, lambda r: (r["market_type"], r["_fav"])),
+                    "reference_by_market_venue": by(gr, lambda r: (r["market_type"], r["_venue"])),
+                    "reference_by_market_total_band": by(gr, lambda r: (r["market_type"], r["_tot"])),
+                    "selected_pos_ev_by_model_version": by(gpos, lambda r: r.get("game_model_version")),
+                    "all_priced_by_market": by(ga, lambda r: r["market_type"])},
+           "forecast": {"games": forecast_games_summary(fg), "players": forecast_players_summary(fp, launch_day)}}
+    (out / "report.json").write_text(json.dumps(rep, indent=1, sort_keys=True, default=str))
+    return rep
+
+
+def forecast_games_summary(fg: list[dict]) -> dict:
+    f = [r for r in fg if r.get("final") and r.get("margin_crps") is not None]
+    out = {"games": len(fg), "final_scored": len(f), "date_min": min((r["slate_date"] for r in f), default=None),
+           "date_max": max((r["slate_date"] for r in f), default=None)}
+    if not f:
+        return out
+    for name, obs in (("margin", lambda r: r["home_pts"] - r["away_pts"]), ("total", lambda r: r["home_pts"] + r["away_pts"]),
+                      ("home", lambda r: r["home_pts"]), ("away", lambda r: r["away_pts"])):
+        e = [r[f"{name}_mean"] - obs(r) for r in f]
+        out[name] = {"bias_model_minus_actual": _mean(e), "mae": _mean([abs(x) for x in e]),
+                     "rmse": math.sqrt(_mean([x * x for x in e]))}
+        if name in ("margin", "total"):
+            out[name].update(crps=_mean([r[f"{name}_crps"] for r in f]), cov80=_mean([1.0 if r[f"{name}_cov80"] else 0.0 for r in f]))
+    y = [1.0 if r["home_pts"] > r["away_pts"] else 0.0 for r in f]
+    p = [r["p_home_win"] for r in f]
+    out["moneyline_home"] = {"mean_p": _mean(p), "home_win_rate": _mean(y), "brier": _mean([(a - b) ** 2 for a, b in zip(p, y)]),
+                             "log_loss": _mean([_ll(a, b) for a, b in zip(p, y)])}
+    out["by_venue_total_bias"] = {k: _mean([r["total_mean"] - r["home_pts"] - r["away_pts"] for r in f
+                                            if _bool(r.get("neutral_site")) == v]) for k, v in (("neutral", True), ("home_away", False))}
+    return out
+
+
+def forecast_players_summary(fp: list[dict], launch_day: str) -> dict:
+    out = {"rows": len(fp), "participation": dict(collections.Counter(str(r.get("participation")) for r in fp))}
+    sc = [r for r in fp if r.get("crps") is not None]
+    def agg(v):
+        if not v:
+            return {"n": 0}
+        e = [r["mean"] - r["actual"] for r in v]
+        return {"n": len(v), "bias_model_minus_actual": _mean(e), "mae": _mean([abs(x) for x in e]),
+                "crps": _mean([r["crps"] for r in v]), "log_score": _mean([r["log_score"] for r in v]),
+                "cov80": _mean([1.0 if r["cov80"] else 0.0 for r in v]),
+                "zero_mass_pred": _mean([r["zero_mass"] for r in v]),
+                "zero_rate_actual": _mean([1.0 if r["actual"] == 0 else 0.0 for r in v])}
+    g = collections.defaultdict(list)
+    for r in sc:
+        g[r["stat"]].append(r)
+    out["played_by_stat"] = {k: agg(v) for k, v in sorted(g.items())}
+    mb = collections.defaultdict(list)
+    for r in sc:
+        if r["stat"] == "PTS":
+            mb[minutes_band(r.get("min_mu"))].append(r)
+    out["pts_by_projected_minutes"] = {k: agg(v) for k, v in sorted(mb.items())}
+    pp = [r for r in fp if r.get("p_play") is not None and r.get("participation") in ("PLAYED", "DNP", "INACTIVE",
+                                                                                      "DID_NOT_PLAY")]
+    first = {}
+    for r in pp:
+        first.setdefault((r["slate_date"], r["game_id"], r["player_id"]), r)
+    v = list(first.values())
+    y = [1.0 if r["participation"] == "PLAYED" else 0.0 for r in v]
+    out["participation_score"] = {"player_games": len(v), "mean_p_play": _mean([r["p_play"] for r in v]),
+                                  "played_rate": _mean(y), "brier": _mean([(r["p_play"] - b) ** 2 for r, b in zip(v, y)])}
+    mins = [r for r in first.values() if r["participation"] == "PLAYED" and r.get("min_mu") is not None and r.get("minutes")]
+    out["minutes_given_played"] = {"n": len(mins), "bias_model_minus_actual": _mean([r["min_mu"] - r["minutes"] for r in mins]),
+                                   "mae": _mean([abs(r["min_mu"] - r["minutes"]) for r in mins])}
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="perf_compare")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -648,7 +824,12 @@ def main(argv=None):
     r.add_argument("--out", required=True)
     r.add_argument("--days", nargs="+", required=True)
     r.add_argument("--no-forecasts", action="store_true")
+    rp = sub.add_parser("report")
+    rp.add_argument("--out", required=True)
     a = ap.parse_args(argv)
+    if a.cmd == "report":
+        report(Path(a.out))
+        return
     run(Path(a.ops_root), Path(a.state_root), Path(a.out), a.days, forecasts=not a.no_forecasts)
 
 
