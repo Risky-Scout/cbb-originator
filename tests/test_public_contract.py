@@ -71,3 +71,14 @@ def test_mobile_page_has_two_tabs_default_game_lines_and_no_external_requests():
 def test_model_only_prop_rows_are_not_published():
     rows = [_prop(), _prop(Player="No Line", **{"Best Market Line": None, "Preferred Side": None})]
     assert [r["player"] for r in PCT.prop_records(rows, ME.BOARD_COLS)] == ["P One"]
+
+
+def test_cell_percent_only_for_probability_fields():
+    from cbb_platform.prod import public_contract as PCX
+    assert PCX._cell(0.5, "market_line") == "0.5"           # was '50.0%' (blocks/steals/threes 0.5 lines)
+    assert PCX._cell(0.4, "model_line") == "0.4"            # was '40.0%' (New Mexico @ Oregon State 2026-12-21)
+    assert PCX._cell(-0.7, "model_line") == "-0.7"
+    assert PCX._cell(0.7, "projection") == "0.7"
+    assert PCX._cell(0.536, "model_probability") == "53.6%" and PCX._cell(0.0, "edge") == "0.0%"
+    assert PCX._cell(-0.021, "ev") == "-2.1%" and PCX._cell(-104, "best_odds") == "-104"
+    assert PCX._cell(None, "edge") == "&mdash;" and PCX._cell("UTEP Miners -3.5", "model_side") == "UTEP Miners -3.5"

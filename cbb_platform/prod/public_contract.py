@@ -158,18 +158,23 @@ def qa_rows(p: dict, line_rows: list[list], line_cols: tuple, board_rows: list[l
             "mismatches": fails[:20], "spread_rows_checked": len(spread)}
 
 
-def _cell(v):
+PCT_KEYS = frozenset({"model_probability", "devigged_probability", "edge", "ev"})
+
+
+def _cell(v, key: str = ""):
+    """Percent only for probability fields, by name. (Before 2026-12-21 every non-integer |v| <= 1 was rendered as a
+    percent, so a 0.5 prop line read '50.0%', a 0.4-point model spread '40.0%' and a 0.7 projection '70.0%'.)"""
     if v is None:
         return "&mdash;"
-    if isinstance(v, float):
-        return f"{v:.1%}" if abs(v) <= 1 and v != round(v) else f"{v:g}"
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        return f"{v:.1%}" if key in PCT_KEYS else (str(v) if isinstance(v, int) else f"{v:g}")
     return html.escape(str(v))
 
 
 def render_html(p: dict) -> str:
     """Self-contained mobile card page: two tabs, Game Lines & Totals default; data embedded (no external requests)."""
     def card(rec, title, sub, rows):
-        items = "".join(f"<div class='kv'><span>{html.escape(lab)}</span><b>{_cell(rec[k])}</b></div>" for lab, k in rows)
+        items = "".join(f"<div class='kv'><span>{html.escape(lab)}</span><b>{_cell(rec[k], k)}</b></div>" for lab, k in rows)
         return f"<article class='card'><h3>{html.escape(title)}</h3><p class='sub'>{html.escape(sub)}</p>{items}</article>"
     gl = [("Projected", "projected_away_score"), ("", "projected_home_score"), ("Market line", "market_line"),
           ("Model line", "model_line"), ("Model side", "model_side"), ("Best odds", "best_odds"), ("Book", "sportsbook"),
