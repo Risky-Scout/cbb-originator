@@ -577,3 +577,35 @@ def test_resume_script_restarts_the_chain_only_on_request_and_at_most_twice(tmp_
     (tmp_path / "again").write_text("")
     assert subprocess.run(["bash", str(script)], env=env).returncode == 0
     assert log.read_text().splitlines() == ["start cbb-originator-morning.target"] * 2 and not req.exists()
+
+
+# ---------------------------------------------------------------- 2026-12-19: a completed chain never hides a stale model
+def test_deferred_refit_completes_the_chain_but_the_morning_verdict_reports_the_stale_model(env, monkeypatch):
+    _incumbent(env)
+    monkeypatch.setattr(L, "walk_forward", lambda life, day, attempt="MORNING_0700", **k: {
+        "DAILY_REFIT_STATUS": L.DEFERRED_STATE_REFRESH_FAILED, "DAILY_MODEL_PROMOTION": "NOT_ATTEMPTED",
+        "ACTIVE_MODEL_VERSION": "cbb-jm1-2026-27-20261112",
+        "reason": "state last confirmed 309.6 min before the cutoff (max 60); last-known-good ACTIVE retained"})
+    codes = [c for c, _ in _chain(env)]
+    p = _p(env)
+    assert p["MORNING_COMPLETE"] is True and p["HEALTH"]["STATUS"] == MS.PASS        # the chain itself did finish
+    o = p["HEALTH"]["MORNING_OUTCOME"]
+    assert o["LIFECYCLE_EXECUTION"] == "COMPLETE" and o["SCHEDULED_REFIT"] == "DEFERRED"
+    assert o["SCHEDULED_REFIT_STATUS"] == L.DEFERRED_STATE_REFRESH_FAILED
+    assert o["TRAINING_MODEL"] == "STALE"
+    assert any(b.startswith("WALK_FORWARD_DEFERRED_STATE_REFRESH_FAILED") for b in o["ACTIVE_BLOCKERS"])
+    assert o["VERDICT"] == p["HEALTH"]["VERDICT"] == p["MORNING_VERDICT"] == "COMPLETE_WITH_BLOCKERS"
+    rc, out = MS.run_health(env["life"], D)
+    assert rc == 0 and out["MORNING_VERDICT"] == "COMPLETE_WITH_BLOCKERS" and out["TRAINING_MODEL"] == "STALE"
+    h = json.loads(L.health_path(env["life"], D).read_text())
+    assert h["receipt"]["MORNING_OUTCOME"]["VERDICT"] == "COMPLETE_WITH_BLOCKERS"
+
+
+def test_morning_outcome_vocabulary():
+    mo = {"MORNING_CHAIN_COMPLETE": True}
+    ok = L.morning_outcome(mo, {"DAILY_REFIT_STATUS": "PASS", "DAILY_MODEL_PROMOTION": "PROMOTED"}, "PASS", "PASS", [], True)
+    assert ok["VERDICT"] == "HEALTHY" and ok["SCHEDULED_REFIT"] == "COMPLETED" and ok["TRAINING_MODEL"] == "FRESH"
+    assert L.morning_outcome(mo, {"DAILY_REFIT_STATUS": "FAIL"}, "PASS", "FAIL", ["X"], False)["SCHEDULED_REFIT"] == "FAILED"
+    assert L.morning_outcome(mo, {"DAILY_REFIT_STATUS": "PASS"}, "PASS", "FAIL", [], False)["VERDICT"] == "COMPLETE_WITH_BLOCKERS"
+    assert L.morning_outcome({"MORNING_CHAIN_COMPLETE": False}, {}, None, None, [], False)["VERDICT"] == "INCOMPLETE"
+    assert L.refit_outcome(L.DEFERRED_SHARED_LOCK) == "DEFERRED" and L.refit_outcome(None) == "NOT_RECORDED"

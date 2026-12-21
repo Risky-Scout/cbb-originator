@@ -1059,7 +1059,37 @@ def receipt(h: dict) -> dict:
                               else (blockers[0].split(":")[0] if blockers else None),
             "DAY_OPERATIONAL": all(operational.values()), "DAY_OPERATIONAL_CONDITIONS": operational,
             "ACTIVE_BLOCKERS": blockers, "WARNING_CLASSES": classes,
-            "ERRORS": errors, "WARNINGS": warnings, "FINAL_STATUS": "FAIL" if errors else ("DEGRADED" if warnings else "OK")}
+            "ERRORS": errors, "WARNINGS": warnings, "FINAL_STATUS": "FAIL" if errors else ("DEGRADED" if warnings else "OK"),
+            "MORNING_OUTCOME": morning_outcome(mo, wf, fo["STATE"], tfs, blockers, all(operational.values()))}
+
+
+def refit_outcome(status: str | None) -> str:
+    """The day's scheduled refit, in one word: COMPLETED | DEFERRED | FAILED | NOT_RECORDED."""
+    if status in ("PASS", "NO_NEW_DATA"):
+        return "COMPLETED"
+    if status == "FAIL":
+        return "FAILED"
+    if str(status or "").startswith("DEFERRED"):
+        return "DEFERRED"
+    return "NOT_RECORDED"
+
+
+def morning_outcome(mo: dict, wf: dict, forecast_state: str | None, tfs: str | None, blockers: list,
+                    day_operational: bool) -> dict:
+    """What the morning actually achieved, kept apart from whether its stages ran. MORNING_CHAIN_COMPLETE only says every
+    stage reached a final state (a non-retryable refit deferral is final); it never says the model is fresh.
+    VERDICT HEALTHY needs the chain complete, a fresh training model and no active blocker; otherwise
+    COMPLETE_WITH_BLOCKERS (chain done, something is wrong today) or INCOMPLETE."""
+    chain = bool(mo.get("MORNING_CHAIN_COMPLETE", mo.get("MORNING_COMPLETE")))
+    refit_status = wf.get("DAILY_REFIT_STATUS") or mo.get("MORNING_REFIT_STATUS")
+    training = {"PASS": "FRESH", "FAIL": "STALE"}.get(tfs, tfs or "NOT_EVALUATED")
+    healthy = chain and training == "FRESH" and not blockers and day_operational
+    return {"LIFECYCLE_EXECUTION": "COMPLETE" if chain else "INCOMPLETE",
+            "FORECAST": forecast_state,
+            "SCHEDULED_REFIT": refit_outcome(refit_status), "SCHEDULED_REFIT_STATUS": refit_status,
+            "MODEL_PROMOTION": wf.get("DAILY_MODEL_PROMOTION") or mo.get("MODEL_PROMOTION"),
+            "TRAINING_MODEL": training, "ACTIVE_BLOCKERS": list(blockers),
+            "VERDICT": "HEALTHY" if healthy else ("COMPLETE_WITH_BLOCKERS" if chain else "INCOMPLETE")}
 
 
 ACTIVE_BLOCKER, RECOVERED_HISTORICAL, INFORMATIONAL = "ACTIVE_BLOCKER", "RECOVERED_HISTORICAL", "INFORMATIONAL"

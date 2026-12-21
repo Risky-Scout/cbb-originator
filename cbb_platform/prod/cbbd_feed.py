@@ -130,6 +130,19 @@ def _universe(h, a, di: dict) -> str:
     return "NON_DI_ONLY"
 
 
+def schedule_conflicts(by_window: dict) -> dict:
+    """{game id: [window start, ...]} for every game id whose record differs between the schedule windows of one
+    snapshot (identical overlap copies are not a conflict). Ids are compared as provider ids, records as whole bodies."""
+    wins, bodies = {}, {}
+    for w, body in by_window.items():
+        for g in body or []:
+            wins.setdefault(g["id"], []).append(w)
+            if all(g != b for b in bodies.setdefault(g["id"], [])):
+                bodies[g["id"]].append(g)
+    out = {k: set(wins[k]) for k, b in bodies.items() if len(b) > 1}
+    return {k: sorted(v) for k, v in out.items()}
+
+
 def schedule_rows(games: list[tuple[dict, dict]], di: dict, schedule_as_of) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     """games: [(game record, cache meta)] from every schedule window of one snapshot. Returns
     (flagship.games rows, metadata.prod_schedule rows, new core.teams rows). Field rules = build_canonical.build_games:

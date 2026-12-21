@@ -711,7 +711,10 @@ def run_health(life, day: date) -> tuple[int, dict]:
         key = _upstream_key(p)
         if p["HEALTH"]["STATUS"] == PASS and p["HEALTH"].get("AGGREGATED_UPDATED_AT") == key and p["MORNING_COMPLETE"]:
             p["RECOVERY"]["ACTIVE"] = False
-            return _skip(life.ops_root, day, "HEALTH", "ALREADY_COMPLETE")
+            o = p["HEALTH"].get("MORNING_OUTCOME") or {}
+            return _skip(life.ops_root, day, "HEALTH", "ALREADY_COMPLETE", MORNING_VERDICT=o.get("VERDICT"),
+                         SCHEDULED_REFIT=o.get("SCHEDULED_REFIT"), TRAINING_MODEL=o.get("TRAINING_MODEL"),
+                         ACTIVE_BLOCKERS=o.get("ACTIVE_BLOCKERS"))
         st = p["HEALTH"]
         st.update(STATUS=RUNNING, STARTED_AT=_now_iso(), FINISHED_AT=None, EXIT_CODE=None, ATTEMPTS=int(st.get("ATTEMPTS") or 0) + 1)
     log_event(life.ops_root, day, {"stage": "HEALTH", "action": "RUN"})
@@ -728,12 +731,23 @@ def run_health(life, day: date) -> tuple[int, dict]:
                 else:
                     rec["ACTIVE"] = False
             snap = json.loads(json.dumps(p, default=str))
-        L.health(life, day, morning=summary(snap), **_health_sections(snap))
+        h = L.health(life, day, morning=summary(snap), **_health_sections(snap))
+        # HEALTH STATUS PASS = the aggregation ran. What the morning achieved (refit, training freshness, blockers) is
+        # recorded beside it, so a completed chain never reads as a healthy day while the model is stale.
+        outcome = ((h or {}).get("receipt") or {}).get("MORNING_OUTCOME") or {}
+        with locked(life.ops_root, day) as p:
+            p["HEALTH"]["MORNING_OUTCOME"] = outcome
+            p["HEALTH"]["VERDICT"] = outcome.get("VERDICT")
+            p["MORNING_VERDICT"] = outcome.get("VERDICT")
     except Exception as e:                                       # noqa: BLE001
         with locked(life.ops_root, day) as p:
             p["HEALTH"].update(STATUS=FAIL, FINISHED_AT=_now_iso(), EXIT_CODE=1, ERROR_TYPE="EXCEPTION", ERROR_DETAIL=_err(e))
         return 1, {"stage": "HEALTH", "status": FAIL, "error": _err(e)}
-    return 0, {"stage": "HEALTH", "status": PASS, "MORNING_COMPLETE": snap["MORNING_COMPLETE"],
+    if outcome.get("VERDICT") not in (None, "HEALTHY"):
+        log_event(life.ops_root, day, {"stage": "HEALTH", "action": "MORNING_VERDICT", **outcome})
+    return 0, {"stage": "HEALTH", "status": PASS, "MORNING_VERDICT": outcome.get("VERDICT"),
+               "SCHEDULED_REFIT": outcome.get("SCHEDULED_REFIT"), "TRAINING_MODEL": outcome.get("TRAINING_MODEL"),
+               "ACTIVE_BLOCKERS": outcome.get("ACTIVE_BLOCKERS"), "MORNING_COMPLETE": snap["MORNING_COMPLETE"],
                "FIRST_INCOMPLETE_STAGE": snap["FIRST_INCOMPLETE_STAGE"], "RECOVERY_REQUIRED": snap["RECOVERY_REQUIRED"]}
 
 

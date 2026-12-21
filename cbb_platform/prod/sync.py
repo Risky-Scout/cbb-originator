@@ -266,6 +266,7 @@ def run(*, as_of=None, stages=("preseason", "schedule", "completed"), history_db
     if sleep is not None:
         kw["sleep"] = sleep
     sessions: list = []
+    sched_session = None
     try:
         prev = ST.current(state_root)
         # ------------------------------------------------------------ acquisition (production path, cached)
@@ -285,23 +286,46 @@ def run(*, as_of=None, stages=("preseason", "schedule", "completed"), history_db
                 if (e.get("record_count") or 0) >= SCHEDULE_CAP:
                     raise F.FeedUnavailable("PROVIDER_FAILURE", f"schedule window {p} hit the {SCHEDULE_CAP}-record cap")
             rec["requests"]["schedule"] = s.summary()
+            sched_session = s
         # ------------------------------------------------------------ snapshot (latest payload <= source_cutoff)
-        if cut is None:            # the sync instant, never earlier than a payload this sync received
-            got = [_utc(e["received_at"]) for ss in sessions for e in ss.entries if e.get("received_at")]
-            cut = max([_utc(clock())] + got)
-        rec["source_cutoff"] = cut.isoformat()
-        snap = work / "snapshot"
-        prov = F.snapshot(PRESEASON, cut, snap, cache_root)
-        roster, roster_meta = F.payload("teams/roster", PRESEASON[0][1], cut, cache_root)
-        teams = F.division_one(roster)
-        games, sched_received = [], []
-        for ep, p in plan_schedule():
-            body, meta = F.payload(ep, p, cut, cache_root)
-            if body is None:
-                raise F.FeedUnavailable("MISSING_SCHEDULE", f"no cached schedule window {p}")
-            prov[A.request_key(ep, p)] = {"endpoint": ep, "params": p, "received_at": meta["received_at"], "sha256": meta["sha256"]}
-            sched_received.append(_utc(meta["received_at"]))
-            games += [(g, meta) for g in body]
+        # Each schedule window is cached on its own TTL, so one snapshot can join copies received hours apart. A game the
+        # provider changed in between (a tip moved across a window edge, a boundary-tip game in both windows) then shows
+        # two different records. Live sync only: the windows holding such a game are re-fetched together ONCE and the
+        # snapshot is rebuilt from those coherent copies; schedule_rows still fails closed if they disagree. A replay
+        # (as_of given) never re-fetches: payloads after its cutoff are never used.
+        derived_cut = cut is None
+        for attempt in (0, 1):
+            if derived_cut:        # the sync instant, never earlier than a payload this sync received
+                got = [_utc(e["received_at"]) for ss in sessions for e in ss.entries if e.get("received_at")]
+                cut = max([_utc(clock())] + got)
+            rec["source_cutoff"] = cut.isoformat()
+            snap = work / "snapshot"
+            if snap.exists():
+                shutil.rmtree(snap)
+            prov = F.snapshot(PRESEASON, cut, snap, cache_root)
+            roster, roster_meta = F.payload("teams/roster", PRESEASON[0][1], cut, cache_root)
+            teams = F.division_one(roster)
+            games, sched_received, by_window = [], [], {}
+            for ep, p in plan_schedule():
+                body, meta = F.payload(ep, p, cut, cache_root)
+                if body is None:
+                    raise F.FeedUnavailable("MISSING_SCHEDULE", f"no cached schedule window {p}")
+                prov[A.request_key(ep, p)] = {"endpoint": ep, "params": p, "received_at": meta["received_at"], "sha256": meta["sha256"]}
+                sched_received.append(_utc(meta["received_at"]))
+                games += [(g, meta) for g in body]
+                by_window[p["startDateRange"]] = body
+            conflicts = F.schedule_conflicts(by_window)
+            if not conflicts or attempt or not derived_cut or sched_session is None:
+                break
+            windows = sorted({w for ws in conflicts.values() for w in ws})
+            rec["schedule_conflict_refetch"] = {"games": sorted(conflicts, key=int), "windows": windows}
+            for ep, p in plan_schedule():
+                if p["startDateRange"] in windows:
+                    e = sched_session.get(ep, p, max_age_hours=-1.0,   # never a cached copy
+                                          purpose="2026-27 schedule: cross-window conflict re-fetch")
+                    if (e.get("record_count") or 0) >= SCHEDULE_CAP:
+                        raise F.FeedUnavailable("PROVIDER_FAILURE", f"schedule window {p} hit the {SCHEDULE_CAP}-record cap")
+            rec["requests"]["schedule"] = sched_session.summary()
         schedule_as_of = min(sched_received)
         G, S, newteams = F.schedule_rows(games, teams, schedule_as_of)
         # results only once knowable at the cutoff (HR-1); later-final games wait for a later sync
