@@ -351,13 +351,19 @@ def publish(now=None, *, export_root: Path = EXPORT_ROOT, web_root: Path = WEB_R
         return out
 
 
-def ledger(rec: dict, ops_root: Path, web_root: Path = WEB_ROOT) -> dict:
-    """Private public-selection ledger (prod.public_ledger) of a successful publication. Isolated: any failure is
-    reported in the receipt and never changes the publication, its exit code or the live version."""
+LEDGER_STATUSES = ("PUBLISHED", "UNCHANGED", "ROLLED_BACK", "WITHDRAWN")
+
+
+def ledger(rec: dict, ops_root: Path, web_root: Path | None = None) -> dict:
+    """Private public-selection ledger (prod.public_ledger) after a publisher pass. Runs on UNCHANGED too, so a ledger
+    failure after a publication is repaired by the next retry. Isolated: any failure is reported in the receipt and
+    never changes the publication, its exit code or the live version."""
     try:
         from cbb_platform.prod import public_ledger as PL
-        return PL.record(ops_root, Path(web_root) / "releases" / rec["active_version"], rec["active_version"],
-                         rec["at"])
+        web_root = Path(web_root or rec.get("web_root") or WEB_ROOT)    # the publisher's own target
+        if rec.get("status") == "REFUSED" and (rec.get("withdrawal") or {}).get("status") == "WITHDRAWN":
+            rec = {"status": "WITHDRAWN", "at": rec.get("at")}       # the overdue page was withdrawn by this pass
+        return PL.record_live(ops_root, web_root, rec)
     except Exception as e:                                        # noqa: BLE001 -- analytics never block publication
         return {"status": "ERROR", "error": f"{type(e).__name__}: {str(e)[:200]}"}
 
@@ -381,9 +387,11 @@ def main(argv=None) -> int:
         except PublishRefused as e:
             rec = {"status": "REFUSED", "reason": str(e)}
         rec["cmd"] = a.cmd
-    if rec["status"] == "PUBLISHED":
+    if rec["status"] in LEDGER_STATUSES or (rec.get("withdrawal") or {}).get("status") == "WITHDRAWN":
         rec["public_ledger"] = ledger(rec, PC.OPS_ROOT)
-    if rec["status"] not in ("DISABLED", "UNCHANGED"):            # state changes and refusals only
+    # state changes and refusals only; an UNCHANGED pass is receipted only when the ledger recovered or failed
+    if rec["status"] not in ("DISABLED", "UNCHANGED") or \
+            (rec.get("public_ledger") or {}).get("status") in ("RECORDED", "ERROR"):
         _receipt(rec, PC.OPS_ROOT)
     print(json.dumps(rec, sort_keys=True, default=str))
     return 0 if rec["status"] in ("DISABLED", "PUBLISHED", "UNCHANGED", "ROLLED_BACK", "WITHDRAWN") else 1
