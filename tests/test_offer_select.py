@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+import json
 
 import pandas as pd
 import pytest
@@ -42,7 +43,10 @@ def test_registry_priority_and_identity():
         ("bovada", 1), ("betonlineag", 2), ("betanysports", 3), ("betus", 4)]
     assert OS.book(r, "betonlineag") == {"key": "betonlineag", "name": "BetOnline", "affiliate": True, "priority": 2}
     assert OS.book(r, "draftkings")["affiliate"] is False and OS.book(r, "unknownbook")["name"] == "unknownbook"
-    assert "http" not in r["redirect"]["path"] and r["redirect"]["base_url"] is None   # no destination stored
+    assert r["redirect"]["path"] == "/click/" and r["redirect"]["base_url"] == "https://wizardofodds.com"   # site route only
+    assert [a["redirect_book"] for a in sorted(r["affiliates"], key=lambda a: a["priority"])] == [
+        "bovada-sports", "betonline-ag", "betanysports", "betus"]                    # the site's /click/ routes
+    assert "record." not in json.dumps(r) and "?" not in json.dumps(r["redirect"])   # no network destination or tracking id
 
 
 def test_1_affiliate_available_is_featured_over_better_priced_non_affiliate():
@@ -57,7 +61,7 @@ def test_2_multiple_affiliates_best_price_wins_and_exact_ties_use_priority():
     s = _sel([_o("betonlineag", -110), _o("bovada", -110), _o("betus", -110)])
     assert s["featured"]["book"] == "Bovada"                                       # exact tie: priority 1
     s = _sel([_o("betus", +100), _o("betanysports", +100)])
-    assert s["featured"]["book"] == "BetAnything"                                  # priority 3 before 4
+    assert s["featured"]["book"] == "BetAnySports"                                  # priority 3 before 4
 
 
 def test_3_no_affiliate_falls_back_to_best_non_affiliate():
@@ -123,17 +127,20 @@ def test_8_unverified_destination_gives_no_link_verified_gives_redirect_only():
     f = _sel([_o("bovada", -110)])["featured"]
     assert f["link"] is None and f["link_status"] == "REDIRECT_UNVERIFIED"
     r = _reg()
-    r["redirect"]["status"] = OS.VERIFIED
+    r["redirect"].update(status=OS.VERIFIED, base_url=None)
     assert OS.link(r, "bovada") == (None, "REDIRECT_BASE_UNCONFIRMED")
     r["redirect"]["base_url"] = "https://example.test"
     assert OS.link(r, "bovada") == (None, "BOOK_LINK_UNVERIFIED")
     rv = _reg(verified=True)
     url, st = OS.link(rv, "betonlineag")
-    assert st == OS.VERIFIED and url == "https://example.test/tools/odds-scanner/predictions/api/go.php?book=betonline"
+    assert st == OS.VERIFIED and url == "https://example.test/click/betonline-ag"
     assert OS.link(rv, "draftkings") == (None, "NO_APPROVED_DESTINATION")          # non-affiliates never get a link
     assert _sel([_o("draftkings", -110)], reg=rv)["featured"]["link"] is None
     bad = _reg(verified=True)
     bad["affiliates"][0]["redirect_book"] = "bovada&x=<script>"
+    assert OS.link(bad, "bovada") == (None, "DESTINATION_MALFORMED")
+    bad = _reg(verified=True)
+    bad["redirect"]["path"] = "/tools/go.php?book="
     assert OS.link(bad, "bovada") == (None, "DESTINATION_MALFORMED")
     bad = _reg(verified=True)
     bad["redirect"]["base_url"] = "http://example.test"

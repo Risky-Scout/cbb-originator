@@ -492,7 +492,7 @@ function featured(m){const f=m.featured;
  if(!f)return '<span class="mut small">No current offer for this exact bet</span>';
  const ok=live(f);const tag=f.affiliate?'<span class="chip aff">Affiliate</span>':'<span class="chip">Non-affiliate</span>';
  const price=esc(f.book)+' '+esc(am(f.odds));
- const btn=(ok&&f.link)?'<a class="odds" rel="sponsored nofollow noopener" target="_blank" href="'+esc(f.link)+'">'+price+'</a>'
+ const btn=(ok&&f.link)?'<a class="odds" rel="sponsored nofollow noopener" target="_blank" title="Opens the '+esc(f.book)+' website (affiliate link)" href="'+esc(f.link)+'">'+price+'</a>'
   :'<span class="odds off'+(ok?'':' exp')+'" title="'+(ok?'Link not available':'Expired')+'">'+price+'</span>';
  let s=btn+' '+tag+'<div class="small">EV at this price <span class="'+(f.ev>0?'pos':'')+'">'+sgn(f.ev)+'</span>'+(ok?'':' · expired')+'</div>';
  if(!m.featured_is_market_best)s+='<div class="small mut">Market best: '+esc(m.market_best.book)+' '+esc(am(m.market_best.odds))+' (EV '+sgn(m.ev)+')</div>';

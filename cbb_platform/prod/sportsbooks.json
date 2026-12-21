@@ -8,16 +8,15 @@
     "read_at": "2026-12-11"
   },
   "redirect": {
-    "path": "/tools/odds-scanner/predictions/api/go.php",
-    "parameter": "book",
-    "base_url": null,
+    "path": "/click/",
+    "base_url": "https://wizardofodds.com",
     "status": "UNVERIFIED",
-    "evidence": "2026-12-11: go.php is not present in the Droplet docroot (/var/www/sportsodds/tools/odds-scanner/predictions/api/) and https://sportsodds.wizardofodds.com/tools/odds-scanner/predictions/api/go.php answers 404; wizardofodds.com timed out from the operator workstation. The NBA registry records explicit HTTP 302 entries for bovada, betonline, betus and betanysports, and records that an unknown key silently redirects to Bovada. Miro must confirm the live redirect host/path (base_url) and each key before any link is enabled."
+    "evidence": "2026-12-21: the site's existing click routes answer HTTP 302 to affiliate networks: /click/bovada-sports, /click/betonline-ag, /click/betus, /click/betanysports (and /click/betanything, a separate route with no Odds API key in this feed). A 302 proves routing only, not credited attribution. The written affiliate approval on file (Massey D037) covers NCAAF/NFL; CBB use of these routes needs the site owner's written approval per book. Links stay off until redirect.status and each book's link_status are VERIFIED. The earlier go.php path (absent from the docroot) is retired; no new redirect service is introduced."
   },
   "affiliates": [
-    {"provider_key": "bovada", "name": "Bovada", "priority": 1, "redirect_book": "bovada", "link_status": "UNVERIFIED"},
-    {"provider_key": "betonlineag", "name": "BetOnline", "priority": 2, "redirect_book": "betonline", "link_status": "UNVERIFIED"},
-    {"provider_key": "betanysports", "name": "BetAnything", "priority": 3, "redirect_book": "betanysports", "link_status": "UNVERIFIED"},
+    {"provider_key": "bovada", "name": "Bovada", "priority": 1, "redirect_book": "bovada-sports", "link_status": "UNVERIFIED"},
+    {"provider_key": "betonlineag", "name": "BetOnline", "priority": 2, "redirect_book": "betonline-ag", "link_status": "UNVERIFIED"},
+    {"provider_key": "betanysports", "name": "BetAnySports", "priority": 3, "redirect_book": "betanysports", "link_status": "UNVERIFIED"},
     {"provider_key": "betus", "name": "BetUS", "priority": 4, "redirect_book": "betus", "link_status": "UNVERIFIED"}
   ],
   "non_affiliate_names": {

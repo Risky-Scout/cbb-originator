@@ -37,7 +37,7 @@ PERIOD_FULL_GAME = "FULL_GAME"                 # every CBB market the feed suppl
 VERIFIED = "VERIFIED"
 AFFILIATE, NON_AFFILIATE, NONE = "AFFILIATE", "NON_AFFILIATE", "NONE"
 EV_TOL = 1e-9
-SAFE_KEY = re.compile(r"[a-z0-9_]+")           # redirect parameter / book keys: no encoding needed, nothing injectable
+SAFE_KEY = re.compile(r"[a-z0-9][a-z0-9_-]*")   # click-route slugs: no encoding needed, nothing injectable
 
 
 class SelectorIntegrityError(RuntimeError):
@@ -93,10 +93,10 @@ def link(reg: dict, key: str) -> tuple[str | None, str]:
         return None, "REDIRECT_BASE_UNCONFIRMED"
     if a.get("link_status") != VERIFIED:
         return None, "BOOK_LINK_UNVERIFIED"
-    if not (SAFE_KEY.fullmatch(str(r["parameter"])) and SAFE_KEY.fullmatch(str(a["redirect_book"]))) \
+    if not SAFE_KEY.fullmatch(str(a["redirect_book"])) or r.get("path") != "/click/" \
             or not str(r["base_url"]).startswith("https://"):
         return None, "DESTINATION_MALFORMED"
-    return f"{str(r['base_url']).rstrip('/')}{r['path']}?{r['parameter']}={a['redirect_book']}", VERIFIED
+    return f"{str(r['base_url']).rstrip('/')}{r['path']}{a['redirect_book']}", VERIFIED
 
 
 def ev(p_win: float, p_lose: float, decimal: float) -> float:
