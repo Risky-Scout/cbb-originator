@@ -459,3 +459,45 @@ def test_boards_latest_observation_then_frozen_evaluation_never_replaced(tmp_pat
     assert r4["boards"]["rewritten"] is False and r4["distributions"]["rewritten"] is False
 
 
+
+
+def _renamed(col: Path, name: str) -> Path:
+    col.write_text(col.read_text().replace('"John Smith"', json.dumps(name)))
+    return col
+
+
+def test_scheduled_reprice_matches_every_exact_alias_of_the_forecast_player(tmp_path, monkeypatch):
+    """2026-12-21: the refresh path matched quotes only against the ONE stored player_label, so a player the books quote
+    under another exact name (LSU 'Mo Dioubate', stored 'Mouhamed Dioubate') was UNMATCHED all day. Aliases of players
+    already in the persisted forecast now count; nothing else changes."""
+    _no_model_work(monkeypatch)
+    ops = tmp_path / "ops"
+    _snapshot(ops, "F1", T(400), 15.0)
+    now = T(200)
+    src = QR.latest_pmf_source(ops, "G-1", CUT, now)
+    al = {"P-1": {"John Smith", "Johnny Smith"}, "P-OTHER": {"Johnny Smith"}}   # P-OTHER not in this forecast: ignored
+    for quoted in ("Johnny Smith", "John Smith"):
+        col = _renamed(_collection(tmp_path / quoted.replace(" ", ""), now, 14.5, -115, -105), quoted)
+        out, bodies, q = QR.price_collection(GAME, src, col, SLATE, TIDX, now, "Q1", {"tier": "T6H_T2H", "event_id": "E1"}, al)
+        assert out["player_quotes_matched"] == 2 and out["player_quotes_unmatched"] == 0, quoted
+        assert set(q["canonical_player_id"]) == {"P-1"} and out["receipts"] == 2
+    col = _renamed(_collection(tmp_path / "noalias", now, 14.5, -115, -105), "Johnny Smith")
+    out, _, q = QR.price_collection(GAME, src, col, SLATE, TIDX, now, "Q1", {"tier": "T6H_T2H", "event_id": "E1"})
+    assert out["player_quotes_unmatched"] == 2                                   # the defect without aliases
+    col = _renamed(_collection(tmp_path / "fuzzy", now, 14.5, -115, -105), "Jon Smith")
+    out, _, _ = QR.price_collection(GAME, src, col, SLATE, TIDX, now, "Q1", {"tier": "T6H_T2H", "event_id": "E1"}, al)
+    assert out["player_quotes_unmatched"] == 2                                   # never fuzzy
+
+
+def test_expand_candidates_keeps_ambiguity_strict():
+    c = pd.DataFrame([{"game_id": "G1", "team_id": "T1", "player_id": "P-a", "display_name": "Mouhamed Dioubate"},
+                      {"game_id": "G1", "team_id": "T2", "player_id": "P-b", "display_name": "Mo Diop"}])
+    al = {"P-a": {"Mouhamed Dioubate", "Mo Dioubate"}, "P-b": {"Mo Diop", "Mo Dioubate"}}   # alias collision in-game
+    x = RN.expand_candidates(c, al)
+    assert sorted(x.loc[x.player_id == "P-a", "display_name"]) == ["Mo Dioubate", "Mouhamed Dioubate"]
+    q = pd.DataFrame({"quote_status": "VALID", "canonical_game_id": "G1", "suppression_reason": None,
+                      "provider_player_name": ["Mo Dioubate", "Mouhamed Dioubate", "Mo Diop"]})
+    m = MT.match_players(q, x, None)
+    assert list(m["suppression_reason"].fillna("")) == ["AMBIGUOUS_PLAYER", "", ""]
+    assert list(m["canonical_player_id"][1:]) == ["P-a", "P-b"]
+    assert RN.expand_candidates(c, None) is c and RN.expand_candidates(c, {}) is c

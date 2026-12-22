@@ -44,7 +44,7 @@ import pandas as pd
 
 from cbb_platform.prod import (board as BO, config as PC, matching as MT, odds_acquire as OA, odds_feed as OF,
                                ops_store as OS, pmf_evidence as PE, quote_cert as QC, quote_obs as QO, quotes as QT,
-                               shadow_tick as SH, side_monitor as SD, slate as SL, state as ST)
+                               run as RN, shadow_tick as SH, side_monitor as SD, slate as SL, state as ST)
 
 QR_VERSION = "cbb-prod-quote-refresh-1.0.0"
 SLOT_MINUTES = 10
@@ -246,12 +246,13 @@ def _dist_and_exposure(src: dict, game_id: str) -> tuple[pd.DataFrame, pd.DataFr
 
 
 def price_collection(game: dict, src: dict, collection: Path, slate: pd.DataFrame, tidx: dict, now, refresh_id: str,
-                     request: dict) -> tuple[dict, list[dict], pd.DataFrame]:
+                     request: dict, aliases: dict | None = None) -> tuple[dict, list[dict], pd.DataFrame]:
     """(summary, QUOTE_SIDE bodies, matched quote rows) of one game: the persisted PMF `src` priced at the quotes of
     `collection`. Writes nothing; nothing is simulated, fitted or recomputed."""
     now = _utc(now)
     gid = game["canonical_game_id"]
     dist, expo, cands, info = _dist_and_exposure(src, gid)
+    cands = RN.expand_candidates(cands, aliases)          # every exact name of each forecast player (stored label first)
     out = {"game_id": gid, "pmf_source": src["kind"], "pmf_source_id": src["id"], "pmfs": int(len(dist)), "receipts": 0}
     q = QT.load_collected(collection)
     # PRICING INSTANT = the moment the quote is in hand: max(run start, collector_received_at). Freshness measured at the
@@ -297,10 +298,10 @@ def game_day(game: dict) -> str:
 
 
 def reprice(ops_root: Path, game: dict, src: dict, collection: Path, slate: pd.DataFrame, tidx: dict, now,
-            refresh_id: str, request: dict) -> dict:
+            refresh_id: str, request: dict, aliases: dict | None = None) -> dict:
     """price_collection + persistence: the QUOTE_SIDE receipts are appended to quotes/<D>/reprice_side_monitor.jsonl
     and the capture (every normalized row with its status) becomes a quote observation (prod.quote_obs) for the Board."""
-    out, bodies, q = price_collection(game, src, collection, slate, tidx, now, refresh_id, request)
+    out, bodies, q = price_collection(game, src, collection, slate, tidx, now, refresh_id, request, aliases)
     day = game_day(game)
     QO.record(ops_root, day, game["canonical_game_id"], request["event_id"],
               json.loads(Path(collection).read_text())["collector_received_at"], q, "QUOTE_REFRESH",
@@ -514,7 +515,8 @@ def certify(ctx: SH.Ctx, st: dict, now=None, quota_remaining: int | None = None,
                                        "error": str(e)[:200]})
             continue
         req = {"event_id": r["event_id"], "region": r["region"], "tier": "CERTIFICATION", **OF.collection_receipt(path)}
-        summ, bodies, q = price_collection(c["game"], c["src"], path, sl, tidx, now, rid, req)
+        summ, bodies, q = price_collection(c["game"], c["src"], path, sl, tidx, now, rid, req,
+                                           RN.name_aliases_multi([ctx.history_db, st.get("increment_db")]))
         props = int(q["stat"].notna().sum()) if len(q) else 0
         rep["odds_events"].append({**req, "collection": path.name, "prop_quotes": props})
         if not props:
@@ -659,6 +661,7 @@ def run(ctx: SH.Ctx, dry_run: bool = False) -> dict:
     sl = SL.build(st["increment_db"], now, st["manifest"].get("schedule_as_of") or st["manifest"]["source_cutoff"],
                   PC.ODDS_PROP_WINDOW_HOURS)
     tidx = MT.team_index(SH.team_names(ctx, st), MT.odds_team_map())
+    aliases = RN.name_aliases_multi([ctx.history_db, st.get("increment_db")])   # names known as of this run (<= cutoff)
     lst = OF.listing(now, ctx.cache_raw)
 
     def matched(lst_):
@@ -703,7 +706,7 @@ def run(ctx: SH.Ctx, dry_run: bool = False) -> dict:
         rc = OF.collection_receipt(paths[-1])
         req.update(**rc, collection=paths[-1].name)
         reqs.append(req)
-        row["result"] = reprice(ctx.ops_root, g, src, paths[-1], sl, tidx, now, rid, req)
+        row["result"] = reprice(ctx.ops_root, g, src, paths[-1], sl, tidx, now, rid, req, aliases)
     OS.append_jsonl(requests_path(ctx.ops_root), reqs)
     inv = SH.check_material_failure(ctx, session, now)
     if inv:

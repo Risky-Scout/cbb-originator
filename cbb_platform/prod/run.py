@@ -64,14 +64,36 @@ def name_aliases(canonical_db: Path) -> dict:
     Identity-preserving: each alias belongs to ONE canonical id; the strict matcher still rejects a name that two players
     of the same game share (AMBIGUOUS_PLAYER). Never fuzzy (perf-cert 2026-12-21: 'Mo Dioubate' was quoted under the
     2026-27 roster name while core.players kept the first historical name 'Mouhamed Dioubate', so every quote failed)."""
-    con = duckdb.connect(str(canonical_db), read_only=True)
-    core = con.execute("SELECT DISTINCT canonical_player_id, display_name AS n FROM core.players WHERE display_name IS NOT NULL").df()
-    ros = _roster_names(con).rename(columns={"player_name": "n"})[["canonical_player_id", "n"]]
-    con.close()
+    return name_aliases_multi([canonical_db])
+
+
+def name_aliases_multi(dbs) -> dict:
+    """name_aliases over several canonical stores (history + current increment); a missing store/relation adds nothing."""
     out: dict = {}
-    for pid, n in pd.concat([core, ros], ignore_index=True).drop_duplicates().itertuples(index=False):
-        out.setdefault(pid, set()).add(n)
+    for db in dbs:
+        if db is None or not Path(db).exists():
+            continue
+        con = duckdb.connect(str(db), read_only=True)
+        try:
+            core = con.execute("SELECT DISTINCT canonical_player_id, display_name AS n FROM core.players "
+                               "WHERE canonical_player_id IS NOT NULL AND display_name IS NOT NULL").df()
+        except duckdb.Error:
+            core = pd.DataFrame(columns=["canonical_player_id", "n"])
+        ros = _roster_names(con).rename(columns={"player_name": "n"})[["canonical_player_id", "n"]]
+        con.close()
+        for pid, n in pd.concat([core, ros], ignore_index=True).drop_duplicates().itertuples(index=False):
+            out.setdefault(pid, set()).add(n)
     return out
+
+
+def expand_candidates(cands: pd.DataFrame, aliases: dict | None) -> pd.DataFrame:
+    """One candidate row per exact alias of each candidate player. Only players ALREADY in the persisted forecast get
+    names (no identity is created); the strict matcher keeps rejecting a name shared within the game (AMBIGUOUS)."""
+    if not aliases or not len(cands):
+        return cands
+    c = cands.assign(display_name=[sorted({n for n in [d] if isinstance(n, str)} | set(aliases.get(p, ()))) or [d]
+                                   for p, d in zip(cands["player_id"], cands["display_name"])])
+    return c.explode("display_name", ignore_index=True)
 
 
 def _last_failure_after(state_root: Path, promoted_at) -> bool:
