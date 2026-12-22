@@ -75,7 +75,7 @@ def env(tmp_path, monkeypatch):
         p.write_text("{}")
         return [p]
 
-    def price(game, src, path, sl, tidx, now, rid, req):
+    def price(game, src, path, sl, tidx, now, rid, req, aliases=None):
         n = st["props"].get(path.name.split("_")[0], 0)
         return {}, [{"side": "OVER"}] * n, pd.DataFrame({"stat": ["points"] * n})
 

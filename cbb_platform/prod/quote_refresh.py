@@ -301,7 +301,7 @@ def reprice(ops_root: Path, game: dict, src: dict, collection: Path, slate: pd.D
             refresh_id: str, request: dict, aliases: dict | None = None) -> dict:
     """price_collection + persistence: the QUOTE_SIDE receipts are appended to quotes/<D>/reprice_side_monitor.jsonl
     and the capture (every normalized row with its status) becomes a quote observation (prod.quote_obs) for the Board."""
-    out, bodies, q = price_collection(game, src, collection, slate, tidx, now, refresh_id, request, aliases)
+    out, bodies, q = price_collection(game, src, collection, slate, tidx, now, refresh_id, request, aliases=aliases)
     day = game_day(game)
     QO.record(ops_root, day, game["canonical_game_id"], request["event_id"],
               json.loads(Path(collection).read_text())["collector_received_at"], q, "QUOTE_REFRESH",
@@ -516,7 +516,7 @@ def certify(ctx: SH.Ctx, st: dict, now=None, quota_remaining: int | None = None,
             continue
         req = {"event_id": r["event_id"], "region": r["region"], "tier": "CERTIFICATION", **OF.collection_receipt(path)}
         summ, bodies, q = price_collection(c["game"], c["src"], path, sl, tidx, now, rid, req,
-                                           RN.name_aliases_multi([ctx.history_db, st.get("increment_db")]))
+                                           aliases=RN.name_aliases_multi([ctx.history_db, st.get("increment_db")]))
         props = int(q["stat"].notna().sum()) if len(q) else 0
         rep["odds_events"].append({**req, "collection": path.name, "prop_quotes": props})
         if not props:
@@ -706,7 +706,7 @@ def run(ctx: SH.Ctx, dry_run: bool = False) -> dict:
         rc = OF.collection_receipt(paths[-1])
         req.update(**rc, collection=paths[-1].name)
         reqs.append(req)
-        row["result"] = reprice(ctx.ops_root, g, src, paths[-1], sl, tidx, now, rid, req, aliases)
+        row["result"] = reprice(ctx.ops_root, g, src, paths[-1], sl, tidx, now, rid, req, aliases=aliases)
     OS.append_jsonl(requests_path(ctx.ops_root), reqs)
     inv = SH.check_material_failure(ctx, session, now)
     if inv:
