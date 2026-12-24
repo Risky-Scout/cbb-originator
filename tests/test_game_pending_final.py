@@ -69,6 +69,12 @@ class DailyFreshness(unittest.TestCase):
         self.complete()
         self.assertEqual(gf.pending_finals(self.db, D1), 0)
 
+    def test_zero_zero_placeholder_is_pending(self):
+        self.sql("update flagship.games set home_points=0, away_points=0 where canonical_game_id='g2'")
+        self.assertEqual(gf.pending_finals(self.db, D1), 1)
+        self.complete()
+        self.assertEqual(gf.pending_finals(self.db, D1), 0)
+
     def test_scheduled_and_missing_schedule(self):
         self.sql("update metadata.prod_schedule set status='scheduled' where canonical_game_id='g2'")
         self.assertEqual(gf.pending_finals(self.db, D1), 1)

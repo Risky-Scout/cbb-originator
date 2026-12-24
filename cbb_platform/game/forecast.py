@@ -369,7 +369,8 @@ def pending_finals_source(increment_db) -> str:
 
 def pending_finals(increment_db, d1) -> int:
     """Count D-1 DI_VS_DI games still awaiting a promoted score.
-    sync.run can withhold a provider FINAL until required box data are available."""
+    sync.run can withhold a provider FINAL until required box data are available. A 0-0 score is a provider
+    placeholder, not a result (game_status.py), so it is still pending (observed 2026-11-22, G-f0d7d13fc489e1fc)."""
     con = duckdb.connect(str(increment_db), read_only=True)
     try:
         has = con.execute("select count(*) from duckdb_tables() where schema_name='metadata' "
@@ -378,7 +379,8 @@ def pending_finals(increment_db, d1) -> int:
             return 0
         return int(con.execute("""select count(*) from flagship.games g join metadata.prod_schedule s
                                   using (canonical_game_id) where g.game_date_et = ? and g.game_universe = 'DI_VS_DI'
-                                  and g.home_points is null
+                                  and (g.home_points is null or g.away_points is null
+                                       or (g.home_points = 0 and g.away_points = 0))
                                   and lower(trim(coalesce(s.status, ''))) not in ('postponed', 'cancelled', 'canceled')""", [d1]).fetchone()[0])
     finally:
         con.close()
