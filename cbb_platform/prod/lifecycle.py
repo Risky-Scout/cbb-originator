@@ -363,6 +363,17 @@ def _merge_game_forecast(gfs: list) -> dict:
     st = [g.get("status") for g in gfs]
     worst = next((x for x in ("FAILED", "PARTIAL") if x in st), None) or next((x for x in st if x != "COMPLETE"), st[-1])
     out = {**gfs[-1], "status": worst, "passes": gfs}
+    # Each pass can supply different games to the same board. A later
+    # fresh pass must not hide a stale or unverifiable earlier prediction.
+    flags = [(g.get("ratings_fresh") or {}).get("TEAM_RATINGS_FRESH")
+             for g in gfs if g.get("game_pmfs")]
+    if flags:
+        combined = False if False in flags else True if all(f is True for f in flags) else None
+        # Keep individual counters on their own receipts for mixed states.
+        if any(f is not combined for f in flags):
+            out["ratings_fresh"] = {"TEAM_RATINGS_FRESH": combined, "per_pass": flags}
+        else:
+            out["ratings_fresh"] = {**(out.get("ratings_fresh") or {}), "TEAM_RATINGS_FRESH": combined}
     for k in ("games_due", "game_pmfs", "failed"):
         out[k] = int(sum(int(g.get(k) or 0) for g in gfs))
     return out

@@ -320,7 +320,11 @@ def daily_ratings(day_dir: Path, hist: pd.DataFrame, cutoff: pd.Timestamp, pri: 
                        df["pace"].to_numpy(float), x["mu"], x["hca"], x["pi"], dict(x["meta"]))
         if r.state_id() != x["state_id"]:
             raise GP.ParamsIntegrityError(f"daily ratings {x['state_id']}: content hash mismatch")
-        return r, {"fresh": x["fresh"], "source": "REUSED_DAILY_STATE", "game_ids": x["game_ids"]}
+        # A pre-fix index can claim freshness despite an unpromoted FINAL.
+        # Keep a previously frozen rating state immutable. Reconcile the
+        # receipt against current D-1 coverage without fitting later data.
+        fr = ratings_fresh(hist, r, cutoff, pending_d1, frozen_ids=x["game_ids"])
+        return r, {"fresh": fr, "source": "REUSED_DAILY_STATE", "game_ids": x["game_ids"]}
     r = GR.fit(hist, cutoff, pri, rp)
     fr = ratings_fresh(hist, r, cutoff, pending_d1)
     used = sorted(hist.loc[hist["knowable_at"] < pd.Timestamp(cutoff), "game_id"])
@@ -336,12 +340,15 @@ def daily_ratings(day_dir: Path, hist: pd.DataFrame, cutoff: pd.Timestamp, pri: 
     return r, {"fresh": fr, "source": src, "game_ids": used}
 
 
-def ratings_fresh(hist: pd.DataFrame, r: GR.Ratings, cutoff: pd.Timestamp, pending_d1: int = 0) -> dict:
+def ratings_fresh(hist: pd.DataFrame, r: GR.Ratings, cutoff: pd.Timestamp, pending_d1: int = 0,
+                  *, frozen_ids: list | None = None) -> dict:
     """TEAM_RATINGS_FRESH: every D-1 (ET) DI_VS_DI final in the state is inside the fit AND no D-1 game is still
-    awaiting its final in the schedule (`pending_d1`: status not final / postponed / cancelled, no score)."""
+    awaiting a promoted score, even if the provider already reports the game as final."""
     d1 = (pd.Timestamp(cutoff).tz_convert("America/New_York") - pd.Timedelta(days=1)).date()
     finals = hist[pd.to_datetime(hist["game_date_et"]).dt.date == d1]
     used = finals[finals["knowable_at"] < cutoff]
+    if frozen_ids is not None:
+        used = used[used["game_id"].isin(frozen_ids)]
     return {"d_minus_1": d1.isoformat(), "d_minus_1_finals_in_state": int(len(finals)),
             "d_minus_1_finals_in_ratings": int(len(used)), "d_minus_1_awaiting_final": int(pending_d1),
             "max_game_date": r.meta["max_game_date"],
@@ -361,7 +368,8 @@ def pending_finals_source(increment_db) -> str:
 
 
 def pending_finals(increment_db, d1) -> int:
-    """D-1 DI_VS_DI games the schedule still expects a result for (not final, not postponed / cancelled)."""
+    """Count D-1 DI_VS_DI games still awaiting a promoted score.
+    sync.run can withhold a provider FINAL until required box data are available."""
     con = duckdb.connect(str(increment_db), read_only=True)
     try:
         has = con.execute("select count(*) from duckdb_tables() where schema_name='metadata' "
@@ -371,8 +379,7 @@ def pending_finals(increment_db, d1) -> int:
         return int(con.execute("""select count(*) from flagship.games g join metadata.prod_schedule s
                                   using (canonical_game_id) where g.game_date_et = ? and g.game_universe = 'DI_VS_DI'
                                   and g.home_points is null
-                                  and lower(coalesce(s.status, '')) not in ('final', 'postponed', 'cancelled',
-                                                                            'canceled')""", [d1]).fetchone()[0])
+                                  and lower(trim(coalesce(s.status, ''))) not in ('postponed', 'cancelled', 'canceled')""", [d1]).fetchone()[0])
     finally:
         con.close()
 
