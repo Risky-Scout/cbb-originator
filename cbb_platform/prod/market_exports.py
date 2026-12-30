@@ -239,7 +239,8 @@ def board(pmfs: list, obs: dict, names: dict, ctx: dict, at, offers_out: dict | 
                                                     "NO_SUPPORTED_PROP_MARKETS_POSTED" if not meta.get("rows") else
                                                     "NO_VALID_MARKET_FOR_PLAYER_STAT")
         tip, cut = _utc(r["tip"]), _utc(r.get("cutoff"))
-        pc = ctx.get((r.get("forecast_id"), r["player_id"])) or {}
+        pc = (ctx.get((r.get("forecast_id"), r["game_id"], r["player_id"]))      # this game's prediction context first
+              or ctx.get((r.get("forecast_id"), r["player_id"])) or {})        # then the unambiguous legacy key
         mins = _f(pc.get("min_mu"))
         role = player_role(mins)
         opp = sorted(t for t in teams.get(r["game_id"], set()) if t != r["team_id"])

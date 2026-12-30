@@ -470,10 +470,27 @@ def player_context(ops_root: Path, date: str | None, recs: list) -> dict:
         if not p.exists():
             continue
         have = set(pq.read_schema(p).names)
-        fp = pd.read_parquet(p, columns=[c for c in ("player_id", "p_play", "min_mu", "availability_status") if c in have])
-        for r in fp.drop_duplicates("player_id").itertuples(index=False):
-            out[(f, r.player_id)] = r._asdict()
+        fp = pd.read_parquet(p, columns=[c for c in ("game_id", "player_id", "p_play", "min_mu", "availability_status") if c in have])
+        # A snapshot can list one player under two games (a stale roster row on another team's game). The context is
+        # keyed by (forecast, game, player); the legacy (forecast, player) key is kept only when it is unambiguous
+        # (the player appears under one game in that file), otherwise it is left blank -- never another game's values.
+        if "game_id" in fp.columns:
+            fp = fp.drop_duplicates(["game_id", "player_id"])
+            games_per_player = fp.groupby("player_id")["game_id"].nunique()
+            for r in fp.itertuples(index=False):
+                d = {k: v for k, v in r._asdict().items() if k != "game_id"}
+                out[(f, r.game_id, r.player_id)] = d
+                if games_per_player.get(r.player_id, 0) == 1:
+                    out[(f, r.player_id)] = d
+        else:
+            for r in fp.drop_duplicates("player_id").itertuples(index=False):
+                out[(f, r.player_id)] = r._asdict()
     return out
+
+
+def context_for(ctx: dict, forecast_id, game_id, player_id) -> dict:
+    """The context of THIS game's prediction: (forecast, game, player) first, then the unambiguous legacy key."""
+    return ctx.get((forecast_id, game_id, player_id)) or ctx.get((forecast_id, player_id)) or {}
 
 
 def summary_rows(recs: list, ctx: dict) -> list:
@@ -485,7 +502,7 @@ def summary_rows(recs: list, ctx: dict) -> list:
     for x in recs:
         sm = pmf_summary(np.asarray(x["pmf"], dtype=float))
         opp = [n for t, n in teams.get(x["game_id"], {}).items() if t != x["team_id"]]
-        c = ctx.get((x["forecast_id"], x["player_id"]), {})
+        c = context_for(ctx, x["forecast_id"], x.get("game_id"), x["player_id"])
         rows.append([x["game"], x["team"], opp[0] if len(opp) == 1 else None, x["player"], x["market"], x["mean"],
                      sm["P50"], _f(sm["sd"]), sm["P10"], sm["P25"], sm["P75"], sm["P90"], sm["max_outcome"],
                      _f(c.get("p_play")), _f(c.get("min_mu")), c.get("availability_status"), x["model_version"],
@@ -1128,6 +1145,8 @@ def daily(date: str, *, ops_root: Path = PC.OPS_ROOT, runs_root: Path = RUNS_ROO
                     for x in baudit:
                         f.write(json.dumps(x, sort_keys=True, default=str) + "\n")
                 os.replace(tmp, out_dir / BOARD_AUDIT)
+            if glines is not None:            # Game Lines is a sheet of the Boards workbook: report where it lives
+                rep["game_lines"] = {**rep["game_lines"], "path": str(p), "container": "BOARDS_WORKBOOK_SHEET"}
             sh = MX.board_sheets(brows)
             rep["boards"] = {"status": "WRITTEN", "path": str(p), "rows": len(brows), "rewritten": written,
                              "unique_player_stat_keys": cnt["unique_keys"], "duplicate_keys": 0,
