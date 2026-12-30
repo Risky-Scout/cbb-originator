@@ -201,7 +201,9 @@ def build_files(pay: dict, now) -> tuple[dict, dict]:
         if any(json.dumps(r, sort_keys=True, default=str) not in src for r in rows):
             raise PublishRefused("PUBLISHED_ROW_NOT_IN_QA_SET")
     PUB.validate(pub)
-    files = {"cbb_public_v1.json": json.dumps(pub, sort_keys=True, default=str), "index.html": PUB.render_html(pub),
+    # The directory root is a links-only landing page (2026-12-30 website acceptance D3): the static V1 board had no
+    # price expiry, raw book keys and no disclosures. cbb_public_v1.json is still published and QA-checked.
+    files = {"cbb_public_v1.json": json.dumps(pub, sort_keys=True, default=str), "index.html": PG.render_index(pub2),
              **PG.files(pub2)}
     _sized(files)
     counts = {t: {"published": len(pub["tabs"][t]), "removed_past_cutoff": len(pay["tabs"][t]) - len(pub["tabs"][t])}

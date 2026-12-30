@@ -417,14 +417,14 @@ _CSS = (   # light only: the WizardOfOdds football (Massey) visual system, predi
     "color:var(--mut)}"
     # matchup card (woo-football .wf-sb scoreboard / .wf-kpis): green card header with a gold rule and a betting-status
     # pill, a white scoreboard (projected score, win %, fair price, win-probability bar) and a cream KPI grid
-    ".game{background:var(--card);border:1px solid var(--border);border-radius:10px;margin:0 0 14px;overflow:hidden;"
+    ".game{background:var(--card);border:1px solid var(--border);border-radius:10px;margin:0 0 14px;"
     "box-shadow:0 1px 3px rgba(31,36,33,.08)}.gh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;"
     "gap:6px 12px;padding:10px 14px;background:var(--acc);color:#fff;border-bottom:3px solid var(--gold)}"
     ".gh h2{font-size:17px;line-height:1.3;margin:0;color:#fff;letter-spacing:-.005em}.gh .tip{font-size:12px;color:#d6e6da}"
     ".st{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.04em;"
     "text-transform:uppercase;white-space:nowrap;background:var(--bg2);color:var(--mut);border:1px solid var(--border)}"
     ".st.open{background:var(--acc-soft);color:var(--acc);border-color:#bfd9c7}.st.closed{background:var(--warn-bg);"
-    "color:var(--warn);border-color:#efd999}.gb{padding:12px 14px 14px}"
+    "color:var(--warn);border-color:#efd999}.gb{padding:12px 14px 14px;overflow-x:auto}.gh{border-radius:10px 10px 0 0}"
     ".sb{border:1px solid var(--border);border-radius:8px;background:#fff;margin:0 0 10px;padding:0 0 9px}"
     ".sbh,.sbt{display:grid;grid-template-columns:minmax(0,1fr) 110px 120px;gap:8px;align-items:baseline;padding:0 14px}"
     ".sbh{padding-top:7px;padding-bottom:5px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;"
@@ -449,9 +449,11 @@ _CSS = (   # light only: the WizardOfOdds football (Massey) visual system, predi
     "tbody tr.grp:hover{background:transparent}.kick{display:none;font-size:11.5px;font-weight:700;letter-spacing:.06em;"
     "text-transform:uppercase;color:#f3e3b5}.more{margin:12px 0;"
     "padding:9px 16px;border-radius:6px;border:0;background:var(--acc);color:#fff;font:inherit;font-weight:600;"
-    "cursor:pointer}.more:hover{background:#0a3a1f}footer{margin:16px 16px 0;padding:10px 0 18px;"
+    "cursor:pointer}.more:hover{background:#0a3a1f}.more[disabled]{opacity:.45;cursor:default}"
+    ".pager{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:0 16px}.pager[hidden]{display:none}"
+    "footer{margin:16px 16px 0;padding:10px 0 18px;"
     "border-top:1px solid var(--border)}"
-    "@media (max-width:760px){header{margin:8px 12px 6px}h1{font-size:18px}.bar,main{padding-left:12px;"
+    "@media (max-width:960px){header{margin:8px 12px 6px}h1{font-size:18px}.bar,main{padding-left:12px;"
     "padding-right:12px}table{border:0;background:transparent}thead{display:none}table,tbody,tr,td{display:block;"
     "width:100%}tr{border:1px solid var(--border);border-radius:8px;margin:0 0 8px;padding:4px 0;background:#fff}"
     "td{border:0;padding:3px 10px;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;"
@@ -467,7 +469,7 @@ _CSS = (   # light only: the WizardOfOdds football (Massey) visual system, predi
     "body.embed header{margin:8px 16px}body.embed header h1{display:none}body.embed .kick{display:block}")
 
 _JS_CORE = r"""
-const D=JSON.parse(document.getElementById('d').textContent);
+let D;try{D=JSON.parse(document.getElementById('d').textContent);}catch(e){document.getElementById('list').innerHTML='<div class="empty"><b>This page could not be loaded.</b> Please reload the page in a few minutes.</div>';throw e;}
 if(new URLSearchParams(location.search).get('embed')==='1')document.body.classList.add('embed');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct=v=>v==null?'—':(v*100).toFixed(1)+'%';
@@ -478,10 +480,11 @@ const gen=Date.parse(D.generated_at);
 const RP=typeof window.CBB_REPLAY_NOW==='number';
 const NOW=()=>RP?window.CBB_REPLAY_NOW:Date.now();
 const pageAge=()=>(NOW()-gen)/1000;
+const et=(ms,o)=>new Date(ms).toLocaleString('en-US',Object.assign({timeZone:'America/New_York'},o||{}))+' ET';
 function banner(){const b=document.getElementById('stale');const a=pageAge();
  if(RP){b.hidden=false;b.textContent='Replay as of '+new Date(NOW()).toLocaleString()+' (preview clock, not live).';return;}
- if(a>D.page_expire_sec){b.hidden=false;b.textContent='Prices are out of date and have been hidden. Model projections are shown for reference only.';}
- else if(a>D.page_stale_sec){b.hidden=false;b.textContent='Prices last updated '+new Date(gen).toLocaleTimeString()+'; they may have changed.';}
+ if(a>D.page_expire_sec){b.hidden=false;b.textContent='Prices are out of date and have been hidden. Model projections are shown for reference only. Reload the page for current prices.';}
+ else if(a>D.page_stale_sec){b.hidden=false;b.textContent='Prices last updated '+et(gen,{hour:'numeric',minute:'2-digit'})+'; they may have changed. Reload the page for current prices.';}
  else b.hidden=true;}
 const PO=D.mode==='PROJECTION_ONLY';
 function shut(cut){return !cut||NOW()>=Date.parse(cut);}
@@ -501,13 +504,21 @@ let fitH=0;
 function fit(){try{const h=Math.ceil(document.body.getBoundingClientRect().bottom+scrollY);if(h===fitH)return;fitH=h;
  parent.postMessage({type:'cbb-embed-height',height:h,frameHeight:h},'*')}catch(e){}}
 if(window.ResizeObserver)new ResizeObserver(fit).observe(document.body);addEventListener('load',fit);
-document.getElementById('upd').textContent=new Date(gen).toLocaleString();
+document.getElementById('upd').textContent=et(gen);
+function newer(){if(RP||!window.fetch)return;fetch('cbb_public_v2.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.generated_at&&Date.parse(j.generated_at)>gen){const n=document.getElementById('newer');if(n&&n.hidden){n.hidden=false;fit();}}}).catch(()=>{});}
+setInterval(newer,300000);
+function pager(id,page,pages,go){const el=document.getElementById(id);if(!el)return;el.hidden=pages<=1;if(pages<=1){el.innerHTML='';return;}
+ el.innerHTML='<button class="more" type="button" data-p="-1"'+(page<=0?' disabled':'')+'>Previous</button><span class="mut small">Page '+(page+1)+' of '+pages+'</span>'
+  +'<button class="more" type="button" data-p="1"'+(page>=pages-1?' disabled':'')+'>Next</button>';
+ el.querySelectorAll('button').forEach(b=>b.onclick=()=>{go(page+(+b.dataset.p));const top=document.getElementById('list');if(top&&top.scrollIntoView)top.scrollIntoView();});}
+
 """
 
 _JS_GAMES = r"""
 const sel={q:document.getElementById('q'),mk:document.getElementById('mk'),pos:document.getElementById('pos'),so:document.getElementById('so')};
+const GPAGE=12;let gpage=0;
 function card(g,closed){const pa=g.p_away_win,ph=g.p_home_win;
- const st=closed?'<span class="st closed">Betting closed</span>':PO?'':g.markets.length?'<span class="st open">Betting open</span>':'<span class="st">No sportsbook market</span>';
+ const st=closed?'<span class="st closed">Betting closed</span>':PO?'':!g.markets.length?'<span class="st">No sportsbook market</span>':g.markets.some(m=>mopen(m,g.cutoff_utc))?'<span class="st open">Betting open</span>':'<span class="st">Prices expired</span>';
  const team=(nm,sc,p,ml,at)=>'<div class="sbt"><b class="tn">'+(at?'<i>@</i>':'')+esc(nm)+'</b><span class="sc">'+esc(sc??'—')+'</span><span class="wp">'+pct(p)+'<small>fair '+esc(am(ml))+'</small></span></div>';
  const bar=(pa!=null&&ph!=null)?'<div class="wpbar" role="img" aria-label="Model win probability: '+esc(g.away)+' '+pct(pa)+', '+esc(g.home)+' '+pct(ph)+'"><i class="a" style="width:'+(pa*100).toFixed(1)+'%"></i><i class="h" style="width:'+(ph*100).toFixed(1)+'%"></i></div>'
   +'<div class="wpk"><span>'+esc(g.away)+' '+pct(pa)+'</span><span>'+esc(g.home)+' '+pct(ph)+'</span></div>':'';
@@ -521,6 +532,8 @@ function render(){banner();const q=sel.q.value.toLowerCase(),mk=PO?'':sel.mk.val
  let gs=D.games.filter(g=>!q||(g.away+' '+g.home).toLowerCase().includes(q))
   .sort((a,b)=>(shutG(a)-shutG(b))||String(a.tip_et).localeCompare(String(b.tip_et))||a.matchup.localeCompare(b.matchup));
  if(!PO&&sel.so.value==='ev')gs=[...gs].sort((a,b)=>Math.max(-9,...b.markets.map(m=>ev(m,b)))-Math.max(-9,...a.markets.map(m=>ev(m,a))));
+ const pages=Math.max(1,Math.ceil(gs.length/GPAGE));if(gpage>pages-1)gpage=pages-1;
+ gs=gs.slice(gpage*GPAGE,(gpage+1)*GPAGE);
  const out=gs.map(g=>{const ms=g.markets.filter(m=>(!mk||m.market===mk)&&(!pos||ev(m,g)>0));
   const closed=g.status==='CLOSED'||shut(g.cutoff_utc);
   const head=card(g,closed);
@@ -533,13 +546,14 @@ function render(){banner();const q=sel.q.value.toLowerCase(),mk=PO?'':sel.mk.val
    +'<td class="n" data-l="Edge">'+(o?sgn(m.edge):'—')+'</td><td class="n" data-l="EV (best)">'+(o?'<span class="'+(m.ev>0?'pos':'')+'">'+sgn(m.ev)+'</span>':'—')+'</td>'
    +'<td class="n" data-l="Market best">'+(o?esc(m.market_best.book)+' '+esc(am(m.market_best.odds)):gone(g.cutoff_utc))+'</td><td data-l="Featured sportsbook">'+(o?featured(m):gone(g.cutoff_utc))+'</td></tr>';}).join('')
   +'</tbody></table></div></div>';});
- document.getElementById('list').innerHTML=out.join('')||'<p class="mut">No games match the filters.</p>';fit();}
-for(const k in sel)if(sel[k])sel[k].addEventListener('input',render);render();setInterval(render,60000);
+ document.getElementById('list').innerHTML=out.join('')||'<p class="mut">'+(D.games.length?'No games match the filters.':'No games are scheduled for this slate.')+'</p>';
+ pager('pg',gpage,pages,p=>{gpage=p;render();});fit();}
+for(const k in sel)if(sel[k])sel[k].addEventListener('input',()=>{gpage=0;render();});render();setInterval(render,60000);
 """
 
 _JS_PROPS = r"""
 const P=D.props,G=P.games;const sel={g:document.getElementById('g'),q:document.getElementById('q'),st:document.getElementById('st'),
- so:document.getElementById('so'),mo:document.getElementById('mo')};let lim=150;
+ so:document.getElementById('so'),mo:document.getElementById('mo')};const PPAGE=100;let ppage=0;
 G.forEach((g,i)=>sel.g.insertAdjacentHTML('beforeend','<option value="'+i+'">'+esc(g[0])+' · '+esc(g[1])+'</option>'));
 [...new Set([...P.quoted.map(r=>r.stat),...P.model_only.stats])].forEach(s=>sel.st.insertAdjacentHTML('beforeend','<option>'+esc(s)+'</option>'));
 function rows(){const gi=sel.g.value,q=sel.q.value.toLowerCase(),st=sel.st.value;
@@ -552,7 +566,7 @@ function rows(){const gi=sel.g.value,q=sel.q.value.toLowerCase(),st=sel.st.value
  return r.sort(k==='tip'?byTip:(a,b)=>mv(b,k)-mv(a,k)||byTip(a,b));}
 function band(g){return '<tr class="grp"><td colspan="12"><b>'+esc(g[0])+'</b><span class="tip">Tip '+esc(g[1])+' ET</span>'
  +(shut(g[2])?'<span class="st closed">Betting closed</span>':'<span class="st open">Betting open</span>')+'</td></tr>';}
-function render(){banner();const r=rows();const sh=r.slice(0,lim);const grp=!PO&&sel.so.value==='tip';let last=-1;
+function render(){banner();const r=rows();const pages=Math.max(1,Math.ceil(r.length/PPAGE));if(ppage>pages-1)ppage=pages-1;const sh=r.slice(ppage*PPAGE,(ppage+1)*PPAGE);const grp=!PO&&sel.so.value==='tip';let last=-1;
  document.getElementById('cnt').textContent=r.length+' rows';
  const hd=PO?'<table><thead><tr><th>Player</th><th>Stat</th><th>Projection</th><th>Game</th></tr></thead><tbody>':null;
  document.getElementById('list').innerHTML=sh.length&&PO?hd+sh.map(x=>{const g=G[x.g];return '<tr><td data-l="Player"><b>'+esc(x.player)+'</b> <span class="mut small">'+esc(x.team)+'</span></td><td data-l="Stat">'+esc(x.stat)+'</td><td class="n" data-l="Projection">'+esc(x.projection)+'</td><td class="mut small" data-l="Game">'+esc(g[0])+' · '+esc(g[1])+' ET'+(shut(g[2])?' · closed':'')+'</td></tr>';}).join('')+'</tbody></table>'
@@ -568,9 +582,8 @@ function render(){banner();const r=rows();const sh=r.slice(0,lim);const grp=!PO&
   +'<td class="n" data-l="Edge">'+(o?sgn(m.edge):'—')+'</td><td class="n" data-l="EV (best)">'+(o?'<span class="'+(m.ev>0?'pos':'')+'">'+sgn(m.ev)+'</span>':'—')+'</td>'
   +'<td class="n" data-l="Market best">'+(o?esc(m.market_best.book)+' '+esc(am(m.market_best.odds)):gone(g[2]))+'</td><td data-l="Featured sportsbook">'+(o?featured(m):gone(g[2]))+'</td></tr>';}).join('')+'</tbody></table>'
   :'<div class="empty">'+(!PO&&!P.quoted.length?'<b>No open player-prop prices.</b> Betting has closed or no sportsbook has posted a line for this slate. Tick “Include model-only projections” to see the model’s player projections.':'No rows match the filters.')+'</div>';
- const b=document.getElementById('more');b.hidden=r.length<=lim;fit();}
-document.getElementById('more').onclick=()=>{lim+=150;render();};
-for(const k in sel)if(sel[k])sel[k].addEventListener('input',()=>{lim=150;render();});render();setInterval(render,60000);
+ pager('pg',ppage,pages,p=>{ppage=p;render();});fit();}
+for(const k in sel)if(sel[k])sel[k].addEventListener('input',()=>{ppage=0;render();});render();setInterval(render,60000);
 """
 
 
@@ -583,7 +596,9 @@ def _page(title: str, p: dict, data: dict, bar: str, js: str) -> str:
             f"</head><body><header><div class='kick'>{html.escape(title.replace('CBB ', 'College basketball · ', 1))} · "
             f"{html.escape(p['slate_date'])}</div><h1>{html.escape(title)} · {html.escape(p['slate_date'])}</h1><div class='mut small'>"
             f"Updated <span id='upd'></span>. {html.escape(p['disclaimer'])}</div></header>"
-            f"<div id='stale' class='banner' hidden></div><div class='bar'>{bar}</div><main id='list'></main>"
+            f"<div id='stale' class='banner' hidden></div><div id='newer' class='banner' hidden>Newer prices have been published. "
+            "<button type='button' class='more' style='margin:0 0 0 8px;padding:3px 10px' onclick='location.reload()'>Reload</button></div>"
+            f"<div class='bar'>{bar}</div><main id='list'></main><div id='pg' class='pager' hidden></div>"
             + (f"<footer class='mut small'><p>{html.escape(d['affiliate'])}</p><p>{html.escape(d['jurisdiction'])}</p>"
                "<p>Model % is the model's probability of the bet winning given no push; EV is per unit staked at the quoted "
                "price, with a push refunding the stake. The featured sportsbook's EV is computed at its own price. "
@@ -617,8 +632,7 @@ def render_props(p: dict) -> str:
                "<input id='q' type='search' placeholder='Search player or team' aria-label='Search player or team'>"
                "<select id='st' aria-label='Stat'><option value=''>All stats</option></select>"
                "<span id='cnt' class='mut small' style='align-self:center'></span>")
-        return _page("CBB Player Projections", p, _data(p, "props"), bar, _JS_PROPS) \
-            .replace("</main>", "</main><div style='padding:0 16px'><button id='more' class='more' hidden>Show more</button></div>")
+        return _page("CBB Player Projections", p, _data(p, "props"), bar, _JS_PROPS)
     bar = ("<select id='g' aria-label='Matchup'><option value=''>All matchups</option></select>"
            "<input id='q' type='search' placeholder='Search player or team' aria-label='Search player or team'>"
            "<select id='st' aria-label='Stat'><option value=''>All stats</option></select>"
@@ -626,18 +640,25 @@ def render_props(p: dict) -> str:
            "</option><option value='edge'>Sort: edge</option><option value='model_probability'>Sort: model %</option>"
            "</select><label><input id='mo' type='checkbox'> Include model-only projections</label>"
            "<span id='cnt' class='mut small' style='align-self:center'></span>")
-    return _page("CBB Player Prop Predictions", p, _data(p, "props"), bar, _JS_PROPS) \
-        .replace("</main>", "</main><div style='padding:0 16px'><button id='more' class='more' hidden>Show more</button></div>")
+    return _page("CBB Player Prop Predictions", p, _data(p, "props"), bar, _JS_PROPS)
 
 
 def render_index(p: dict) -> str:
-    """The landing page of a projection-only publication: links to the two pages, no data of its own."""
+    """The landing page at the directory root: links to the two pages, no data of its own (no prices, so nothing that can
+    go stale). Used in both publication modes (2026-12-30: the full-mode root no longer renders the static V1 board)."""
     t = html.escape(p["slate_date"])
+    full = p.get("mode", FULL) == FULL
+    title = "CBB Model Board" if full else "CBB Model Projections"
+    links = (("games.html", "Game predictions"), ("props.html", "Player prop predictions")) if full else \
+        (("games.html", "Game projections"), ("props.html", "Player projections"))
+    d = p.get("disclosures") or {}
+    foot = "".join(f"<p>{html.escape(d[k])}</p>" for k in ("affiliate", "jurisdiction") if full and d.get(k))
     return ("<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='color-scheme' content='light'><meta name='viewport' content='width=device-width,"
-            f"initial-scale=1'><meta name='robots' content='noindex'><title>CBB Model Projections · {t}</title>"
-            f"<style>{_CSS}</style></head><body><header><h1>CBB Model Projections · {t}</h1><div class='mut small'>"
-            f"{html.escape(p['disclaimer'])}</div></header><main style='padding:8px 16px'><p><a href='games.html'>Game "
-            "projections</a></p><p><a href='props.html'>Player projections</a></p></main></body></html>")
+            f"initial-scale=1'><meta name='robots' content='noindex'><title>{title} · {t}</title>"
+            f"<style>{_CSS}</style></head><body><header><h1>{title} · {t}</h1><div class='mut small'>"
+            f"{html.escape(p['disclaimer'])}</div></header><main style='padding:8px 16px'>"
+            + "".join(f"<p><a href='{h}'>{a}</a></p>" for h, a in links)
+            + "</main>" + (f"<footer class='mut small'>{foot}</footer>" if foot else "") + "</body></html>")
 
 
 def files(p: dict) -> dict:
