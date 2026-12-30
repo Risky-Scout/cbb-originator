@@ -539,11 +539,11 @@ function render(){banner();const q=sel.q.value.toLowerCase(),mk=PO?'':sel.mk.val
   const head=card(g,closed);
   if(PO)return head+'</div></div>';
   if(!ms.length)return head+'<div class="empty">'+(g.markets.length?'No markets match the filters.':(closed?'<b>Betting closed.</b> Sportsbook prices are no longer shown for this game.':'No current sportsbook market for this game.'))+'</div></div></div>';
-  return head+'<div class="sec">Sportsbook comparison'+(closed?' · betting closed, prices withdrawn':'')+'</div><table><thead><tr><th>Market</th><th>Bet</th><th>Model line</th><th>Model %</th><th>Push %</th><th>No-vig market %</th><th>Edge</th><th>EV (best)</th><th>Market best</th><th>Featured sportsbook</th></tr></thead><tbody>'
+  return head+'<div class="sec">Sportsbook comparison'+(closed?' · betting closed, prices withdrawn':'')+'</div><table><thead><tr><th>Market</th><th>Bet</th><th>Model line</th><th>Model %</th><th>Push %</th><th>No-vig market %</th><th>Edge</th><th>Model EV (best)</th><th>Market best</th><th>Featured sportsbook</th></tr></thead><tbody>'
   +ms.map(m=>{const o=mopen(m,g.cutoff_utc);return '<tr><td data-l="Market">'+esc(m.market)+'</td><td data-l="Bet"><b>'+esc(m.bet)+'</b>'+(o&&m.model_side?' <span class="chip aff">Model side</span>':'')+'</td>'
    +'<td class="n" data-l="Model line">'+esc(m.market==='Moneyline'?am(m.model_line):m.model_line??'—')+'</td><td class="n" data-l="Model %">'+pct(m.model_probability)+'</td>'
    +'<td class="n" data-l="Push %">'+pct(m.push_probability)+'</td><td class="n" data-l="No-vig market %">'+(o?pct(m.devigged_probability):'—')+'</td>'
-   +'<td class="n" data-l="Edge">'+(o?sgn(m.edge):'—')+'</td><td class="n" data-l="EV (best)">'+(o?'<span class="'+(m.ev>0?'pos':'')+'">'+sgn(m.ev)+'</span>':'—')+'</td>'
+   +'<td class="n" data-l="Edge">'+(o?sgn(m.edge):'—')+'</td><td class="n" data-l="Model EV (best)">'+(o?'<span class="'+(m.ev>0?'pos':'')+'">'+sgn(m.ev)+'</span>':'—')+'</td>'
    +'<td class="n" data-l="Market best">'+(o?esc(m.market_best.book)+' '+esc(am(m.market_best.odds)):gone(g.cutoff_utc))+'</td><td data-l="Featured sportsbook">'+(o?featured(m):gone(g.cutoff_utc))+'</td></tr>';}).join('')
   +'</tbody></table></div></div>';});
  document.getElementById('list').innerHTML=out.join('')||'<p class="mut">'+(D.games.length?'No games match the filters.':'No games are scheduled for this slate.')+'</p>';
@@ -570,7 +570,7 @@ function render(){banner();const r=rows();const pages=Math.max(1,Math.ceil(r.len
  document.getElementById('cnt').textContent=r.length+' rows';
  const hd=PO?'<table><thead><tr><th>Player</th><th>Stat</th><th>Projection</th><th>Game</th></tr></thead><tbody>':null;
  document.getElementById('list').innerHTML=sh.length&&PO?hd+sh.map(x=>{const g=G[x.g];return '<tr><td data-l="Player"><b>'+esc(x.player)+'</b> <span class="mut small">'+esc(x.team)+'</span></td><td data-l="Stat">'+esc(x.stat)+'</td><td class="n" data-l="Projection">'+esc(x.projection)+'</td><td class="mut small" data-l="Game">'+esc(g[0])+' · '+esc(g[1])+' ET'+(shut(g[2])?' · closed':'')+'</td></tr>';}).join('')+'</tbody></table>'
- :sh.length?'<table><thead><tr><th>Player</th><th>Stat</th><th>Projection</th><th>Line</th><th>Model %</th><th>Push %</th><th>Fair odds</th><th>No-vig market %</th><th>Edge</th><th>EV (best)</th><th>Market best</th><th>Featured sportsbook</th></tr></thead><tbody>'
+ :sh.length?'<table><thead><tr><th>Player</th><th>Stat</th><th>Projection</th><th>Line</th><th>Model %</th><th>Push %</th><th>Fair odds</th><th>No-vig market %</th><th>Edge</th><th>Model EV (best)</th><th>Market best</th><th>Featured sportsbook</th></tr></thead><tbody>'
  +sh.map(x=>{const m=x.market,g=G[x.g];const pre=grp&&x.g!==last?band(g):'';last=x.g;
   const who='<b>'+esc(x.player)+'</b> <span class="mut small">'+esc(x.team)+(grp?'':' · '+esc(g[0])+' · '+esc(g[1]))+'</span>';
   if(!m)return pre+'<tr><td data-l="Player">'+who+'</td><td data-l="Stat">'+esc(x.stat)+'</td><td class="n" data-l="Projection">'+esc(x.projection)+'</td><td colspan="9" class="mut small" data-l="Market">'+(shut(g[2])?'Betting closed':'Model only · no sportsbook line')+'</td></tr>';
@@ -579,7 +579,7 @@ function render(){banner();const r=rows();const pages=Math.max(1,Math.ceil(r.len
   +'<td class="n" data-l="Line"><b>'+esc(m.side==='OVER'?'Over':'Under')+' '+esc(m.line)+'</b>'+(o&&m.model_side?' <span class="chip aff">Model side</span>':'')+'</td>'
   +'<td class="n" data-l="Model %">'+pct(m.model_probability)+'</td><td class="n" data-l="Push %">'+pct(m.push_probability)+'</td>'
   +'<td class="n" data-l="Fair odds">'+am(m.model_fair_odds)+'</td><td class="n" data-l="No-vig market %">'+(o?pct(m.devigged_probability):'—')+'</td>'
-  +'<td class="n" data-l="Edge">'+(o?sgn(m.edge):'—')+'</td><td class="n" data-l="EV (best)">'+(o?'<span class="'+(m.ev>0?'pos':'')+'">'+sgn(m.ev)+'</span>':'—')+'</td>'
+  +'<td class="n" data-l="Edge">'+(o?sgn(m.edge):'—')+'</td><td class="n" data-l="Model EV (best)">'+(o?'<span class="'+(m.ev>0?'pos':'')+'">'+sgn(m.ev)+'</span>':'—')+'</td>'
   +'<td class="n" data-l="Market best">'+(o?esc(m.market_best.book)+' '+esc(am(m.market_best.odds)):gone(g[2]))+'</td><td data-l="Featured sportsbook">'+(o?featured(m):gone(g[2]))+'</td></tr>';}).join('')+'</tbody></table>'
   :'<div class="empty">'+(!PO&&!P.quoted.length?'<b>No open player-prop prices.</b> Betting has closed or no sportsbook has posted a line for this slate. Tick “Include model-only projections” to see the model’s player projections.':'No rows match the filters.')+'</div>';
  pager('pg',ppage,pages,p=>{ppage=p;render();});fit();}
@@ -600,8 +600,8 @@ def _page(title: str, p: dict, data: dict, bar: str, js: str) -> str:
             "<button type='button' class='more' style='margin:0 0 0 8px;padding:3px 10px' onclick='location.reload()'>Reload</button></div>"
             f"<div class='bar'>{bar}</div><main id='list'></main><div id='pg' class='pager' hidden></div>"
             + (f"<footer class='mut small'><p>{html.escape(d['affiliate'])}</p><p>{html.escape(d['jurisdiction'])}</p>"
-               "<p>Model % is the model's probability of the bet winning given no push; EV is per unit staked at the quoted "
-               "price, with a push refunding the stake. The featured sportsbook's EV is computed at its own price. "
+               "<p>Model % is the model's probability of the bet winning given no push; Model EV is the model's estimated return per unit staked at the quoted "
+               "price (a push refunds the stake); it is an estimate, not a prediction of actual results. The featured sportsbook's EV is computed at its own price. "
                "Prices are shown only until their quote expires or betting closes.</p></footer>"
                if p.get("mode", FULL) == FULL else
                "<footer class='mut small'><p>Projections are the model's expected values; player projections assume the "
@@ -621,8 +621,8 @@ def render_games(p: dict) -> str:
     opts = "".join(f"<option>{html.escape(v)}</option>" for v in (PUB.MARKET_LABEL[k] for k in CORE))
     bar = ("<input id='q' type='search' placeholder='Search team' aria-label='Search team'>"
            f"<select id='mk' aria-label='Market'><option value=''>All markets</option>{opts}</select>"
-           "<select id='so' aria-label='Sort'><option value='tip'>Sort: tip time</option><option value='ev'>Sort: best EV"
-           "</option></select><label><input id='pos' type='checkbox'> Positive EV only</label>")
+           "<select id='so' aria-label='Sort'><option value='tip'>Sort: tip time</option><option value='ev'>Sort: model EV"
+           "</option></select><label><input id='pos' type='checkbox'> Model EV above 0 only</label>")
     return _page("CBB Game Predictions", p, _data(p, "games"), bar, _JS_GAMES)
 
 
@@ -636,7 +636,7 @@ def render_props(p: dict) -> str:
     bar = ("<select id='g' aria-label='Matchup'><option value=''>All matchups</option></select>"
            "<input id='q' type='search' placeholder='Search player or team' aria-label='Search player or team'>"
            "<select id='st' aria-label='Stat'><option value=''>All stats</option></select>"
-           "<select id='so' aria-label='Sort'><option value='tip'>Sort: tip time</option><option value='ev'>Sort: EV"
+           "<select id='so' aria-label='Sort'><option value='tip'>Sort: tip time</option><option value='ev'>Sort: model EV"
            "</option><option value='edge'>Sort: edge</option><option value='model_probability'>Sort: model %</option>"
            "</select><label><input id='mo' type='checkbox'> Include model-only projections</label>"
            "<span id='cnt' class='mut small' style='align-self:center'></span>")

@@ -73,3 +73,12 @@ def test_status_pill_does_not_say_open_when_every_price_has_expired():
 def test_iframe_height_message_contract_unchanged():
     for page in (PG.render_games(_payload()), PG.render_props(_payload())):
         assert "frameHeight:h" in page and "type:'cbb-embed-height'" in page
+
+
+def test_ev_is_labelled_as_a_model_estimate():
+    g, pr = PG.render_games(_payload()), PG.render_props(_payload())
+    for page in (g, pr):
+        assert "Model EV (best)" in page and ">EV (best)<" not in page
+        assert "it is an estimate, not a prediction of actual results" in page
+    assert "Model EV above 0 only" in g and "Positive EV only" not in g
+    assert "Sort: model EV" in g and "Sort: model EV" in pr
